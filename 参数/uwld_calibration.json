@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "description": "接收机标定参数。修改此文件中的值后，GUI 的 BER 降低方案页和湍流统计页将自动使用新参数。",
+  "calibration_date": "待填写（格式：YYYY-MM-DD）",
+  "operator": "待填写",
+  "note": "以下默认值来自项目仿真模型设定，非实测值。请用实际测量结果替换。",
+  "detector": {
+    "responsivity_a_w": {
+      "value": 0.30,
+      "unit": "A/W",
+      "note": "光电探测器响应度（实测替换：在已知入射功率下测量光电流得到）"
+    },
+    "coupling": {
+      "value": 0.80,
+      "unit": "无量纲",
+      "note": "光路耦合效率（含透镜/光纤损耗，实测：比较光功率计读数与探测器读数之比）"
+    },
+    "decision_noise_rms_a": {
+      "value": 2e-6,
+      "unit": "A",
+      "note": "判决点等效电流噪声 RMS（实测：关闭光源，测量探测器输出电流的标准差）"
+    },
+    "dark_current_a": {
+      "value": null,
+      "unit": "A",
+      "note": "暗电流（待实测填写）"
+    },
+    "bandwidth_hz": {
+      "value": null,
+      "unit": "Hz",
+      "note": "探测器 3 dB 带宽（需大于比特率 1 Mb/s）"
+    }
+  },
+  "transmitter": {
+    "wavelength_nm": {
+      "value": 532,
+      "unit": "nm",
+      "note": "激光波长"
+    },
+    "measured_power_mw": {
+      "value": null,
+      "unit": "mW",
+      "note": "发射端出口处实测功率（待填写）"
+    },
+    "beam_waist_mm": {
+      "value": 0.8,
+      "unit": "mm",
+      "note": "束腰半径（1/e² 强度半径）"
+    }
+  },
+  "reference_ber": {
+    "fec_hard_threshold": 3.8e-3,
+    "note": "LDPC 7% 开销硬判决 FEC 门限，BER 低于此值后编码可纠错至 ~1e-15"
+  }
+}

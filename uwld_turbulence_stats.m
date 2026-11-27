@@ -24,8 +24,11 @@ omega = params.omega;        % 温盐贡献比（-5 ~ 0）
 % C_n² ≈ 10^-8 ε^(-1/3) χ_t (−6.6 + 7.3/ω²) for seawater at 532nm
 w_abs = abs(omega);
 if w_abs < 0.1, w_abs = 0.1; end
-C_n2 = 1e-8 * eps^(-1/3) * chi_t * (-6.6 + 7.3/w_abs^2);
-C_n2 = max(C_n2, 1e-18);  % 防止负值
+C_n2_raw = 1e-8 * eps^(-1/3) * chi_t * (-6.6 + 7.3/w_abs^2);
+% 注意：该经验式在 |ω| > 1.05 时为负（含默认 ω=−3），此时被截断为 1e-18，
+% 湍流结果退化为“无湍流”。公式来源未核实，需按文献 C_n² 关系替换后再用于定量结论。
+cn2_clamped = C_n2_raw < 1e-18;
+C_n2 = max(C_n2_raw, 1e-18);
 
 % Rytov 方差（平面波近似）
 sigma_R2 = 1.23 * C_n2 * k^(7/6) * L^(11/6);
@@ -103,6 +106,8 @@ ber_no_fading = 0.5 * erfc(R_d * eta * 2 * P_rx / (2*sqrt(2)*sigma_n));
 % === 输出 ===
 result = struct();
 result.C_n2 = C_n2;
+result.C_n2_raw = C_n2_raw;
+result.cn2_clamped = cn2_clamped;
 result.sigma_R2 = sigma_R2;
 result.sigma_I2 = sigma_I2;
 result.A_factor = A_factor;
@@ -122,13 +127,13 @@ switch dp.type
         h = exp(dp.mu + sqrt(dp.sigma2) * randn(N, 1));
     case 'gamma_gamma'
         % h = X·Y, X~Gamma(α,1/α), Y~Gamma(β,1/β)
-        X = gamrnd(dp.alpha, 1/dp.alpha, N, 1);
-        Y = gamrnd(dp.beta, 1/dp.beta, N, 1);
+        X = randg(dp.alpha, N, 1) / dp.alpha;
+        Y = randg(dp.beta, N, 1) / dp.beta;
         h = X .* Y;
     case 'malaga'
         % 简化 Málaga：近似为 Gamma-Gamma
-        X = gamrnd(dp.alpha, 1/dp.alpha, N, 1);
-        Y = gamrnd(dp.beta, 1/dp.beta, N, 1);
+        X = randg(dp.alpha, N, 1) / dp.alpha;
+        Y = randg(dp.beta, N, 1) / dp.beta;
         h = dp.g * X .* Y + (1-dp.g);
     otherwise
         h = ones(N, 1);

@@ -28,13 +28,15 @@ ber_ook = @(P) 0.5 * erfc(R * eta * 2 * P * h / (2*sqrt(2)*sigma_n));
 % 1. 基准
 ber0 = ber_ook(P_rx_W);
 
-% 2. LDPC 7% 开销：前向纠错，要求原始 BER < 3.8e-3
-fec_threshold = 3.8e-3;
-ldpc_viable = ber0 < fec_threshold;
-ber_ldpc = P_rx_W * 0;  % 如果进 FEC 门限可纠正到 ~1e-15
-if ldpc_viable
-    ber_ldpc = 1e-15;  % 实践中近似无误
-end
+% 2. DVB-S2 LDPC 1/2 软判决：用 uwld_replay_ook_ldpc 实际编码-加噪-译码，
+%    10 帧（25 fps）共 6 个 64800 bit 码字。P_rx_W 为平均功率，“1”电平为 2 倍。
+%    BER 为 0 表示 6 个码字（194,400 信息比特）中未观察到错误，并非严格为 0。
+fec_threshold = getfield_default(options, 'fec_threshold', 3.8e-3);
+sigma_cfg = struct('responsivity_a_w',R,'coupling',eta,'decision_noise_rms_a',sigma_n);
+Fl = 10;
+ldpc = uwld_replay_ook_ldpc(2*P_rx_W*h*ones(Fl,1), (1:Fl).', 0, true(Fl,1), 25, 1e-3, '1/2', sigma_cfg);
+ber_ldpc = ldpc.total_ber_ldpc;
+ldpc_viable = ldpc.codeword_failures == 0;
 
 % 3. 加大孔径：孔径面积增益（从 3 mm 到 20 mm，面积比 ≈ 44.4×）
 area_gain = (20e-3 / 3e-3)^2;  % 功率增益倍数
@@ -58,7 +60,7 @@ ber_100x = ber_ook(P_rx_W * 100);
 
 % === 组装结果 ===
 methods = {'基准 OOK（无优化）', ...
-           'LDPC 7% 开销 FEC', ...
+           'DVB-S2 LDPC 1/2（仿真，信息速率减半）', ...
            '大孔径 20 mm', ...
            '自适应阈值 OOK', ...
            'PPM L=4', ...
@@ -77,9 +79,17 @@ result.P_rx_W   = P_rx_W;
 result.sigma_n  = sigma_n;
 result.R        = R;
 result.eta      = eta;
+result.ldpc     = struct('rate','1/2','codewords',ldpc.config.codewords, ...
+    'info_bits',ldpc.config.info_bits,'errors',ldpc.total_errors_ldpc, ...
+    'codeword_failures',ldpc.codeword_failures,'raw_ber',ldpc.total_ber_uncoded);
+result.aperture_note = ['大孔径方案按接收功率正比于孔径面积估算，'...
+    '仅在光斑远大于 20 mm 孔径时成立；光斑较小时增益会被高估。'];
 
 % 推荐方案
-if ber0 < fec_threshold
+if ldpc_viable
+    result.recommendation = sprintf('DVB-S2 LDPC 1/2 在当前功率下 %d 个码字全部译码正确，可直接采用（信息速率减半）', ...
+        ldpc.config.codewords);
+elseif ber0 < fec_threshold
     result.recommendation = 'BER 已低于 FEC 门限，直接加 LDPC 可实现近无误通信';
 elseif ber_lenseaperture < fec_threshold
     result.recommendation = '扩大接收孔径至 20 mm 后 BER 低于 FEC 门限，推荐大孔径+LDPC';

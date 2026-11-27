@@ -62,9 +62,10 @@ title_label = uilabel(head,'Text','UWLD  水下激光通信仿真', ...
     'FontWeight','bold','FontSize',22,'FontColor',C.text);
 title_label.Layout.Column = 2;
 
-uibutton(head,'Text','恢复默认参数', ...
+reset_btn_head = uibutton(head,'Text','恢复默认参数', ...
     'BackgroundColor',C.card,'FontColor',C.mute, ...
-    'ButtonPushedFcn',@reset_config).Layout.Column = 3;
+    'ButtonPushedFcn',@reset_config);
+reset_btn_head.Layout.Column = 3;
 
 status = uilabel(head,'Text','就绪', ...
     'FontColor',C.accent,'HorizontalAlignment','right', ...
@@ -335,7 +336,6 @@ scan_pwr_ax = uiaxes(scan_pwr_tab_view,'Color',C.bg,'XColor',C.mute,'YColor',C.m
 scan_tbl = uitable(scan_tbl_tab_view,'ColumnName',{'水体','孔径(mm)','最大距离(m)','消光系数(m⁻¹)'}, ...
     'RowName',{},'ColumnWidth',{150,80,100,120});
 scan_tbl.BackgroundColor = [C.bg; C.card];
-scan_tbl.ForegroundColor = C.text;
 
 scan_range_lbl = uilabel(scan_right,'Text','', ...
     'FontColor',C.mute,'WordWrap','on','FontSize',11);
@@ -384,7 +384,7 @@ ber_run_btn.Layout.Row=7; ber_run_btn.Layout.Column=[1 2];
 ber_run_btn.ButtonPushedFcn = @run_ber_compare;
 
 ber_note2 = uilabel(ber_params,'Text', ...
-    '方案对比：基准OOK · LDPC 7% · 大孔径20mm · 自适应阈值 · PPM L=4 · 功率×10/×100', ...
+    '方案对比：基准OOK · DVB-S2 LDPC 1/2（实际编译码仿真）· 大孔径20mm · 自适应阈值 · PPM L=4 · 功率×10/×100', ...
     'FontColor',C.mute,'WordWrap','on','FontSize',10);
 ber_note2.Layout.Row=8; ber_note2.Layout.Column=[1 2];
 
@@ -393,6 +393,11 @@ ber_power_scan_btn = uibutton(ber_params,'Text','功率-BER 曲线扫描', ...
 ber_power_scan_btn.Layout.Row=9; ber_power_scan_btn.Layout.Column=[1 2];
 ber_power_scan_btn.ButtonPushedFcn = @run_ber_power_scan;
 
+ber_cal_btn = uibutton(ber_params,'Text','载入标定参数 (参数/uwld_calibration.json)', ...
+    'BackgroundColor',C.card,'FontColor',C.text,'Tag','uwld_ber_calibration');
+ber_cal_btn.Layout.Row=10; ber_cal_btn.Layout.Column=[1 2];
+ber_cal_btn.ButtonPushedFcn = @load_ber_calibration;
+
 ber_right = uigridlayout(ber_root,[2 1],'RowHeight',{'1x',160},'BackgroundColor',C.panel);
 ber_ax = uiaxes(ber_right,'Color',C.bg,'XColor',C.mute,'YColor',C.mute);
 ber_ax.Layout.Row=1;
@@ -400,7 +405,6 @@ ber_table = uitable(ber_right,'ColumnName',{'方案','BER','改善 (dB)','可行
     'RowName',{},'ColumnWidth',{200,90,90,250});
 ber_table.Layout.Row=2;
 ber_table.BackgroundColor = [C.bg; C.card];
-ber_table.ForegroundColor = C.text;
 
 % ════════════════════════════════════════════════════════════
 %  湍流统计分析
@@ -488,31 +492,31 @@ turb_summary.Layout.Row=3;
 % ════════════════════════════════════════════════════════════
 %  底部工具栏
 % ════════════════════════════════════════════════════════════
-bar = uigridlayout(root,[1 9], ...
+action_bar = uigridlayout(root,[1 9], ...
     'ColumnWidth',{130,145,64,120,120,120,105,30,'1x'}, ...
     'Padding',[12 0 14 0],'ColumnSpacing',8, ...
     'BackgroundColor',[0.09 0.11 0.14]);
-bar.Layout.Row = 3;
+action_bar.Layout.Row = 3;
 
-start_btn = uibutton(bar,'Text','▶ 运行仿真','FontWeight','bold', ...
+start_btn = uibutton(action_bar,'Text','▶ 运行仿真','FontWeight','bold', ...
     'BackgroundColor',C.accent,'FontColor',[0 0 0], ...
     'Tag','uwld_start','ButtonPushedFcn',@(~,~) simulate(false));
-compare_btn = uibutton(bar,'Text','对照 0 / 3 / 6 级', ...
+compare_btn = uibutton(action_bar,'Text','对照 0 / 3 / 6 级', ...
     'BackgroundColor',C.card,'FontColor',C.text, ...
     'ButtonPushedFcn',@(~,~) simulate(true));
-stop_btn = uibutton(bar,'Text','■ 停止','Enable','off', ...
+stop_btn = uibutton(action_bar,'Text','■ 停止','Enable','off', ...
     'BackgroundColor',C.err,'FontColor','white', ...
     'ButtonPushedFcn',@request_stop);
-save_btn = uibutton(bar,'Text','导出结果','Enable','off', ...
+save_btn = uibutton(action_bar,'Text','导出结果','Enable','off', ...
     'BackgroundColor',C.card,'FontColor',C.text,'ButtonPushedFcn',@save_result);
-import_btn = uibutton(bar,'Text','载入结果', ...
+import_btn = uibutton(action_bar,'Text','载入结果', ...
     'BackgroundColor',C.card,'FontColor',C.text,'ButtonPushedFcn',@load_result);
-save_cfg_btn = uibutton(bar,'Text','保存参数', ...
+save_cfg_btn = uibutton(action_bar,'Text','保存参数', ...
     'BackgroundColor',C.card,'FontColor',C.text,'ButtonPushedFcn',@save_config);
-force = uicheckbox(bar,'Text','强制重算','Tag','uwld_force', ...
+force = uicheckbox(action_bar,'Text','强制重算','Tag','uwld_force', ...
     'FontColor',C.mute,'Value',false, ...
     'Tooltip','勾选后重新计算波动场与散射分量。');
-uilabel(bar,'Text','','BackgroundColor',[0.09 0.11 0.14]);  % 分隔
+uilabel(action_bar,'Text','','BackgroundColor',[0.09 0.11 0.14]);  % 分隔
 % 底栏右侧 status 通过顶栏的 status uilabel 显示（已定义）
 
 tabs.SelectionChangedFcn = @select_result_view;
@@ -873,6 +877,24 @@ result_views.SelectionChangedFcn = @select_result_view;
         set_status(['BER方案推荐：' res.recommendation]);
     end
 
+    function load_ber_calibration(~,~)
+        try
+            cal = uwld_calibration();
+            ber_R.Value = cal.responsivity_a_w;
+            ber_eta.Value = cal.coupling;
+            ber_sigma.Value = cal.decision_noise_rms_a * 1e6;
+            if cal.calibrated
+                set_status(sprintf('已载入实测标定（%s）：R=%.3g A/W，η=%.3g，σ=%.3g µA', ...
+                    cal.calibration_date, cal.responsivity_a_w, cal.coupling, cal.decision_noise_rms_a*1e6));
+            else
+                set_status(sprintf('标定文件未填写标定日期，仍为模型默认值：R=%.3g A/W，η=%.3g，σ=%.3g µA', ...
+                    cal.responsivity_a_w, cal.coupling, cal.decision_noise_rms_a*1e6));
+            end
+        catch err
+            show_error(err);
+        end
+    end
+
     function run_ber_power_scan(~,~)
         ber_power_scan_btn.Enable = 'off'; drawnow;
         try
@@ -888,7 +910,7 @@ result_views.SelectionChangedFcn = @select_result_view;
             semilogy(ber_ax, P_scan*1e6, ber_base,  'Color',C.accent, 'LineWidth',2,'DisplayName','基准OOK');
             semilogy(ber_ax, P_scan*1e6, ber_ppm4, 'Color',C.green,  'LineWidth',2,'DisplayName','PPM L=4');
             yline(ber_ax, 3.8e-3, 'w--','FEC 3.8e-3','LineWidth',1.5);
-            xline(ber_ax, ber_P.Value, C.warn, sprintf('当前 %.1f µW',ber_P.Value),'LineWidth',1.5);
+            xline(ber_ax, ber_P.Value, "-", sprintf('当前 %.1f µW',ber_P.Value),'LineWidth',1.5,'Color',C.warn);
             hold(ber_ax,'off');
             ber_ax.YScale = 'log'; grid(ber_ax,'on');
             xlabel(ber_ax,'接收功率 (µW)','Color',C.mute);
@@ -923,6 +945,13 @@ result_views.SelectionChangedFcn = @select_result_view;
             draw_turb_results(ts, tp);
             turb_status_lbl.Text = sprintf('湍流强度：%s  σ_R²=%.3g  σ_I²=%.3g  平均BER=%.3e  模型：%s', ...
                 ts.regime, ts.sigma_R2, ts.sigma_I2, ts.avg_ber, ts.model);
+            if ts.cn2_clamped
+                turb_status_lbl.Text = sprintf(['⚠ C_n² 经验式在 ω=%g 时为负（%.2g），已截断为 1e-18，' ...
+                    '结果等同无湍流；请调整 ω（|ω|<1.05）或替换为文献 C_n² 关系。'], tp.omega, ts.C_n2_raw);
+                turb_status_lbl.FontColor = C.warn;
+            else
+                turb_status_lbl.FontColor = C.accent;
+            end
         catch err
             turb_status_lbl.Text = '计算失败：' + string(err.message);
         end
@@ -954,7 +983,7 @@ result_views.SelectionChangedFcn = @select_result_view;
         end
         hold(turb_ber_ax,'on');
         loglog(turb_ber_ax, chi_range, ber_range, 'Color',C.accent,'LineWidth',2);
-        xline(turb_ber_ax, tp.chi_t, C.warn, sprintf('当前 χ_t=%.0e',tp.chi_t),'LineWidth',1.5);
+        xline(turb_ber_ax, tp.chi_t, "-", sprintf('当前 χ_t=%.0e',tp.chi_t),'LineWidth',1.5,'Color',C.warn);
         yline(turb_ber_ax, 3.8e-3, 'w--','FEC 门限','LineWidth',1.2);
         hold(turb_ber_ax,'off');
         grid(turb_ber_ax,'on');
