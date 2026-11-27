@@ -1,0 +1,71 @@
+# UWLD 主工程变更说明
+
+**日期：** 2026-11-27  
+**操作人：** Claude Fable 5.2（代理）  
+**任务编号：** 2026AFC0611
+
+---
+
+## 1. 变更背景
+
+`E:/UWLD` 中 5 个 `.m` 文件与整改前冷备份 `E:/UWLD_代码审查_20261126/baseline/UWLD`
+逐字节相同，整改版新增 `uwld_view_reference.m`。
+本次将第二轮验收认可的 6 个文件合入主工程，使快捷方式 `UWLD.lnk` 启动的是验收版代码。
+
+**合并前完整备份：** `E:/UWLD_合并前备份_20261127`（536 个文件，SHA256 逐一核对一致）
+
+---
+
+## 2. 文件改动（整改前 → 整改后 SHA256）
+
+| 文件 | 整改前 SHA256 | 整改后 SHA256 | 类型 |
+|------|--------------|--------------|------|
+| `uwld_tracking.m` | A3E79BFB8DACE1276EF350C02A523A23D6EE2D53D216FDF83197ED3A192DA7CF | 78C6E1F1A858B7078F217677EF7F63C7BA0616065EFD9EEB0FD4BD61FC8AD6BE | 修改 |
+| `uwld_current_replay_data.m` | 8B4AEB7F35AACB37FACEEFF930735533FF0DBAC2141B97CC229F20E7C35A9179 | A6181E4AAC3F81E0D3C664F64DB1B1782F9B6DBA686914F3D30ED929DDC50D72 | 修改 |
+| `uwld_receiver_session.m` | 0DBBD9B38B7CA4884ABEF979955D1A2923A0366120ADD3444DB3CB899EAC2205 | FE34FBEB2503A1E2F572D1BEE9BDC1F2229CF29641B321756D873409C26BB877 | 修改 |
+| `uwld_load_results.m` | 12102E3C5A6D6F4C663129981059DC30557D7F5CF13499B7FF14AC544597B488 | 7B9DA23B1131AB4AE8148344F77DC434C579F65475F643746417FC0D7DB594A5 | 修改 |
+| `uwld_scatter.m` | 98A4CA1C8F1C98D7DB0EB5ADCFC3D07A8C4398E294809A82EA496F0B7202283F | BFD13E6EB1410908586CF1731D7F59856E37CACEE7441479C2608543F74168DB | 修改 |
+| `uwld_view_reference.m` | （不存在） | 1E42EDF45C2E90CF078F6290F813553F8785D3034A20EF990CF439F03738FBB7 | 新增 |
+
+来源：`E:/UWLD_代码审查_20261126/整改版/UWLD`，SHA256 与 `phase2/整改源码对照SHA256.csv` 逐项核对一致。
+
+---
+
+## 3. 新增研究入口
+
+| 路径 | SHA256 | 说明 |
+|------|--------|------|
+| `研究/末端散射分层_frozen/terminal_scatter_experiment.m` | E38D7A5A00C4B333AB1B6E35FEC1DC0B8176DEB33FB5D5D39F0EA8F1BBE36935 | 含 accumarray 零贡献防护，10 m 光晕验收版，触发种子 798002 |
+| `研究/末端散射分层_frozen/first_flight_strata.m` | C940453D99858A760116F168C89EB9C7B76A381B724761DCAE5508668B66256D | 首次碰撞分层辅助函数 |
+
+---
+
+## 4. 新增版本管理
+
+- `E:/UWLD/.gitignore`：排除 `结果/`、`缓存/`、`数据集/`、`*.mat`、`*.asv`
+- git 仓库已初始化，两次提交：
+  - `36dc8cd`：合并前原样代码基线
+  - `01e6809`：合入整改版 6 个文件
+- 未修改任何审查或实验归档目录
+
+---
+
+## 5. 回归验收结果（2026-11-27，E:/UWLD，MATLAB R2025a 25.1.0.2943329）
+
+| 验证函数 | 结论 |
+|----------|------|
+| `verify_import_and_ook('after')` | PASS — 含 archived Python case import |
+| `verify_app_import()` | PASS — R2025a 主界面导入拒绝保留既有图像，5 m 归档回放 |
+| `verify_scatter_origin()` | PASS — 旧偏移静默，新偏移拒绝，居中 MC/NEE 逐项一致 |
+
+**10 m 旧回放（`verify_import_and_ook('after')` 内部）：**  
+96 个共同帧，载荷 3,827,712 比特，  
+固定光轴 / 上一帧 / 匀速预测误码数：**1,565,384 / 1,555,405 / 1,569,290**（与验收归档一致）
+
+---
+
+## 6. 未改动项
+
+- 审查归档目录（`E:/UWLD_代码审查_20261126`、`E:/UWLD_第二轮技术验收_20261126` 等）均未修改
+- `uwld_scatter.m` 不含首次碰撞分层；生产散射入口行为与整改版相同
+- `uwld_build_dataset.m`、`uwld_localize.m`、`uwld_import_python.m` 等未改动文件保持不变
