@@ -1,5 +1,6 @@
 function s = uwld_scatter(p, x, progress)
 % 直线 Mie MC 圆孔评分与可选混合 NEE 空间评分。功率单位均为 W。
+% x 使用主入口的 FFT 节点。第一个节点位于 -window/2。
 % 移植 simulation_gui/physics.py 的 score_mc、stage2_mie/mc_transport.py
 % 及 stage4_nee/nee_mixture_estimator.py 的有限接收窗口估计器。
 if nargin < 3
@@ -7,8 +8,10 @@ if nargin < 3
 end
 n = p.grid;
 dx = p.window_m/n;
-if numel(x) ~= n || any(abs(diff(x)/dx-1) > 1e-10, 'all')
-    error('UWLD:ScatterGrid', '散射分箱与波动分支的网格尺寸或像素间隔不一致。');
+nodes = ((0:n-1)-n/2)*dx;
+if ~isnumeric(x) || ~isreal(x) || ~isvector(x) || numel(x)~=n || ...
+        any(~isfinite(x)) || any(abs(reshape(x,1,[])-nodes)>1e-10*dx)
+    error('UWLD:ScatterGrid', '散射分箱需要与主入口一致的居中 FFT 节点。请检查长度、间隔和原点。');
 end
 edges = linspace(-p.window_m/2,p.window_m/2,n+1);
 centers = (edges(1:end-1)+edges(2:end))/2;

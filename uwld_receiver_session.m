@@ -11,6 +11,7 @@ if isstruct(source)
     s = uwld_current_replay_data(source,seed,dose);
     assert(isfinite(s.fps) && s.fps>0 && all(abs(s.frame_duration_s-1/s.fps)<=1e-6/s.fps), ...
         'OOK 回放需要等间隔采样。请检查案例时间轴和帧率。');
+    assert(any(s.included),'当前种子、观测档及孔径下没有共同有效帧。请检查接收窗是否覆盖移动后的孔径。');
     s.ook = uwld_replay_ook(s.power_w,s.frame0,s.seed,s.included,s.fps,s.input_w);
     return
 end

@@ -125,7 +125,9 @@ blocks = cell(nMethods,nr);
 stats = cell(nMethods,nr);
 for a=1:nr
     % Every method uses the same retained frames for this radius.
-    valid = (1:nt).'>warmup & all(isfinite(truth),2) & all(inWindow(:,:,a),2);
+    ready = (1:nt).'>warmup;
+    hasTruth = all(isfinite(truth),2);
+    valid = ready & hasTruth & all(inWindow(:,:,a),2);
     archiveColumn = find(archivedRadii==radiusList(a),1);
     fixedBall = NaN(nt,1);
     fixedSca = NaN(nt,1);
@@ -147,6 +149,14 @@ for a=1:nr
                 'truth_x_m','truth_y_m','command_x_m','command_y_m','pointing_error_m', ...
                 'ballistic_w','scatter_w','camera_estimate_x_m','camera_estimate_y_m', ...
                 'camera_estimate_valid','aperture_in_window'});
+        reason = repmat("included",nt,1);
+        reason(~isfinite(total) | total<0) = "invalid_power";
+        reason(~T.aperture_in_window) = "aperture_outside_window";
+        reason(~all(isfinite(c),2)) = "invalid_command";
+        reason(~hasTruth) = "invalid_truth";
+        reason(~ready) = "warmup";
+        T.included_method = reason=="included";
+        T.method_exclusion_reason = reason;
         T.held_after_invalid = false(nt,1);
         T.command_source_frame = NaN(nt,1);
         T.command_age_s = NaN(nt,1);
