@@ -1,0 +1,24 @@
+function s = uwld_receiver_session(source,seed,dose)
+% 以相同帧编号联结相机、移动孔径功率与接收机逐比特判决。
+% source 为子谐波级数时读取 6F 示例。传入结果结构体时 seed 为种子索引。
+arguments
+    source = 6
+    seed double = []
+    dose (1,1) string {mustBeMember(dose,["high","medium","low"])} = "medium"
+end
+if isstruct(source)
+    if isempty(seed), seed = 1; end
+    s = uwld_current_replay_data(source,seed,dose);
+    assert(isfinite(s.fps) && s.fps>0 && all(abs(s.frame_duration_s-1/s.fps)<=1e-6/s.fps), ...
+        'OOK 回放需要等间隔采样。请检查案例时间轴和帧率。');
+    s.ook = uwld_replay_ook(s.power_w,s.frame0,s.seed,s.included,s.fps,s.input_w);
+    return
+end
+if isempty(seed), seed = 638004; end
+validateattributes(seed,{'double'},{'scalar','integer','>=',638000,'<=',638004});
+s = uwld_replay_data(source,seed,dose);
+assert(isequal(s.frame0(:),(0:99)') && max(abs(s.time_s(:)-.04*s.frame0(:)))<1e-10 ...
+    && isequal(size(s.power_w),[100,3,2]) && all(abs(s.radii_m(:)-[.00055;.003])<1e-12), ...
+    '联合回放的时间轴或双孔径与 5 m 归档约定不符。');
+s.ook = uwld_replay_ook(s.power_w,s.frame0,seed,s.included);
+end
