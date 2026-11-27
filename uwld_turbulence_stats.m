@@ -1,123 +1,89 @@
 function result = uwld_turbulence_stats(params)
-% 水下湍流统计模型：Rytov方差、闪烁指数、衰落分布、平均BER。
+% 水下湍流统计：Nikishov 海水谱 Rytov 积分 → 闪烁指数 → 衰落分布 → 平均 BER。
 % params 字段：
-%   distance_m, wavelength_m, water_index, chi_t, epsilon, omega,
-%   power_w (接收光功率 W), sigma_a (判决噪声 A),
-%   responsivity (A/W), coupling, aperture_m (接收孔径半径 m)
-%   turbulence_model: 'lognormal' | 'gamma_gamma' | 'malaga' | 'auto'
-
+%   distance_m, wavelength_m, water_index, chi_t (K²/s), epsilon (m²/s³),
+%   omega（温盐比，[-5, 0)），aperture_m（接收孔径半径 m），
+%   power_w（平均接收功率 W），sigma_a（判决噪声 A），responsivity (A/W), coupling,
+%   turbulence_model: 'lognormal' | 'gamma_gamma' | 'auto'
+%
+% 2026-11-27 修订：原 C_n² 经验式 1e-8 ε^(−1/3) χT (−6.6+7.3/ω²) 来源无法核实，且在
+% |ω|>1.05（含默认 ω=−3）时为负，被截断后结果等同无湍流，已删除。现改为：
+%   σ_R²、σ_I²(D)：uwld_nikishov_scintillation（Nikishov 2000 谱 + 平面波弱起伏 Rytov 积分）
+%   对数正态：σ_ln² = ln(1+σ_I²)，σ_I² 为孔径平均后的积分结果
+%   Gamma-Gamma：Andrews & Phillips 平面波孔径平均扩展 Rytov 公式求 α、β，
+%                输入的 σ_R² 取自 Nikishov 积分（原公式按 Kolmogorov 谱、零内尺度推导，属近似）
+% 原“简化 Málaga”实为 Gamma-Gamma 加常数项，不是 Málaga 分布，已移除。
 arguments
     params struct
 end
-lambda = params.wavelength_m;
-L = params.distance_m;
-n = params.water_index;
-k = 2*pi*n / lambda;  % 水中波数
-
-% === Rytov 方差（水下光学湍流）===
-% 基于 Nikishov 2000 & Korotkova 2012 的简化模型
-chi_t = params.chi_t;       % 温度耗散率 K²/s
-eps = params.epsilon;        % 动能耗散率 m²/s³
-omega = params.omega;        % 温盐贡献比（-5 ~ 0）
-
-% 折射率结构参数（水下版本）
-% C_n² ≈ 10^-8 ε^(-1/3) χ_t (−6.6 + 7.3/ω²) for seawater at 532nm
-w_abs = abs(omega);
-if w_abs < 0.1, w_abs = 0.1; end
-C_n2_raw = 1e-8 * eps^(-1/3) * chi_t * (-6.6 + 7.3/w_abs^2);
-% 注意：该经验式在 |ω| > 1.05 时为负（含默认 ω=−3），此时被截断为 1e-18，
-% 湍流结果退化为“无湍流”。公式来源未核实，需按文献 C_n² 关系替换后再用于定量结论。
-cn2_clamped = C_n2_raw < 1e-18;
-C_n2 = max(C_n2_raw, 1e-18);
-
-% Rytov 方差（平面波近似）
-sigma_R2 = 1.23 * C_n2 * k^(7/6) * L^(11/6);
-
-% 孔径平均因子
-D = 2 * params.aperture_m;  % 孔径直径
-rho_F = sqrt(L / k);       % 菲涅尔尺度
-kappa = (k * D^2 / (4*L));
-if kappa > 0.01
-    A_factor = 1 / (1 + 1.062 * kappa);  % Churnside 1991 简化
-else
-    A_factor = 1;  % 点接收机
+model = 'auto';
+if isfield(params,'turbulence_model') && ~isempty(params.turbulence_model)
+    model = char(params.turbulence_model);
 end
-sigma_I2 = sigma_R2 * A_factor;  % 有效闪烁指数
+assert(any(strcmp(model,{'auto','lognormal','gamma_gamma'})), ...
+    '未知或已移除的湍流模型：%s（支持 auto / lognormal / gamma_gamma）。', model);
 
-% === 湍流强度分类 ===
-if sigma_R2 < 0.3
-    regime = '弱湍流';
+s = uwld_nikishov_scintillation(params);
+sigma_R2 = s.sigma_R2;
+sigma_I2_rytov = s.sigma_I2;
+
+% === 湍流强度分类（Andrews & Phillips：σ_R² < 1 弱起伏）===
+if sigma_R2 < 1
+    regime = '弱起伏';
     auto_model = 'lognormal';
-elseif sigma_R2 < 5
-    regime = '中等湍流';
+elseif sigma_R2 < 25
+    regime = '中到强起伏';
     auto_model = 'gamma_gamma';
 else
-    regime = '强湍流';
+    regime = '饱和区';
     auto_model = 'gamma_gamma';
 end
-
-model = params.turbulence_model;
-if strcmp(model, 'auto'), model = auto_model; end
+if strcmp(model,'auto'), model = auto_model; end
 
 % === 衰落分布参数 ===
+k = 2*pi*params.water_index/params.wavelength_m;
+D = 2*params.aperture_m;
+d2 = k*D^2/(4*params.distance_m);
+sR125 = sigma_R2^(6/5);
 switch model
     case 'lognormal'
-        % I ~ LogNormal(μ, σ²), E[I]=1, σ_ln² = ln(1+σ_I²)
+        sigma_I2 = sigma_I2_rytov;
         sigma_ln2 = log(1 + sigma_I2);
-        mu_ln = -sigma_ln2 / 2;
-        dist_params = struct('type','lognormal','mu',mu_ln,'sigma2',sigma_ln2);
-
+        dist_params = struct('type','lognormal','mu',-sigma_ln2/2,'sigma2',sigma_ln2);
     case 'gamma_gamma'
-        % α, β 参数 (Andrews & Phillips 2005)
-        alpha_gg = 1 / (exp(0.49*sigma_R2 / (1+1.11*sigma_R2^(6/5))^(7/6)) - 1);
-        beta_gg  = 1 / (exp(0.51*sigma_R2*A_factor / (1+0.69*sigma_R2^(6/5))^(5/6)) - 1);
+        sx2 = 0.49*sigma_R2 / (1 + 0.65*d2 + 1.11*sR125)^(7/6);
+        sy2 = 0.51*sigma_R2 * (1 + 0.69*sR125)^(-5/6) / (1 + 0.90*d2 + 0.62*d2*sR125);
+        alpha_gg = 1/(exp(sx2) - 1);
+        beta_gg  = 1/(exp(sy2) - 1);
+        sigma_I2 = 1/alpha_gg + 1/beta_gg + 1/(alpha_gg*beta_gg);
         dist_params = struct('type','gamma_gamma','alpha',alpha_gg,'beta',beta_gg);
-
-    case 'malaga'
-        % Málaga 统一模型简化参数
-        alpha_m = 1 / (exp(0.49*sigma_R2 / (1+1.11*sigma_R2^(6/5))^(7/6)) - 1);
-        beta_m  = max(1, round(1 / (exp(0.51*sigma_R2*A_factor / (1+0.69*sigma_R2^(6/5))^(5/6)) - 1)));
-        g_m = max(0.01, 1 - 1/(1+sigma_I2));
-        dist_params = struct('type','malaga','alpha',alpha_m,'beta',beta_m,'g',g_m);
-
-    otherwise
-        error('未知湍流模型：%s', model);
 end
 
-% === 平均 BER 计算（蒙特卡洛积分）===
+% === 平均 BER（蒙特卡洛，h 归一化为 E[h]=1）===
 N_mc = 100000;
 rng_state = rng(42, 'twister');
 h_samples = generate_fading(dist_params, N_mc);
 rng(rng_state);
+gain = params.responsivity * params.coupling * 2 * params.power_w / (2*sqrt(2)*params.sigma_a);
+avg_ber = mean(0.5 * erfc(gain * h_samples));
+ber_no_fading = 0.5 * erfc(gain);
 
-P_rx = params.power_w;
-R_d = params.responsivity;
-eta = params.coupling;
-sigma_n = params.sigma_a;
-
-% OOK 条件 BER = 0.5·erfc(I_d / (2√2·σ))
-I_on = R_d * eta * 2 * P_rx .* h_samples;  % 发 1 时电流
-ber_cond = 0.5 * erfc(I_on / (2*sqrt(2)*sigma_n));
-avg_ber = mean(ber_cond);
-
-% 无衰落参考
-ber_no_fading = 0.5 * erfc(R_d * eta * 2 * P_rx / (2*sqrt(2)*sigma_n));
-
-% === 输出 ===
 result = struct();
-result.C_n2 = C_n2;
-result.C_n2_raw = C_n2_raw;
-result.cn2_clamped = cn2_clamped;
+result.spectrum = 'Nikishov 2000（A_T=1.863e-2, A_S=1.9e-4, A_TS=9.41e-3）';
+result.eta_m = s.eta_m;
+result.C_n2 = s.C_n2_equiv;          % 等效 Kolmogorov C_n²，仅作量级对照
 result.sigma_R2 = sigma_R2;
-result.sigma_I2 = sigma_I2;
-result.A_factor = A_factor;
-result.fresnel_m = rho_F;
+result.sigma_I2_rytov = sigma_I2_rytov;
+result.sigma_I2 = sigma_I2;          % 所选衰落分布实际使用的闪烁指数
+result.A_factor = sigma_I2_rytov / max(sigma_R2, realmin);
+result.fresnel_m = s.fresnel_m;
 result.regime = regime;
 result.model = model;
+result.rytov_valid = sigma_R2 < 1;
 result.dist_params = dist_params;
 result.avg_ber = avg_ber;
 result.ber_no_fading = ber_no_fading;
-result.ber_penalty_dB = -10*log10(ber_no_fading / max(avg_ber, 1e-15));
+result.ber_penalty_dB = -10*log10(ber_no_fading / max(avg_ber, 1e-300));
 result.fading_samples = h_samples;
 end
 
@@ -126,17 +92,7 @@ switch dp.type
     case 'lognormal'
         h = exp(dp.mu + sqrt(dp.sigma2) * randn(N, 1));
     case 'gamma_gamma'
-        % h = X·Y, X~Gamma(α,1/α), Y~Gamma(β,1/β)
-        X = randg(dp.alpha, N, 1) / dp.alpha;
-        Y = randg(dp.beta, N, 1) / dp.beta;
-        h = X .* Y;
-    case 'malaga'
-        % 简化 Málaga：近似为 Gamma-Gamma
-        X = randg(dp.alpha, N, 1) / dp.alpha;
-        Y = randg(dp.beta, N, 1) / dp.beta;
-        h = dp.g * X .* Y + (1-dp.g);
-    otherwise
-        h = ones(N, 1);
+        h = (randg(dp.alpha, N, 1) / dp.alpha) .* (randg(dp.beta, N, 1) / dp.beta);
 end
 h = max(h, 0);
 end
