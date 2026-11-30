@@ -1,0 +1,4 @@
+﻿seed,frame,baseline_full_pct,outer_full_pct,baseline_center_pct,outer_center_pct,baseline_cpu_s,outer_cpu_s,cpu_ratio,gate_full_le50,gate_center_le20,gate_cpu_le2x
+638000,1,93.7570,68.2982,34.9312,34.9927,2.066,2.715,1.31,FALSE,FALSE,TRUE
+638000,2,93.3937,68.3855,35.5069,35.4180,2.000,2.594,1.30,FALSE,FALSE,TRUE
+638000,51,94.4127,70.6957,38.7633,38.5967,2.211,2.648,1.20,FALSE,FALSE,TRUE
