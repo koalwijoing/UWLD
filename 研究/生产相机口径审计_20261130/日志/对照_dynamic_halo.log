@@ -1,0 +1,6 @@
+{'wave_seed': 638000, 'halo': '固定静态光晕', 'frames': 20, 'beam_offset_rms_um': 152.75897895058145, 'delta_rms_um': 6.638428848840548, 'delta_max_um': 9.862690909220165}
+{'wave_seed': 638000, 'halo': '直接动态散射', 'frames': 20, 'beam_offset_rms_um': 152.75897895058145, 'delta_rms_um': 11.492729239894866, 'delta_max_um': 12.779617906729914}
+{'wave_seed': 638001, 'halo': '固定静态光晕', 'frames': 20, 'beam_offset_rms_um': 336.7596901622377, 'delta_rms_um': 15.414169848113673, 'delta_max_um': 22.579381034796114}
+{'wave_seed': 638001, 'halo': '直接动态散射', 'frames': 20, 'beam_offset_rms_um': 336.7596901622377, 'delta_rms_um': 16.41863061000945, 'delta_max_um': 20.74698561332388}
+{'wave_seed': 638002, 'halo': '固定静态光晕', 'frames': 20, 'beam_offset_rms_um': 364.39658270656645, 'delta_rms_um': 16.747043061240387, 'delta_max_um': 23.96582012040754}
+{'wave_seed': 638002, 'halo': '直接动态散射', 'frames': 20, 'beam_offset_rms_um': 364.39658270656645, 'delta_rms_um': 17.242988026095652, 'delta_max_um': 20.84917610495308}
