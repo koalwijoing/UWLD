@@ -1,0 +1,13 @@
+﻿test,expected,actual,tol,pass_,note
+counterexample_old_w,7.27422e-05,7.275310479146561e-05,1e-07,True,old formula uses auxiliary qT; task value rounded
+counterexample_new_w,1.5384615384615383,1.5384615384615383,1e-12,True,correct q_o(actual v)=0
+qOuter_axis_inner,0.0,0.0,1e-15,True,
+qOuter_backward,0.0,0.0,1e-15,True,
+qOuter_outer_10mm,3124.9999999999995,3124.9999999999995,1e-15,True,
+qOuter_edge_ring,0.0,0.0,1e-15,True,
+qOuter_edge_half,3124.9999999999995,3124.9999999999995,1e-15,True,
+mixture_normalization_E_p_over_qmix,1.0,0.9989391819935144,0.01,True,single candidate from qmix
+mixture_vz_mean,0.0,0.0032995287146546904,0.01,True,
+mixture_vz2_mean,0.3333333333333333,0.33338907719091726,0.01,True,
+circle_aperture_fraction,2.249984812574546e-06,2.249984812574546e-06,1e-15,True,
+circle_aperture_MC,2.249984812574546e-06,2.5e-06,0.002,True,
