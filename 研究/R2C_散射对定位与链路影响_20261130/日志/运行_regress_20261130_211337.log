@@ -1,0 +1,18 @@
+START regress all 2026-11-30 21:13:37
+R2C MATLAB 25.1.0.2943329 (R2025a) mode=regress
+R2C PROGRESS C 1000/8208 images
+R2C PROGRESS C 2000/8208 images
+R2C PROGRESS C 3000/8208 images
+R2C PROGRESS C 4000/8208 images
+R2C PROGRESS C 5000/8208 images
+R2C PROGRESS C 6000/8208 images
+R2C PROGRESS C 7000/8208 images
+R2C PROGRESS C 8000/8208 images
+R2C REGRESS camera grid=1 frames=4104 raw_identical=1 meta_identical=1
+R2C REGRESS camera grid=2 frames=4104 raw_identical=1 meta_identical=1
+R2C SHA regress_C.mat d55ea4e8dc87ca0af00f52fdbc6849cf94d2ce78cf96fd667154a2674928b1f3
+R2C TIME camera_regress cpu=706.0 s wall=593.4 s
+R2C SHA 回归_C逐帧.csv 5cd7019483a854434acc482eea759711b809d68728a48ace62afd72db82b086f
+R2C SHA 回归_C汇总.csv 9299d1b17af460febeb8c167a3285ccf14397adf8fb45c1dfe04cb16eb2edaea
+R2C REGRESS link rows_identical=1 summary_identical=1 wall=2.1 s
+END regress all 2026-11-30 21:23:33 wall=596.5 s cpu=710.8 s

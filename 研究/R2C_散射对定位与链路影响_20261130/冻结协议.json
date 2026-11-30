@@ -1,0 +1,122 @@
+{
+  "name": "R2-C 散射对相机定位与链路的影响（5 m，静态散射 B 对直接动态散射 C）",
+  "date": "2026-11-30",
+  "approval": "用户 2026-11-30 批准起草（“起草 R2-C 协议”），并按默认确认草案第 9 节（“按默认确认”）：定位门槛 RMSE 比 ±5%、成功率 ±2 个百分点；主判定格取弱背景、4 ms、灰度质心、中值扣除；判定只用评价种子 638001、638002，638000 只报告；10 m 相机不在本协议内",
+  "draft": "R2C_协议草案_20261130.md",
+  "conditions": {
+    "D0": "动态弹道，无散射：ballistic（只作参照，不参与判定）",
+    "B": "动态弹道 + 静态散射：Bmap = ballistic + static_scatter",
+    "C": "动态弹道 + 直接动态散射：Cmap = ballistic + scatter（阶段四相机基线工况）"
+  },
+  "inputs": {
+    "light_fields": "动态散射阶段四短序列_20261129/结果/连续光场与统计.mat",
+    "camera_protocol": "阶段四配对功率矩独立验收_20261130/相机协议.json",
+    "camera_reference_code": "阶段四配对功率矩独立验收_20261130/u6_camera.m",
+    "camera_archive": ["阶段四配对功率矩独立验收_20261130/原始/camera_grid1.mat", "阶段四配对功率矩独立验收_20261130/原始/camera_grid2.mat"],
+    "camera_reference_results": ["阶段四配对功率矩独立验收_20261130/结果/相机定位逐项.csv", "阶段五_物理标定与接收链_20261130/结果/相机定位逐帧.csv"],
+    "localization_reference_code": "阶段五_物理标定与接收链_20261130/p5_camera.m",
+    "stage5_protocol": "阶段五_物理标定与接收链_20261130/冻结协议.json",
+    "link_reference_code": "阶段五_物理标定与接收链_20261130/p5_link.m",
+    "link_series": ["阶段四配对功率矩独立验收_20261130/100帧独立扩展/结果/序列638000_ABC功率与形态.csv", "阶段四配对功率矩独立验收_20261130/100帧独立扩展/结果/序列638001_ABC功率与形态.csv", "阶段四配对功率矩独立验收_20261130/100帧独立扩展/结果/序列638002_ABC功率与形态.csv"],
+    "link_reference_results": ["阶段五_物理标定与接收链_20261130/结果/5m慢衰落OOK逐帧.csv", "阶段五_物理标定与接收链_20261130/结果/5m慢衰落OOK汇总.csv"],
+    "static_cir": "阶段五_物理标定与接收链_20261130/结果/5m静态CIR与BER.csv",
+    "ten_metre_report": "5m与10m同条件验证_20261127/同条件距离对照报告.md",
+    "production": ["uwld_ook.m", "uwld_receiver_settings.m", "uwld_receiver_noise.m", "uwld_ook_midpoint_ber.m", "uwld_defaults.m"],
+    "fingerprint_file": "运行前输入指纹.csv"
+  },
+  "camera": {
+    "imaging": "u6_camera.m 的成像段逐行复制：曝光内相邻两帧线性插值，按倍率重采样后裁到 |x|,|y|≤3 mm，泊松（逆 CDF，每像元 1 个均匀数）+ 读出噪声（每像元 1 个正态数），满阱截断，12 bit 量化；真值为动态弹道图质心",
+    "images_per_condition": 8208,
+    "loop_order": "倍率 → 波动种子 → 帧间隔（19 个）→ 曝光 → 功率（1、5 mW）→ 背景 → 重复（4 次）；图像序号 k=1..8208 与阶段四 camera_id 相同",
+    "crn": {
+      "generator": "mrg32k3a",
+      "seed": 686001,
+      "rule": "生成第 k 张图前把全局随机流设为该流并置 Substream=k；D0、B、C 的同一 k 抽取相同的均匀数与正态数"
+    },
+    "regression": {
+      "sequential_rng": "twister 659800，与 u6_camera.m 相同顺序",
+      "raw_identical": "C 工况 8,208 张 ADC 图须与 camera_grid1/2.mat 逐位相同",
+      "localization_tol_um": 0.001,
+      "localization_reference": "阶段五 相机定位逐帧.csv 全部 98,496 行（误差差 ≤0.001 µm，成功、有效、视场内标志相同）；阶段四 相机定位逐项.csv 32,832 行（中值扣除）"
+    },
+    "methods": {"1": "最大位置", "2": "灰度加权", "3": "阈值质心", "4": "二维椭圆高斯"},
+    "corrections": {"1": "边缘中位数", "2": "边缘稳健平面", "3": "稳健平面加局部开运算"},
+    "localization_parameters": "阶段五 冻结协议.json 的 camera 块（region_mm 3、border_min_mm 2.5、robust_iterations 5、huber_c 1.345、saturation_dn 4095、local_opening_width_mm 2）",
+    "metrics": {
+      "rmse_um": "只用有限估计的径向误差均方根",
+      "success_pct": "误差 ≤ 一个相机像元（物方）的比例，分母含无效估计",
+      "valid_pct": "有限估计的比例"
+    },
+    "primary_cells": {
+      "method": 2,
+      "correction": 1,
+      "background_level": 1,
+      "exposure_s": 0.004,
+      "power_mw": [1, 5],
+      "grid": [1, 2],
+      "wave_seeds": [638001, 638002],
+      "count": 8
+    },
+    "dev_seed": 638000,
+    "bootstrap": {
+      "unit": "帧间隔（19 个区组，每个区组含该帧间隔的 4 次重复）",
+      "replicates": 10000,
+      "seed": 686002,
+      "generator": "numpy.random.default_rng(686002).integers(0, 19, size=(10000, 19))，全部格共用同一组重抽样下标",
+      "interval": "百分位区间"
+    },
+    "decision": {
+      "ratio_margin": [0.95, 1.05],
+      "success_margin_pp": 2.0,
+      "negligible": "8 个主判定格的 RMSE 比 C/B 90% 区间都在 [0.95, 1.05] 内，且成功率差 C−B 的 90% 区间都在 ±2 个百分点内（交并检验，不做多重校正）",
+      "not_negligible": "任一主判定格的 RMSE 比 Bonferroni 区间（双侧 1−0.05/8 = 99.375%）整体落在 [0.95, 1.05] 之外，或成功率差的同水平区间整体超出 ±2 个百分点",
+      "inconclusive": "其余情况：只报告，不自动扩大"
+    },
+    "report_only": [
+      "D0/B 的 RMSE 比与成功率差（全部散射的影响）",
+      "每个种子 432 格（2 倍率 × 2 功率 × 3 曝光 × 3 背景 × 4 方法 × 3 扣除）的 D0、B、C 指标",
+      "5B 两项候选扣除（稳健平面、加局部开运算）在 D0、B、C 下的守门结果计数：弱背景成功率差 ≥ −2 个百分点；中背景 MSE 比 <1 且成功率提高（与 p5_analysis.py 定义相同）"
+    ],
+    "diagnostic_if_not_negligible": "B̃ = B + 按 joint_SE_W 抽取的零均值高斯扰动（截到非负，同一共同随机数），比较 B̃/B 与 C/B；不改判定"
+  },
+  "link": {
+    "L1": "3 个种子 × 100 帧，逐帧 20·log10(P_C/P_B)，3 mm 与 0.55 mm",
+    "L2": "按 p5_link.m 慢衰落段（uwld_ook，接收机参数同阶段五）分别回放 C 与 B，逐帧比较判决裕量 10·log10[(I/2σ)²] 与条件 BER",
+    "regression": "C 回放写出的逐帧与汇总 CSV 须与阶段五 5m慢衰落OOK逐帧.csv、5m慢衰落OOK汇总.csv 字节相同",
+    "L3": "静态 CIR 散射功率 p99 时延 3 mm 3.88 ps、0.55 mm 0.87 ps，远小于 1 Mbps 比特周期 1 µs；冻结码率下不测 CIR 形状",
+    "L4": {
+      "distance_m": 10,
+      "R3": {"scatter_w": 4.098e-08, "total_w": 3.857e-06},
+      "R055": {"scatter_w": 3.024e-09, "total_w": 7.46e-07},
+      "rule": "判决裕量变化 1 dB 对应孔径功率变化 10^(1/20)−1 = 12.2%；报告动态散射孔径功率须偏离静态均值的倍数。只作上界，不是 10 m 动态模拟"
+    },
+    "threshold_db": 1.0,
+    "negligible": "两项回归通过，且 L1 与 L2 在全部 300 帧、两种孔径上裕量差绝对值都 < 1 dB",
+    "not_negligible": "任一帧裕量差绝对值 ≥ 1 dB"
+  },
+  "verdict": [
+    "链路臂不可忽略：与现有孔径功率证据矛盾，先查原因",
+    "链路臂可忽略、相机臂可忽略：5 m 下像素级动态散射对定位与 SNR/BER 不必要；维持研究承诺降级；链路与数据集用 R3-T 孔径散射功率加静态散射图",
+    "链路臂可忽略、相机臂不可忽略：像素级动态散射对相机定位必要；申请预注册一次散射控制变量，考核相机视场所在的中心区",
+    "链路臂可忽略、相机臂不确定：报告区间，由负责人决定，不自动追加"
+  ],
+  "integrity": [
+    "运行前输入指纹：全部输入与脚本的 SHA-256 在正式运行开始时复核，任一不同即中止",
+    "相机与链路两项回归须先通过（冻结前运行）；正式运行中 C 工况慢衰落回放再核对一次",
+    "每种工况 8,208 张图、98,496 条定位记录齐全，分析才开始；否则不读取比较数据"
+  ],
+  "analysis_once": "正式运行期间日志只记录进度与计时，不输出定位误差或功率比较；r2c_analyze.py final 只在三种工况与链路回放全部完成后运行一次，判定.json 已存在时拒绝再次运行",
+  "scope": "只覆盖 5 m；相机参数为设定值（PSF、MTF、噪声未标定）；单光斑；参数化背景；冻结流代理；20 帧短序列；3 个波动种子中 2 个用于评价。结果描述这些实现，不当作独立水体样本",
+  "git": {
+    "pre_registration": "运行前提交本协议、说明、脚本、运行前输入指纹、回归核对与冻结清单，并更新研究索引",
+    "raw": "原始相机图与定位记录 MAT 只在本地保存（.gitignore *.mat），以 原始数据位置与SHA256.csv 追踪",
+    "results": "结果文件的提交与推送需用户确认；不移动标签"
+  },
+  "stop": [
+    "不做新的输运 MC",
+    "不启动一次散射控制变量、R2-B、100 帧动态 CIR 扩展、LDPC",
+    "不改阶段四/五/六归档、生产 GUI 与已有冻结协议",
+    "不运行 10 m 相机对照",
+    "任一回归不通过即停止"
+  ]
+}

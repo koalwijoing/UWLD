@@ -1,0 +1,42 @@
+{
+ "stage5": {
+  "rows": 98496,
+  "unmatched": 0,
+  "max_error_diff_um": 4.0745362639427185e-10,
+  "max_xy_diff_mm": 1.7053025658242404e-13,
+  "max_truth_diff_mm": 4.996003610813204e-16,
+  "flag_mismatches": 0,
+  "passed": true
+ },
+ "stage4": {
+  "rows": 32832,
+  "max_error_diff_um": 4.0745362639427185e-10,
+  "flag_mismatches": 0,
+  "passed": true
+ },
+ "camera_raw": [
+  {
+   "grid": 1,
+   "frames": 4104,
+   "raw_identical": true,
+   "meta_identical": true
+  },
+  {
+   "grid": 2,
+   "frames": 4104,
+   "raw_identical": true,
+   "meta_identical": true
+  }
+ ],
+ "link": {
+  "rows_identical": true,
+  "summary_identical": true
+ },
+ "timing_camera_one_condition": {
+  "cpu_s": 706.0,
+  "wall_s": 593.4
+ },
+ "regress_log": "运行_regress_20261130_211337.log",
+ "regress_C_sha256": "d55ea4e8dc87ca0af00f52fdbc6849cf94d2ce78cf96fd667154a2674928b1f3",
+ "passed": true
+}

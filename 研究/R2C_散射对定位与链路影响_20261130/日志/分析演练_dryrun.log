@@ -1,0 +1,18 @@
+# 分析脚本 dryrun（冻结前，2026-11-30 21:24:05）
+E:\UWLD\研究\R2C_散射对定位与链路影响_20261130\r2c_analyze.py:173: RuntimeWarning: Mean of empty slice
+  return np.sqrt(np.nanmean(E ** 2, axis=axis))
+INCOMPLETE ['camera_B.mat'] ：按协议不读取任何比较数据。
+VERDICT negligible camera negligible link negligible integrity_ok True
+PRIMARY seed=638001 grid=1 1mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+PRIMARY seed=638001 grid=1 5mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+PRIMARY seed=638001 grid=2 1mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+PRIMARY seed=638001 grid=2 5mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+PRIMARY seed=638002 grid=1 1mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+PRIMARY seed=638002 grid=1 5mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+PRIMARY seed=638002 grid=2 1mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+PRIMARY seed=638002 grid=2 5mW ratio_C_B=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=1.0000 within=True outside=False
+GUARDS {'D0_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'D0_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 7}, 'B_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'B_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 7}, 'C_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'C_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 7}}
+LINK {'0.003': {'frames': 300, 'max_abs_L1_db': 0.0, 'max_abs_L2_db': 0.0, 'mean_ber_B': 5.4909395290412543e-05, 'mean_ber_C': 5.4909395290412543e-05}, '0.00055': {'frames': 300, 'max_abs_L1_db': 0.0, 'max_abs_L2_db': 0.0, 'mean_ber_B': 0.14702020330226606, 'mean_ber_C': 0.14702020330226606}} L4 {'R3': {'scatter_share': 0.01062483795696137, 'deviation_multiple_for_1dB': 11.484264964438081}, 'R055': {'scatter_share': 0.004053619302949061, 'deviation_multiple_for_1dB': 30.101113395920855}}
+DRYRUN incomplete: refused (exit 2) | rerun: refused (判定.json 已存在：按协议 final 只运行一次。) | verdict: negligible | ratios all 1: True | outputs: ['5B守门复查.csv', '判定.json', '原始', '原始数据位置与SHA256.csv', '回归核对.json', '日志', '相机主判定格.csv', '相机全部格.csv', '结果', '链路逐帧.csv']
+DRYRUN PASS tmp: C:\Users\qq226\AppData\Local\Temp\r2c_dryrun_xv04ug__
+EXIT 0
