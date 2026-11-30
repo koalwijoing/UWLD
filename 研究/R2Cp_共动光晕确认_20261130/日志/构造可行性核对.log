@@ -1,0 +1,10 @@
+Bmap == ballistic + static_scatter bitwise: True
+zero shift bitwise: True
+grid n=288 pitch=83.333 um span ±11.958 mm; static halo full-window centroid (-4.62, 10.05) um
+[origin] frames 60; shift um min 31.4 median 264.3 max 515.6; halo power change max |rel| 1.50e-02 (zero-filled strip only); min value 0.0e+00
+[origin] FOV halo/ballistic share 1.141-1.150% (static 1.150%); FOV halo centroid - beam centroid RMS 152.6 um
+[origin] full-window joint centroid - ballistic centroid: fixed halo RMS 13.69 um, co-moving halo RMS 3.40 um (max 6.57)
+[halo_centroid] frames 60; shift um min 28.5 median 258.7 max 520.5; halo power change max |rel| 1.49e-02 (zero-filled strip only); min value 0.0e+00
+[halo_centroid] FOV halo/ballistic share 1.141-1.150% (static 1.150%); FOV halo centroid - beam centroid RMS 153.8 um
+[halo_centroid] full-window joint centroid - ballistic centroid: fixed halo RMS 13.69 um, co-moving halo RMS 3.48 um (max 6.39)
+[fixed] FOV halo centroid - beam centroid RMS 295.8 um

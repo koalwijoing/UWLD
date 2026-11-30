@@ -1,0 +1,21 @@
+{
+  "mode": "zero_shift",
+  "field_identical_to_Bmap": true,
+  "construct_checks_passed": true,
+  "identical_to_r2c_camera_B": {
+    "R": true,
+    "raw1": true,
+    "raw2": true,
+    "meta1": true,
+    "meta2": true
+  },
+  "R_nan_entries": 750,
+  "R_nan_positions_identical": true,
+  "reference": "R2C_散射对定位与链路影响_20261130/原始/camera_B.mat",
+  "reference_sha256": "6e830ce6e6517d6682e3bf627f009d747e4db307895db4405710cb35b9087822",
+  "images": 8208,
+  "records": 98496,
+  "cpu_s": 661.140625,
+  "wall_s": 563.0762596,
+  "passed": true
+}

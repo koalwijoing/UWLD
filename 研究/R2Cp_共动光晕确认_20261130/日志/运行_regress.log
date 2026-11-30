@@ -1,0 +1,16 @@
+START regress 2026-11-30 23:57:15
+R2CP MATLAB 25.1.0.2943329 (R2025a) mode=regress
+R2CP REGRESS zero_shift_field_identical_to_Bmap=1 construct_checks_passed=1
+R2C PROGRESS Bp0 1000/8208 images
+R2C PROGRESS Bp0 2000/8208 images
+R2C PROGRESS Bp0 3000/8208 images
+R2C PROGRESS Bp0 4000/8208 images
+R2C PROGRESS Bp0 5000/8208 images
+R2C PROGRESS Bp0 6000/8208 images
+R2C PROGRESS Bp0 7000/8208 images
+R2C PROGRESS Bp0 8000/8208 images
+R2CP REGRESS R=0 raw1=1 raw2=1 meta1=1 meta2=1 images=8208 records=98496 cpu=662.6 s wall=563.7 s
+ERR 零平移回归与 R2-C camera_B.mat 不逐位相同，按协议停止。
+STK r2cp_run L50
+STK run_r2cp L16
+END regress 2026-12-01 00:06:44 wall=569.3 s cpu=668.4 s

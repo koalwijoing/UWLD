@@ -1,0 +1,16 @@
+E:\UWLD\研究\R2Cp_共动光晕确认_20261130\r2cp_analyze.py:93: RuntimeWarning: Mean of empty slice
+  return np.sqrt(np.nanmean(E ** 2, axis=axis))
+INCOMPLETE ['camera_Bp.mat'] ：按协议不读取任何比较数据。
+VERDICT sufficient camera sufficient integrity_ok True
+PRIMARY seed=638001 grid=1 1mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=47/47 of 76 guard=True Bp/B=0.9919 Bp/D0=1.0018 within=True outside=False
+PRIMARY seed=638001 grid=1 5mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9450 Bp/D0=1.0408 within=True outside=False
+PRIMARY seed=638001 grid=2 1mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9621 Bp/D0=1.0050 within=True outside=False
+PRIMARY seed=638001 grid=2 5mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9007 Bp/D0=1.0176 within=True outside=False
+PRIMARY seed=638002 grid=1 1mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=36/36 of 76 guard=True Bp/B=0.9889 Bp/D0=1.0059 within=True outside=False
+PRIMARY seed=638002 grid=1 5mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9597 Bp/D0=1.0278 within=True outside=False
+PRIMARY seed=638002 grid=2 1mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9711 Bp/D0=1.0037 within=True outside=False
+PRIMARY seed=638002 grid=2 5mW C/Bp=1.0000 ci90=[1.0000, 1.0000] bonf=[1.0000, 1.0000] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9075 Bp/D0=1.0312 within=True outside=False
+EVAL864 {'cells': 864, 'median': 1.0, 'q05': 1.0, 'q95': 1.0, 'beyond_5pct': 0}
+GUARDS {'D0_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'D0_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'B_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'B_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'C_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'C_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'Bp_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'Bp_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}}
+DRYRUN incomplete: refused (exit 2) | rerun: refused (判定.json 已存在：按协议 final 只运行一次。) | verdict: sufficient | ratios all 1: True | outputs: ['5B守门复查.csv', '判定.json', '原始', '原始数据位置与SHA256.csv', '回归核对.json', '日志', '相机主判定格.csv', '相机全部格.csv']
+DRYRUN PASS tmp: C:\Users\qq226\AppData\Local\Temp\r2cp_dryrun_fmbfgfsj

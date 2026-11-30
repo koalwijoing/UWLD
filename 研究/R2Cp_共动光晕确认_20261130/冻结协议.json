@@ -1,0 +1,119 @@
+{
+  "name": "R2-C′ 随光束平移的静态光晕能否代替直接动态散射（5 m 相机定位，B′ 对 C）",
+  "date": "2026-11-30",
+  "approval": "用户 2026-11-30 批准起草（“起草 B′ 协议”），并按默认确认草案第 10 节（“按默认确认”）：成功率改用点估计守门，每格成功图数差不超过 2 张，守门不过只判不确定；RMSE 比门槛 ±5% 与 R2-C 的 8 个主判定格不变；判定只用评价种子 638001、638002，638000 只报告",
+  "draft": "R2Cp_协议草案_20261130.md",
+  "conditions": {
+    "Bp": "B′：动态弹道 + 逐帧平移到弹道质心的静态光晕（本协议新生成，判定对象）",
+    "C": "动态弹道 + 直接动态散射（R2-C 原始/camera_C.mat，判定参照，不重算）",
+    "B": "动态弹道 + 固定静态光晕（R2-C 原始/camera_B.mat，只报告；零平移回归的参照）",
+    "D0": "动态弹道，无散射（R2-C 原始/camera_D0.mat，只报告）"
+  },
+  "inputs": {
+    "light_fields": "动态散射阶段四短序列_20261129/结果/连续光场与统计.mat",
+    "r2c_records": {
+      "C": "R2C_散射对定位与链路影响_20261130/原始/camera_C.mat",
+      "B": "R2C_散射对定位与链路影响_20261130/原始/camera_B.mat",
+      "D0": "R2C_散射对定位与链路影响_20261130/原始/camera_D0.mat"
+    },
+    "r2c_raw_manifest": "R2C_散射对定位与链路影响_20261130/原始数据位置与SHA256.csv",
+    "r2c_driver": "R2C_散射对定位与链路影响_20261130/r2c_run.m",
+    "r2c_protocol": "R2C_散射对定位与链路影响_20261130/冻结协议.json",
+    "camera_protocol": "阶段四配对功率矩独立验收_20261130/相机协议.json",
+    "stage5_protocol": "阶段五_物理标定与接收链_20261130/冻结协议.json",
+    "fingerprint_file": "运行前输入指纹.csv"
+  },
+  "comoving_halo": {
+    "origin": "窗口中心，即静态光束的光轴",
+    "centroid": "逐帧（20 个档案帧 × 3 个波动种子）c_b = moment(ballistic(:,:,f,w), X, Y)，全窗 288²，与 R2-C 真值同一 moment 公式",
+    "interpolation": "平移量 c_b 按原生像元（x_m 间距 83.33 µm）换算；整数部分零填充平移（列为 x、行为 y，与 10 m 研究冻结的 translate 同一约定），小数部分用相邻四个整数平移图按双线性权重相加；平移量为 0 时逐位返回原图",
+    "field": "Bp(:,:,f,w) = ballistic(:,:,f,w) + 平移后的 static_scatter；成像时曝光内相邻两帧线性插值，与其他工况相同",
+    "checks": [
+      "Bmap 与 ballistic + static_scatter 逐位相同",
+      "平移量为 0 时平移后的光晕与 static_scatter 逐位相同",
+      "最大平移量 < 1 mm，零填充只在网格最外圈，离 ±3 mm 相机视场 8 mm 以上",
+      "平移后的光晕非负"
+    ],
+    "design_check": "r2cp_construct_check.py（起草时只读光场，不成像、不定位）：四项满足；60 帧平移 31–516 µm（中位 264 µm）；视场内光晕占弹道 1.141%–1.150%（固定光晕 1.150%）"
+  },
+  "camera": {
+    "imaging_and_localization": "r2cp_run.m 中 columns() 起的全部函数与 R2-C r2c_run.m 同一段逐字节相同（camera_condition 的成像段复制自阶段四 u6_camera.m，定位段复制自阶段五 p5_camera.m）",
+    "images_per_condition": 8208,
+    "records_per_condition": 98496,
+    "crn": {
+      "generator": "mrg32k3a",
+      "seed": 686001,
+      "rule": "与 R2-C 相同：生成第 k 张图前置 Substream=k；Bp 与 R2-C 的 C、B、D0 的同一 k 抽取相同的均匀数与正态数"
+    },
+    "metrics": {
+      "rmse_um": "只用有限估计的径向误差均方根",
+      "success": "误差 ≤ 一个相机像元（物方），分母含无效估计；每格 19 个帧间隔 × 4 次重复 = 76 张",
+      "truth": "动态弹道质心（与 R2-C 相同）"
+    },
+    "primary_cells": {
+      "method": 2,
+      "correction": 1,
+      "background_level": 1,
+      "exposure_s": 0.004,
+      "power_mw": [1, 5],
+      "grid": [1, 2],
+      "wave_seeds": [638001, 638002],
+      "count": 8
+    },
+    "dev_seed": 638000,
+    "bootstrap": {
+      "unit": "帧间隔（19 个区组，每个区组含该帧间隔的 4 次重复）",
+      "replicates": 10000,
+      "seed": 686002,
+      "generator": "numpy.random.default_rng(686002).integers(0, 19, size=(10000, 19))，与 R2-C 同一组下标，全部格共用",
+      "interval": "百分位区间"
+    },
+    "decision": {
+      "ratio": "RMSE 比 C/Bp",
+      "ratio_margin": [0.95, 1.05],
+      "success_guard_images": 2,
+      "success_guard": "每格 C 与 Bp 的成功图数（76 张中）之差的绝对值 ≤ 2，用点估计",
+      "sufficient": "8 个主判定格的 C/Bp 90% 区间都在 [0.95, 1.05] 内，且 8 格都通过成功率守门（交并检验，不做多重校正）",
+      "insufficient": "任一主判定格的 C/Bp Bonferroni 区间（双侧 1−0.05/8 = 99.375%）整体落在 [0.95, 1.05] 之外",
+      "inconclusive": "其余情况（含成功率守门不过）：只报告，不自动扩大",
+      "note": "成功率守门是对 R2-C 设计缺陷的修正（76 张图下 ±2 个百分点的区间门槛在成功率不为 0% 或 100% 时不可达），只用于本协议，不改 R2-C 判定"
+    },
+    "report_only": [
+      "8 个主判定格的 Bp/B、Bp/D0 RMSE 比与 90% 区间",
+      "评价种子全部 864 格的 C/Bp 分布与偏离超过 5% 的格数（R2-C 的 C/B 为 19 格）",
+      "开发种子 638000 的同条件 4 格",
+      "5B 两项候选扣除的守门计数（定义同 R2-C）在 Bp 下是否与 D0、B、C 相同",
+      "判定之后（r2cp_explore.py）：无噪声定位偏差（定义同 R2-C r2c_explore.py），Bp 与 D0、B、C 对照；Bp 的全窗联合质心相对弹道质心的偏移"
+    ]
+  },
+  "regression": {
+    "zero_shift": "r2cp_run('regress')：平移量强制为 0 构造 Bp，须与 Bmap 逐位相同；用共同随机数完整成像与定位后，R、raw1、raw2、meta1、meta2 须与 R2-C camera_B.mat 逐位相同（R 含无效估计的 NaN，用 isequaln 比较，并记录 NaN 个数与位置）；只在内存中比对，写 回归核对.json，不写原始 MAT",
+    "dryrun": "r2cp_analyze.py dryrun：临时目录内以 R2-C camera_C.mat 冒充 Bp，C/Bp 与区间应恒为 1、判“足够”；核对缺文件拒绝与重复运行拒绝"
+  },
+  "verdict_use": [
+    "足够：5 m 相机仿真只需让静态光晕随光束平移，不需要像素级动态散射，也不需要为相机定位申请一次散射控制变量；修改生产代码（光晕随光束平移、弹道质心真值）另需批准",
+    "不够：光晕形状或时间变化也影响定位；是否申请控制变量由负责人决定",
+    "不确定：报告区间，由负责人决定，不自动追加",
+    "无论哪种结论，R2-C 的判定都不变"
+  ],
+  "integrity": [
+    "运行前输入指纹：全部输入与本目录脚本的 SHA-256 在正式运行开始时由 r2cp_run.m 逐项复核，任一不同即中止",
+    "零平移回归须先通过（冻结前运行）",
+    "正式运行前驱动检查四项构造核对，任一不满足即停止",
+    "R2-C 三个相机 MAT 的 SHA-256 须与 R2-C 原始数据位置与SHA256.csv 一致；camera_Bp.mat 的 SHA-256 须与写入时日志一致；四种工况的元数据与真值逐位相同，分析才开始"
+  ],
+  "analysis_once": "正式运行期间日志只记录进度、计时、构造核对与文件 SHA-256，不输出定位误差或比较；r2cp_analyze.py final 只运行一次，判定.json 已存在时拒绝再次运行",
+  "scope": "只覆盖 5 m；相机模型同 R2-C（±3 mm 视场，PSF、MTF、噪声未标定）；单光斑；20 帧短序列；3 个波动种子中 2 个用于评价；Bp 只整体平移光晕，不改变光晕形状，远场光晕也一起平移",
+  "git": {
+    "pre_registration": "运行前提交本协议、说明、草案、脚本、回归核对、运行前输入指纹与冻结清单",
+    "raw": "原始相机图与定位记录 MAT 只在本地保存（.gitignore *.mat），以 原始数据位置与SHA256.csv 追踪",
+    "results": "结果文件的提交与推送需用户确认；不移动标签"
+  },
+  "stop": [
+    "不做新的输运 MC",
+    "不启动一次散射控制变量、R2-B、100 帧动态 CIR 扩展、OOK/LDPC",
+    "不改生产代码、生产 GUI、历史结果与已有冻结协议（含 R2-C）",
+    "不运行 10 m 相机对照",
+    "任一回归或构造核对不通过即停止"
+  ]
+}

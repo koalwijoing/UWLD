@@ -1,0 +1,13 @@
+START regress 2026-12-01 00:35:16
+R2CP MATLAB 25.1.0.2943329 (R2025a) mode=regress
+R2CP REGRESS zero_shift_field_identical_to_Bmap=1 construct_checks_passed=1
+R2C PROGRESS Bp0 1000/8208 images
+R2C PROGRESS Bp0 2000/8208 images
+R2C PROGRESS Bp0 3000/8208 images
+R2C PROGRESS Bp0 4000/8208 images
+R2C PROGRESS Bp0 5000/8208 images
+R2C PROGRESS Bp0 6000/8208 images
+R2C PROGRESS Bp0 7000/8208 images
+R2C PROGRESS Bp0 8000/8208 images
+R2CP REGRESS R=1 (isequaln; NaN entries 750, NaN positions identical=1) raw1=1 raw2=1 meta1=1 meta2=1 images=8208 records=98496 cpu=661.1 s wall=563.1 s
+END regress 2026-12-01 00:44:43 wall=567.6 s cpu=667.9 s
