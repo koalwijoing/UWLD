@@ -1,0 +1,397 @@
+START stage 1 2026-11-30 19:58:58
+R3TC MATLAB 25.1.0.2943329 (R2025a) stage=1 snapshots=6 groups/snapshot=12
+R3TC TAG 6d2d24457bf3be00 (27 files; 25 shared entries identical to R3T tag d9f2c11bedd66e8e)
+R3TC SRC r3_trace                 e3336b05ea55847b E:\UWLD\研究\动态散射_R3_估计器验证\r3_trace.m
+R3TC SRC r3_conditional           3afd3f02e38641ec E:\UWLD\研究\动态散射_R3_估计器验证\r3_conditional.m
+R3TC SRC r3_multiple              684292b6b2001a65 E:\UWLD\研究\动态散射_R3_估计器验证\r3_multiple.m
+R3TC SRC r3_area_dir              7ea82d482d956a8d E:\UWLD\研究\动态散射_R3_估计器验证\r3_area_dir.m
+R3TC SRC r3_qarea                 dec50482251f0b73 E:\UWLD\研究\动态散射_R3_估计器验证\r3_qarea.m
+R3TC SRC r3_phase_pdf             c3baf0d745c3d475 E:\UWLD\研究\动态散射_R3_估计器验证\r3_phase_pdf.m
+R3TC SRC qOuter                   f84e90c33258a7a5 E:\UWLD\研究\动态散射_R3_估计器验证\qOuter.m
+R3TC SRC p6_trace                 1c596dea90ea9995 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_trace.m
+R3TC SRC p6_conditional           5d9a6468addea795 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_conditional.m
+R3TC SRC p6_advance               103dbcee261677d3 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_advance.m
+R3TC SRC p6_ray_mex               b78688ae3db4a3cd E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_ray_mex.mexw64
+R3TC SRC s3_advance               642dc9be0cde592e E:\UWLD\研究\动态散射阶段三_20261129\s3_advance.m
+R3TC SRC ds_first_flight          5d155a6603386622 E:\UWLD\研究\动态散射阶段一二_20261129\ds_first_flight.m
+R3TC SRC ds_rotate                c9fb1d680529fbb0 E:\UWLD\研究\动态散射阶段一二_20261129\ds_rotate.m
+R3TC SRC ds_medium                bbe1c261665af8fc E:\UWLD\研究\动态散射阶段一二_20261129\ds_medium.m
+R3TC SRC u7_wave_selected         27ac9c88a2e69ad2 E:\UWLD\研究\阶段四配对功率矩独立验收_20261130\u7_wave_selected.m
+R3TC SRC u4_setup                 1d02d87dfa3e3f22 E:\UWLD\研究\动态散射估计器与应用验收_20261129\u4_setup.m
+R3TC SRC u3_setup                 07d9ce3c0c2e86f0 E:\UWLD\研究\动态散射阶段三预算补充_20261129\u3_setup.m
+R3TC SRC uwld_scatter_phase       cd26f04e88a1d396 E:\UWLD\uwld_scatter_phase.m
+R3TC SRC uwld_mie_sphere          6fa253b18a54b9a9 E:\UWLD\uwld_mie_sphere.m
+R3TC SRC uwld_defaults            bf0d99356f2e39c9 E:\UWLD\uwld_defaults.m
+R3TC SRC uwld_source_pointing     6c58661a3343dcf0 E:\UWLD\uwld_source_pointing.m
+R3TC SRC uwld_turbulence_geometry 52952f408da1bd11 E:\UWLD\uwld_turbulence_geometry.m
+R3TC SRC uwld_disk_cells          4749ab99f471661b E:\UWLD\uwld_disk_cells.m
+R3TC SRC 冻结协议(确认)                 264507f0b3806053 E:\UWLD\研究\R3T_独立快照确认_20261130\冻结协议.json
+R3TC SRC 冻结协议(阶段六)                bf69ca5dd1dd5fa8 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\冻结协议.json
+R3TC SRC r3tc_run                 ee4e991b81e3ec48 E:\UWLD\研究\R3T_独立快照确认_20261130\r3tc_run.m
+R3TC FIELD S1 wave=638001 frame=1 t=0.00 s B_err=0 ball_err=1.69e-20 archive=E:\UWLD\研究\动态散射阶段四短序列_20261129\原始帧\wave638001_frame001.mat
+R3TC RUN S1 legacy seed=684101 events=13111 cpu=2.66 s wall=2.61 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684101.mat 1dfa49ae5f5a6fb40a5c113e37f395b05ef82e77b2b909720f5c85b958603ce3
+R3TC RUN S1 r3t seed=684101 events=13347 cpu=2.77 s wall=2.42 s closure=-3.44e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684101.mat 49452aa5c1fd5c01e14d8f14be53d1399fa219f7ae6149b2561e1f42c4f97939
+R3TC CHECK S1 seed=684101 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3.44e-15
+R3TC RUN S1 r3t seed=684102 events=13444 cpu=2.14 s wall=2.25 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684102.mat f9399fdec47d952ebb8e049e2dd1fa09156954495c7d16e7358d15bb9cb63e71
+R3TC RUN S1 legacy seed=684102 events=13216 cpu=2.27 s wall=2.32 s closure=-4.77e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684102.mat f847efb1594b7f2b984c36248e1ac787c30d4495194a8e9998baa0ff62903262
+R3TC CHECK S1 seed=684102 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=1.32e-23 closure legacy=-4.77e-15 r3t=-4.77e-15
+R3TC RUN S1 legacy seed=684103 events=13878 cpu=2.45 s wall=2.33 s closure=-4.22e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684103.mat 31d36c38e2c705e5694619f18afeefea3d5f74f814906dacebc59aa8cf21cac2
+R3TC RUN S1 r3t seed=684103 events=14116 cpu=2.42 s wall=2.31 s closure=-4e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684103.mat 4d788db9717ee25c25f44f4d6c93e43f01120cb83efe17efa0d02580daa3c8b1
+R3TC CHECK S1 seed=684103 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-4.22e-15 r3t=-4e-15
+R3TC RUN S1 r3t seed=684104 events=13368 cpu=2.36 s wall=2.24 s closure=-5e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684104.mat 857318e61aed0eecb7da212155113e1e6c790e349d9e822d11e40413b8a8e205
+R3TC RUN S1 legacy seed=684104 events=13159 cpu=2.25 s wall=2.21 s closure=-5e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684104.mat ee86961913e59ef45f6985bb310a029a7f432bfd5757f5eae588996c327f42db
+R3TC CHECK S1 seed=684104 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=1.32e-23 closure legacy=-5e-15 r3t=-5e-15
+R3TC RUN S1 legacy seed=684105 events=13023 cpu=2.62 s wall=2.31 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684105.mat 879f523bec552a4c03d23cc1f98f7ff132fdc6639113453cc74c947849ae97fc
+R3TC RUN S1 r3t seed=684105 events=13191 cpu=2.52 s wall=2.25 s closure=-3.44e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684105.mat 038cfdfd62f6cdbadf573cb1864d2ff04c38540540d104bfe7120ce76c2a1ec1
+R3TC CHECK S1 seed=684105 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-3.66e-15 r3t=-3.44e-15
+R3TC RUN S1 r3t seed=684106 events=13435 cpu=2.59 s wall=2.27 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684106.mat e8a21366f7184e6a6e54b1ced9856f17fb86c83fef7c24d9029ee70bf4d6b7c6
+R3TC RUN S1 legacy seed=684106 events=13194 cpu=2.47 s wall=2.26 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684106.mat 3f670f5f176f2d7b4a69a84e5b5ea09578da691846adc6beb9155a7dd7c6a090
+R3TC CHECK S1 seed=684106 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=6.62e-24 closure legacy=-4.33e-15 r3t=-4.11e-15
+R3TC RUN S1 legacy seed=684107 events=13191 cpu=2.53 s wall=2.25 s closure=-4.55e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684107.mat d8b9fe3674e5e78eed46e4b84c22964332737e1b39ff49887d83cfe15584c238
+R3TC RUN S1 r3t seed=684107 events=13332 cpu=2.59 s wall=2.27 s closure=-4.55e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684107.mat e129f8675308794fcd01de388ee1f2bfeaa515cfb169206b8ee1f03af1ca8740
+R3TC CHECK S1 seed=684107 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-4.55e-15 r3t=-4.55e-15
+R3TC RUN S1 r3t seed=684108 events=13259 cpu=2.66 s wall=2.27 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684108.mat 4c99132c64b79af08632287cfeb9cb20eac4fff82e7d774b88ce9239d0a9da64
+R3TC RUN S1 legacy seed=684108 events=12915 cpu=2.39 s wall=2.23 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684108.mat bef3e24efac8ab400557eb040952054913e3680b63ccc24dcfc8602853cbca0f
+R3TC CHECK S1 seed=684108 final_state_identical=1 ordinary_events_identical=1 (n=4) bookkeeping_max=5.29e-23 closure legacy=-4.11e-15 r3t=-4.11e-15
+R3TC RUN S1 legacy seed=684109 events=12978 cpu=2.25 s wall=2.20 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684109.mat 6793a6b098e5862713e16359f6243c621c1599a8347b6e1186bdd9a572762727
+R3TC RUN S1 r3t seed=684109 events=13280 cpu=2.27 s wall=2.20 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684109.mat 64db62f2d7e5c1ac787419d1ba8d68726c73781eecf6cdee73375e6c342d6b51
+R3TC CHECK S1 seed=684109 final_state_identical=1 ordinary_events_identical=1 (n=4) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-3.89e-15
+R3TC RUN S1 r3t seed=684110 events=13093 cpu=2.25 s wall=2.22 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684110.mat 52526c58bbb666d440eba0946c59d9dfa9e954cf0a4c46f34c298db89271c7c9
+R3TC RUN S1 legacy seed=684110 events=12687 cpu=2.45 s wall=2.24 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684110.mat ca1cd84387ed51f4ccb3e77b2633d3b7c95098b5df69d48bfa2a851d47df2c6b
+R3TC CHECK S1 seed=684110 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=4.96e-24 closure legacy=-3.66e-15 r3t=-3.66e-15
+R3TC RUN S1 legacy seed=684111 events=13313 cpu=2.36 s wall=2.21 s closure=-4.55e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684111.mat b45ba6f42a9e2fb81dd5e54f0fa0a8917bc6428613eb30a6f4f63917e6db2d60
+R3TC RUN S1 r3t seed=684111 events=13617 cpu=2.34 s wall=2.23 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684111.mat 7aa322e6819477a96f5cc56123ddb0dc2894d7fce8c8bfc301f37abe7af4fdc6
+R3TC CHECK S1 seed=684111 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-4.55e-15 r3t=-4.77e-15
+R3TC RUN S1 r3t seed=684112 events=13692 cpu=2.42 s wall=2.26 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_001_684112.mat 4467d902c8771ae22656c6405042ddc5015f0f0618047c7798d9d5eeb57cd34a
+R3TC RUN S1 legacy seed=684112 events=13384 cpu=2.50 s wall=2.26 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_001_684112.mat 5b422c32891805fff81af88dc1f3e512a7e70f6d30496773631bb43f559d7465
+R3TC CHECK S1 seed=684112 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-4.33e-15 r3t=-4.11e-15
+R3TC FIELD S2 wave=638001 frame=2 t=0.04 s B_err=0 ball_err=1.69e-20 archive=E:\UWLD\研究\动态散射阶段四短序列_20261129\原始帧\wave638001_frame002.mat
+R3TC RUN S2 legacy seed=684201 events=13272 cpu=2.31 s wall=2.22 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684201.mat 65d27d5de78ff594363af0fe1285e61cd8d49e0f76247efd5f647e8b129b2124
+R3TC RUN S2 r3t seed=684201 events=13465 cpu=2.30 s wall=2.17 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684201.mat ec9183b8326832ed55bbdf1bbcf6edd23fc12f0dddc88edd781fb2e62d423616
+R3TC CHECK S2 seed=684201 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-4.11e-15
+R3TC RUN S2 r3t seed=684202 events=14067 cpu=2.39 s wall=2.23 s closure=-3.44e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684202.mat 13a9f0c734a68e74b09227195f86fe093355680c88054a3b4af9f7b49bc6b5a7
+R3TC RUN S2 legacy seed=684202 events=13735 cpu=2.39 s wall=2.23 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684202.mat 92a456a24701337b36b942d371b91a16d4d20fdd550f05407b1f0daac26d7423
+R3TC CHECK S2 seed=684202 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3.44e-15
+R3TC RUN S2 legacy seed=684203 events=13275 cpu=2.77 s wall=2.32 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684203.mat 44080357dfb7eb3bef860736f0a5a4a515406f3d65802808423f908343a45348
+R3TC RUN S2 r3t seed=684203 events=13524 cpu=2.27 s wall=2.30 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684203.mat 26981f56570758241d900939944c716920bd1af6fcfb7da76de89f285e2bdb2c
+R3TC CHECK S2 seed=684203 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-3.66e-15 r3t=-3.89e-15
+R3TC RUN S2 r3t seed=684204 events=13190 cpu=2.66 s wall=2.28 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684204.mat 139568207336c398fd84f1b7604e6bfd4f6b8a526b8f370d334f05a6cc67fe9b
+R3TC RUN S2 legacy seed=684204 events=12992 cpu=2.39 s wall=2.26 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684204.mat ce999357f6d0bda9a06e3a1fe66b8f57712f81771ad91a1a8cddfcb100a8dc2a
+R3TC CHECK S2 seed=684204 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=6.62e-24 closure legacy=-3.66e-15 r3t=-3.66e-15
+R3TC RUN S2 legacy seed=684205 events=13310 cpu=2.33 s wall=2.27 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684205.mat 04354094e945986407b67741bda8cab7a1a090f004e3e99a42da0bbda5f1f174
+R3TC RUN S2 r3t seed=684205 events=13664 cpu=2.22 s wall=2.25 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684205.mat 4e65186d8fa454a235462c8d7667ec9f838e2d6a2cde292b65c071169f0f741a
+R3TC CHECK S2 seed=684205 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.66e-15 r3t=-3.66e-15
+R3TC RUN S2 r3t seed=684206 events=13174 cpu=2.45 s wall=2.24 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684206.mat 0bb2932fcf9286f14dafa23b0d54104d5eca5080443469b5d14fbabdc1fe17ec
+R3TC RUN S2 legacy seed=684206 events=12964 cpu=2.30 s wall=2.21 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684206.mat fcbf9c39613042a6ceb074e51d2539cf5f99cca88e3ff1a2df2c6752f545f6b7
+R3TC CHECK S2 seed=684206 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-4.11e-15
+R3TC RUN S2 legacy seed=684207 events=13350 cpu=2.20 s wall=2.24 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684207.mat 0508e05d561b7c8d96a4cec533d9ba663d81d8ae815df67209e6088754cbb369
+R3TC RUN S2 r3t seed=684207 events=13654 cpu=2.42 s wall=2.21 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684207.mat e7214ba7bb48e61f59db94f1a9b246ce4981a764c1da16a8dd6b45e0c40b09a3
+R3TC CHECK S2 seed=684207 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=3.31e-24 closure legacy=-4.33e-15 r3t=-4.11e-15
+R3TC RUN S2 r3t seed=684208 events=13282 cpu=2.23 s wall=2.20 s closure=-3e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684208.mat 915d968dc5f8a80aa8fd2de691c83042a0f3963aca2c266705eae03822de2890
+R3TC RUN S2 legacy seed=684208 events=12953 cpu=2.09 s wall=2.22 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684208.mat b8826d16155c220d198196e42f095e696eea6d8b525ce17c5e8dc39e6da7d458
+R3TC CHECK S2 seed=684208 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3e-15
+R3TC RUN S2 legacy seed=684209 events=13199 cpu=2.52 s wall=2.21 s closure=-3e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684209.mat 324c721a4f55802ca1c1cfa6e0a8d1bc51b8ae79d7249f279f2e19e01241744a
+R3TC RUN S2 r3t seed=684209 events=13398 cpu=2.25 s wall=2.17 s closure=-3e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684209.mat 40833ff3c945d409d21f9c40642d7b9309190f2457ee83586995be16703b8c01
+R3TC CHECK S2 seed=684209 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-3e-15 r3t=-3e-15
+R3TC RUN S2 r3t seed=684210 events=13498 cpu=2.44 s wall=2.25 s closure=-4.33e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684210.mat efdd0dcf7063ce511064d1ed3efe1d50f2814915ff4dacb9f44b691c49b3d472
+R3TC RUN S2 legacy seed=684210 events=13230 cpu=2.47 s wall=2.22 s closure=-4.55e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684210.mat ed8e9e686312b4122f5ab9fc41b9fa984a8ff9d7dfb3c85b7e1983b571ffd621
+R3TC CHECK S2 seed=684210 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=3.31e-24 closure legacy=-4.55e-15 r3t=-4.33e-15
+R3TC RUN S2 legacy seed=684211 events=13606 cpu=2.61 s wall=2.28 s closure=-4.77e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684211.mat ce6324321e00f5c4606053f7ed341f2a502464967bfc7059c90d0830c02a4e8b
+R3TC RUN S2 r3t seed=684211 events=13861 cpu=2.45 s wall=2.29 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684211.mat f5ccda9de071693dd7b8df5f2e52359ed426f331899996cf57f2029d785f8298
+R3TC CHECK S2 seed=684211 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=3.31e-24 closure legacy=-4.77e-15 r3t=-4.77e-15
+R3TC RUN S2 r3t seed=684212 events=13630 cpu=2.33 s wall=2.30 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_002_684212.mat 4438b0ac8ff57d8a1ea20c2baea6e9a38aa53f97bb600ea4c809a9ab2f8d8b5e
+R3TC RUN S2 legacy seed=684212 events=13437 cpu=2.53 s wall=2.31 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_002_684212.mat 71594c2d963a41ffcefc3112ba3a7fef54038867814f80742e7e7108e882ab70
+R3TC CHECK S2 seed=684212 final_state_identical=1 ordinary_events_identical=1 (n=4) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3.66e-15
+R3TC FIELD S3 wave=638001 frame=51 t=2.00 s B_err=0 ball_err=1.36e-20 archive=E:\UWLD\研究\阶段四配对功率矩独立验收_20261130\100帧独立扩展\原始\main_638001_051.mat
+R3TC RUN S3 legacy seed=684301 events=13246 cpu=2.55 s wall=2.52 s closure=-5e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684301.mat 37f67f4129a9b96e110da0c35949e4dd0f546b792b0caab3f7b457e39867fdc2
+R3TC RUN S3 r3t seed=684301 events=13429 cpu=2.92 s wall=2.49 s closure=-5.22e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684301.mat 0cde08cfef9d5ab5b2c39fbef4f602c6db53895428d84e52e321d185fae9cc7b
+R3TC CHECK S3 seed=684301 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=3.31e-24 closure legacy=-5e-15 r3t=-5.22e-15
+R3TC RUN S3 r3t seed=684302 events=13661 cpu=2.59 s wall=2.41 s closure=-3.44e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684302.mat 05c692d5fed11cc1da354bd3406374f397c1213098aa2d9ff256399f79372982
+R3TC RUN S3 legacy seed=684302 events=13434 cpu=2.72 s wall=2.72 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684302.mat e7ca522a1fdf7113c114e660454d0e89b474762669a2eca8a5715df0abc9593a
+R3TC CHECK S3 seed=684302 final_state_identical=1 ordinary_events_identical=1 (n=4) bookkeeping_max=1.32e-23 closure legacy=-3.44e-15 r3t=-3.44e-15
+R3TC RUN S3 legacy seed=684303 events=13387 cpu=2.33 s wall=2.36 s closure=-3.22e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684303.mat 39738e0dce428fb4bbf7b5e30e0767b3ebd8737fae1085bb565c450aada43997
+R3TC RUN S3 r3t seed=684303 events=13754 cpu=2.50 s wall=2.33 s closure=-3.22e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684303.mat f259f535c9512a334d08701a0d7d3b90b5e273b51eb37fa11afdfee58186b6f3
+R3TC CHECK S3 seed=684303 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=3.31e-24 closure legacy=-3.22e-15 r3t=-3.22e-15
+R3TC RUN S3 r3t seed=684304 events=13259 cpu=2.67 s wall=2.40 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684304.mat 03e0424e9b884e123fa594b51af5aba82667f6912cd9b6c27bdb28798836d725
+R3TC RUN S3 legacy seed=684304 events=12977 cpu=3.44 s wall=3.18 s closure=-3.89e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684304.mat 11b2fd6af692b915ee81adcd540e8bbaa0d05fbaa5a1e03c8e1e3e903137906d
+R3TC CHECK S3 seed=684304 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-3.89e-15 r3t=-3.89e-15
+R3TC RUN S3 legacy seed=684305 events=13586 cpu=2.91 s wall=2.62 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684305.mat 471fe80b853dc1880339327eaedffef02bb58e5ed466617cebf99219a345e066
+R3TC RUN S3 r3t seed=684305 events=13858 cpu=3.38 s wall=3.18 s closure=-4.33e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684305.mat f037b64c410ae9450d271d8ab69044a14ea19cc875a7dfa29e9883f216565541
+R3TC CHECK S3 seed=684305 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=1.32e-23 closure legacy=-4.11e-15 r3t=-4.33e-15
+R3TC RUN S3 r3t seed=684306 events=13456 cpu=2.75 s wall=2.53 s closure=-2.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684306.mat 7639730edd98f86983f85d73db7681508f29ab02e45dea2263e69732def40912
+R3TC RUN S3 legacy seed=684306 events=13064 cpu=2.75 s wall=2.80 s closure=-2.78e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684306.mat 74eab5e63d573f7aa2b80ca04f783f3e1064f487b44c2a0111431307252eb434
+R3TC CHECK S3 seed=684306 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-2.78e-15 r3t=-2.66e-15
+R3TC RUN S3 legacy seed=684307 events=13645 cpu=2.83 s wall=2.66 s closure=-3.89e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684307.mat 2ce681762b1f1f6bc1a6c3e09387140c2d97aa6a90e82f2159ec0048fba56394
+R3TC RUN S3 r3t seed=684307 events=13925 cpu=2.66 s wall=2.71 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684307.mat 9215d9b3c5813141cef478c5c8987824122d753b95dba17be3fb66c98c70fdbc
+R3TC CHECK S3 seed=684307 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.89e-15 r3t=-3.89e-15
+R3TC RUN S3 r3t seed=684308 events=13240 cpu=2.64 s wall=2.38 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684308.mat b5f92a144ec8e856839a0b6de401889ae9526c475df7d4a17339f5679cb26001
+R3TC RUN S3 legacy seed=684308 events=13047 cpu=2.36 s wall=2.25 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684308.mat fdd9b5deac30e02d679b3bf0eb8a403ceb6b712194936491f6482c3169eee482
+R3TC CHECK S3 seed=684308 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-4.11e-15
+R3TC RUN S3 legacy seed=684309 events=12896 cpu=2.31 s wall=2.40 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684309.mat 52919e55933fce334f3a697777b3d178b0e768185a83fde97cab19d1186ebdbd
+R3TC RUN S3 r3t seed=684309 events=13187 cpu=2.44 s wall=2.38 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684309.mat 412f87c30abcca72545748877a9ea2d0daf057fcbb4485392266f9e8c2cb70a9
+R3TC CHECK S3 seed=684309 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-3.66e-15 r3t=-3.89e-15
+R3TC RUN S3 r3t seed=684310 events=13554 cpu=2.91 s wall=2.73 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684310.mat e45ff50cb2697c121b13942c8b687138e9362bbad1af906e2e73ef748bcb59eb
+R3TC RUN S3 legacy seed=684310 events=13235 cpu=2.78 s wall=2.68 s closure=-5e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684310.mat ca0105f7800b326007fe4a6726914287c56c4324409f393357aae1d9075776dc
+R3TC CHECK S3 seed=684310 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=6.62e-24 closure legacy=-5e-15 r3t=-4.77e-15
+R3TC RUN S3 legacy seed=684311 events=13275 cpu=3.47 s wall=3.37 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684311.mat c5aa4ab68bf5ff00c9c9b2c126edb803c0e58c10642a08c45dba6e29dce91c68
+R3TC RUN S3 r3t seed=684311 events=13423 cpu=3.00 s wall=2.86 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684311.mat 2ee26c7c876ce561c1cfd7e58609a4dbe77b1b2bf78d14076e89010cfa8f9fb7
+R3TC CHECK S3 seed=684311 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=1.32e-23 closure legacy=-3.66e-15 r3t=-4.11e-15
+R3TC RUN S3 r3t seed=684312 events=13601 cpu=2.44 s wall=2.24 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638001_051_684312.mat 72bef674d8503cf4ab2bdd2432ae80e543caaf0eb9b384b0dbcfbe89814c0973
+R3TC RUN S3 legacy seed=684312 events=13363 cpu=2.55 s wall=2.30 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638001_051_684312.mat 90fa7ec6f51ed373cc90293383adef711a81541099a9dd9b2e2073c4d7486751
+R3TC CHECK S3 seed=684312 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=6.62e-24 closure legacy=-4.11e-15 r3t=-3.89e-15
+R3TC FIELD S4 wave=638002 frame=1 t=0.00 s B_err=0 ball_err=1.86e-20 archive=E:\UWLD\研究\动态散射阶段四短序列_20261129\原始帧\wave638002_frame001.mat
+R3TC RUN S4 legacy seed=684401 events=12894 cpu=2.34 s wall=2.22 s closure=-2.78e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684401.mat 3f2a5ef7a28bdbc0a9885a0754e7b59d85c0335519309eb3c20a54ed3473d75e
+R3TC RUN S4 r3t seed=684401 events=13068 cpu=2.28 s wall=2.17 s closure=-3e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684401.mat dfeba0018974c5a3b3ee227602b687e54469d754019468d87c0f8d0d698c4400
+R3TC CHECK S4 seed=684401 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=6.62e-24 closure legacy=-2.78e-15 r3t=-3e-15
+R3TC RUN S4 r3t seed=684402 events=13617 cpu=2.59 s wall=2.38 s closure=-4.55e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684402.mat 2017db6a803980076bd18d7769312f1374049087b3fbde051b66bdfb1d58382e
+R3TC RUN S4 legacy seed=684402 events=13286 cpu=2.64 s wall=2.55 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684402.mat ef7b306b73914732a1959eb0401016dfb8dcf960ef462fd1c1ec7d5599c827b3
+R3TC CHECK S4 seed=684402 final_state_identical=1 ordinary_events_identical=1 (n=5) bookkeeping_max=3.31e-24 closure legacy=-4.33e-15 r3t=-4.55e-15
+R3TC RUN S4 legacy seed=684403 events=13590 cpu=2.81 s wall=2.83 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684403.mat b0c358af0f86d2037feb910bf2ded60665b89c67fbf803d5b6c6758b472cfb7e
+R3TC RUN S4 r3t seed=684403 events=13836 cpu=2.56 s wall=2.39 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684403.mat f6580a57b0d170136e61c73883f9631c399d89ed3d12b682ddf2a96db3c0c6b8
+R3TC CHECK S4 seed=684403 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=6.62e-24 closure legacy=-4.33e-15 r3t=-4.11e-15
+R3TC RUN S4 r3t seed=684404 events=13622 cpu=2.80 s wall=2.67 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684404.mat ccb110226ce0b9fd6185f4b487d04e29538e9592fa29bb95ac2441e33279a992
+R3TC RUN S4 legacy seed=684404 events=13441 cpu=2.55 s wall=2.42 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684404.mat 90b060c722eae535014cd60ac6f05e47201207c81bea0fbb49a7b6042c95bcb6
+R3TC CHECK S4 seed=684404 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-3.66e-15 r3t=-3.66e-15
+R3TC RUN S4 legacy seed=684405 events=12674 cpu=2.52 s wall=2.47 s closure=-4.77e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684405.mat 2c62ade623f7af581b1b81b58995da8fba67b496491c2ac32ed78fbcf51b5d5f
+R3TC RUN S4 r3t seed=684405 events=13112 cpu=2.47 s wall=2.30 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684405.mat bc6f2d6664298845b6ba0cd6caa53d50b958bd167cac95f77db50edf84c80666
+R3TC CHECK S4 seed=684405 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=6.62e-24 closure legacy=-4.77e-15 r3t=-4.77e-15
+R3TC RUN S4 r3t seed=684406 events=13274 cpu=2.66 s wall=2.29 s closure=-4.33e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684406.mat 2ccccc862002f5b6e8047cbb7fad36cfaa684cb239f4a16e6ae5010696250c79
+R3TC RUN S4 legacy seed=684406 events=12981 cpu=2.30 s wall=2.26 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684406.mat 329b6d65d548e3fd596ecc0c05f9c6e978ab71313ad8495ad0ad74672bf2530d
+R3TC CHECK S4 seed=684406 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-4.33e-15
+R3TC RUN S4 legacy seed=684407 events=13397 cpu=2.61 s wall=2.31 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684407.mat 7b3a013b199cce80e7812e6d5b14ae8c4176d9dffc2c620757bdd9c15b0157c5
+R3TC RUN S4 r3t seed=684407 events=13649 cpu=2.41 s wall=2.27 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684407.mat 14205106c742b1e5a5b4dd5dcd7ad3beb5de03a72e5470d28778f6c198c08f35
+R3TC CHECK S4 seed=684407 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3.66e-15
+R3TC RUN S4 r3t seed=684408 events=13912 cpu=2.39 s wall=2.27 s closure=-4e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684408.mat b673854028585af88fd9651845fd122a42165c61a87707a685e9084d8062350f
+R3TC RUN S4 legacy seed=684408 events=13450 cpu=2.38 s wall=2.27 s closure=-3.77e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684408.mat ea3cce90a1ee79bcd7aa129568eeec0180ef1aef382ddc9a56b2e9689508e485
+R3TC CHECK S4 seed=684408 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.77e-15 r3t=-4e-15
+R3TC RUN S4 legacy seed=684409 events=13015 cpu=2.66 s wall=2.75 s closure=-4.55e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684409.mat 778481fa5d919ef0c0598c4463b161f8f1869b6566263687884bdcbf5696e4f7
+R3TC RUN S4 r3t seed=684409 events=13307 cpu=2.59 s wall=2.28 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684409.mat 52e41131eea219680091ff25112b8b86ca7950182988fa04833a944598b8709d
+R3TC CHECK S4 seed=684409 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=6.62e-24 closure legacy=-4.55e-15 r3t=-4.77e-15
+R3TC RUN S4 r3t seed=684410 events=13749 cpu=2.39 s wall=2.45 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684410.mat 269f338df9cb42096382d6ead7efb7f3328f9f82b7b23921f388fb67f40d230b
+R3TC RUN S4 legacy seed=684410 events=13471 cpu=2.27 s wall=2.29 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684410.mat 393e8d01ddfa7a38e5b5ecaabaabfecfaee8924a0739787189f7f3e6566abc1d
+R3TC CHECK S4 seed=684410 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-4.33e-15 r3t=-4.77e-15
+R3TC RUN S4 legacy seed=684411 events=13057 cpu=2.27 s wall=2.44 s closure=-4.77e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684411.mat be1701053e173ba537e4c93013a0fcb520e5b29b4a73aabce90d2dbb24cc3be4
+R3TC RUN S4 r3t seed=684411 events=13341 cpu=2.28 s wall=2.32 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684411.mat efa7b4c6a4c51ac15d84814df02b2720594fe94a13067950c48109bbb4a3f78c
+R3TC CHECK S4 seed=684411 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-4.77e-15 r3t=-4.77e-15
+R3TC RUN S4 r3t seed=684412 events=13366 cpu=2.38 s wall=2.29 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_001_684412.mat af3bd0dea21bc0cb8bc32b5be2d188f436389dfb309985f43fd2bd941b75d427
+R3TC RUN S4 legacy seed=684412 events=13278 cpu=2.45 s wall=2.50 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_001_684412.mat f09fd87449fe7d14369e33463f8278f29543f0e2a9e5c4c886c15bc008d26e77
+R3TC CHECK S4 seed=684412 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.66e-15 r3t=-3.89e-15
+R3TC FIELD S5 wave=638002 frame=2 t=0.04 s B_err=0 ball_err=1.86e-20 archive=E:\UWLD\研究\动态散射阶段四短序列_20261129\原始帧\wave638002_frame002.mat
+R3TC RUN S5 legacy seed=684501 events=13412 cpu=2.41 s wall=2.28 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684501.mat c6e1fab0844ff826063f6dcd44c01dcecaee701e2ade926ee78fdf69556a134d
+R3TC RUN S5 r3t seed=684501 events=13629 cpu=2.27 s wall=2.29 s closure=-3.44e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684501.mat a743b2dc0b9c5ebd557f60a22e939706682dc7f4feb86174a9f7132bf20a2020
+R3TC CHECK S5 seed=684501 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-3.66e-15 r3t=-3.44e-15
+R3TC RUN S5 r3t seed=684502 events=13951 cpu=2.34 s wall=2.30 s closure=-4e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684502.mat 07abb579838aeef032975850ceb659b2e261cc7644c7fc106fc16311e95d21ce
+R3TC RUN S5 legacy seed=684502 events=13630 cpu=2.61 s wall=2.47 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684502.mat 6d7183e6d1f667997706cb8744b9ed0c11276c44485190f63aaae00c35220062
+R3TC CHECK S5 seed=684502 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=6.62e-24 closure legacy=-4.11e-15 r3t=-4e-15
+R3TC RUN S5 legacy seed=684503 events=13591 cpu=2.45 s wall=2.43 s closure=-4.22e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684503.mat bebedc9de089caf3f2f3bf55ab720a616f2fef376f39ee69d408dec79308d26a
+R3TC RUN S5 r3t seed=684503 events=13855 cpu=2.36 s wall=2.28 s closure=-4.22e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684503.mat 13e3738430a9f0981252d051ed27ca58570018d396fbe9805c90d59a7501f257
+R3TC CHECK S5 seed=684503 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=5.29e-23 closure legacy=-4.22e-15 r3t=-4.22e-15
+R3TC RUN S5 r3t seed=684504 events=14039 cpu=2.83 s wall=2.62 s closure=-4.33e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684504.mat 4d5595422bd1a56a35e901f4ced0839094e8a3d51872f008afc80cfec2e250e3
+R3TC RUN S5 legacy seed=684504 events=13839 cpu=2.28 s wall=2.29 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684504.mat 50f39201db9c1575785e79cfb9d2aaf6173456550a6bf89fab43a2c292f69526
+R3TC CHECK S5 seed=684504 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=4.96e-24 closure legacy=-4.11e-15 r3t=-4.33e-15
+R3TC RUN S5 legacy seed=684505 events=13365 cpu=2.39 s wall=2.27 s closure=-5e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684505.mat 409d47d988704a5b6b99ed0bc4674d7f2a762fb97fba2cdce498093e699f93fb
+R3TC RUN S5 r3t seed=684505 events=13538 cpu=2.34 s wall=2.22 s closure=-5e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684505.mat ac288989f51b845ad531650345277a5b377ae2d5f27b842c57e3ec03d223252a
+R3TC CHECK S5 seed=684505 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-5e-15 r3t=-5e-15
+R3TC RUN S5 r3t seed=684506 events=13324 cpu=2.27 s wall=2.23 s closure=-4.33e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684506.mat 52cbb843c33c8e2e8be67f33fec3bf3a61b33d4e42a2a931880114928cd676e6
+R3TC RUN S5 legacy seed=684506 events=13194 cpu=2.34 s wall=2.27 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684506.mat 7efb9a1253af8411eb5f5b295f10e876aee3c077428984aff32bcb4d522d0b68
+R3TC CHECK S5 seed=684506 final_state_identical=1 ordinary_events_identical=1 (n=5) bookkeeping_max=6.62e-24 closure legacy=-4.33e-15 r3t=-4.33e-15
+R3TC RUN S5 legacy seed=684507 events=13208 cpu=3.03 s wall=2.97 s closure=-4.77e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684507.mat 1f6e292ab39b6b4258fb6ca31f2f8af6f524b232824b327909627fc5aea04286
+R3TC RUN S5 r3t seed=684507 events=13590 cpu=3.19 s wall=3.05 s closure=-4.55e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684507.mat 06bbd52a4c6a08cf6c6d769193387f5d13c376a449bdbb63376055ffb677ebce
+R3TC CHECK S5 seed=684507 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=6.62e-24 closure legacy=-4.77e-15 r3t=-4.55e-15
+R3TC RUN S5 r3t seed=684508 events=13511 cpu=3.22 s wall=3.11 s closure=-3.89e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684508.mat 6e9d52f7c559a8e7176f22e093841099d4594e5473ed1bc46794d404aa0d5ff9
+R3TC RUN S5 legacy seed=684508 events=13277 cpu=3.02 s wall=3.10 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684508.mat 4acc6132abe4ecf4df1d7e0ba0dcfb8910538816ceb68779bdf930ab3d329d25
+R3TC CHECK S5 seed=684508 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-3.89e-15
+R3TC RUN S5 legacy seed=684509 events=13554 cpu=3.19 s wall=3.14 s closure=-4.55e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684509.mat ac647df8b32e15a7ade93694e8e2e80c46df631d0ce9ed824ef33b604ef128d1
+R3TC RUN S5 r3t seed=684509 events=13689 cpu=3.45 s wall=3.09 s closure=-4.55e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684509.mat ec2b8a0c21815dcad6b68d370d6242009961af5c011b535014426b1247fc4b0a
+R3TC CHECK S5 seed=684509 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=6.62e-24 closure legacy=-4.55e-15 r3t=-4.55e-15
+R3TC RUN S5 r3t seed=684510 events=13204 cpu=3.72 s wall=3.07 s closure=-2.78e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684510.mat 503bfbf0a93103481a7803dd7c7fc361edf2e71eff7e7941784ea5b5ee46b25a
+R3TC RUN S5 legacy seed=684510 events=12970 cpu=3.52 s wall=2.98 s closure=-2.78e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684510.mat 2b0b34e8d793996a056e43111bacb87e46d10f15cbdac6e07f62c15145db1117
+R3TC CHECK S5 seed=684510 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-2.78e-15 r3t=-2.78e-15
+R3TC RUN S5 legacy seed=684511 events=13652 cpu=3.34 s wall=3.16 s closure=-3.22e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684511.mat 06814c9d3801ca10345a43f6d7d7fac46ec146bdc1af5508976b015e001af1ca
+R3TC RUN S5 r3t seed=684511 events=13953 cpu=3.47 s wall=3.23 s closure=-3.22e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684511.mat 7feccbe20143a2c1d4ce5c3df7db0f51c165c98470c97e8784cde56206742627
+R3TC CHECK S5 seed=684511 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=9.93e-24 closure legacy=-3.22e-15 r3t=-3.22e-15
+R3TC RUN S5 r3t seed=684512 events=13557 cpu=3.44 s wall=3.21 s closure=-3.22e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_002_684512.mat cc7420e39c09b11442532a0c1f559e7366c2d33de2773c5f8423e54bd9c94f7d
+R3TC RUN S5 legacy seed=684512 events=13260 cpu=3.36 s wall=3.30 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_002_684512.mat a7619de49c7d5c5822ed64873a33ebcfeb5b1fa1039ff8a121177df596d3c33c
+R3TC CHECK S5 seed=684512 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3.22e-15
+R3TC FIELD S6 wave=638002 frame=51 t=2.00 s B_err=0 ball_err=1.52e-20 archive=E:\UWLD\研究\阶段四配对功率矩独立验收_20261130\100帧独立扩展\原始\main_638002_051.mat
+R3TC RUN S6 legacy seed=684601 events=13335 cpu=3.64 s wall=3.27 s closure=-4.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684601.mat f8504fdc4877850b7b9aba96dd74722ffd7bee5436e16bbf0d805a35e965aeac
+R3TC RUN S6 r3t seed=684601 events=13693 cpu=3.11 s wall=3.04 s closure=-4.33e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684601.mat 2ddad563ec72ffdfdcb9a22796ed46310c56dc91a34b743f1fc39381236bab3d
+R3TC CHECK S6 seed=684601 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=6.62e-24 closure legacy=-4.33e-15 r3t=-4.33e-15
+R3TC RUN S6 r3t seed=684602 events=13365 cpu=2.47 s wall=2.22 s closure=-5.55e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684602.mat 16a4682507f1f2a9be5bc399c3314abc8f0b6d22dc4e2d56c0f6149ae850a04b
+R3TC RUN S6 legacy seed=684602 events=12997 cpu=2.20 s wall=2.19 s closure=-5.55e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684602.mat 3b34ff421b86bd154f65254887efe49994c80e412c90eedb58918642fc7f60c4
+R3TC CHECK S6 seed=684602 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-5.55e-15 r3t=-5.55e-15
+R3TC RUN S6 legacy seed=684603 events=13591 cpu=2.58 s wall=2.49 s closure=-4.11e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684603.mat fb3b6e450aa8df95fe979cf481e2078f3fc86796a2f3f5da2691b7a462008007
+R3TC RUN S6 r3t seed=684603 events=13834 cpu=2.20 s wall=2.29 s closure=-4.11e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684603.mat 49d6b33a5818606fb7bf5612b18df96fade07cd19243881fae5c18cfded028b2
+R3TC CHECK S6 seed=684603 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-4.11e-15
+R3TC RUN S6 r3t seed=684604 events=13730 cpu=2.36 s wall=2.44 s closure=-3.44e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684604.mat 7b612a4adb2b37762f8f4a07a0267a82daab3d1d51f99721920623bcdca7385c
+R3TC RUN S6 legacy seed=684604 events=13448 cpu=2.47 s wall=2.56 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684604.mat 16df4e31cf5cb7b6416d165d2973214e8799618e803fc92739e36e5b2164839b
+R3TC CHECK S6 seed=684604 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3.44e-15
+R3TC RUN S6 legacy seed=684605 events=13366 cpu=2.86 s wall=2.57 s closure=-3.89e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684605.mat c2cd09b05334ac6cb082a748c5fa916f6b0d2ca5ae759cb0acffaa83eb2976cf
+R3TC RUN S6 r3t seed=684605 events=13534 cpu=2.20 s wall=2.18 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684605.mat e059516177adee2a2041c2e8717c4adb87b69ab0452f46e13242f1c8d5c0609c
+R3TC CHECK S6 seed=684605 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-3.89e-15 r3t=-3.66e-15
+R3TC RUN S6 r3t seed=684606 events=13270 cpu=2.48 s wall=2.44 s closure=-4.33e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684606.mat 4954adb2ae874ed354eda1d38f4a4fafd55ce4a4e56a01e480f65cbee18b3eba
+R3TC RUN S6 legacy seed=684606 events=13103 cpu=2.25 s wall=2.22 s closure=-4.55e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684606.mat cf87fff4ff19b2cd5a996ee89a881d734f65c380be160e3f548f6706318489fa
+R3TC CHECK S6 seed=684606 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-4.55e-15 r3t=-4.33e-15
+R3TC RUN S6 legacy seed=684607 events=12681 cpu=2.59 s wall=2.45 s closure=-2.33e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684607.mat 7d585ab44624e3d8aa8254a81f270b121e47198c3ddd734d6744a923425ca258
+R3TC RUN S6 r3t seed=684607 events=12998 cpu=2.45 s wall=2.28 s closure=-2.55e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684607.mat 7f13d50c5df67930aa83aa719136111ff2d2c638815a181938420896d9dfeb2d
+R3TC CHECK S6 seed=684607 final_state_identical=1 ordinary_events_identical=1 (n=5) bookkeeping_max=3.31e-24 closure legacy=-2.33e-15 r3t=-2.55e-15
+R3TC RUN S6 r3t seed=684608 events=13388 cpu=2.75 s wall=2.67 s closure=-4.55e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684608.mat 894c315d594381cfc3c5b1d1161f4e921fb71e27099fa660ebfd67db94df6197
+R3TC RUN S6 legacy seed=684608 events=13145 cpu=2.62 s wall=2.76 s closure=-4.77e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684608.mat 7ad183072f10f46b9e890bf93408733930a47410ce2ff97ac33d2fd6d89e4feb
+R3TC CHECK S6 seed=684608 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=2.65e-23 closure legacy=-4.77e-15 r3t=-4.55e-15
+R3TC RUN S6 legacy seed=684609 events=12954 cpu=2.67 s wall=2.35 s closure=-5.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684609.mat 1b96192c767163bb63ff09a5c50ae500e89d4ea197eb7bb0212594a155a1ec43
+R3TC RUN S6 r3t seed=684609 events=13303 cpu=2.88 s wall=2.50 s closure=-5.44e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684609.mat 8b6adcc54edbd1da05edd128e7c7507a55d1fc3d989cb74648a49741eed87b20
+R3TC CHECK S6 seed=684609 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=3.31e-24 closure legacy=-5.66e-15 r3t=-5.44e-15
+R3TC RUN S6 r3t seed=684610 events=13456 cpu=2.77 s wall=2.86 s closure=-4.77e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684610.mat 830a393c9f557f98564be56adfc5221eaaf52fa8e85afa6862c78bad8e91402d
+R3TC RUN S6 legacy seed=684610 events=13186 cpu=2.42 s wall=2.49 s closure=-5e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684610.mat 623514fe4f7ab81f17002c4e81707cdf49c3f83fb785a902f4fcbc0fc611c375
+R3TC CHECK S6 seed=684610 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-5e-15 r3t=-4.77e-15
+R3TC RUN S6 legacy seed=684611 events=13023 cpu=2.39 s wall=2.36 s closure=-3.66e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684611.mat 401cc85b9ea4ce15a5a125b5be1f5516fda0593ee573e5a39413d82fe89232f1
+R3TC RUN S6 r3t seed=684611 events=13412 cpu=2.42 s wall=2.31 s closure=-3.66e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684611.mat 248536b4bf1cd5091f4eb7ae407212dff4f14734916fe73de12431918b179afc
+R3TC CHECK S6 seed=684611 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-3.66e-15 r3t=-3.66e-15
+R3TC RUN S6 r3t seed=684612 events=13364 cpu=2.58 s wall=2.60 s closure=-3.22e-15
+R3TC SHA r3t_6d2d24457bf3be00_638002_051_684612.mat 02aba25def960e87cc51182f88aa0a2c7f8da89a4d09beb77367d6ba2090cedb
+R3TC RUN S6 legacy seed=684612 events=13128 cpu=2.86 s wall=2.86 s closure=-3.44e-15
+R3TC SHA legacy_6d2d24457bf3be00_638002_051_684612.mat 0fd2d5cfb783f961c2f093ceed1be332573a0d87a7780ec5e9c90b4c36a5f410
+R3TC CHECK S6 seed=684612 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.44e-15 r3t=-3.22e-15
+END stage 1 2026-11-30 20:05:16 wall=377.2 s cpu=411.7 s

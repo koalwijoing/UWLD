@@ -1,0 +1,40 @@
+START final 2026-11-30 20:05:39
+VERDICT pass snapshots passed 6/6 integrity_ok True mean_shift_flags 0 unadjusted95_flags 2
+INTEGRITY {'groups_ok': 72, 'groups': 72, 'bookkeeping_max_W': 5.293955920339377e-23, 'closure_max_abs': 5.662137425588298e-15, 'ordinary_events': 126, 'field_rows': 6, 'field_ok_all': True, 'raw_files': 144, 'sha_mismatch_or_unlogged': [], 'extra_raw_files': []}
+SNAP {'snapshot': 'S1', 'wave_seed': 638001, 'frame': 1, 't_s': 0.0, 'tost_pass': True, 'label': '通过', 'diff_3mm_pct': -0.6387, 'ci90_lo_pct': -2.7744, 'ci90_hi_pct': 1.4969, 't_lower': 3.6426, 't_upper': 4.7482, 't_crit': 1.7959, 'field_ok': True}
+SNAP {'snapshot': 'S2', 'wave_seed': 638001, 'frame': 2, 't_s': 0.04, 'tost_pass': True, 'label': '通过', 'diff_3mm_pct': -0.2054, 'ci90_lo_pct': -1.9475, 'ci90_hi_pct': 1.5367, 't_lower': 5.1267, 't_upper': 5.1626, 't_crit': 1.7959, 'field_ok': True}
+SNAP {'snapshot': 'S3', 'wave_seed': 638001, 'frame': 51, 't_s': 2.0, 'tost_pass': True, 'label': '通过', 'diff_3mm_pct': 0.0977, 'ci90_lo_pct': -1.3933, 'ci90_hi_pct': 1.5887, 't_lower': 6.1638, 't_upper': 5.8265, 't_crit': 1.7959, 'field_ok': True}
+SNAP {'snapshot': 'S4', 'wave_seed': 638002, 'frame': 1, 't_s': 0.0, 'tost_pass': True, 'label': '通过', 'diff_3mm_pct': 1.8796, 'ci90_lo_pct': 0.6293, 'ci90_hi_pct': 3.1298, 't_lower': 9.8607, 't_upper': 4.3938, 't_crit': 1.7959, 'field_ok': True}
+SNAP {'snapshot': 'S5', 'wave_seed': 638002, 'frame': 2, 't_s': 0.04, 'tost_pass': True, 'label': '通过', 'diff_3mm_pct': -0.5386, 'ci90_lo_pct': -1.7233, 'ci90_hi_pct': 0.6461, 't_lower': 7.39, 't_upper': 7.5611, 't_crit': 1.7959, 'field_ok': True}
+SNAP {'snapshot': 'S6', 'wave_seed': 638002, 'frame': 51, 't_s': 2.0, 'tost_pass': True, 'label': '通过', 'diff_3mm_pct': 0.5096, 'ci90_lo_pct': -1.4061, 'ci90_hi_pct': 2.4253, 't_lower': 5.2822, 't_upper': 4.1104, 't_crit': 1.7959, 'field_ok': True}
+REGION S1 window diff -0.146% ci95 [-1.701, 1.410] bonf [-2.856, 2.564] sd_g 2.45% corr 0.895
+REGION S1 R3mm diff -0.639% ci95 [-3.256, 1.979] bonf [-5.197, 3.920] sd_g 4.12% corr 0.838
+REGION S1 R055mm diff -0.258% ci95 [-7.216, 6.699] bonf [-12.376, 11.860] sd_g 10.95% corr 0.593
+REGION S2 window diff -0.439% ci95 [-1.878, 1.000] bonf [-2.945, 2.067] sd_g 2.26% corr 0.914
+REGION S2 R3mm diff -0.205% ci95 [-2.341, 1.930] bonf [-3.924, 3.513] sd_g 3.36% corr 0.716
+REGION S2 R055mm diff 2.910% ci95 [-4.833, 10.653] bonf [-10.576, 16.396] sd_g 12.19% corr 0.361
+REGION S3 window diff -0.610% ci95 [-1.132, -0.088] bonf [-1.518, 0.299] sd_g 0.82% corr 0.992
+REGION S3 R3mm diff 0.098% ci95 [-1.730, 1.925] bonf [-3.085, 3.280] sd_g 2.88% corr 0.884
+REGION S3 R055mm diff 0.912% ci95 [-7.530, 9.353] bonf [-13.791, 15.615] sd_g 13.29% corr 0.624
+REGION S4 window diff 0.177% ci95 [-1.196, 1.550] bonf [-2.214, 2.568] sd_g 2.16% corr 0.961
+REGION S4 R3mm diff 1.880% ci95 [0.347, 3.412] bonf [-0.789, 4.548] sd_g 2.41% corr 0.947
+REGION S4 R055mm diff 3.274% ci95 [-5.664, 12.212] bonf [-12.293, 18.841] sd_g 14.07% corr 0.367
+REGION S5 window diff -0.049% ci95 [-1.284, 1.186] bonf [-2.199, 2.102] sd_g 1.94% corr 0.958
+REGION S5 R3mm diff -0.539% ci95 [-1.991, 0.913] bonf [-3.067, 1.990] sd_g 2.29% corr 0.967
+REGION S5 R055mm diff 1.397% ci95 [-5.668, 8.461] bonf [-10.907, 13.701] sd_g 11.12% corr 0.496
+REGION S6 window diff -0.034% ci95 [-0.930, 0.862] bonf [-1.595, 1.527] sd_g 1.41% corr 0.966
+REGION S6 R3mm diff 0.510% ci95 [-1.838, 2.857] bonf [-3.580, 4.599] sd_g 3.70% corr 0.503
+REGION S6 R055mm diff -2.180% ci95 [-10.427, 6.066] bonf [-16.543, 12.182] sd_g 12.98% corr 0.385
+L2 S1 全窗 legacy 86.82% r3t 86.55% eta 0.998 cpu_ratio 1.004
+L2 S1 中心 legacy 43.79% r3t 43.66% eta 0.998 cpu_ratio 1.004
+L2 S2 全窗 legacy 87.83% r3t 86.59% eta 0.955 cpu_ratio 0.983
+L2 S2 中心 legacy 22.81% r3t 20.90% eta 0.825 cpu_ratio 0.983
+L2 S3 全窗 legacy 86.95% r3t 86.54% eta 0.988 cpu_ratio 0.997
+L2 S3 中心 legacy 55.26% r3t 54.80% eta 0.981 cpu_ratio 0.997
+L2 S4 全窗 legacy 82.13% r3t 81.17% eta 0.977 cpu_ratio 1.001
+L2 S4 中心 legacy 54.01% r3t 53.34% eta 0.976 cpu_ratio 1.001
+L2 S5 全窗 legacy 86.56% r3t 85.94% eta 1.014 cpu_ratio 1.028
+L2 S5 中心 legacy 54.08% r3t 54.14% eta 1.030 cpu_ratio 1.028
+L2 S6 全窗 legacy 86.32% r3t 85.45% eta 0.952 cpu_ratio 0.972
+L2 S6 中心 legacy 45.79% r3t 44.72% eta 0.927 cpu_ratio 0.972
+EXIT 0 2026-11-30 20:05:51

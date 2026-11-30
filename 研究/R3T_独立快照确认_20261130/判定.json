@@ -1,0 +1,133 @@
+{
+ "tag": "6d2d24457bf3be00",
+ "verdict": "pass",
+ "verdict_priority": [
+  "integrity_fail",
+  "mean_shift",
+  "fail",
+  "pass"
+ ],
+ "snapshots_passed": 6,
+ "snapshots": 6,
+ "per_snapshot": [
+  {
+   "snapshot": "S1",
+   "wave_seed": 638001,
+   "frame": 1,
+   "t_s": 0.0,
+   "tost_pass": true,
+   "label": "通过",
+   "diff_3mm_pct": -0.6387491052537533,
+   "ci90_lo_pct": -2.7744008491871055,
+   "ci90_hi_pct": 1.4969026386795992,
+   "t_lower": 3.6426078160106674,
+   "t_upper": 4.748182216999001,
+   "t_crit": 1.7958848187040433,
+   "field_ok": true
+  },
+  {
+   "snapshot": "S2",
+   "wave_seed": 638001,
+   "frame": 2,
+   "t_s": 0.04,
+   "tost_pass": true,
+   "label": "通过",
+   "diff_3mm_pct": -0.20542471743625446,
+   "ci90_lo_pct": -1.9475461119283308,
+   "ci90_hi_pct": 1.536696677055822,
+   "t_lower": 5.126677901855161,
+   "t_upper": 5.162609110295662,
+   "t_crit": 1.7958848187040433,
+   "field_ok": true
+  },
+  {
+   "snapshot": "S3",
+   "wave_seed": 638001,
+   "frame": 51,
+   "t_s": 2.0,
+   "tost_pass": true,
+   "label": "通过",
+   "diff_3mm_pct": 0.09771749827169122,
+   "ci90_lo_pct": -1.393266015464995,
+   "ci90_hi_pct": 1.5887010120083773,
+   "t_lower": 6.163811288712105,
+   "t_upper": 5.8264948363285205,
+   "t_crit": 1.7958848187040433,
+   "field_ok": true
+  },
+  {
+   "snapshot": "S4",
+   "wave_seed": 638002,
+   "frame": 1,
+   "t_s": 0.0,
+   "tost_pass": true,
+   "label": "通过",
+   "diff_3mm_pct": 1.879562701297524,
+   "ci90_lo_pct": 0.6293030849804703,
+   "ci90_hi_pct": 3.1298223176145776,
+   "t_lower": 9.860661668443091,
+   "t_upper": 4.393845110889283,
+   "t_crit": 1.7958848187040433,
+   "field_ok": true
+  },
+  {
+   "snapshot": "S5",
+   "wave_seed": 638002,
+   "frame": 2,
+   "t_s": 0.04,
+   "tost_pass": true,
+   "label": "通过",
+   "diff_3mm_pct": -0.538629642941644,
+   "ci90_lo_pct": -1.723320110235606,
+   "ci90_hi_pct": 0.6460608243523182,
+   "t_lower": 7.389964475547409,
+   "t_upper": 7.561148437738067,
+   "t_crit": 1.7958848187040433,
+   "field_ok": true
+  },
+  {
+   "snapshot": "S6",
+   "wave_seed": 638002,
+   "frame": 51,
+   "t_s": 2.0,
+   "tost_pass": true,
+   "label": "通过",
+   "diff_3mm_pct": 0.5095920028436126,
+   "ci90_lo_pct": -1.4061426136324189,
+   "ci90_hi_pct": 2.425326619319644,
+   "t_lower": 5.282247441726067,
+   "t_upper": 4.1104239075962425,
+   "t_crit": 1.7958848187040433,
+   "field_ok": true
+  }
+ ],
+ "integrity_ok": true,
+ "integrity": {
+  "groups_ok": 72,
+  "groups": 72,
+  "bookkeeping_max_W": 5.293955920339377e-23,
+  "closure_max_abs": 5.662137425588298e-15,
+  "ordinary_events": 126,
+  "field_rows": 6,
+  "field_ok_all": true,
+  "raw_files": 144,
+  "sha_mismatch_or_unlogged": [],
+  "extra_raw_files": []
+ },
+ "mean_shift_bonferroni": {
+  "level": 0.9972222222222222,
+  "intervals": 18,
+  "flagged": []
+ },
+ "unadjusted_95_excluding_zero": [
+  {
+   "snapshot": "S3",
+   "region": "window"
+  },
+  {
+   "snapshot": "S4",
+   "region": "R3mm"
+  }
+ ],
+ "note": "判定只看逐快照结果，未合并快照；未调整 95% 区间只报告，不触发停止。"
+}

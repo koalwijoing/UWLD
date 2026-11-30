@@ -1,0 +1,28 @@
+START explore 2026-11-30 20:07:32
+SENS {'snapshot': 'S1', 'region': 'window', 'diff_pct': -0.1456, 'se_parent_pct': 0.6059, 'z_diff0': -0.2402, 'ci95_parent_lo_pct': -1.3332, 'ci95_parent_hi_pct': 1.042}
+SENS {'snapshot': 'S1', 'region': 'R3mm', 'diff_pct': -0.6387, 'se_parent_pct': 0.8093, 'z_diff0': -0.7893, 'ci95_parent_lo_pct': -2.2249, 'ci95_parent_hi_pct': 0.9474, 'tost_t_lower_parent': 5.4767, 'tost_t_upper_parent': 6.7637, 'tost_pass_parent_vs_t11': True}
+SENS {'snapshot': 'S1', 'region': 'R055mm', 'diff_pct': -0.2582, 'se_parent_pct': 3.2442, 'z_diff0': -0.0796, 'ci95_parent_lo_pct': -6.6168, 'ci95_parent_hi_pct': 6.1003}
+SENS {'snapshot': 'S2', 'region': 'window', 'diff_pct': -0.4391, 'se_parent_pct': 0.714, 'z_diff0': -0.6151, 'ci95_parent_lo_pct': -1.8385, 'ci95_parent_hi_pct': 0.9602}
+SENS {'snapshot': 'S2', 'region': 'R3mm', 'diff_pct': -0.2054, 'se_parent_pct': 0.8494, 'z_diff0': -0.2419, 'ci95_parent_lo_pct': -1.8702, 'ci95_parent_hi_pct': 1.4594, 'tost_t_lower_parent': 5.7663, 'tost_t_upper_parent': 5.9746, 'tost_pass_parent_vs_t11': True}
+SENS {'snapshot': 'S2', 'region': 'R055mm', 'diff_pct': 2.9101, 'se_parent_pct': 3.3813, 'z_diff0': 0.8607, 'ci95_parent_lo_pct': -3.7171, 'ci95_parent_hi_pct': 9.5374}
+SENS {'snapshot': 'S3', 'region': 'window', 'diff_pct': -0.61, 'se_parent_pct': 0.5922, 'z_diff0': -1.03, 'ci95_parent_lo_pct': -1.7706, 'ci95_parent_hi_pct': 0.5507}
+SENS {'snapshot': 'S3', 'region': 'R3mm', 'diff_pct': 0.0977, 'se_parent_pct': 0.8341, 'z_diff0': 0.1172, 'ci95_parent_lo_pct': -1.5371, 'ci95_parent_hi_pct': 1.7326, 'tost_t_lower_parent': 6.2007, 'tost_t_upper_parent': 5.7166, 'tost_pass_parent_vs_t11': True}
+SENS {'snapshot': 'S3', 'region': 'R055mm', 'diff_pct': 0.9117, 'se_parent_pct': 3.267, 'z_diff0': 0.2791, 'ci95_parent_lo_pct': -5.4916, 'ci95_parent_hi_pct': 7.3149}
+SENS {'snapshot': 'S4', 'region': 'window', 'diff_pct': 0.177, 'se_parent_pct': 0.5916, 'z_diff0': 0.2992, 'ci95_parent_lo_pct': -0.9826, 'ci95_parent_hi_pct': 1.3366}
+SENS {'snapshot': 'S4', 'region': 'R3mm', 'diff_pct': 1.8796, 'se_parent_pct': 0.8222, 'z_diff0': 2.286, 'ci95_parent_lo_pct': 0.2681, 'ci95_parent_hi_pct': 3.4911, 'tost_t_lower_parent': 8.4742, 'tost_t_upper_parent': 3.6962, 'tost_pass_parent_vs_t11': True}
+SENS {'snapshot': 'S4', 'region': 'R055mm', 'diff_pct': 3.2738, 'se_parent_pct': 3.3714, 'z_diff0': 0.9711, 'ci95_parent_lo_pct': -3.3341, 'ci95_parent_hi_pct': 9.8817}
+SENS {'snapshot': 'S5', 'region': 'window', 'diff_pct': -0.0489, 'se_parent_pct': 0.5698, 'z_diff0': -0.0858, 'ci95_parent_lo_pct': -1.1657, 'ci95_parent_hi_pct': 1.0679}
+SENS {'snapshot': 'S5', 'region': 'R3mm', 'diff_pct': -0.5386, 'se_parent_pct': 0.8212, 'z_diff0': -0.6559, 'ci95_parent_lo_pct': -2.1482, 'ci95_parent_hi_pct': 1.0709, 'tost_t_lower_parent': 5.5215, 'tost_t_upper_parent': 6.5486, 'tost_pass_parent_vs_t11': True}
+SENS {'snapshot': 'S5', 'region': 'R055mm', 'diff_pct': 1.3966, 'se_parent_pct': 3.3626, 'z_diff0': 0.4154, 'ci95_parent_lo_pct': -5.194, 'ci95_parent_hi_pct': 7.9873}
+SENS {'snapshot': 'S6', 'region': 'window', 'diff_pct': -0.0342, 'se_parent_pct': 0.6027, 'z_diff0': -0.0567, 'ci95_parent_lo_pct': -1.2154, 'ci95_parent_hi_pct': 1.1471}
+SENS {'snapshot': 'S6', 'region': 'R3mm', 'diff_pct': 0.5096, 'se_parent_pct': 0.8588, 'z_diff0': 0.5934, 'ci95_parent_lo_pct': -1.1736, 'ci95_parent_hi_pct': 2.1928, 'tost_t_lower_parent': 6.5356, 'tost_t_upper_parent': 5.1123, 'tost_pass_parent_vs_t11': True}
+SENS {'snapshot': 'S6', 'region': 'R055mm', 'diff_pct': -2.1803, 'se_parent_pct': 3.536, 'z_diff0': -0.6166, 'ci95_parent_lo_pct': -9.1108, 'ci95_parent_hi_pct': 4.7503}
+ORDER {'snapshot': 'S3', 'region': 'window', 'part': '一阶', 'legacy_share_pct': 87.7173, 'diff_pct': -0.6841, 'se_parent_pct': 0.539, 'z': -1.2692}
+ORDER {'snapshot': 'S3', 'region': 'window', 'part': '二阶', 'legacy_share_pct': 3.7945, 'diff_pct': 0.1804, 'se_parent_pct': 0.2211, 'z': 0.8159}
+ORDER {'snapshot': 'S3', 'region': 'window', 'part': '三阶及以上', 'legacy_share_pct': 0.9888, 'diff_pct': -0.1062, 'se_parent_pct': 0.1098, 'z': -0.9676}
+ORDER {'snapshot': 'S3', 'region': 'window', 'part': '普通命中', 'legacy_share_pct': 7.4995, 'diff_pct': 0.0, 'se_parent_pct': 0.0, 'z': 0.0}
+ORDER {'snapshot': 'S4', 'region': 'R3mm', 'part': '一阶', 'legacy_share_pct': 96.9092, 'diff_pct': 1.8589, 'se_parent_pct': 0.8181, 'z': 2.2722}
+ORDER {'snapshot': 'S4', 'region': 'R3mm', 'part': '二阶', 'legacy_share_pct': 1.315, 'diff_pct': 0.0175, 'se_parent_pct': 0.088, 'z': 0.1985}
+ORDER {'snapshot': 'S4', 'region': 'R3mm', 'part': '三阶及以上', 'legacy_share_pct': 0.173, 'diff_pct': 0.0032, 'se_parent_pct': 0.015, 'z': 0.2123}
+ORDER {'snapshot': 'S4', 'region': 'R3mm', 'part': '普通命中', 'legacy_share_pct': 1.6028, 'diff_pct': 0.0, 'se_parent_pct': 0.0, 'z': 0.0}
+EXIT 0 2026-11-30 20:07:35
