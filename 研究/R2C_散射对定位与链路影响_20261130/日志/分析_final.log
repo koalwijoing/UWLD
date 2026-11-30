@@ -1,0 +1,15 @@
+START final 2026-11-30 21:45:26
+E:\UWLD\研究\R2C_散射对定位与链路影响_20261130\r2c_analyze.py:173: RuntimeWarning: Mean of empty slice
+  return np.sqrt(np.nanmean(E ** 2, axis=axis))
+VERDICT camera_not_negligible camera not_negligible link negligible integrity_ok True
+PRIMARY seed=638001 grid=1 1mW ratio_C_B=0.9919 ci90=[0.9885, 0.9953] bonf=[0.9860, 0.9974] dsucc=1.32pp ci90=[-2.63, 5.26] ratio_D0_B=0.9901 within=False outside=False
+PRIMARY seed=638001 grid=1 5mW ratio_C_B=0.9450 ci90=[0.9327, 0.9582] bonf=[0.9247, 0.9669] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=0.9080 within=False outside=False
+PRIMARY seed=638001 grid=2 1mW ratio_C_B=0.9621 ci90=[0.9510, 0.9745] bonf=[0.9444, 0.9829] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=0.9573 within=True outside=False
+PRIMARY seed=638001 grid=2 5mW ratio_C_B=0.9007 ci90=[0.8701, 0.9295] bonf=[0.8495, 0.9465] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=0.8851 within=False outside=True
+PRIMARY seed=638002 grid=1 1mW ratio_C_B=0.9889 ci90=[0.9861, 0.9917] bonf=[0.9840, 0.9933] dsucc=0.00pp ci90=[-2.63, 2.63] ratio_D0_B=0.9832 within=False outside=False
+PRIMARY seed=638002 grid=1 5mW ratio_C_B=0.9597 ci90=[0.9539, 0.9652] bonf=[0.9501, 0.9685] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=0.9337 within=True outside=False
+PRIMARY seed=638002 grid=2 1mW ratio_C_B=0.9711 ci90=[0.9621, 0.9805] bonf=[0.9569, 0.9865] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=0.9676 within=True outside=False
+PRIMARY seed=638002 grid=2 5mW ratio_C_B=0.9075 ci90=[0.8924, 0.9221] bonf=[0.8825, 0.9314] dsucc=0.00pp ci90=[0.00, 0.00] ratio_D0_B=0.8800 within=False outside=True
+GUARDS {'D0_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'D0_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'B_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'B_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'C_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'C_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}}
+LINK {'0.003': {'frames': 300, 'max_abs_L1_db': 0.002605912402688264, 'max_abs_L2_db': 0.002605912402700028, 'mean_ber_B': 5.483983769171428e-05, 'mean_ber_C': 5.4909395290412543e-05}, '0.00055': {'frames': 300, 'max_abs_L1_db': 0.023608253068301246, 'max_abs_L2_db': 0.023608253068299945, 'mean_ber_B': 0.14684049452943826, 'mean_ber_C': 0.14702020330226606}} L4 {'R3': {'scatter_share': 0.01062483795696137, 'deviation_multiple_for_1dB': 11.484264964438081}, 'R055': {'scatter_share': 0.004053619302949061, 'deviation_multiple_for_1dB': 30.101113395920855}}
+EXIT 0 2026-11-30 21:45:27
