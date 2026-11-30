@@ -1,0 +1,25 @@
+﻿key,value,note
+input_sha256:labels.csv,8a52232aa0d911b374f3058c295131f20a613cca673ba0450590a4263ce04834,输入文件 SHA256，用于追溯
+input_bytes:labels.csv,283263,
+input_sha256:manifest.csv,e190c32d5e7e3645b5a5c8abc9fdab4e1efa49f79e1a5b9cf6f974a184c0be35,输入文件 SHA256，用于追溯
+input_bytes:manifest.csv,866824,
+input_sha256:splits.csv,e3c377e9a9dcd5514dedb849eefad79ad3be5e0a7ed2422fc04a5c2db56d2a51,输入文件 SHA256，用于追溯
+input_bytes:splits.csv,91,
+input_sha256:README.md,9906e3939e1c2d6115acca4cde64cb98280eafef242023d7ffc7c008bafb8d86,输入文件 SHA256，用于追溯
+input_bytes:README.md,2988,
+labels_rows,1500,1500 = 15 序列 × 100 帧
+manifest_rows,4500,4500 = 1500 标签 × 3 相机档
+grid_px,144,144×144，来自 README.md
+window_m,0.024,24 mm 窗口，来自 README.md
+pixel_pitch_mm,0.1666666667,0.024 m / 144 px = 1/6 mm
+pixel_pitch_um,166.666667,1 px 对应的物理长度
+fps,25.0,25 帧/秒，dt = 0.04 s
+frames_per_sequence,100,
+levels,0;3;6,3 个低频谱级档
+rng_seed_frame_random,20261127,逐帧随机划分实验固定种子
+rng_seed_sequence_random,20261128,逐序列随机划分实验固定种子
+near_frame_threshold,2,近邻帧判据 |Δframe0| ≤ 2
+python,3.12.14,
+numpy,2.3.5,
+pandas,3.0.1,
+script,work/bm_sim_split_analysis.py,本脚本，仅读取数据集，不写数据集

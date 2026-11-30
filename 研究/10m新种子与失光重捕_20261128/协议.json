@@ -1,0 +1,20 @@
+{
+  "wave_seeds": [646120,646121,646122],
+  "frames": 80,
+  "fps": 25,
+  "camera_dose": "medium",
+  "noise_uA": 0.4,
+  "radii_mm": [3,0.55],
+  "startup_frames": 2,
+  "code_rate": "1/2",
+  "short_loss_frame0_inclusive": [24,25],
+  "long_loss_frame0_inclusive": [43,50],
+  "post_long_return_shift_native_pixels_xy": [24,-12],
+  "power_threshold_ideal_ook_ber": 0.2,
+  "reacquire_tolerance_camera_px": 5,
+  "reacquire_dwell_frames": 3,
+  "controller_origin": "2026-11-27 frozen logic, no retuning",
+  "light_loss": "zero incident optical signal for both receivers, shot background and read noise continue",
+  "post_loss_shift": "ballistic power map translated after long loss with zero outside grid, static scatter restored unchanged",
+  "new_wave_config": "Same as previous 10 m case, independent dynamic wave seeds, 80 frames, fixed previous 24-seed static scatter"
+}

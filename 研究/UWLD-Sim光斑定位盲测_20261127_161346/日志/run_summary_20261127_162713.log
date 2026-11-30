@@ -1,0 +1,16 @@
+==== run_localization_benchmark mode=summary ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 16:27:13
+本轮目录：E:\UWLD\研究\UWLD-Sim光斑定位盲测_20261127_161346
+
+---- 阶段 summary：总表、信号档表、9 个细分组与配对比较 ----
+已写 test_summary.csv（64 行）与 paired_comparison.csv（96 行）
+    method_id    n_expected    n_valid    success_le_1px_rate    median_error_valid_px    p95_error_valid_px    fail_peak_below_threshold    fail_fit_not_converged
+    _________    __________    _______    ___________________    _____________________    __________________    _________________________    ______________________
+
+      "M0"          900          900            0.18667                  1.4689                 2.9828                      0                          0           
+      "M1"          900          900               0.97                 0.14282                0.65819                      0                          0           
+      "M2"          900          900            0.88667                 0.15401                 1.3808                      0                          0           
+      "M3"          900          900            0.99333                  0.1997                0.89057                      0                          0           
+
+summary 完成。
+ALL_DONE 2026-11-27 16:27:17

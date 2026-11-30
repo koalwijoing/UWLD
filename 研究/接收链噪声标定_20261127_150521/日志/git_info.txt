@@ -1,0 +1,13 @@
+96c5d72763ed7c2f6861800ad1ea23fe478c9a76
+ M 2026AFC0611_GUI改版与功能扩展报告_20261127.md
+ M uwld_app.m
+ M uwld_ber_mitigation.m
+ M uwld_calibration.m
+ M uwld_scenario_scan.m
+ M 参数/uwld_calibration.json
+?? uwld_centered_aperture_power.m
+?? 研究/verify_gui_20261127.m
+?? 研究/接收链噪声标定_20261127_150521/
+96c5d72 湍流模块改用 Nikishov 海水谱 + 平面波 Rytov 积分
+55c869b 修复 GUI 启动报错；接入 DVB-S2 LDPC 软判决回放；新增标定参数入口；按实测数值修订汇报
+fa873ca 新增 GUI 改版与功能扩展汇报文档（2026-11-27）

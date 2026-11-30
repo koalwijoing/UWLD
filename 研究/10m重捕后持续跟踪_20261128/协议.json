@@ -1,0 +1,45 @@
+{
+  "wave_seeds": [
+    646340,
+    646341,
+    646342
+  ],
+  "frames": 120,
+  "fps": 25,
+  "camera_dose": "medium",
+  "noise_uA": 0.4,
+  "radii_mm": [
+    3,
+    0.55
+  ],
+  "startup_frames": 2,
+  "code_rate": "1/2",
+  "short_loss_frame0_inclusive": [
+    24,
+    25
+  ],
+  "long_loss_frame0_inclusive": [
+    43,
+    50
+  ],
+  "post_long_return_shift_native_pixels_xy": [
+    24,
+    -12
+  ],
+  "power_threshold_ideal_ook_ber": 0.2,
+  "reacquire_tolerance_camera_px": 5,
+  "reacquire_dwell_frames": 3,
+  "controller_origin": "2026-11-27 frozen logic, no retuning",
+  "light_loss": "zero incident optical signal for both receivers, shot background and read noise continue",
+  "post_loss_shift": "ballistic power map translated after long loss with zero outside grid, static scatter restored unchanged",
+  "new_wave_config": "Same as previous 10 m case, independent dynamic wave seeds, 80 frames, fixed previous 24-seed static scatter",
+  "development_wave_seed": 646232,
+  "evaluation_order": "After long-loss first three-frame recovery, count additional excursions above tolerance and below 3 mm threshold; also compare entire-run RMS and integer BER.",
+  "candidate": "Keep 16-pixel centroid radius and original detection. Center its disk on a second 8-pixel Gaussian-smoothed peak within 16 pixels of detected fine peak.",
+  "secondary_first_frame0": 65,
+  "secondary_last_frame0": 108,
+  "secondary_ramp_frames": 8,
+  "secondary_max_fraction": 0.4,
+  "secondary_separation_px": 36,
+  "secondary_model": "Controlled paired unsigned irradiance split, same field geometry, east for even seeds and west for odd seeds, no controller truth information"
+}

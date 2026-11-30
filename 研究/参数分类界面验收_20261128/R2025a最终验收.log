@@ -1,0 +1,7 @@
+{错误使用 assert
+断言失败。
+
+出错 verify_parameter_organization (第 59 行)
+assert(contains(heading.Text,'未启用') && any(contains(detail.Value,'相机读出噪声')));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

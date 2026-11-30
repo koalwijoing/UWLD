@@ -1,0 +1,2 @@
+seed,frame,time_s,center_x_m,center_y_m,width_x_m,width_y_m,aperture1_ballistic_w,aperture1_scatter_w,aperture1_joint_w,aperture2_ballistic_w,aperture2_scatter_w,aperture2_joint_w
+649103,0,0,-0.000418114845184164,-0.000107008340406792,0.00139613641165023,0.00119141385652796,0.000778297515046372,0,0.000778297515046372,0.000206151727296385,0,0.000206151727296385

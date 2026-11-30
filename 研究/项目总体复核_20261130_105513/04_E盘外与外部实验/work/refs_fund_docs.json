@@ -1,0 +1,478 @@
+[
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_app.m:697",
+  "exists": false,
+  "kind": "missing",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_scenario_scan.m:24",
+  "exists": false,
+  "kind": "missing",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_ber_mitigation.m:31",
+  "exists": false,
+  "kind": "missing",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_app.m:850",
+  "exists": false,
+  "kind": "missing",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_calibration.m:25",
+  "exists": false,
+  "kind": "missing",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127/10m接收链配对回放报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5964
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_replay_ook_ldpc.m",
+  "exists": true,
+  "kind": "file",
+  "size": 5893
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_nikishov_scintillation.m",
+  "exists": true,
+  "kind": "file",
+  "size": 4426
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/uwld_turbulence_stats.m",
+  "exists": true,
+  "kind": "file",
+  "size": 5020
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/CHANGES.md",
+  "exists": true,
+  "kind": "file",
+  "size": 3567
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/2026AFC0611_项目总体进度_2026-11-27.md",
+  "exists": true,
+  "kind": "file",
+  "size": 8886
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "E:/UWLD/2026AFC0611_GUI改版与功能扩展报告_20261127.md",
+  "exists": true,
+  "kind": "file",
+  "size": 16163
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/tmp/review_uwld_20261127.m",
+  "exists": true,
+  "kind": "file",
+  "size": 3143
+ },
+ {
+  "doc": "2026AFC0611_GUI与接收链改动复核_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/tmp/review_uwld_current_run.log",
+  "exists": true,
+  "kind": "file",
+  "size": 2112
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim光斑定位盲测_DeepSeek执行方案.md",
+  "ref": "E:/UWLD",
+  "exists": true,
+  "kind": "dir",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim光斑定位盲测_DeepSeek执行方案.md",
+  "ref": "E:/UWLD/数据集/UWLD-Sim-v0.1",
+  "exists": true,
+  "kind": "dir",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim光斑定位盲测_DeepSeek执行方案.md",
+  "ref": "E:/UWLD/数据集/UWLD-Sim-v0.1/README.md",
+  "exists": true,
+  "kind": "file",
+  "size": 2988
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim光斑定位盲测_DeepSeek执行方案.md",
+  "ref": "E:/UWLD/uwld_localize.m",
+  "exists": true,
+  "kind": "file",
+  "size": 7709
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim光斑定位盲测_DeepSeek执行方案.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/盲测划分方案.md",
+  "exists": true,
+  "kind": "file",
+  "size": 25931
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim定位盲测独立复核_2026-11-27.md",
+  "ref": "E:/UWLD/研究/UWLD-Sim光斑定位盲测_20261127_161346/UWLD_SIM_LOCALIZATION_REPORT.md",
+  "exists": true,
+  "kind": "file",
+  "size": 40153
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim定位盲测独立复核_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/tmp/uwld_deepseek_independent_localization.m",
+  "exists": true,
+  "kind": "file",
+  "size": 5679
+ },
+ {
+  "doc": "2026AFC0611_UWLD-Sim定位盲测独立复核_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/tmp/uwld_deepseek_independent_localization.log",
+  "exists": true,
+  "kind": "file",
+  "size": 963
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "E:/UWLD",
+  "exists": true,
+  "kind": "dir",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "E:/UWLD/2026AFC0611_GUI改版与功能扩展报告_20261127.md",
+  "exists": true,
+  "kind": "file",
+  "size": 16163
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "E:/UWLD/结果/UWLD_20261125_195750_189_tp51364438_0d12_4562_b969_a95bfdb07c38/仿真结果.mat",
+  "exists": true,
+  "kind": "file",
+  "size": 65450227
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "C:/Users/qq226/Desktop/基金/tmp/uwld_public_noise_sweep_20261127.m",
+  "exists": true,
+  "kind": "file",
+  "size": 1419
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "C:/Users/qq226/Desktop/基金/tmp/10m接收噪声扫描.csv",
+  "exists": true,
+  "kind": "file",
+  "size": 660
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/正式验证_20261127/10m散射光晕正式验收.md",
+  "exists": true,
+  "kind": "file",
+  "size": 4906
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127",
+  "exists": true,
+  "kind": "dir",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "E:/UWLD/数据集/UWLD-Sim-v0.1/README.md",
+  "exists": true,
+  "kind": "file",
+  "size": 2988
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "E:/UWOC/uwoc_joint_channel/stage6f_low_frequency_joint",
+  "exists": true,
+  "kind": "dir",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "C:/Users/qq226/Desktop/基金/任务书2026AFC0611-基于 DINO-SAM 跨模态特征融合的水下光通信链路时空畸变抑制及其机理研究-梁赫西.pdf",
+  "exists": true,
+  "kind": "file",
+  "size": 424841
+ },
+ {
+  "doc": "2026AFC0611_下一步详细工作方案_DeepSeek执行版.md",
+  "ref": "C:/Users/qq226/Desktop/基金/2026AFC0611_项目总体进度_2026-11-27.md",
+  "exists": true,
+  "kind": "file",
+  "size": 8886
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "E:/UWLD/研究/5m与10m同条件验证_20261127/同条件距离对照报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5884
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/正式验证_20261127/10m散射光晕正式验收.md",
+  "exists": true,
+  "kind": "file",
+  "size": 4906
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "E:/UWLD/研究/10m重捕后持续跟踪_20261128/10m重捕后持续跟踪报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5161
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "C:/Users/qq226/Desktop/基金/任务书2026AFC0611-基于 DINO-SAM 跨模态特征融合的水下光通信链路时空畸变抑制及其机理研究-梁赫西.pdf",
+  "exists": true,
+  "kind": "file",
+  "size": 424841
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "E:/UWLD/数据集/UWLD-Sim-v0.1/README.md",
+  "exists": true,
+  "kind": "file",
+  "size": 2988
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "C:/Users/qq226/Desktop/基金/2026AFC0611_UWLD-Sim定位盲测独立复核_2026-11-27.md",
+  "exists": true,
+  "kind": "file",
+  "size": 3719
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "C:/Users/qq226/Desktop/基金/2025湖北省自然科学基金计划申报书（联合基金项目）.pdf",
+  "exists": true,
+  "kind": "file",
+  "size": 12662735
+ },
+ {
+  "doc": "2026AFC0611_年度任务核对与下一步决定_2026-11-28.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/接收机与水槽采集清单.md",
+  "exists": true,
+  "kind": "file",
+  "size": 29340
+ },
+ {
+  "doc": "2026AFC0611_接收链噪声专项验收意见_2026-11-27.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/RECEIVER_NOISE_REPORT.md",
+  "exists": true,
+  "kind": "file",
+  "size": 36489
+ },
+ {
+  "doc": "2026AFC0611_接收链噪声专项验收意见_2026-11-27.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/SHA256.csv",
+  "exists": true,
+  "kind": "file",
+  "size": 13594
+ },
+ {
+  "doc": "2026AFC0611_接收链噪声专项验收意见_2026-11-27.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/结果/receiver_noise_summary.csv",
+  "exists": true,
+  "kind": "file",
+  "size": 5260
+ },
+ {
+  "doc": "2026AFC0611_接收链噪声专项验收意见_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/tmp/spotcheck_receiver_review_20261127.m",
+  "exists": true,
+  "kind": "file",
+  "size": 2109
+ },
+ {
+  "doc": "2026AFC0611_接收链噪声专项验收意见_2026-11-27.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/结果/receiver_noise_by_seed.csv",
+  "exists": true,
+  "kind": "file",
+  "size": 22672
+ },
+ {
+  "doc": "2026AFC0611_接收链噪声专项验收意见_2026-11-27.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/receiver_noise_5m_by_seed.csv",
+  "exists": true,
+  "kind": "file",
+  "size": 4296
+ },
+ {
+  "doc": "2026AFC0611_接收链噪声专项验收意见_2026-11-27.md",
+  "ref": "E:/UWLD/研究/接收链噪声标定_20261127_150521/接收机与水槽采集清单.md",
+  "exists": true,
+  "kind": "file",
+  "size": 29340
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/任务书2026AFC0611-基于 DINO-SAM 跨模态特征融合的水下光通信链路时空畸变抑制及其机理研究-梁赫西.pdf",
+  "exists": true,
+  "kind": "file",
+  "size": 424841
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWOC/uwoc_joint_channel/stage6b_supplement/6B补充成果记录_2026-11-18.md",
+  "exists": true,
+  "kind": "file",
+  "size": 6565
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWOC/uwoc_joint_channel/stage6f_low_frequency_joint/6F低频联合成果报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 7220
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWOC/uwoc_joint_channel/stage6g_supplement/6G补充验证成果.md",
+  "exists": true,
+  "kind": "file",
+  "size": 11323
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/正式验证_20261127/10m散射光晕正式验收.md",
+  "exists": true,
+  "kind": "file",
+  "size": 4906
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127/10m接收链配对回放报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5964
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWLD_高斯单次散射_20261126/10m高斯单次散射独立验收.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5823
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWLD_末端散射分层_20261126/10m末端首次散射分层试验报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 6416
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWLD/数据集/UWLD-Sim-v0.1/README.md",
+  "exists": true,
+  "kind": "file",
+  "size": 2988
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWLD_第二轮技术验收_20261126/SECOND_REVIEW_REPORT.md",
+  "exists": true,
+  "kind": "file",
+  "size": 7856
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "E:/UWLD_代码审查_20261126/整改版/UWLD",
+  "exists": true,
+  "kind": "dir",
+  "size": 0
+ },
+ {
+  "doc": "2026AFC0611_项目总体进度_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "exists": true,
+  "kind": "file",
+  "size": 10265
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/任务书2026AFC0611-基于 DINO-SAM 跨模态特征融合的水下光通信链路时空畸变抑制及其机理研究-梁赫西.pdf",
+  "exists": true,
+  "kind": "file",
+  "size": 424841
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "C:/Users/qq226/Desktop/基金/2025湖北省自然科学基金计划申报书（联合基金项目）.pdf",
+  "exists": true,
+  "kind": "file",
+  "size": 12662735
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "E:/UWLD_第二轮技术验收_20261126/SECOND_REVIEW_REPORT.md",
+  "exists": true,
+  "kind": "file",
+  "size": 7856
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "E:/UWOC/uwoc_joint_channel/stage6g_flight_stratification/5m自由程分层验证结果.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5903
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/正式验证_20261127/10m散射光晕正式验收.md",
+  "exists": true,
+  "kind": "file",
+  "size": 4906
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127/10m接收链配对回放报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5964
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "E:/UWLD/数据集/UWLD-Sim-v0.1/README.md",
+  "exists": true,
+  "kind": "file",
+  "size": 2988
+ },
+ {
+  "doc": "2026AFC0611_项目达标核对与推进计划_2026-11-27.md",
+  "ref": "E:/UWLD/结果/弱光捕获一致性_20261126/10m弱光捕获时间一致性验证报告.md",
+  "exists": true,
+  "kind": "file",
+  "size": 5018
+ }
+]

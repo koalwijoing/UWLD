@@ -44,7 +44,34 @@ adjacent = sum(nLow .* (nLow+2) ./ (nLow+1) .* real( ...
 interference = sum((2*n+1) ./ (n.*(n+1)) .* real(an.*conj(bn)));
 g = 4 / (x^2*qsca) * (adjacent+interference);
 
-mu = cos(linspace(pi, 0, 8193)).';
+for sampleCount = [8193 16385 32769 65537]
+    mu = cos(linspace(pi, 0, sampleCount)).';
+    phase = angular_density(mu,an,bn,nStop,x,qsca);
+    densityMu = 2*pi*phase;
+    mass = (densityMu(1:end-1)+densityMu(2:end)).*diff(mu)/2;
+    cdf = [0; cumsum(mass)];
+    normalization = cdf(end);
+    gPhase = trapz(mu, mu.*densityMu);
+    if all(isfinite([normalization, g, gPhase])) && ...
+            abs(normalization-1)<=1e-4 && abs(gPhase-g)<=1e-4
+        break
+    end
+end
+if ~all(isfinite([normalization, g, gPhase])) || abs(normalization-1) > 1e-4 || abs(gPhase-g) > 1e-4
+    error('UWLD:MiePhase', 'Mie 相函数积分或不对称因子偏差超过 1e-4。');
+end
+cdf = cdf / normalization;
+[uniqueCDF, uniqueIdx] = unique(cdf, 'last');
+area = pi*(p.diameter_m/2)^2;
+sphere = struct('mu',mu,'phase_per_sr',phase,'cdf',cdf, ...
+    'cdf_mu',mu(uniqueIdx),'unique_cdf',uniqueCDF, ...
+    'cdf_density_per_sr',diff(cdf)./(2*pi*diff(mu)), ...
+    'q_ext',qext,'q_sca',qsca,'q_abs',qabs,'g',g,'g_from_phase',gPhase, ...
+    'c_sca_m2',qsca*area,'c_abs_m2',qabs*area, ...
+    'phase_integral',normalization,'size_parameter',x);
+end
+
+function phase = angular_density(mu,an,bn,nStop,x,qsca)
 current = ones(size(mu));
 previous = zeros(size(mu));
 s1 = complex(zeros(size(mu)));
@@ -59,21 +86,4 @@ for k = 1:nStop
     current = next;
 end
 phase = (abs(s1).^2 + abs(s2).^2) / (2*pi*x^2*qsca);
-densityMu = 2*pi*phase;
-mass = (densityMu(1:end-1)+densityMu(2:end)).*diff(mu)/2;
-cdf = [0; cumsum(mass)];
-normalization = cdf(end);
-gPhase = trapz(mu, mu.*densityMu);
-if ~all(isfinite([normalization, g, gPhase])) || abs(normalization-1) > 1e-4 || abs(gPhase-g) > 1e-4
-    error('UWLD:MiePhase', 'Mie 相函数积分或不对称因子偏差超过 1e-4。');
-end
-cdf = cdf / normalization;
-[uniqueCDF, uniqueIdx] = unique(cdf, 'last');
-area = pi*(p.diameter_m/2)^2;
-sphere = struct('mu',mu,'phase_per_sr',phase,'cdf',cdf, ...
-    'cdf_mu',mu(uniqueIdx),'unique_cdf',uniqueCDF, ...
-    'cdf_density_per_sr',diff(cdf)./(2*pi*diff(mu)), ...
-    'q_ext',qext,'q_sca',qsca,'q_abs',qabs,'g',g,'g_from_phase',gPhase, ...
-    'c_sca_m2',qsca*area,'c_abs_m2',qabs*area, ...
-    'phase_integral',normalization,'size_parameter',x);
 end

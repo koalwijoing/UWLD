@@ -1,0 +1,16 @@
+PASS 9 baseline wave cases, 2D / 3D normalization, area sampling, along-path profile, time-varying pointing
+PASS physical OOK/LDPC and exact archival BER regression, 96 frames
+PASS Mie size distribution, bubble mixture, measured-table phase, power-preserving stationary CIR
+{错误使用 mkdir
+参数 必须为文本标量。
+
+出错 uwld_export (第 8 行)
+[ok,msg] = mkdir(temporary);
+           ^^^^^^^^^^^^^^^^
+出错 uwld_batch_run (第 40 行)
+        dest = uwld_export(run,work);
+               ^^^^^^^^^^^^^^^^^^^^^
+出错 verify_repairs (第 92 行)
+second=uwld_batch_run(set_env,aaa,fullfile(fixture_parent,'batch'));
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

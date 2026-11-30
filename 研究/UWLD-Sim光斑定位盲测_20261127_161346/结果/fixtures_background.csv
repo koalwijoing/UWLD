@@ -1,0 +1,13 @@
+case_tag,method,valid,failure_reason,pred_col0,pred_row0,peak_e,threshold_e,pass
+zeros,M1,0,peak_below_threshold,NaN,NaN,0,0,1
+zeros,M2,0,peak_below_threshold,NaN,NaN,0,0,1
+zeros,M3r6,0,peak_below_threshold,NaN,NaN,0,0,1
+zeros,M3r9,0,peak_below_threshold,NaN,NaN,0,0,1
+const12,M1,0,peak_below_threshold,NaN,NaN,0,0,1
+const12,M2,0,peak_below_threshold,NaN,NaN,0,0,1
+const12,M3r6,0,peak_below_threshold,NaN,NaN,0,0,1
+const12,M3r9,0,peak_below_threshold,NaN,NaN,0,0,1
+darknoise,M1,0,peak_below_threshold,NaN,NaN,14.3296862634632,16.5696136499998,1
+darknoise,M2,0,peak_below_threshold,NaN,NaN,14.3296862634632,16.5696136499998,1
+darknoise,M3r6,0,peak_below_threshold,NaN,NaN,14.3296862634632,16.5696136499998,1
+darknoise,M3r9,0,peak_below_threshold,NaN,NaN,14.3296862634632,16.5696136499998,1

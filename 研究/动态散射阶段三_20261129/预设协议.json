@@ -1,0 +1,52 @@
+{
+  "comparison": "3 mm优先，5m/532nm/288接收网格/160层/16积分步/0级原生Nikishov，24mm接收平面保持固定",
+  "wave_seeds": [
+    638000,
+    638001
+  ],
+  "frames_s": [
+    0,
+    0.8
+  ],
+  "outer_seeds": [
+    651101,
+    651102
+  ],
+  "mc_seeds": [
+    [
+      651201,
+      651202
+    ],
+    [
+      651203,
+      651204
+    ]
+  ],
+  "packets_per_seed": 8192,
+  "direction_candidates": 8,
+  "comparison_cases": [
+    "native24",
+    "joined24",
+    "joined48",
+    "joined96",
+    "beta44_48",
+    "beta43_48"
+  ],
+  "paired_rule": "以历史阶段同类有界敏感性5%为对照。近似95%区间需整体落入 ±5%，且配对绝对差ESS至少10，区域基准父历史RSE≤10%。整窗与小孔径只做辅助诊断。",
+  "halo_run": {
+    "wave_seed": 638000,
+    "time_s": 0,
+    "mc_seeds": [
+      652101,
+      652102,
+      652103
+    ],
+    "packets_per_seed": 8192,
+    "options": [
+      "8 iid",
+      "32 iid",
+      "32 product"
+    ],
+    "image_target_rel_l2_se_pct": 10
+  }
+}

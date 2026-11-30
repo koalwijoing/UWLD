@@ -1,0 +1,7 @@
+PASS 9 baseline wave cases, 2D / 3D normalization, area sampling, along-path profile, time-varying pointing
+PASS physical OOK/LDPC and exact archival BER regression, 96 frames
+PASS Mie size distribution, bubble mixture, measured-table phase, power-preserving stationary CIR
+PASS tracking, dataset, restartable batch, real-data CSV and version roundtrip
+Smoke fixtures: C:\Users\qq226\AppData\Local\Temp\tp8e388a40_26db_447e_af51_89d04a42c306
+PASS Málaga moving-block interval, 20 replicates
+PASS spectral-cell integrals and independent plane-wave scaling

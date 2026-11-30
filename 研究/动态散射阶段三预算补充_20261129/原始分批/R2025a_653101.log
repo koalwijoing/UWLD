@@ -1,0 +1,52 @@
+family 653101 16384/768000 parents; block 1 5.03 wall s
+family 653101 32768/768000 parents; block 2 4.72 wall s
+CHECKPOINT family 653101 32768 parents
+family 653101 49152/768000 parents; block 3 4.73 wall s
+family 653101 65536/768000 parents; block 4 6.58 wall s
+family 653101 81920/768000 parents; block 5 6.48 wall s
+family 653101 98304/768000 parents; block 6 6.41 wall s
+family 653101 114688/768000 parents; block 7 6.33 wall s
+family 653101 128000/768000 parents; block 8 5.21 wall s
+CHECKPOINT family 653101 128000 parents
+family 653101 144384/768000 parents; block 9 6.98 wall s
+family 653101 160768/768000 parents; block 10 8.57 wall s
+family 653101 177152/768000 parents; block 11 9.08 wall s
+family 653101 193536/768000 parents; block 12 9.03 wall s
+family 653101 209920/768000 parents; block 13 8.72 wall s
+family 653101 226304/768000 parents; block 14 7.35 wall s
+family 653101 242688/768000 parents; block 15 7.60 wall s
+family 653101 256000/768000 parents; block 16 6.02 wall s
+CHECKPOINT family 653101 256000 parents
+family 653101 272384/768000 parents; block 17 6.94 wall s
+family 653101 288768/768000 parents; block 18 7.61 wall s
+family 653101 305152/768000 parents; block 19 8.20 wall s
+family 653101 321536/768000 parents; block 20 7.65 wall s
+family 653101 337920/768000 parents; block 21 7.14 wall s
+family 653101 354304/768000 parents; block 22 7.16 wall s
+family 653101 370688/768000 parents; block 23 7.10 wall s
+family 653101 387072/768000 parents; block 24 7.05 wall s
+family 653101 403456/768000 parents; block 25 8.31 wall s
+family 653101 419840/768000 parents; block 26 8.03 wall s
+family 653101 436224/768000 parents; block 27 7.07 wall s
+family 653101 452608/768000 parents; block 28 7.17 wall s
+family 653101 468992/768000 parents; block 29 7.02 wall s
+family 653101 485376/768000 parents; block 30 8.76 wall s
+family 653101 501760/768000 parents; block 31 7.69 wall s
+family 653101 518144/768000 parents; block 32 7.76 wall s
+family 653101 534528/768000 parents; block 33 9.02 wall s
+family 653101 550912/768000 parents; block 34 10.04 wall s
+family 653101 567296/768000 parents; block 35 8.42 wall s
+family 653101 583680/768000 parents; block 36 7.27 wall s
+family 653101 600064/768000 parents; block 37 7.13 wall s
+family 653101 616448/768000 parents; block 38 7.52 wall s
+family 653101 632832/768000 parents; block 39 7.12 wall s
+family 653101 649216/768000 parents; block 40 7.64 wall s
+family 653101 665600/768000 parents; block 41 9.27 wall s
+family 653101 681984/768000 parents; block 42 9.10 wall s
+family 653101 698368/768000 parents; block 43 8.19 wall s
+family 653101 714752/768000 parents; block 44 8.19 wall s
+family 653101 731136/768000 parents; block 45 8.03 wall s
+family 653101 747520/768000 parents; block 46 8.60 wall s
+family 653101 763904/768000 parents; block 47 8.67 wall s
+family 653101 768000/768000 parents; block 48 2.30 wall s
+CHECKPOINT family 653101 768000 parents

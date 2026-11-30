@@ -1,0 +1,14 @@
+{
+  "single_snapshot_only": true,
+  "minimum_MC_seed_families": 3,
+  "raw_budget_blocks": 144,
+  "highest_parent_count_total": 2304000,
+  "gate_radius3_relative_SE_lt5": true,
+  "gate_center_288_L2_lt10": false,
+  "gate_144_whole_L2_lt10": false,
+  "whole_288_L2_at_highest_pct": 52.91204396244679,
+  "medium_pair_pilot_passed": 2,
+  "medium_pair_pilot_count": 5,
+  "full_depth_proposal_candidate_for_production": false,
+  "historical_app_or_transport_modified": false
+}

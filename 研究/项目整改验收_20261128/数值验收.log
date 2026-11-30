@@ -1,0 +1,12 @@
+PASS 9 baseline wave cases, 2D / 3D normalization, area sampling, along-path profile, time-varying pointing
+PASS physical OOK/LDPC and exact archival BER regression, 96 frames
+{错误使用 uwld_mie_sphere (第 68 行)
+Mie 相函数积分或不对称因子偏差超过 1e-4。
+
+出错 uwld_scatter_phase (第 52 行)
+    bubble_phase = uwld_mie_sphere(bubble);
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+出错 verify_repairs (第 71 行)
+phase=uwld_scatter_phase(p);
+      ^^^^^^^^^^^^^^^^^^^^^
+} 

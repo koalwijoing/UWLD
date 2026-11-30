@@ -1,0 +1,5 @@
+PASS wave 645810 / 0.2 uA: 3 matched pairs, exact dynamic baseline
+PASS wave 645810 / 0.3 uA: 3 matched pairs, exact dynamic baseline
+PASS wave 645810 / 0.4 uA: 3 matched pairs, exact dynamic baseline
+PASS wave 645810 / 0.45 uA: 3 matched pairs, exact dynamic baseline
+PASS wave 645810: 24 observations saved

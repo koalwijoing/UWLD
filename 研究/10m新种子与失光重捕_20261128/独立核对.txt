@@ -1,0 +1,4 @@
+Archived optical MAT SHA256 matches
+4 pooled communications totals match 12 seed rows
+480 frame rows, 24 recovery event rows, 6 guarded events
+Old tracker reference, numerical replay and figure complete

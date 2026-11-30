@@ -1,0 +1,74 @@
+static snapshot 0 group 1 block 1, 3.67 CPU s
+static snapshot 0 group 1 block 2, 0.69 CPU s
+static snapshot 0 group 1 block 3, 0.69 CPU s
+static snapshot 0 group 1 block 4, 0.66 CPU s
+static snapshot 0 group 4 block 1, 0.72 CPU s
+static snapshot 0 group 4 block 2, 0.80 CPU s
+static snapshot 0 group 4 block 3, 0.91 CPU s
+static snapshot 0 group 4 block 4, 0.64 CPU s
+static snapshot 0 group 2 block 1, 0.78 CPU s
+static snapshot 0 group 2 block 2, 0.67 CPU s
+static snapshot 0 group 2 block 3, 0.83 CPU s
+static snapshot 0 group 2 block 4, 0.86 CPU s
+static snapshot 0 group 5 block 1, 1.20 CPU s
+static snapshot 0 group 5 block 2, 0.66 CPU s
+static snapshot 0 group 5 block 3, 0.69 CPU s
+static snapshot 0 group 5 block 4, 0.67 CPU s
+static snapshot 0 group 3 block 1, 0.64 CPU s
+static snapshot 0 group 3 block 2, 0.83 CPU s
+static snapshot 0 group 3 block 3, 0.70 CPU s
+static snapshot 0 group 3 block 4, 0.72 CPU s
+audit snapshot 1 group 1 variant 1
+audit snapshot 1 group 1 variant 2
+audit snapshot 1 group 1 variant 3
+audit snapshot 1 group 1 variant 4
+audit snapshot 1 group 1 variant 5
+audit snapshot 1 group 1 variant 6
+audit snapshot 1 group 2 variant 1
+audit snapshot 1 group 2 variant 2
+audit snapshot 1 group 2 variant 3
+audit snapshot 1 group 2 variant 4
+audit snapshot 1 group 2 variant 5
+audit snapshot 1 group 2 variant 6
+audit snapshot 1 group 3 variant 1
+audit snapshot 1 group 3 variant 2
+audit snapshot 1 group 3 variant 3
+audit snapshot 1 group 3 variant 4
+audit snapshot 1 group 3 variant 5
+audit snapshot 1 group 3 variant 6
+audit snapshot 4 group 1 variant 1
+audit snapshot 4 group 1 variant 2
+audit snapshot 4 group 1 variant 3
+audit snapshot 4 group 1 variant 4
+audit snapshot 4 group 1 variant 5
+audit snapshot 4 group 1 variant 6
+audit snapshot 4 group 2 variant 1
+audit snapshot 4 group 2 variant 2
+audit snapshot 4 group 2 variant 3
+audit snapshot 4 group 2 variant 4
+audit snapshot 4 group 2 variant 5
+audit snapshot 4 group 2 variant 6
+audit snapshot 4 group 3 variant 1
+audit snapshot 4 group 3 variant 2
+audit snapshot 4 group 3 variant 3
+audit snapshot 4 group 3 variant 4
+audit snapshot 4 group 3 variant 5
+audit snapshot 4 group 3 variant 6
+audit snapshot 6 group 1 variant 1
+audit snapshot 6 group 1 variant 2
+audit snapshot 6 group 1 variant 3
+audit snapshot 6 group 1 variant 4
+audit snapshot 6 group 1 variant 5
+audit snapshot 6 group 1 variant 6
+audit snapshot 6 group 2 variant 1
+audit snapshot 6 group 2 variant 2
+audit snapshot 6 group 2 variant 3
+audit snapshot 6 group 2 variant 4
+audit snapshot 6 group 2 variant 5
+audit snapshot 6 group 2 variant 6
+audit snapshot 6 group 3 variant 1
+audit snapshot 6 group 3 variant 2
+audit snapshot 6 group 3 variant 3
+audit snapshot 6 group 3 variant 4
+audit snapshot 6 group 3 variant 5
+audit snapshot 6 group 3 variant 6

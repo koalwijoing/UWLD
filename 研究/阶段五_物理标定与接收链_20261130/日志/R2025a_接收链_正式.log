@@ -1,0 +1,10 @@
+PASS static optical and synthetic BER controls. z = -0.134. Starting ordinary MC.
+[警告: 在为表创建变量名称之前，对文件中的列标题进行了修改，以使其成为有效的 MATLAB 标识符。原始列标题保存在 VariableDescriptions 属性中。
+将 'VariableNamingRule' 设置为 'preserve' 以使用原始列标题作为表变量名称。] 
+{错误使用 . (第 231 行)
+无法识别表变量名称 'case'。
+
+出错 p5_link (第 133 行)
+    a=a(strcmp(a.case,'C'),:);
+               ^^^^^^
+} 

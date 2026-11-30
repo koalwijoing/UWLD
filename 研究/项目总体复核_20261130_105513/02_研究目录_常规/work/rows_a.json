@@ -1,0 +1,1892 @@
+[
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "通信汇总行数",
+  "expected": "4",
+  "actual": "4",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "含误码码字 natural/fixed",
+  "expected": "24",
+  "actual": "24.0",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "译码后BER natural/fixed",
+  "expected": "0.0170421",
+  "actual": "0.0170420716224499",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "未编码BER natural/fixed",
+  "expected": "0.125910070344761",
+  "actual": "0.125910070344761",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "含误码码字 natural/filtered_guarded",
+  "expected": "6",
+  "actual": "6.0",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "译码后BER natural/filtered_guarded",
+  "expected": "0.00212854",
+  "actual": "0.00212853515453988",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "未编码BER natural/filtered_guarded",
+  "expected": "0.118179777853233",
+  "actual": "0.118179777853233",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "含误码码字 stress/fixed",
+  "expected": "74",
+  "actual": "74.0",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "译码后BER stress/fixed",
+  "expected": "0.1518858",
+  "actual": "0.151885780579634",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "未编码BER stress/fixed",
+  "expected": "0.216052264682883",
+  "actual": "0.216052264682883",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "含误码码字 stress/filtered_guarded",
+  "expected": "31",
+  "actual": "31.0",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "译码后BER stress/filtered_guarded",
+  "expected": "0.0747323",
+  "actual": "0.0747322913930479",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "未编码BER stress/filtered_guarded",
+  "expected": "0.170728489285371",
+  "actual": "0.170728489285371",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "未编码载荷比特",
+  "expected": "9330048",
+  "actual": "9330048.0",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "译码后信息比特",
+  "expected": "4568400",
+  "actual": "4568400.0",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "完整码字",
+  "expected": "141",
+  "actual": "141.0",
+  "pass": "1",
+  "source": "通信汇总.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "通信逐种子行数",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "通信逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "单种子帧数",
+  "expected": "78",
+  "actual": "78.0",
+  "pass": "1",
+  "source": "通信逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "越界帧 natural/previous",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "跟踪逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "越界帧 natural/velocity",
+  "expected": "30",
+  "actual": "30",
+  "pass": "1",
+  "source": "跟踪逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "越界帧 stress/previous",
+  "expected": "32",
+  "actual": "32",
+  "pass": "1",
+  "source": "跟踪逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "越界帧 stress/velocity",
+  "expected": "61",
+  "actual": "61",
+  "pass": "1",
+  "source": "跟踪逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "自然固定光轴可积分帧(3种子合计)",
+  "expected": "234",
+  "actual": "234",
+  "pass": "1",
+  "source": "跟踪逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "0.55mm 亮帧均值低于 2.805µW 线",
+  "expected": "<2.80540e-6",
+  "actual": "8.743651e-07",
+  "pass": "1",
+  "source": "跟踪逐种子.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "失光重捕事件行数",
+  "expected": "24",
+  "actual": "24",
+  "pass": "1",
+  "source": "失光重捕事件.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "保护组事件数",
+  "expected": "6",
+  "actual": "6",
+  "pass": "1",
+  "source": "失光重捕事件.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "保护组误锁次数合计",
+  "expected": "0",
+  "actual": "0",
+  "pass": "1",
+  "source": "失光重捕事件.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "长失光保护组每种子搜索6帧(3种子)",
+  "expected": "18",
+  "actual": "18",
+  "pass": "1",
+  "source": "失光重捕事件.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "最大FFT功率相对误差 <6e-14",
+  "expected": "<6e-14",
+  "actual": "5.940e-14",
+  "pass": "1",
+  "source": "功率与边界核对.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "report_data",
+  "item": "平移窗口外功率损失 <=0.0167%",
+  "expected": "0.0167%",
+  "actual": "0.0167%",
+  "pass": "1",
+  "source": "功率与边界核对.csv"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "marker_log",
+  "item": "独立核对声明 480帧/24事件/6保护事件",
+  "expected": "480/24/6",
+  "actual": "480/24/6",
+  "pass": "1",
+  "source": "独立核对.txt"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "marker_log",
+  "item": "回放复核 SEED_PASS 数",
+  "expected": "3",
+  "actual": "3",
+  "pass": "1",
+  "source": "回放复核.log"
+ },
+ {
+  "dir": "10m新种子与失光重捕_20261128",
+  "check": "marker_log",
+  "item": "REFERENCE_TRACK_PASS 与 REACQUISITION_NUMERIC_PASS",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "回放复核.log"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "原方案含误码码字 0.2µA",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "保护含误码码字 0.2µA",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "保护译码后BER 0.2µA",
+  "expected": "0.0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "原方案含误码码字 0.4µA",
+  "expected": "50",
+  "actual": "50.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "保护含误码码字 0.4µA",
+  "expected": "1",
+  "actual": "1.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "保护译码后BER 0.4µA",
+  "expected": "9.127182738293849e-05",
+  "actual": "9.127182738293849e-05",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "原方案含误码码字 0.45µA",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "保护含误码码字 0.45µA",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "保护译码后BER 0.45µA",
+  "expected": "0.09363870815259705",
+  "actual": "0.09363870815259705",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "码字总数",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "信息比特",
+  "expected": "14385600",
+  "actual": "14385600.0",
+  "pass": "1",
+  "source": "验收汇总.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "保护序列最低功率(报告 3.394µW)",
+  "expected": "3.393906",
+  "actual": "3.393906",
+  "pass": "1",
+  "source": "配对验收_645810.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "配对运行数(3光场×3接收×3噪声)",
+  "expected": "27",
+  "actual": "27",
+  "pass": "1",
+  "source": "配对验收_*.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "每光场保护自身有效帧",
+  "expected": "98",
+  "actual": "98",
+  "pass": "1",
+  "source": "配对验收_645810.csv"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "report_data",
+  "item": "旧方法共同有效帧 244/300",
+  "expected": "244",
+  "actual": "244",
+  "pass": "1",
+  "source": "配对验收_*.csv + 报告"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "marker_log",
+  "item": "独立验收 PASS 27 配对",
+  "expected": "PASS 27",
+  "actual": "PASS 27",
+  "pass": "1",
+  "source": "独立验收.log"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "marker_log",
+  "item": "3.5µW 探索线断言失败已在报告说明",
+  "expected": "已说明",
+  "actual": "已说明",
+  "pass": "1",
+  "source": "修复与验收.md"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "marker_log",
+  "item": "复跑最低功率与报告 3.394µW 一致",
+  "expected": "3.393906",
+  "actual": "3.393906",
+  "pass": "1",
+  "source": "counts_1_replay.log"
+ },
+ {
+  "dir": "10m滤波保护修复_20261128",
+  "check": "marker_log",
+  "item": "三个光场各有 PASS 记录",
+  "expected": "3/3",
+  "actual": "3/3",
+  "pass": "1",
+  "source": "counts_*.log"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 动态 0.2µA",
+  "expected": "0.0182450987970248",
+  "actual": "0.0182450987970248",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 恒定 0.2µA",
+  "expected": "0.010517981310686",
+  "actual": "0.010517981310686",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 动态 0.2µA",
+  "expected": "0.00822419641864086",
+  "actual": "0.00822419641864086",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 恒定 0.2µA",
+  "expected": "0.0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 动态 0.2µA",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 恒定 0.2µA",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 动态 0.3µA",
+  "expected": "0.0666366320312431",
+  "actual": "0.0666366320312431",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 恒定 0.3µA",
+  "expected": "0.0617282681630398",
+  "actual": "0.0617282681630398",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 动态 0.3µA",
+  "expected": "0.00994536202869536",
+  "actual": "0.00994536202869536",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 恒定 0.3µA",
+  "expected": "0.0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 动态 0.3µA",
+  "expected": "20",
+  "actual": "20.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 恒定 0.3µA",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 动态 0.4µA",
+  "expected": "0.126685",
+  "actual": "0.126685105452201",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 恒定 0.4µA",
+  "expected": "0.123888279927462",
+  "actual": "0.123888279927462",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 动态 0.4µA",
+  "expected": "0.019682",
+  "actual": "0.0196819041263486",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 恒定 0.4µA",
+  "expected": "0.00176621065509954",
+  "actual": "0.00176621065509954",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 动态 0.4µA",
+  "expected": "50",
+  "actual": "50.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 恒定 0.4µA",
+  "expected": "26",
+  "actual": "26.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 动态 0.45µA",
+  "expected": "0.154212",
+  "actual": "0.154211680930891",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码BER 恒定 0.45µA",
+  "expected": "0.152085",
+  "actual": "0.152085306861739",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 动态 0.45µA",
+  "expected": "0.109336",
+  "actual": "0.109335863641419",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后BER 恒定 0.45µA",
+  "expected": "0.116492",
+  "actual": "0.1164919780892",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 动态 0.45µA",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "含误码码字 恒定 0.45µA",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "未编码载荷比特",
+  "expected": "29186304",
+  "actual": "29186304.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "译码后信息比特",
+  "expected": "14385600",
+  "actual": "14385600.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "码字总数",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "动态0.4µA 645810 含误码码字",
+  "expected": "35",
+  "actual": "35.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "动态0.4µA 645810 码字数",
+  "expected": "126",
+  "actual": "126.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "动态0.4µA 645811 含误码码字",
+  "expected": "9",
+  "actual": "9.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "动态0.4µA 645811 码字数",
+  "expected": "156",
+  "actual": "156.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "动态0.4µA 645812 含误码码字",
+  "expected": "6",
+  "actual": "6.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "动态0.4µA 645812 码字数",
+  "expected": "162",
+  "actual": "162.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "恒定0.4µA 645810 含误码码字",
+  "expected": "26",
+  "actual": "26.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "恒定0.4µA 645810 码字数",
+  "expected": "126",
+  "actual": "126.0",
+  "pass": "1",
+  "source": "按光场汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "有效帧 645810/645811/645812",
+  "expected": "69/86/89",
+  "actual": "69/86/89",
+  "pass": "1",
+  "source": "有效与排除帧.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "启动帧合计",
+  "expected": "6",
+  "actual": "6",
+  "pass": "1",
+  "source": "有效与排除帧.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "所选孔径越窗帧合计",
+  "expected": "19",
+  "actual": "19",
+  "pass": "1",
+  "source": "有效与排除帧.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "他方法掩码排除合计",
+  "expected": "31",
+  "actual": "31",
+  "pass": "1",
+  "source": "有效与排除帧.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "排除帧合计 56",
+  "expected": "56",
+  "actual": "56",
+  "pass": "1",
+  "source": "有效与排除帧.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "四档汇总行数 8",
+  "expected": "8",
+  "actual": "8",
+  "pass": "1",
+  "source": "四档配对汇总.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "逐对差值行数 36",
+  "expected": "36",
+  "actual": "36",
+  "pass": "1",
+  "source": "逐对差值.csv"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "各光场等均功率 3.6978µW",
+  "expected": "token 3.69775615753503",
+  "actual": "found: 10m等均功率配对回放_20261128\\配对原始结果.csv",
+  "pass": "1",
+  "source": "按光场汇总/逐种子回放"
+ },
+ {
+  "dir": "10m等均功率配对回放_20261128",
+  "check": "report_data",
+  "item": "各光场等均功率 3.9693µW",
+  "expected": "token 3.9693",
+  "actual": "found: 10m等均功率配对回放_20261128\\10m等平均功率配对报告.md",
+  "pass": "1",
+  "source": "按光场汇总/逐种子回放"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.2µA/camera_previous",
+  "expected": "6",
+  "actual": "6.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.2µA/restore_deep_only",
+  "expected": "1",
+  "actual": "1.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.2µA/noiseless_camera_previous",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.2µA/truth_previous",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.2µA/truth_current",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.4µA/camera_previous",
+  "expected": "17",
+  "actual": "17.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.4µA/restore_deep_only",
+  "expected": "10",
+  "actual": "10.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.4µA/noiseless_camera_previous",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.4µA/truth_previous",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.4µA/truth_current",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.45µA/camera_previous",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.45µA/restore_deep_only",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.45µA/noiseless_camera_previous",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.45µA/truth_previous",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.45µA/truth_current",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "每支路完整码字数",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "每支路信息比特",
+  "expected": "4795200",
+  "actual": "4795200.0",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "根因汇总支路数 21",
+  "expected": "21",
+  "actual": "21",
+  "pass": "1",
+  "source": "根因汇总.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA production_pilot 含误码码字(3种子)",
+  "expected": "26",
+  "actual": "26",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA production_pilot 信息误码(3种子)",
+  "expected": "25408",
+  "actual": "25408",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA exact_levels_only 含误码码字(3种子)",
+  "expected": "17",
+  "actual": "17",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA exact_levels_only 信息误码(3种子)",
+  "expected": "9885",
+  "actual": "9885",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA exact_variance_only 含误码码字(3种子)",
+  "expected": "8",
+  "actual": "8",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA exact_variance_only 信息误码(3种子)",
+  "expected": "630",
+  "actual": "630",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA exact_levels_and_variance 含误码码字(3种子)",
+  "expected": "0",
+  "actual": "0",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810 0.4µA exact_levels_and_variance 信息误码(3种子)",
+  "expected": "0",
+  "actual": "0",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "脚本敏感性记录数 12",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "0.40uA导频估计敏感性.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "0.45µA 理想居中 含误码码字",
+  "expected": "146",
+  "actual": "146",
+  "pass": "1",
+  "source": "0.45uA理想居中且已知接收参数.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "0.45µA 理想居中 码字数",
+  "expected": "148",
+  "actual": "148",
+  "pass": "1",
+  "source": "0.45uA理想居中且已知接收参数.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "0.45µA 理想居中 译码后BER",
+  "expected": "0.072625",
+  "actual": "0.0726247080413747",
+  "pass": "1",
+  "source": "0.45uA理想居中且已知接收参数.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810/82 相机指令功率 µW",
+  "expected": "0.00671",
+  "actual": "0.00670871880520953",
+  "pass": "1",
+  "source": "四个深衰落帧.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810/82 关闭相机噪声(保留延迟) µW",
+  "expected": "3.8001",
+  "actual": "3.80007745256275",
+  "pass": "1",
+  "source": "四个深衰落帧.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810/82 真实质心上一帧 µW",
+  "expected": "3.7904",
+  "actual": "3.79040033038793",
+  "pass": "1",
+  "source": "四个深衰落帧.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "645810/82 当前真实质心 µW",
+  "expected": "3.7882",
+  "actual": "3.78822416015788",
+  "pass": "1",
+  "source": "四个深衰落帧.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "report_data",
+  "item": "深衰落帧数 4",
+  "expected": "4",
+  "actual": "4",
+  "pass": "1",
+  "source": "四个深衰落帧.csv"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "marker_log",
+  "item": "汇总日志 63 支路 / 3108 条码字记录",
+  "expected": "63/3108",
+  "actual": "63/3108",
+  "pass": "1",
+  "source": "汇总.log"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "marker_log",
+  "item": "独立复核 PASS 63 支路/3108 记录",
+  "expected": "PASS",
+  "actual": "PASS",
+  "pass": "1",
+  "source": "独立复核.log"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "marker_log",
+  "item": "双理想对照 146/148",
+  "expected": "146/148",
+  "actual": "146/148",
+  "pass": "1",
+  "source": "独立复核.log"
+ },
+ {
+  "dir": "10m译码根因_20261128",
+  "check": "marker_log",
+  "item": "导频敏感性 12 行复核 PASS",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "导频复核.log"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "译码后BER 3mm fixed",
+  "expected": "0.00639729080932785",
+  "actual": "0.00639729080932785",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "含误码码字 3mm fixed",
+  "expected": "12",
+  "actual": "12.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "码字数 3mm fixed",
+  "expected": "180",
+  "actual": "180.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "信息比特 3mm fixed",
+  "expected": "5832000",
+  "actual": "5832000.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "译码后BER 3mm guarded",
+  "expected": "0.000555898491083676",
+  "actual": "0.000555898491083676",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "含误码码字 3mm guarded",
+  "expected": "1",
+  "actual": "1.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "码字数 3mm guarded",
+  "expected": "180",
+  "actual": "180.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "信息比特 3mm guarded",
+  "expected": "5832000",
+  "actual": "5832000.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "未编码BER 固定光轴",
+  "expected": "0.12220175991745",
+  "actual": "0.12220175991745",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "固定组信息误码 37309",
+  "expected": "37309",
+  "actual": "37309.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "未编码BER 改进组",
+  "expected": "0.117286029580371",
+  "actual": "0.117286029580371",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "改进组信息误码 3242",
+  "expected": "3242",
+  "actual": "3242.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "评价帧数 294",
+  "expected": "294",
+  "actual": "294.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "共同集可积分帧 previous",
+  "expected": "275",
+  "actual": "275.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "共同集越界帧 previous",
+  "expected": "19",
+  "actual": "19.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "共同集可积分帧 velocity",
+  "expected": "244",
+  "actual": "244.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "共同集越界帧 velocity",
+  "expected": "50",
+  "actual": "50.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "指向RMS fixed (mm, 294帧复算)",
+  "expected": "0.001075",
+  "actual": "0.0010746164697940945",
+  "pass": "1",
+  "source": "逐帧光心指令与功率.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "指向RMS previous (mm, 294帧复算)",
+  "expected": "0.003797",
+  "actual": "0.003797378433274834",
+  "pass": "1",
+  "source": "逐帧光心指令与功率.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "指向RMS velocity (mm, 294帧复算)",
+  "expected": "0.008428",
+  "actual": "0.008427664516799126",
+  "pass": "1",
+  "source": "逐帧光心指令与功率.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "指向RMS guarded (mm, 294帧复算)",
+  "expected": "0.000338",
+  "actual": "0.00033802444568105513",
+  "pass": "1",
+  "source": "逐帧光心指令与功率.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "0.55mm 译码后BER fixed",
+  "expected": "0.472765089163237",
+  "actual": "0.472765089163237",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "0.55mm 含误码码字 fixed",
+  "expected": "180",
+  "actual": "180.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "0.55mm 有效帧均功率 µW fixed",
+  "expected": "0.32",
+  "actual": "0.3232634657299173",
+  "pass": "1",
+  "source": "逐种子有效率与低功率.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "0.55mm 译码后BER guarded",
+  "expected": "0.40440329218107",
+  "actual": "0.40440329218107",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "0.55mm 含误码码字 guarded",
+  "expected": "180",
+  "actual": "180.0",
+  "pass": "1",
+  "source": "跟踪与通信汇总.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "report_data",
+  "item": "0.55mm 有效帧均功率 µW guarded",
+  "expected": "0.829",
+  "actual": "0.8329410486166144",
+  "pass": "1",
+  "source": "逐种子有效率与低功率.csv"
+ },
+ {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "check": "marker_log",
+  "item": "运行日志含 PASS/完成标记",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "运行日志.txt"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "噪声档数",
+  "expected": "9",
+  "actual": "9",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.2µA",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.2µA",
+  "expected": "0.0182450987970248",
+  "actual": "0.0182450987970248",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.2µA",
+  "expected": "0.00822419641864086",
+  "actual": "0.00822419641864086",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.3µA",
+  "expected": "20",
+  "actual": "20.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.3µA",
+  "expected": "0.0666366320312431",
+  "actual": "0.0666366320312431",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.3µA",
+  "expected": "0.00994536202869536",
+  "actual": "0.00994536202869536",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.325µA",
+  "expected": "23",
+  "actual": "23.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.325µA",
+  "expected": "0.0817735606399495",
+  "actual": "0.0817735606399495",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.325µA",
+  "expected": "0.0111003364475587",
+  "actual": "0.0111003364475587",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.35µA",
+  "expected": "27",
+  "actual": "27.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.35µA",
+  "expected": "0.0969932335385803",
+  "actual": "0.0969932335385803",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.35µA",
+  "expected": "0.0128014125236347",
+  "actual": "0.0128014125236347",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.375µA",
+  "expected": "37",
+  "actual": "37.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.375µA",
+  "expected": "0.112067632818462",
+  "actual": "0.112067632818462",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.375µA",
+  "expected": "0.0152681153375598",
+  "actual": "0.0152681153375598",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.4µA",
+  "expected": "50",
+  "actual": "50.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.4µA",
+  "expected": "0.126685",
+  "actual": "0.126685105452201",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.4µA",
+  "expected": "0.019682",
+  "actual": "0.0196819041263486",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.45µA",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.45µA",
+  "expected": "0.154212",
+  "actual": "0.154211680930891",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.45µA",
+  "expected": "0.109336",
+  "actual": "0.109335863641419",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 0.5µA",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 0.5µA",
+  "expected": "0.1791",
+  "actual": "0.179142244252647",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 0.5µA",
+  "expected": "0.1629",
+  "actual": "0.162855216327439",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "含误码码字 2µA",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码BER 2µA",
+  "expected": "0.4086",
+  "actual": "0.408620152794955",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后BER 2µA",
+  "expected": "0.4092",
+  "actual": "0.409184462240018",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "码字数",
+  "expected": "444",
+  "actual": "444.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "未编码载荷比特",
+  "expected": "29186304",
+  "actual": "29186304.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "译码后信息比特",
+  "expected": "14385600",
+  "actual": "14385600.0",
+  "pass": "1",
+  "source": "10m工作区间汇总.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "逐种子回放组数 81",
+  "expected": "81",
+  "actual": "81",
+  "pass": "1",
+  "source": "逐种子回放.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "工作区间逐种子行数 27",
+  "expected": "27",
+  "actual": "27",
+  "pass": "1",
+  "source": "各波动种子工作区间.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.4µA 645810 码字数",
+  "expected": "126",
+  "actual": "126.0",
+  "pass": "1",
+  "source": "各波动种子工作区间.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.4µA 645810 含误码码字",
+  "expected": "35",
+  "actual": "35.0",
+  "pass": "1",
+  "source": "各波动种子工作区间.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.4µA 645811 码字数",
+  "expected": "156",
+  "actual": "156.0",
+  "pass": "1",
+  "source": "各波动种子工作区间.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.4µA 645811 含误码码字",
+  "expected": "9",
+  "actual": "9.0",
+  "pass": "1",
+  "source": "各波动种子工作区间.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.4µA 645812 码字数",
+  "expected": "162",
+  "actual": "162.0",
+  "pass": "1",
+  "source": "各波动种子工作区间.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.4µA 645812 含误码码字",
+  "expected": "6",
+  "actual": "6.0",
+  "pass": "1",
+  "source": "各波动种子工作区间.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.2µA 帧×种子记录数",
+  "expected": "732",
+  "actual": "732",
+  "pass": "1",
+  "source": "逐帧误码.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "0.2µA 低于1µW 记录数",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "逐帧误码.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "低于1µW 组 OOK BER",
+  "expected": "0.4649",
+  "actual": "0.4648876404494382",
+  "pass": "1",
+  "source": "逐帧误码.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "≥3.5µW 组 OOK BER",
+  "expected": "0.0089",
+  "actual": "0.008888435779487143",
+  "pass": "1",
+  "source": "逐帧误码.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "低功率记录占载荷 1.64%",
+  "expected": "0.0164",
+  "actual": "0.01639344262295082",
+  "pass": "1",
+  "source": "逐帧误码.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "report_data",
+  "item": "低功率贡献未编码误码 41.8%",
+  "expected": "0.418",
+  "actual": "0.41770718506986765",
+  "pass": "1",
+  "source": "逐帧误码.csv"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "marker_log",
+  "item": "独立CSV复核声明 81 组",
+  "expected": "81",
+  "actual": "81",
+  "pass": "1",
+  "source": "独立CSV复核.log"
+ },
+ {
+  "dir": "10m通信工作区间_20261128",
+  "check": "marker_log",
+  "item": "关键点复跑日志非空",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "关键点复跑.log"
+ }
+]

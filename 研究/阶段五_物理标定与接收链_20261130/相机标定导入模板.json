@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "mode": "pending",
+  "device_id": "",
+  "measured_on": "",
+  "record_path": "",
+  "psf_file": "",
+  "parameters": {
+    "pixel_m": {
+      "value": null,
+      "unit": "m",
+      "standard_uncertainty": null
+    },
+    "magnification": {
+      "value": null,
+      "unit": "1",
+      "standard_uncertainty": null
+    },
+    "exposure_s": {
+      "value": null,
+      "unit": "s",
+      "standard_uncertainty": null
+    },
+    "quantum_efficiency": {
+      "value": null,
+      "unit": "1",
+      "standard_uncertainty": null
+    },
+    "fullwell_e": {
+      "value": null,
+      "unit": "e-",
+      "standard_uncertainty": null
+    },
+    "dark_e_per_s": {
+      "value": null,
+      "unit": "e-/(pixel*s)",
+      "standard_uncertainty": null
+    },
+    "read_e": {
+      "value": null,
+      "unit": "e- RMS",
+      "standard_uncertainty": null
+    },
+    "bits": {
+      "value": null,
+      "unit": "bit",
+      "standard_uncertainty": null
+    },
+    "background_e_per_s": {
+      "value": null,
+      "unit": "e-/(pixel*s)",
+      "standard_uncertainty": null
+    },
+    "optical_tap": {
+      "value": null,
+      "unit": "1",
+      "standard_uncertainty": null
+    },
+    "system_gain_dn_per_e": {
+      "value": null,
+      "unit": "DN/e-",
+      "standard_uncertainty": null
+    },
+    "wavelength_m": {
+      "value": null,
+      "unit": "m",
+      "standard_uncertainty": null
+    },
+    "sensor_temperature_k": {
+      "value": null,
+      "unit": "K",
+      "standard_uncertainty": null
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+ "RC_inventory": {
+  "count": 58,
+  "bytes": 3321151,
+  "latest": "2026-11-27 15:32:27",
+  "latest_file": "SHA256.csv"
+ },
+ "LC_inventory": {
+  "count": 108,
+  "bytes": 5640783,
+  "latest": "2026-11-27 16:43:07",
+  "latest_file": "SHA256.csv"
+ },
+ "RC_manifest": {
+  "rows": 68,
+  "local_rows": 47,
+  "ext_rows": 21,
+  "bad": [
+   {
+    "path": "E:\\UWLD\\uwld_replay_ook.m",
+    "local": false,
+    "exp_bytes": "5321",
+    "got_bytes": 5973,
+    "exp_sha": "ED9F1DA82C76A3E899F2DDD8D4744AC734EC87C8C160E77322EA6B3FBBFA0E59",
+    "got_sha": "B16F980F82284234E103487E124FA9E11DC83E7545714EBA9782C1AB85881AD2"
+   },
+   {
+    "path": "E:\\UWLD\\uwld_replay_ook_ldpc.m",
+    "local": false,
+    "exp_bytes": "5206",
+    "got_bytes": 5893,
+    "exp_sha": "9485DDB53209D58EB9C094D616FB23147A1FD172788BBDE8A28431915A6A2177",
+    "got_sha": "858C4F87B9A9B85CDF0C4577F82BA4222A3AF9018CAF26530B3AED9DE4615096"
+   },
+   {
+    "path": "E:\\UWLD\\uwld_current_replay_data.m",
+    "local": false,
+    "exp_bytes": "3406",
+    "got_bytes": 3562,
+    "exp_sha": "A6181E4AAC3F81E0D3C664F64DB1B1782F9B6DBA686914F3D30ED929DDC50D72",
+    "got_sha": "409FB61D6F50996D54EBC711367B03E637CC5D1A5973B10A3B41E5B180FD865F"
+   },
+   {
+    "path": "E:\\UWLD\\uwld_receiver_session.m",
+    "local": false,
+    "exp_bytes": "1368",
+    "got_bytes": 1798,
+    "exp_sha": "FE34FBEB2503A1E2F572D1BEE9BDC1F2229CF29641B321756D873409C26BB877",
+    "got_sha": "9F3C8C75BBF3BFCF376DB77C5CEA81EF414E875FBE16BA375A96661C9F2E191A"
+   },
+   {
+    "path": "E:\\UWLD\\uwld_load_results.m",
+    "local": false,
+    "exp_bytes": "3908",
+    "got_bytes": 3935,
+    "exp_sha": "7B9DA23B1131AB4AE8148344F77DC434C579F65475F643746417FC0D7DB594A5",
+    "got_sha": "356BAA7167E19C2ED64978164ACD5DF5D3C3987A182DAABD85773AD4685247B4"
+   },
+   {
+    "path": "E:\\UWLD\\uwld_replay_data.m",
+    "local": false,
+    "exp_bytes": "1236",
+    "got_bytes": 1337,
+    "exp_sha": "DE44D708900AEAEFB30D779360B39C785CF600C90A375C1C0E671BABB341A960",
+    "got_sha": "54679D17DA77B39F58D07A182F26D71709B22372501E564214F90285323D88C8"
+   }
+  ],
+  "missing": [],
+  "cats": {
+   "code": 10,
+   "protocol": 1,
+   "report": 3,
+   "result": 20,
+   "log": 13,
+   "input_archive": 10,
+   "production_code": 11
+  }
+ },
+ "LC_manifest": {
+  "rows": 98,
+  "local_rows": 74,
+  "ext_rows": 24,
+  "bad": [],
+  "missing": [],
+  "cats": {
+   "code": 5,
+   "figure": 5,
+   "input_dataset": 23,
+   "log": 25,
+   "production_code": 1,
+   "protocol": 1,
+   "report": 6,
+   "result": 32
+  }
+ },
+ "RC_drift": [
+  [
+   "E:\\UWLD\\uwld_replay_ook.m",
+   "2026-11-28 12:39:30",
+   "ED9F1DA8"
+  ],
+  [
+   "E:\\UWLD\\uwld_replay_ook_ldpc.m",
+   "2026-11-28 18:00:37",
+   "9485DDB5"
+  ],
+  [
+   "E:\\UWLD\\uwld_current_replay_data.m",
+   "2026-11-28 21:55:40",
+   "A6181E4A"
+  ],
+  [
+   "E:\\UWLD\\uwld_receiver_session.m",
+   "2026-11-28 21:55:40",
+   "FE34FBEB"
+  ],
+  [
+   "E:\\UWLD\\uwld_load_results.m",
+   "2026-11-27 19:28:45",
+   "7B9DA23B"
+  ],
+  [
+   "E:\\UWLD\\uwld_replay_data.m",
+   "2026-11-28 21:55:40",
+   "DE44D708"
+  ]
+ ],
+ "RC": {
+  "by": 43,
+  "by5": 9,
+  "summary": 14,
+  "legacy": 17,
+  "scan": 8,
+  "review": 1637,
+  "logs": 10
+ },
+ "LC": {
+  "preds": 3600,
+  "scores": 3600,
+  "summary": 64,
+  "paired": 96,
+  "valsel": 6,
+  "verif": 2024,
+  "m1m2": {
+   "high": {
+    "n": 300,
+    "n_gt_1e-9": 0,
+    "max": 0.0
+   },
+   "medium": {
+    "n": 300,
+    "n_gt_1e-9": 65,
+    "max": 0.11391460860940816
+   },
+   "low": {
+    "n": 300,
+    "n_gt_1e-9": 275,
+    "max": 3.0539976390461403
+   }
+  },
+  "dark": {
+   "M2": 54,
+   "M3r6": 4,
+   "M3r9": 15
+  },
+  "driver": "952CAB2EF72719AD644848FCA011F86CEFFFDAB4D665F07FD4C87F0AB00E46F0",
+  "helper": "C901CF24A0A7029C4377B7F5213F6F752876B7E00F594498450235EF852471BE",
+  "frozen": "6F9DDF0B03A0BC9324B0D60DA0827CBDE21DAD3EEC9B16B103F6F967980A6436",
+  "pred_sha": "C7DD9BA640E472440EE9A3498BF5763BA783D42378A7A140E1CF62437BF0C00A",
+  "score_sha": "DA72C23E369AF4A067CB33F6F91CB13FDEA1D41DAB7DCE223DD2F273F3AE8FC6"
+ }
+}

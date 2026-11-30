@@ -1,0 +1,96 @@
+[
+  {
+    "matlab_release": "2025a",
+    "aperture_radii_m": [
+      0.003,
+      0.00055
+    ],
+    "parameters": {
+      "mode": "physics",
+      "wavelength_m": 5.32E-7,
+      "input_w": 0.001,
+      "waist_m": 0.0008,
+      "distance_m": 5,
+      "water_index": 1.333,
+      "absorption": 0.05,
+      "scattering": 0.5,
+      "turbulence": true,
+      "mie": false,
+      "chi_t": 4E-6,
+      "epsilon": 1E-6,
+      "nu": 1E-6,
+      "omega": -3,
+      "anisotropy_ratio": 3,
+      "eddy_tilt_deg": 90,
+      "eddy_azimuth_deg": 90,
+      "layers": 20,
+      "grid": 96,
+      "window_m": 0.024,
+      "velocity_mode": "profile",
+      "vx_m_s": 0,
+      "vy_m_s": 0,
+      "diameter_m": 1E-6,
+      "particle_n": 1.4,
+      "particle_k": 0,
+      "main_radius_m": 0.003,
+      "comparison_radius_m": 0.00055,
+      "dual": true,
+      "fov_deg": 60,
+      "display": "half",
+      "frames": 1,
+      "fps": 25,
+      "responsivity_a_w": 0.3,
+      "coupling": 0.8,
+      "decision_noise_rms_a": 2E-6,
+      "wave_seed": 649103,
+      "wave_count": 1,
+      "mc_seed": 639200,
+      "mc_count": 2,
+      "packets": 8192,
+      "nee": true,
+      "directions": 32,
+      "subharmonic_levels": 0,
+      "turbulence_spectrum": "nikishov"
+    },
+    "series": [
+      {
+        "seed": 649103,
+        "mean_w": [
+          0.00077829751504637226,
+          0.00020615172729638475
+        ],
+        "sd_w": [
+          0,
+          0
+        ],
+        "scintillation": [
+          0,
+          0
+        ],
+        "centroid_rms_m": 0,
+        "mean_width_m": [
+          0.001396136411650232,
+          0.0011914138565279587
+        ],
+        "max_unattenuated_power_error_rel": 1.9984014443252818E-15
+      }
+    ],
+    "scatter_l2_se_native": 0,
+    "scatter_l2_se_half": 0,
+    "wave_spectrum_parameters": {
+      "model": "nikishov",
+      "random_generator": "MATLAB RandStream",
+      "matching_method": "none",
+      "outer_scale_m": [],
+      "inner_scale_m": [],
+      "subharmonic_levels": 0,
+      "geometry": {
+        "model": "axisymmetric_ellipsoid_kz0",
+        "ratio": 3,
+        "tilt_deg": 90,
+        "azimuth_deg": 90,
+        "projected_ratio": 3
+      }
+    }
+  }
+]

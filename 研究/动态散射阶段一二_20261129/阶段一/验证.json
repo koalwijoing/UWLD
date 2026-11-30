@@ -1,0 +1,15 @@
+{
+  "production_analog_map_and_circles": true,
+  "zero_gradient_max_m": 1.1171020269424823E-13,
+  "mie_direction_mass": 1,
+  "pure_scatter_zero_absorbed": true,
+  "no_scatter_no_absorb": true,
+  "path_absorption": true,
+  "pointing_time_sync": true,
+  "zero_wind_equal_time_rays": true,
+  "projected_piston_invariance_m": 7.9409338805090657E-23,
+  "reference_gradient_max_landing_error_m": 3.1789192291566266E-8,
+  "reentry_test_landing_change_m": 1.2522301670016729E-5,
+  "steps_16_gate_um": 5,
+  "pass": true
+}

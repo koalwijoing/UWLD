@@ -1,0 +1,42 @@
+Pair medium native24: MEX path regression 1.92e-19 m.
+native24, family 653301 block 1, 4.55 s.
+native24, family 653301 block 2, 4.85 s.
+native24, family 653302 block 1, 5.23 s.
+native24, family 653302 block 2, 3.85 s.
+native24, family 653303 block 1, 3.83 s.
+native24, family 653303 block 2, 3.73 s.
+Pair medium joined24: MEX path regression 4.34e-19 m.
+joined24, family 653301 block 1, 3.79 s.
+joined24, family 653301 block 2, 3.97 s.
+joined24, family 653302 block 1, 4.01 s.
+joined24, family 653302 block 2, 4.32 s.
+joined24, family 653303 block 1, 4.16 s.
+joined24, family 653303 block 2, 3.85 s.
+Pair medium joined48: MEX path regression 4.34e-19 m.
+joined48, family 653301 block 1, 4.72 s.
+joined48, family 653301 block 2, 4.63 s.
+joined48, family 653302 block 1, 4.54 s.
+joined48, family 653302 block 2, 4.68 s.
+joined48, family 653303 block 1, 4.93 s.
+joined48, family 653303 block 2, 4.50 s.
+Pair medium joined96: MEX path regression 4.34e-19 m.
+joined96, family 653301 block 1, 5.89 s.
+joined96, family 653301 block 2, 6.02 s.
+joined96, family 653302 block 1, 5.90 s.
+joined96, family 653302 block 2, 5.89 s.
+joined96, family 653303 block 1, 6.05 s.
+joined96, family 653303 block 2, 6.13 s.
+Pair medium beta44_48: MEX path regression 2.48e-16 m.
+beta44_48, family 653301 block 1, 4.60 s.
+beta44_48, family 653301 block 2, 4.56 s.
+beta44_48, family 653302 block 1, 4.72 s.
+beta44_48, family 653302 block 2, 4.83 s.
+beta44_48, family 653303 block 1, 4.80 s.
+beta44_48, family 653303 block 2, 5.16 s.
+Pair medium beta43_48: MEX path regression 1.79e-18 m.
+beta43_48, family 653301 block 1, 7.59 s.
+beta43_48, family 653301 block 2, 7.16 s.
+beta43_48, family 653302 block 1, 9.55 s.
+beta43_48, family 653302 block 2, 7.45 s.
+beta43_48, family 653303 block 1, 8.19 s.
+beta43_48, family 653303 block 2, 7.72 s.

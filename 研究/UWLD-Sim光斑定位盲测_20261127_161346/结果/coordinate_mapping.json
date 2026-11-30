@@ -1,0 +1,21 @@
+{
+  "dataset": "UWLD-Sim v0.1",
+  "pixel_pitch_m": 0.00016666666666666666,
+  "pixel_pitch_mm": 0.16666666666666666,
+  "x_m_first": -0.011916666666666667,
+  "x_m_last": 0.011916666666666666,
+  "y_m_first": 0.011916666666666666,
+  "y_m_last": -0.011916666666666667,
+  "col0_formula": "col0 = (x_m - x_m_first)/pixel_pitch_m",
+  "row0_formula": "row0 = (y_m_first - y_m)/pixel_pitch_m",
+  "physical_origin_col0": 71.5,
+  "physical_origin_row0": 71.5,
+  "truth_mapping_max_abs_residual_col_px": 5.6843418860808015E-14,
+  "truth_mapping_max_abs_residual_row_px": 5.6843418860808015E-14,
+  "camera_e_layout": "camera_e(行,列,帧1基,信号档1基)：行沿物理 −y，列沿物理 +x",
+  "image_coordinate": "零基连续像素坐标 [col0,row0]，左上 [0,0]，列向右、行向下，值域 [0,143]；1 基索引 = 零基 + 1",
+  "plot_note": "imagesc 叠加时列、行各 +1",
+  "grid_pixels": 144,
+  "window_m": 0.024,
+  "truth_definition": "无噪联合场整窗能量质心（labels.csv truth_col0/truth_row0）"
+}

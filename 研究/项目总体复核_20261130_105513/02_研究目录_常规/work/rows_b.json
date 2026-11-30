@@ -1,0 +1,1361 @@
+[
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "开发样本 原16像素 超差帧",
+  "expected": "11",
+  "actual": "11.0",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "开发样本 原16像素 持续窗口",
+  "expected": "23",
+  "actual": "23.0",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "开发样本 原16像素 最长超差",
+  "expected": "11",
+  "actual": "11.0",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "开发样本 宽尺度 超差帧",
+  "expected": "8",
+  "actual": "8.0",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "开发样本 宽尺度 最长超差",
+  "expected": "5",
+  "actual": "5.0",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "三联独立序列首次恢复 80/80/200 ms",
+  "expected": "2,2,5 帧",
+  "actual": "2/5",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立序列持续比较帧合计 189",
+  "expected": "189",
+  "actual": "189",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立序列超差帧合计 0",
+  "expected": "0",
+  "actual": "0",
+  "pass": "1",
+  "source": "持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立压力 local16 译码后误码",
+  "expected": "342964",
+  "actual": "342964.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立压力 local16 含误码码字",
+  "expected": "26",
+  "actual": "26.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立压力 local16 信息比特",
+  "expected": "6998400",
+  "actual": "6998400.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立自然 local16 译码后误码",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立压力 broad16 译码后误码",
+  "expected": "342933",
+  "actual": "342933.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立压力 broad16 含误码码字",
+  "expected": "26",
+  "actual": "26.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立压力 broad16 信息比特",
+  "expected": "6998400",
+  "actual": "6998400.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "独立自然 broad16 译码后误码",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 超差帧(3种子合计)",
+  "expected": "37",
+  "actual": "37",
+  "pass": "1",
+  "source": "双光斑压力/持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 连续超差事件",
+  "expected": "5",
+  "actual": "5",
+  "pass": "1",
+  "source": "双光斑压力/持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 最长连续超差",
+  "expected": "9",
+  "actual": "9",
+  "pass": "1",
+  "source": "双光斑压力/持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 超差帧(3种子合计)",
+  "expected": "11",
+  "actual": "11",
+  "pass": "1",
+  "source": "双光斑压力/持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 连续超差事件",
+  "expected": "0",
+  "actual": "0",
+  "pass": "1",
+  "source": "双光斑压力/持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 最长连续超差",
+  "expected": "2",
+  "actual": "2",
+  "pass": "1",
+  "source": "双光斑压力/持续重捕统计.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 译码后误码",
+  "expected": "599781",
+  "actual": "599781.0",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 含误码码字",
+  "expected": "96",
+  "actual": "96.0",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 整段BER",
+  "expected": "0.0857025891632373",
+  "actual": "0.0857025891632373",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 码字数",
+  "expected": "216",
+  "actual": "216.0",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 译码后误码",
+  "expected": "521553",
+  "actual": "521553.0",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 含误码码字",
+  "expected": "84",
+  "actual": "84.0",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 整段BER",
+  "expected": "0.0745246056241427",
+  "actual": "0.0745246056241427",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 码字数",
+  "expected": "216",
+  "actual": "216.0",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 local16 亮帧指向RMS",
+  "expected": "0.000673460280322696",
+  "actual": "0.000673460280322696",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "双光斑 broad16 亮帧指向RMS",
+  "expected": "0.000604117710473126",
+  "actual": "0.000604117710473126",
+  "pass": "1",
+  "source": "双光斑压力/配对汇总.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "marker_log",
+  "item": "持续跟踪回放 SUSTAINED_PAIR 数",
+  "expected": "8",
+  "actual": "8",
+  "pass": "1",
+  "source": "持续跟踪回放.log"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "marker_log",
+  "item": "持续跟踪 NUMERIC/FICURE 标记",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "持续跟踪回放.log"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "marker_log",
+  "item": "双光斑回放 NUMERIC/FICURE 标记",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "双光斑回放.log"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "report_data",
+  "item": "接收逐种子行数 16",
+  "expected": "16",
+  "actual": "16",
+  "pass": "1",
+  "source": "接收逐种子.csv"
+ },
+ {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "check": "marker_log",
+  "item": "独立核对声明已复算帧数与事件",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "独立核对.txt"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "逐帧配对记录 640",
+  "expected": "640",
+  "actual": "640",
+  "pass": "1",
+  "source": "逐帧定位与功率.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "重捕事件记录 16",
+  "expected": "16",
+  "actual": "16",
+  "pass": "1",
+  "source": "重捕事件.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 指向RMS 8px",
+  "expected": "0.00058",
+  "actual": "0.000580409860626879",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 译码后BER 8px",
+  "expected": "0.02306",
+  "actual": "0.0230605901409684",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 含误码码字 8px",
+  "expected": "24",
+  "actual": "24.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 译码后误码 8px",
+  "expected": "105350",
+  "actual": "105350.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 码字数 8px",
+  "expected": "141",
+  "actual": "141.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 指向RMS 16px",
+  "expected": "0.000378",
+  "actual": "0.000377909337958567",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 译码后BER 16px",
+  "expected": "0.01844",
+  "actual": "0.0184414674722003",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 含误码码字 16px",
+  "expected": "24",
+  "actual": "24.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 译码后误码 16px",
+  "expected": "84248",
+  "actual": "84248.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证自然 码字数 16px",
+  "expected": "141",
+  "actual": "141.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 指向RMS 8px",
+  "expected": "0.000668",
+  "actual": "0.000668397435745701",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 译码后BER 8px",
+  "expected": "0.0902",
+  "actual": "0.0901963488311006",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 含误码码字 8px",
+  "expected": "48",
+  "actual": "48.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 译码后误码 8px",
+  "expected": "412053",
+  "actual": "412053.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 指向RMS 16px",
+  "expected": "0.000547",
+  "actual": "0.000546814446968386",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 译码后BER 16px",
+  "expected": "0.086",
+  "actual": "0.0859994746519569",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 含误码码字 16px",
+  "expected": "46",
+  "actual": "46.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证压力 译码后误码 16px",
+  "expected": "392880",
+  "actual": "392880.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证帧数 234",
+  "expected": "234",
+  "actual": "234.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "验证信息位 4568400",
+  "expected": "4568400",
+  "actual": "4568400.0",
+  "pass": "1",
+  "source": "配对结果汇总.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "8px 首帧含功率占比",
+  "expected": "0.4637",
+  "actual": "0.463676648277837",
+  "pass": "1",
+  "source": "原失败样本首帧局部功率.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "16px 首帧含功率占比",
+  "expected": "0.8024",
+  "actual": "0.8023771636714",
+  "pass": "1",
+  "source": "原失败样本首帧局部功率.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光几何恢复帧 8px",
+  "expected": "12",
+  "actual": "12.0",
+  "pass": "1",
+  "source": "重捕事件.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光首条重捕指令 8px",
+  "expected": "2",
+  "actual": "2.0",
+  "pass": "1",
+  "source": "重捕事件.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光功率恢复帧 8px",
+  "expected": "2",
+  "actual": "2.0",
+  "pass": "1",
+  "source": "重捕事件.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光几何恢复帧 16px",
+  "expected": "4",
+  "actual": "4.0",
+  "pass": "1",
+  "source": "重捕事件.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光首条重捕指令 16px",
+  "expected": "2",
+  "actual": "2.0",
+  "pass": "1",
+  "source": "重捕事件.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光功率恢复帧 16px",
+  "expected": "2",
+  "actual": "2.0",
+  "pass": "1",
+  "source": "重捕事件.csv"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646232 压力回光后3帧起超差计数 8px",
+  "expected": "14",
+  "actual": "14",
+  "pass": "1",
+  "source": "逐帧定位与功率.csv(复算24/26帧窗口)"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646232 压力回光后3帧起超差计数 16px",
+  "expected": "11",
+  "actual": "11",
+  "pass": "1",
+  "source": "逐帧定位与功率.csv(复算24/26帧窗口)"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光连续位置恢复 8px",
+  "expected": "480",
+  "actual": "480",
+  "pass": "1",
+  "source": "逐帧定位与功率.csv(复算)"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "report_data",
+  "item": "646120 长失光连续位置恢复 16px",
+  "expected": "160",
+  "actual": "160",
+  "pass": "1",
+  "source": "逐帧定位与功率.csv(复算)"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "marker_log",
+  "item": "回放对照 PAIRED_PASS 数",
+  "expected": "8",
+  "actual": "8",
+  "pass": "1",
+  "source": "回放对照.log"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "marker_log",
+  "item": "CENTROID_NUMERIC_PASS / FIGURES_SAVED",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "回放对照.log"
+ },
+ {
+  "dir": "10m重捕定位改进_20261128",
+  "check": "marker_log",
+  "item": "独立核对声明 640 帧/16 记录/16 通信行",
+  "expected": "640/16/16",
+  "actual": "640/16/16",
+  "pass": "1",
+  "source": "独立核对.txt"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "配对汇总行数 8",
+  "expected": "8",
+  "actual": "8",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/3mm 平均功率 µW",
+  "expected": "64.465",
+  "actual": "64.4651381445196",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/3mm 闪烁指数",
+  "expected": "4.55e-08",
+  "actual": "4.54850260851381e-08",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/3mm 未编码BER",
+  "expected": "0.0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/3mm 译码后BER",
+  "expected": "0.0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/3mm 含误码码字",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/3mm 平均功率 µW",
+  "expected": "3.857",
+  "actual": "3.8565027222719896",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/3mm 闪烁指数",
+  "expected": "0.02056",
+  "actual": "0.020561883688964",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/3mm 未编码BER",
+  "expected": "0.12658",
+  "actual": "0.126576253026077",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/3mm 译码后BER",
+  "expected": "0.0195746",
+  "actual": "0.0195745745745746",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/3mm 含误码码字",
+  "expected": "16",
+  "actual": "16.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/0.55mm 平均功率 µW",
+  "expected": "24.578",
+  "actual": "24.5776602762074",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/0.55mm 闪烁指数",
+  "expected": "0.01934",
+  "actual": "0.0193388500403282",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/0.55mm 未编码BER",
+  "expected": "0.0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/0.55mm 译码后BER",
+  "expected": "0.0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m/0.55mm 含误码码字",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/0.55mm 平均功率 µW",
+  "expected": "0.746",
+  "actual": "0.745998229161411",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/0.55mm 闪烁指数",
+  "expected": "0.15524",
+  "actual": "0.155235383477608",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/0.55mm 未编码BER",
+  "expected": "0.40952",
+  "actual": "0.409524412546378",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/0.55mm 译码后BER",
+  "expected": "0.41263",
+  "actual": "0.412626376376376",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m/0.55mm 含误码码字",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "载荷比特 9728768",
+  "expected": "9728768",
+  "actual": "9728768.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "信息比特 4795200",
+  "expected": "4795200",
+  "actual": "4795200.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "码字数 148",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "2µA 10m/3mm 含误码码字 148",
+  "expected": "148",
+  "actual": "148.0",
+  "pass": "1",
+  "source": "配对汇总.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m 144² 全图L2标准误",
+  "expected": "0.07519",
+  "actual": "0.0751864546525995",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m 288² 全图L2标准误",
+  "expected": "0.14794",
+  "actual": "0.147935100845317",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m 3mm NEE 散射功率 nW",
+  "expected": "648.28",
+  "actual": "648.281509673495",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m 0.55mm NEE 散射功率 nW",
+  "expected": "64.29",
+  "actual": "64.2864127098475",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m 144² 全图L2标准误",
+  "expected": "0.18352",
+  "actual": "0.183518224622582",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m 288² 全图L2标准误",
+  "expected": "0.34915",
+  "actual": "0.349146057387353",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m 3mm NEE 散射功率 nW",
+  "expected": "40.98",
+  "actual": "40.9815141269615",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m 0.55mm NEE 散射功率 nW",
+  "expected": "3.024",
+  "actual": "3.02386682807088",
+  "pass": "1",
+  "source": "散射精度.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "5m 边带最大弹道功率占比",
+  "expected": "0.00015",
+  "actual": "0.000154444807283769",
+  "pass": "1",
+  "source": "波动诊断.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "10m 边带最大弹道功率占比",
+  "expected": "0.039",
+  "actual": "0.0387417444644097",
+  "pass": "1",
+  "source": "波动诊断.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "3mm/0.4µA 配对BER差 95%下限(pp)",
+  "expected": "-1.33",
+  "actual": "-1.33185947021055",
+  "pass": "1",
+  "source": "配对差与种子间95区间.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "3mm/0.4µA 配对BER差 95%上限(pp)",
+  "expected": "5.48",
+  "actual": "5.47883204876749",
+  "pass": "1",
+  "source": "配对差与种子间95区间.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "report_data",
+  "item": "配对差表行数 16",
+  "expected": "16",
+  "actual": "16",
+  "pass": "1",
+  "source": "配对差与种子间95区间.csv"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "marker_log",
+  "item": "界面验收 451925/10827/4/59",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "GUI验收.log"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "marker_log",
+  "item": "旧档回归 96 帧 3827712 比特",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "旧档和分析工具回归.log"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "marker_log",
+  "item": "5m 运行日志非空",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "运行_5m.log"
+ },
+ {
+  "dir": "5m与10m同条件验证_20261127",
+  "check": "marker_log",
+  "item": "10m 运行日志非空",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "运行_10m.log"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "配对功率汇总行数 9",
+  "expected": "9",
+  "actual": "9",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "逐种子功率与能量行数 36",
+  "expected": "36",
+  "actual": "36",
+  "pass": "1",
+  "source": "结果/逐种子功率与能量.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "24 mm 方窗 散射命中数",
+  "expected": "99/100/100",
+  "actual": "99/100/100",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "24 mm 方窗 散射功率下限 µW",
+  "expected": "3.137",
+  "actual": "3.13702167177897",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "24 mm 方窗 散射功率上限 µW",
+  "expected": "3.169",
+  "actual": "3.1687084362569",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "24 mm 方窗 跨父包相对标准误下限 %",
+  "expected": "9.98",
+  "actual": "9.97983746227497",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "24 mm 方窗 跨父包相对标准误上限 %",
+  "expected": "10.03",
+  "actual": "10.0303189366724",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "3 mm 圆孔 散射命中数",
+  "expected": "13/16/16",
+  "actual": "13/16/16",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "3 mm 圆孔 散射功率下限 µW",
+  "expected": "0.412",
+  "actual": "0.411962343025161",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "3 mm 圆孔 散射功率上限 µW",
+  "expected": "0.507",
+  "actual": "0.507029158240973",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "3 mm 圆孔 跨父包相对标准误下限 %",
+  "expected": "25.0",
+  "actual": "24.9923691308801",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "3 mm 圆孔 跨父包相对标准误上限 %",
+  "expected": "27.7",
+  "actual": "27.7282374663105",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "0.55 mm 圆孔 散射命中数",
+  "expected": "1/2/2",
+  "actual": "1/2/2",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "0.55 mm 圆孔 散射功率下限 µW",
+  "expected": "0.0317",
+  "actual": "0.031689482723177405",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "0.55 mm 圆孔 散射功率上限 µW",
+  "expected": "0.0634",
+  "actual": "0.0633788753928028",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "0.55 mm 圆孔 跨父包相对标准误下限 %",
+  "expected": "70.7",
+  "actual": "70.7092394331098",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "0.55 mm 圆孔 跨父包相对标准误上限 %",
+  "expected": "100.0",
+  "actual": "99.9999999999973",
+  "pass": "1",
+  "source": "结果/配对功率汇总.csv"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "零梯度最大落点差 m",
+  "expected": "5.19e-14",
+  "actual": "5.1854019408273633e-14",
+  "pass": "1",
+  "source": "结果/验证.json"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "步长细化共同入窗光线条数",
+  "expected": "37",
+  "actual": "37",
+  "pass": "1",
+  "source": "结果/验证.json"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "步长细化落点RMS µm",
+  "expected": "2.61",
+  "actual": "2.608599208916485",
+  "pass": "1",
+  "source": "结果/验证.json"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "能量账本闭合残差",
+  "expected": "8.88e-16",
+  "actual": "8.881784197001252e-16",
+  "pass": "1",
+  "source": "结果/验证.json"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "marker_log",
+  "item": "R2025a 结果复核日志含 PASS",
+  "expected": "PASS",
+  "actual": "PASS",
+  "pass": "1",
+  "source": "R2025a结果复核.log"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "marker_log",
+  "item": "R2025a 最小验证日志非空",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "R2025a最小验证.log"
+ },
+ {
+  "dir": "5m动态散射_20261129",
+  "check": "report_data",
+  "item": "配置.json 可解析",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "结果/配置.json"
+ },
+ {
+  "dir": "三维光强界面验收_20261128",
+  "check": "marker_log",
+  "item": "界面验收日志含 PASS",
+  "expected": "PASS",
+  "actual": "PASS",
+  "pass": "1",
+  "source": "界面验收.log"
+ },
+ {
+  "dir": "三维光强界面验收_20261128",
+  "check": "structure",
+  "item": "截图产物数 3",
+  "expected": "3",
+  "actual": "3",
+  "pass": "1",
+  "source": "目录清单"
+ },
+ {
+  "dir": "三维光强界面验收_20261128",
+  "check": "structure",
+  "item": "存在验收脚本",
+  "expected": "verify_spot_view.m",
+  "actual": "verify_spot_view.m",
+  "pass": "1",
+  "source": "目录清单"
+ },
+ {
+  "dir": "三维光强界面验收_20261128",
+  "check": "marker_log",
+  "item": "日志声明 5 m 归档双向一致",
+  "expected": "token 5 m",
+  "actual": "found: 三维光强界面验收_20261128\\界面验收.log",
+  "pass": "1",
+  "source": "界面验收.log"
+ },
+ {
+  "dir": "参数公式界面验收_20261129",
+  "check": "report_data",
+  "item": "公式组数 37",
+  "expected": "37",
+  "actual": "37",
+  "pass": "1",
+  "source": "E:/UWLD/uwld_parameter_equations.m"
+ },
+ {
+  "dir": "参数公式界面验收_20261129",
+  "check": "report_data",
+  "item": "带 LaTeX 公式的参数(63)",
+  "expected": "63",
+  "actual": "63",
+  "pass": "1",
+  "source": "E:/UWLD/uwld_parameter_equations.m"
+ },
+ {
+  "dir": "参数公式界面验收_20261129",
+  "check": "report_data",
+  "item": "参数字典控件总数 73",
+  "expected": "73",
+  "actual": "73",
+  "pass": "1",
+  "source": "E:/UWLD/uwld_parameter_help.m"
+ },
+ {
+  "dir": "参数公式界面验收_20261129",
+  "check": "report_data",
+  "item": "纯文本说明控件 10",
+  "expected": "10",
+  "actual": "10",
+  "pass": "1",
+  "source": "E:/UWLD/uwld_parameter_help.m"
+ },
+ {
+  "dir": "参数公式界面验收_20261129",
+  "check": "report_data",
+  "item": "参数分组数 5",
+  "expected": "5",
+  "actual": "5",
+  "pass": "1",
+  "source": "E:/UWLD/uwld_parameter_help.m"
+ },
+ {
+  "dir": "参数公式界面验收_20261129",
+  "check": "marker_log",
+  "item": "日志声明 63 LaTeX + 10 文本",
+  "expected": "63/10",
+  "actual": "63/10",
+  "pass": "1",
+  "source": "R2025a验收.log"
+ },
+ {
+  "dir": "参数公式界面验收_20261129",
+  "check": "structure",
+  "item": "截图产物数 3",
+  "expected": "3",
+  "actual": "3",
+  "pass": "1",
+  "source": "目录清单"
+ }
+]

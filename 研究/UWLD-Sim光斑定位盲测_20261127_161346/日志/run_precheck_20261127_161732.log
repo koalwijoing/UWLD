@@ -1,0 +1,38 @@
+==== run_localization_benchmark mode=precheck ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 16:17:32
+本轮目录：E:\UWLD\研究\UWLD-Sim光斑定位盲测_20261127_161346
+
+---- 阶段 precheck：环境、指纹、划分、索引、坐标 ----
+
+---- 环境与输入 ----
+MATLAB 25.1.0.2943329 (R2025a) (2025a)；Communications Toolbox 25.1
+git HEAD 96c5d72763ed7c2f6861800ad1ea23fe478c9a76
+which uwld_localize: E:\UWLD\uwld_localize.m
+核对数据集 SHA256：22 项（含 15 个约 41.5 MB 的 sequences MAT）
+  README.md                                  OK
+  labels.csv                                 OK
+  manifest.csv                               OK
+  metadata.json                              OK
+  sequence_sources.csv                       OK
+  splits.csv                                 OK
+  validation.json                            OK
+  sequences/L0_seed638000.mat                OK
+  sequences/L0_seed638001.mat                OK
+  sequences/L0_seed638002.mat                OK
+  sequences/L0_seed638003.mat                OK
+  sequences/L0_seed638004.mat                OK
+  sequences/L3_seed638000.mat                OK
+  sequences/L3_seed638001.mat                OK
+  sequences/L3_seed638002.mat                OK
+  sequences/L3_seed638003.mat                OK
+  sequences/L3_seed638004.mat                OK
+  sequences/L6_seed638000.mat                OK
+  sequences/L6_seed638001.mat                OK
+  sequences/L6_seed638002.mat                OK
+  sequences/L6_seed638003.mat                OK
+  sequences/L6_seed638004.mat                OK
+核对 MAT 结构（15 个序列）...
+检查项：45 行，0 不通过
+precheck：45/45 项通过
+precheck 完成。
+ALL_DONE 2026-11-27 16:17:44

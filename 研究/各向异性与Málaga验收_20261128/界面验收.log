@@ -1,0 +1,29 @@
+[警告: 错误使用 assert
+发射束腰采样不足或窗口过窄。请调整网格、窗口或束腰。
+
+出错 uwld_run>check_config (第 184 行)
+    assert(dx<=p.waist_m/2 && p.waist_m/2<=p.window_m/4, ...
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+出错 uwld_run (第 17 行)
+check_config(p, levels)
+^^^^^^^^^^^^^^^^^^^^^^^
+出错 uwld_app/simulate (第 753 行)
+            completed = uwld_run(p,@progress,levels,force.Value);
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+出错 uwld_app>@(~,~)simulate(false) (第 566 行)
+    'Tag','uwld_start','ButtonPushedFcn',@(~,~) simulate(false));
+                                                ^^^^^^^^^^^^^^^
+出错 verify_ui (第 22 行)
+start.ButtonPushedFcn(start,[]);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^] 
+[> 位置：uwld_app/show_error (第 803 行)
+位置: uwld_app/simulate (第 760 行)
+位置: uwld_app>@(~,~)simulate(false) (第 566 行)
+位置: verify_ui (第 22 行)] 
+{错误使用 assert
+断言失败。
+
+出错 verify_ui (第 23 行)
+assert(strcmp(f('uwld_status').Text,'仿真已完成'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

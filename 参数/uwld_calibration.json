@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "description": "接收机标定参数。修改此文件中的值后，GUI 的 BER 降低方案页和湍流统计页将自动使用新参数。",
+  "description": "在 BER 降低方案页点击载入标定参数，应用实测响应度、耦合效率、判决噪声和 BER 参考线。其余字段随记录保留。",
   "calibration_date": "待填写（格式：YYYY-MM-DD）",
   "operator": "待填写",
-  "note": "以下默认值来自项目仿真模型设定，非实测值。请用实际测量结果替换。",
+  "note": "只把实测数值填入接收机字段。null 会采用模型默认值。三个接收机数值及有效测量日期齐备时标为实测标定记录。",
   "detector": {
     "responsivity_a_w": {
-      "value": 0.30,
+      "value": null,
       "unit": "A/W",
       "note": "光电探测器响应度（实测替换：在已知入射功率下测量光电流得到）"
     },
     "coupling": {
-      "value": 0.80,
+      "value": null,
       "unit": "无量纲",
       "note": "光路耦合效率（含透镜/光纤损耗，实测：比较光功率计读数与探测器读数之比）"
     },
     "decision_noise_rms_a": {
-      "value": 2e-6,
+      "value": null,
       "unit": "A",
       "note": "判决点等效电流噪声 RMS（实测：关闭光源，测量探测器输出电流的标准差）"
     },
@@ -28,7 +28,7 @@
     "bandwidth_hz": {
       "value": null,
       "unit": "Hz",
-      "note": "探测器 3 dB 带宽（需大于比特率 1 Mb/s）"
+      "note": "探测器 3 dB 带宽（待实测填写）"
     }
   },
   "transmitter": {
@@ -50,6 +50,6 @@
   },
   "reference_ber": {
     "fec_hard_threshold": 3.8e-3,
-    "note": "LDPC 7% 开销硬判决 FEC 门限，BER 低于此值后编码可纠错至 ~1e-15"
+    "note": "未编码 BER 对照线。DVB-S2 1/2 结果以实际译码仿真和统计样本为准。"
   }
 }

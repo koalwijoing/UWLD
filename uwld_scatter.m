@@ -29,11 +29,16 @@ if ~p.mie || p.scattering == 0
     return
 end
 
-sphere = uwld_mie_sphere(p);
-sphere.number_density_m3 = p.scattering/sphere.c_sca_m2;
+sphere = uwld_scatter_phase(p);
+particle_scattering = p.scattering;
+if isfield(sphere,'bubble_scattering_fraction')
+    particle_scattering = particle_scattering*(1-sphere.bubble_scattering_fraction);
+end
+sphere.number_density_m3 = particle_scattering/sphere.c_sca_m2;
 sphere.particle_absorption_m_inv = sphere.number_density_m3*sphere.c_abs_m2;
 bound = 64*eps*max([p.absorption sphere.particle_absorption_m_inv realmin]);
-if ~isfinite(sphere.number_density_m3) || p.absorption-sphere.particle_absorption_m_inv < -bound
+if strcmp(sphere.model,'mie') && (~isfinite(sphere.number_density_m3) || ...
+        p.absorption-sphere.particle_absorption_m_inv < -bound)
     error('UWLD:ParticleAbsorption','总吸收须大于或等于颗粒吸收 %.6g m^-1。',sphere.particle_absorption_m_inv);
 end
 s.sphere = sphere;
@@ -48,11 +53,12 @@ inversePhase = griddedInterpolant(sphere.unique_cdf,sphere.cdf_mu,'linear','near
 sumSq = zeros(n);
 sumSqHalf = zeros(n/2);
 ledgers = cell(p.mc_count,1);
+s.arrivals = cell(p.mc_count,numel(radii));
 for k = 1:p.mc_count
     seed = s.seed_ids(k);
     report = @(f,msg) progress(((k-1)+f)/p.mc_count,sprintf('Mie 种子 %d · %s',seed,msg));
     report(0,'发射光子包');
-    [map,circle,ledger] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report);
+    [map,circle,ledger,s.arrivals(k,:)] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report);
     half = sumPairs(map);
     d = map-s.map_w;
     s.map_w = s.map_w+d/k;
@@ -71,7 +77,7 @@ s.aperture_w = mean(s.aperture_by_seed_w,1);
 progress(1,'Mie 散射统计完成');
 end
 
-function [map,circle,ledger] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report)
+function [map,circle,ledger,arrivals] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report)
 N = p.packets;
 L = p.distance_m;
 a = p.absorption;
@@ -85,6 +91,9 @@ neeRng = newStream(seed,4);
 divergence = p.wavelength_m/(pi*p.water_index*p.waist_m);
 position = [randn(launchRng,N,2)*(p.waist_m/2) zeros(N,1)];
 direction = [randn(launchRng,N,2)*(divergence/2) ones(N,1)];
+pointing = uwld_source_pointing(p,0);
+position(:,1:2) = position(:,1:2)+pointing(1:2);
+direction(:,1:2) = direction(:,1:2)+tan(pointing(3:4));
 direction = direction./sqrt(sum(direction.^2,2));
 path = zeros(N,1);
 scatterCount = zeros(N,1,'uint16');
@@ -167,9 +176,12 @@ circle = zeros(size(radii));
 direct = circle;
 hits = circle;
 circleSe = nan(size(radii));
+arrivals = cell(1,numel(radii));
 for k = 1:numel(radii)
     disk = radiusSquared <= radii(k)^2;
     contribution = selected & disk;
+    arrivals{k} = struct('excess_delay_s',max(path(contribution)-L,0)*p.water_index/299792458, ...
+        'power_w',weight(contribution));
     circle(k) = sum(weight(contribution));
     hits(k) = nnz(contribution);
     if hits(k) > 0 && N > 1

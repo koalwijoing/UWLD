@@ -1,0 +1,8 @@
+{
+  "radius3_rse_pass": true,
+  "radius3_statistical_compatibility_t0": true,
+  "radius3_equivalence_30pct_t0": true,
+  "square_rse_pass": true,
+  "radius055_rse_pass": true,
+  "paired_uncertainty_all_regions": true
+}

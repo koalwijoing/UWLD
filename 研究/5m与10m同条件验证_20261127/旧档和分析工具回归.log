@@ -1,0 +1,20 @@
+SCAN noise 2 -> 40 uA, 3 mm range 13.5 -> 8.5 m
+BER on=4.1 uW average=2.05 uW: analytic 0.40284112, LDPC 0.40288580
+APERTURE uniform two-frame analytic agreement, uncovered disk rejected
+CALIBRATION date-only and invalid dates rejected, complete leap date accepted
+GUI scan table responds to noise, BER labels and power curve agree
+GUI wide-window result reaches the aperture integration path
+LEGACY replay 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors
+PASS
+LEGACY exact 96 frames and 3827712 bits; 1565384 1555405 1569290 errors
+SPOTCHECK 10m_main: 452557 hard errors, 6903 post-LDPC errors, 2/59 codewords failed
+    frame     method_exclusion_reason     comparison_exclusion_reason
+    _____    _________________________    ___________________________
+
+      0      "warmup"                      "warmup"                  
+      1      "warmup"                      "warmup"                  
+     43      "aperture_outside_window"     "aperture_outside_window" 
+     44      "included"                    "other_method"            
+
+SPOTCHECK 5m_control: 220 hard errors, 0 post-LDPC errors, 0/60 codewords failed
+AUDIT_PASS

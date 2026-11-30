@@ -1,0 +1,6 @@
+PASS limit cases and independent gradient reference (3.18e-08 m)
+Stage 1 wave 638000, snapshot 0.0 s: 11 shared window hits
+Stage 1 wave 638000, snapshot 0.8 s: 11 shared window hits
+Stage 1 wave 638001, snapshot 0.0 s: 5 shared window hits
+Stage 1 wave 638001, snapshot 0.8 s: 5 shared window hits
+PASS stage 1. Max landing delta at 16 vs 32: 2.22 um

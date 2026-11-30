@@ -19,7 +19,7 @@ function s = uwld_nikishov_scintillation(p)
 nu = 1e-6;
 if isfield(p,'nu') && ~isempty(p.nu), nu = p.nu; end
 validateattributes(p.omega,{'numeric'},{'scalar','real','>=',-5,'<',0},mfilename,'omega');
-validateattributes(p.chi_t,{'numeric'},{'scalar','real','positive'},mfilename,'chi_t');
+validateattributes(p.chi_t,{'numeric'},{'scalar','real','nonnegative'},mfilename,'chi_t');
 validateattributes(p.epsilon,{'numeric'},{'scalar','real','positive'},mfilename,'epsilon');
 validateattributes(p.distance_m,{'numeric'},{'scalar','real','positive'},mfilename,'distance_m');
 
@@ -37,12 +37,33 @@ else
 end
 s.phi_n = phi;
 s.eta_m = eta;
-s.sigma_R2 = rytov_integral(phi, k0, k, L, 0);
-s.sigma_I2 = rytov_integral(phi, k0, k, L, D);
+% 圆孔和平面波传播滤波器沿横截面旋转对称，因此只需椭圆谱的周向平均。
+s.radial_average = false;
+if isfield(p,'geometry')
+    g = p.geometry;
+    if g.projected_ratio~=1 || g.transverse_scale~=1 || g.psd_multiplier~=1
+        azimuth = ((.5:127.5)/128)*(pi/2);
+        angular_stretch = g.transverse_scale*hypot(g.projected_ratio*cos(azimuth),sin(azimuth));
+        radial_phi = phi;
+        phi = @(kap) average_phi(kap,radial_phi,angular_stretch,g.psd_multiplier);
+        s.radial_average = true;
+    end
+end
+if p.chi_t==0 && ~isfield(p,'phi')
+    s.sigma_R2 = 0;
+    s.sigma_I2 = 0;
+else
+    s.sigma_R2 = rytov_integral(phi, k0, k, L, 0);
+    s.sigma_I2 = rytov_integral(phi, k0, k, L, D);
+end
 s.A_factor = s.sigma_I2 / max(s.sigma_R2, realmin);
 % 等效 Kolmogorov C_n²：使 1.23 C_n² k0² k^(−5/6) L^(11/6) 等于 σ_R²，仅用于与常见文献量级对照
 s.C_n2_equiv = s.sigma_R2 / (1.23 * k0^2 * k^(-5/6) * L^(11/6));
 s.fresnel_m = sqrt(L/k);
+end
+
+function average = average_phi(kap,phi,stretch,multiplier)
+average = reshape(multiplier*mean(phi(kap(:)*stretch),2),size(kap));
 end
 
 function v = nikishov_phi(kap, epsilon, chi_t, omega, eta)

@@ -10,7 +10,16 @@ end
 if nargin < 4, force = false; end
 validateattributes(force,{'logical'},{'scalar'},'uwld_run','force')
 run_start = tic;
+geometry = uwld_turbulence_geometry(p);
+p.anisotropy_ratio = geometry.ratio;
+p.eddy_tilt_deg = geometry.tilt_deg;
+p.eddy_azimuth_deg = geometry.azimuth_deg;
+p.eddy_transverse_scale = geometry.transverse_scale;
+p.spectrum_normalization = geometry.normalization;
+p.spectral_cell_sampling = geometry.sampling;
 check_config(p, levels)
+uwld_receiver_settings(p);
+source_version = uwld_version_stamp();
 preview = strcmp(p.mode,'preview');
 if preview
     p.frames = 1;
@@ -40,6 +49,15 @@ factor = exp(-(p.absorption + b)*p.distance_m);
 rayleigh = pi*p.water_index*p.waist_m^2/p.wavelength_m;
 gaussian_radius_m = p.waist_m*hypot(1,p.distance_m/rayleigh);
 analytic_w = p.input_w*factor*(-expm1(-2*(radii/gaussian_radius_m).^2));
+launch_samples = uwld_source_pointing(p,0);
+center_m = launch_samples(1,1:2)+p.distance_m*tan(launch_samples(1,3:4));
+if any(center_m~=0)
+    offset = hypot(center_m(1),center_m(2));
+    radial_density = @(radial) 4*radial/gaussian_radius_m^2 .* ...
+        exp(-2*((radial-offset)/gaussian_radius_m).^2).* ...
+        besseli(0,4*radial*offset/gaussian_radius_m^2,1);
+    analytic_w = p.input_w*factor*arrayfun(@(radius) integral(radial_density,0,radius),radii);
+end
 scatter_config = p;
 if preview, scatter_config.mie = false; end
 scatter_start = tic;
@@ -57,7 +75,7 @@ seeds = p.wave_seed+(0:p.wave_count-1);
 if preview
     [xx,yy] = meshgrid(nodes);
     clean = 2*p.input_w/(pi*gaussian_radius_m^2) ...
-        *exp(-2*(xx.^2+yy.^2)/gaussian_radius_m^2)*dx^2;
+        *exp(-2*((xx-center_m(1)).^2+(yy-center_m(2)).^2)/gaussian_radius_m^2)*dx^2;
 end
 runs = cell(1,numel(levels));
 for k = 1:numel(levels)
@@ -120,7 +138,7 @@ for k = 1:numel(levels)
     runs{k} = struct('parameters',p,'aperture_radii_m',radii,'time_s',time_s, ...
         'x_m',centers,'edges_m',edges,'extinction_factor',factor,'scattering',s, ...
         'gaussian_radius_m',gaussian_radius_m,'analytic_ballistic_w',analytic_w, ...
-        'wave_seeds',seeds,'active_spectrum_parameters',spectrum, ...
+        'wave_seeds',seeds,'active_spectrum_parameters',spectrum,'source_version',source_version, ...
         'series',{series},'waves',{waves},'execution',struct( ...
         'scatter_cache_hit',scatter_hit,'wave_cache_hits',wave_hits, ...
         'scatter_elapsed_s',scatter_elapsed_s,'wave_elapsed_s',wave_elapsed_s));

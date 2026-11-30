@@ -1,0 +1,12 @@
+PASS 10 m old replay, 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors
+Archive 10 m 1/10, 等效 0.05 µA
+Archive 10 m 2/10, 等效 0.1 µA
+Archive 10 m 3/10, 等效 0.2 µA
+Archive 10 m 4/10, 等效 0.3 µA
+Archive 10 m 5/10, 等效 0.4 µA
+Archive 10 m 6/10, 等效 0.5 µA
+Archive 10 m 7/10, 等效 1 µA
+Archive 10 m 8/10, 等效 2 µA
+Archive 10 m 9/10, 低背景示例
+Archive 10 m 10/10, 有背景 APD 示例
+PASS archive scenario matrix, 30 runs, 4 excluded of 100 frames

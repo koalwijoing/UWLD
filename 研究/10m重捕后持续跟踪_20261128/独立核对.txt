@@ -1,0 +1,4 @@
+Pooled receiver counts agree with underlying seeds in both paired runs
+Post-recovery frame counts and continuous over-tolerance episodes independently recomputed
+Original optical archive SHA256 matches
+Numerical and figure markers found in both batch logs

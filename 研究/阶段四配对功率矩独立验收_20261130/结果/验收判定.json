@@ -1,0 +1,45 @@
+{
+  "complete": true,
+  "passed": true,
+  "snapshots": [
+    {
+      "snapshot": 1,
+      "low": true,
+      "ref256": true,
+      "ref768": true
+    },
+    {
+      "snapshot": 2,
+      "low": true,
+      "ref256": true,
+      "ref768": true
+    },
+    {
+      "snapshot": 3,
+      "low": true,
+      "ref256": true,
+      "ref768": true
+    },
+    {
+      "snapshot": 4,
+      "low": true,
+      "ref256": true,
+      "ref768": true
+    },
+    {
+      "snapshot": 5,
+      "low": true,
+      "ref256": true,
+      "ref768": true
+    },
+    {
+      "snapshot": 6,
+      "low": true,
+      "ref256": true,
+      "ref768": true
+    }
+  ],
+  "axes_rse_pass": 12,
+  "axes_equivalent": 12,
+  "new_static_complete": true
+}

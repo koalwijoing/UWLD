@@ -1,0 +1,12 @@
+PASS static production regression, zero-gradient paths (5.19e-14 m), absorption, energy and phase capture
+PASS extracted 3 actual phase-screen stacks in 2.44 s
+Seed 649101 t=0.00 s: 37/6/1 scatter hits, 3.14 s
+Seed 649101 t=0.80 s: 37/6/1 scatter hits, 2.99 s
+Seed 649101 t=1.60 s: 37/6/0 scatter hits, 3.11 s
+Seed 649102 t=0.00 s: 31/3/0 scatter hits, 3.06 s
+Seed 649102 t=0.80 s: 31/5/1 scatter hits, 3.16 s
+Seed 649102 t=1.60 s: 31/5/1 scatter hits, 3.00 s
+Seed 649103 t=0.00 s: 31/4/0 scatter hits, 2.96 s
+Seed 649103 t=0.80 s: 32/5/0 scatter hits, 2.89 s
+Seed 649103 t=1.60 s: 32/5/1 scatter hits, 2.92 s
+PASS phase-driven ray transport, region scoring, paired statistics, and component ledger

@@ -1,0 +1,23 @@
+PASS 9 baseline wave cases, 2D / 3D normalization, area sampling, along-path profile, time-varying pointing
+PASS physical OOK/LDPC and exact archival BER regression, 96 frames
+PASS Mie size distribution, bubble mixture, measured-table phase, power-preserving stationary CIR
+[警告: 执行 'onCleanup' 类析构函数时，捕获到以下错误:
+尝试从正在退出的函数工作区的已销毁变量 'completed' 中读取数据或向其中写入数据。
+
+出错 uwld_export_dataset/discard_partial (第 106 行)
+        if ~completed && isfolder(staging)
+            ^^^^^^^^^
+出错 onCleanup/delete (第 29 行)
+            obj.task();
+            ^^^^^^^^^^
+出错 uwld_export_dataset (第 3 行)
+arguments
+^
+出错 verify_repairs (第 97 行)
+dataset=uwld_export_dataset(r,fixture_parent);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^] 
+[> 位置：uwld_export_dataset (第 3 行)
+位置: verify_repairs (第 97 行)] 
+PASS tracking, dataset, restartable batch, real-data CSV and version roundtrip
+Smoke fixtures: C:\Users\qq226\AppData\Local\Temp\tpbc1dbb95_ef06_4650_af48_b8e08ab0159d
+PASS Málaga moving-block interval, 20 replicates

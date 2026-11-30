@@ -1,0 +1,13 @@
+{
+  "selected": 1,
+  "N_baseline": 32768,
+  "N_candidate": 29696,
+  "seeds": [
+    655601,
+    655602,
+    655603
+  ],
+  "cpu_target_per_family_s": 11.9375,
+  "cpu_mismatch_tolerance_pct": 20,
+  "score": "balanced variance per actual CPU at three fresh seeds"
+}

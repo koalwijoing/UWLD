@@ -1,0 +1,19 @@
+96c5d72763ed7c2f6861800ad1ea23fe478c9a76
+master
+96c5d72763ed7c2f6861800ad1ea23fe478c9a76|2026-11-27 14:10:11 +0800|湍流模块改用 Nikishov 海水谱 + 平面波 Rytov 积分
+ 使用说明.md                                   |   82 +-
+ 参数/uwld_calibration.json                    |   14 +-
+ 25 files changed, 1863 insertions(+), 794 deletions(-)
+git version 2.55.0.windows.5
+25.1.0.2943329 (R2025a)|PCWIN64
+venv|3.14.7|2.5.4|1.18.1
+dsh|3.12.14|2.3.5|3.0.1
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.4.3
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+p6_ray_mex.c
+  姝ｅ湪鍒涘缓搴?p6_ray_mex.lib 鍜屽璞?p6_ray_mex.exp
+
+Microsoft Windows NT 10.0.26300.0

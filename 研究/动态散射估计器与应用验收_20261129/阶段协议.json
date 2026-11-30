@@ -1,0 +1,45 @@
+{
+  "physical": "5m 532nm，638000波动种子 t=0冻结快照；代理场补充用638002",
+  "paired": {
+    "MC": [
+      655201,
+      655202,
+      655203
+    ],
+    "count_per_seed_final": 65536,
+    "checkpoints": [
+      32768,
+      65536
+    ],
+    "scheme": "legacy, .60m, K8"
+  },
+  "static_ref": {
+    "MC": [
+      655101,
+      655102,
+      655103
+    ],
+    "count_per_seed": 768000,
+    "scheme": "full region-all on uniform water radiative transport"
+  },
+  "bias": {
+    "MC": [
+      655401,
+      655402,
+      655403
+    ],
+    "count_per_seed": 32768,
+    "predefined_tolerance_3mm_pct": 5,
+    "scheme": "fresh region-all vs disjoint archived high-budget legacy reference"
+  },
+  "scope": "小预算差分与等CPU筛选。估计器确有方差优势且一致性通过才追加256000/768000。现有768000档联合光场用原始数据统计。",
+  "threshold": {
+    "A_R3_rse": 5,
+    "B_joint_l2": 5,
+    "B_centroid_pixel": 0.1,
+    "B_width_rse": 2,
+    "B_joint_circle_rse": 1,
+    "C_center_l2": 10,
+    "C_144_l2": 10
+  }
+}

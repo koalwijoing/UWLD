@@ -1,0 +1,26 @@
+{
+  "pixel_m": 5E-6,
+  "magnifications": [
+    0.06,
+    0.03
+  ],
+  "exposure_s": [
+    0.0005,
+    0.004,
+    0.02
+  ],
+  "quantum_efficiency": 0.65,
+  "optical_tap": 2E-8,
+  "photon_wavelength_m": 5.32E-7,
+  "bg_e_per_s": [
+    500,
+    40000,
+    500000
+  ],
+  "dark_e_per_s": 0.5,
+  "read_e": 2,
+  "fullwell_e": 12000,
+  "bits": 12,
+  "camera_repeats": 4,
+  "rng_seed": 659800
+}

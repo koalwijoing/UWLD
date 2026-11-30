@@ -1,0 +1,41 @@
+完整性检查通过：labels 1500 行唯一；manifest 4500 行唯一；同帧三档真值一致；splits.csv 与 labels.csv 划分一致。
+序列检查通过：15 条序列（5 种子 × 3 档），每条 100 帧，frame0 ∈ [0,99]。
+
+各集合标签/观测数：
+  train      labels=900 observations=2700 sequences=9 seeds=3 share=0.600
+  validation labels=300 observations=900 sequences=3 seeds=1 share=0.200
+  test       labels=300 observations=900 sequences=3 seeds=1 share=0.200
+
+窗口功率 window_power_w：min=6.7033145862654495e-05 W mean=6.7033145862655308e-05 W max=6.7033145862655999e-05 W (相对极差 2.244e-14，唯一值 16 个)
+
+帧间相关（各序列均值，lag 单位=帧，fps=25）：
+  lag  1 位置自相关均值 0.9967（最小 0.9958，最大 0.9975）
+  lag  2 位置自相关均值 0.9870（最小 0.9829，最大 0.9901）
+  lag  5 位置自相关均值 0.9199（最小 0.8911，最大 0.9410）
+  lag 10 位置自相关均值 0.7027（最小 0.5722，最大 0.7909）
+  lag 20 位置自相关均值 0.1198（最小 -0.3164，最大 0.3309）
+  相邻帧位移均值 0.084–0.119 px（平均 0.098 px = 16.3 µm）
+  序列内质心标准差 1.016–1.619 px；速度方向相关 lag1 均值 0.9704
+  质心均值的等效独立样本量（按相关时间 τ 积分）3.15–4.83，中位 3.76（每序列 100 帧）
+
+泄漏指标（validation+test 合并口径，逐行见 bm_sim_split_leakage.csv）：
+  frame_random    近重复(同档±2帧) 0.965；最近邻同种子 0.672；同种子同档 0.518；同种子异档 0.153；NN 距离 0.075 px；同档±2帧 0.510；插值可用 0.347；插值误差 0.006913 px
+  sequence_random 近重复(同档±2帧) 0.000；最近邻同种子 0.427；同种子同档 0.000；同种子异档 0.427；NN 距离 0.278 px；同档±2帧 0.162；插值可用 0.000；插值误差 无 px
+  by_wave_seed    近重复(同档±2帧) 0.000；最近邻同种子 0.000；同种子同档 0.000；同种子异档 0.000；NN 距离 0.123 px；同档±2帧 0.050；插值可用 0.000；插值误差 无 px
+
+同帧跨档质心距离（px）：
+  L0-L3 均值 1.037 中位 1.018 p95 1.512 最大 1.537
+  L0-L6 均值 1.231 中位 1.108 p95 1.853 最大 1.895
+  L3-L6 均值 0.352 中位 0.336 p95 0.454 最大 0.464
+
+同帧号跨种子（level 0，独立波动实现）质心距离：各对均值 2.407 px（范围 1.056–3.736 px）；跨种子最近邻距离均值 1.041 px
+相邻帧位移（0.098 px）与同帧号跨种子距离之比约 24.6 倍
+
+输出文件（结果/）：
+  bm_sim_split_counts.csv
+  bm_sim_split_power_centroid.csv
+  bm_sim_split_correlation.csv
+  bm_sim_split_crosslevel_crossseed.csv
+  bm_sim_split_leakage.csv
+  bm_sim_split_meta.csv
+  bm_sim_split_run.log

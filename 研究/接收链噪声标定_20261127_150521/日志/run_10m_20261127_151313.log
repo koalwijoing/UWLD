@@ -1,0 +1,66 @@
+==== run_receiver_noise_validation mode=10m ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 15:13:13
+
+---- 环境与输入核对 ----
+MATLAB 25.1.0.2943329 (R2025a) (2025a)；Communications Toolbox 25.1
+uwld_replay_ook        -> E:\UWLD\uwld_replay_ook.m
+uwld_replay_ook_ldpc   -> E:\UWLD\uwld_replay_ook_ldpc.m
+uwld_receiver_session  -> E:\UWLD\uwld_receiver_session.m
+git HEAD: 96c5d72763ed7c2f6861800ad1ea23fe478c9a76（冻结 96c5d72763ed7c2f6861800ad1ea23fe478c9a76）
+输入 archive_10m              OK
+输入 legacy_sweep_script      OK
+输入 legacy_sweep_csv         OK
+输入 6f_config                OK
+输入 6f_provenance            OK
+输入 6f_background            OK
+输入 6f_L6_seed638000         OK
+输入 6f_L6_seed638001         OK
+输入 6f_L6_seed638002         OK
+
+---- 第 2 步：10 m 主工况（5 接收种子 × 5 噪声档）与方法对照 ----
+10m_main seed=638001 noise=0.10 µA：硬判决 5/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638001 noise=0.30 µA：硬判决 219683/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638001 noise=0.40 µA：硬判决 452557/3823200；LDPC 后 6903/1911600；失败码字 2/59
+10m_main seed=638001 noise=0.50 µA：硬判决 657485/3823200；LDPC 后 294965/1911600；失败码字 59/59
+10m_main seed=638001 noise=2.00 µA：硬判决 1554747/3823200；LDPC 后 777083/1911600；失败码字 59/59
+10m_main seed=638002 noise=0.10 µA：硬判决 8/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638002 noise=0.30 µA：硬判决 219105/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638002 noise=0.40 µA：硬判决 453079/3823200；LDPC 后 6440/1911600；失败码字 2/59
+10m_main seed=638002 noise=0.50 µA：硬判决 657598/3823200；LDPC 后 295426/1911600；失败码字 59/59
+10m_main seed=638002 noise=2.00 µA：硬判决 1567412/3823200；LDPC 后 782355/1911600；失败码字 59/59
+10m_main seed=638003 noise=0.10 µA：硬判决 9/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638003 noise=0.30 µA：硬判决 218976/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638003 noise=0.40 µA：硬判决 451513/3823200；LDPC 后 8898/1911600；失败码字 3/59
+10m_main seed=638003 noise=0.50 µA：硬判决 656453/3823200；LDPC 后 293864/1911600；失败码字 59/59
+10m_main seed=638003 noise=2.00 µA：硬判决 1554550/3823200；LDPC 后 777442/1911600；失败码字 59/59
+10m_main seed=638004 noise=0.10 µA：硬判决 11/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638004 noise=0.30 µA：硬判决 219520/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638004 noise=0.40 µA：硬判决 452634/3823200；LDPC 后 8752/1911600；失败码字 3/59
+10m_main seed=638004 noise=0.50 µA：硬判决 657154/3823200；LDPC 后 295340/1911600；失败码字 59/59
+10m_main seed=638004 noise=2.00 µA：硬判决 1552440/3823200；LDPC 后 777272/1911600；失败码字 59/59
+10m_main seed=638005 noise=0.10 µA：硬判决 6/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638005 noise=0.30 µA：硬判决 218162/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_main seed=638005 noise=0.40 µA：硬判决 451247/3823200；LDPC 后 7465/1911600；失败码字 3/59
+10m_main seed=638005 noise=0.50 µA：硬判决 656027/3823200；LDPC 后 294931/1911600；失败码字 59/59
+10m_main seed=638005 noise=2.00 µA：硬判决 1554148/3823200；LDPC 后 777759/1911600；失败码字 59/59
+10m_methods seed=638001 noise=0.10 µA method=fixed：硬判决 139/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638001 noise=0.10 µA method=previous：硬判决 5/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638001 noise=0.10 µA method=velocity：硬判决 815/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638001 noise=0.40 µA method=fixed：硬判决 482920/3823200；LDPC 后 46880/1911600；失败码字 9/59
+10m_methods seed=638001 noise=0.40 µA method=previous：硬判决 452557/3823200；LDPC 后 6903/1911600；失败码字 2/59
+10m_methods seed=638001 noise=0.40 µA method=velocity：硬判决 495405/3823200；LDPC 后 60202/1911600；失败码字 13/59
+10m_methods seed=638002 noise=0.10 µA method=fixed：硬判决 120/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638002 noise=0.10 µA method=previous：硬判决 8/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638002 noise=0.10 µA method=velocity：硬判决 808/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638002 noise=0.40 µA method=fixed：硬判决 483288/3823200；LDPC 后 46201/1911600；失败码字 9/59
+10m_methods seed=638002 noise=0.40 µA method=previous：硬判决 453079/3823200；LDPC 后 6440/1911600；失败码字 2/59
+10m_methods seed=638002 noise=0.40 µA method=velocity：硬判决 495806/3823200；LDPC 后 63097/1911600；失败码字 13/59
+10m_methods seed=638003 noise=0.10 µA method=fixed：硬判决 132/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638003 noise=0.10 µA method=previous：硬判决 9/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638003 noise=0.10 µA method=velocity：硬判决 952/3823200；LDPC 后 0/1911600；失败码字 0/59
+10m_methods seed=638003 noise=0.40 µA method=fixed：硬判决 482184/3823200；LDPC 后 48826/1911600；失败码字 9/59
+10m_methods seed=638003 noise=0.40 µA method=previous：硬判决 451513/3823200；LDPC 后 8898/1911600；失败码字 3/59
+10m_methods seed=638003 noise=0.40 µA method=velocity：硬判决 494385/3823200；LDPC 后 60682/1911600；失败码字 14/59
+已写 receiver_noise_by_seed.csv：43 行 × 45 列
+第 2 步（10 m）完成 15:15:57
+ALL_DONE 2026-11-27 15:15:57

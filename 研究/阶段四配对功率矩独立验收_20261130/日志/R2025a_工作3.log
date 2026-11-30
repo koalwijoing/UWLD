@@ -1,0 +1,162 @@
+paired snapshot 5 group 1 block 1, 6.25 CPU s
+paired snapshot 5 group 1 block 2, 5.67 CPU s
+paired snapshot 5 group 1 block 3, 5.89 CPU s
+paired snapshot 5 group 1 block 4, 5.48 CPU s
+paired snapshot 5 group 2 block 1, 6.22 CPU s
+paired snapshot 5 group 2 block 2, 5.56 CPU s
+paired snapshot 5 group 2 block 3, 5.56 CPU s
+paired snapshot 5 group 2 block 4, 5.28 CPU s
+paired snapshot 5 group 3 block 1, 5.20 CPU s
+paired snapshot 5 group 3 block 2, 5.25 CPU s
+paired snapshot 5 group 3 block 3, 5.64 CPU s
+paired snapshot 5 group 3 block 4, 5.64 CPU s
+paired snapshot 5 group 4 block 1, 5.77 CPU s
+paired snapshot 5 group 4 block 2, 5.39 CPU s
+paired snapshot 5 group 4 block 3, 5.36 CPU s
+paired snapshot 5 group 4 block 4, 5.97 CPU s
+paired snapshot 5 group 5 block 1, 6.00 CPU s
+paired snapshot 5 group 5 block 2, 5.73 CPU s
+paired snapshot 5 group 5 block 3, 4.81 CPU s
+paired snapshot 5 group 5 block 4, 5.48 CPU s
+paired snapshot 5 group 6 block 1, 5.44 CPU s
+paired snapshot 5 group 6 block 2, 5.83 CPU s
+paired snapshot 5 group 6 block 3, 5.34 CPU s
+paired snapshot 5 group 6 block 4, 6.02 CPU s
+reference snapshot 5 group 1 block 1, 10.80 CPU s
+reference snapshot 5 group 2 block 1, 11.42 CPU s
+reference snapshot 5 group 1 block 2, 11.02 CPU s
+reference snapshot 5 group 2 block 2, 10.88 CPU s
+reference snapshot 5 group 1 block 3, 11.28 CPU s
+reference snapshot 5 group 2 block 3, 11.06 CPU s
+reference snapshot 5 group 1 block 4, 10.92 CPU s
+reference snapshot 5 group 2 block 4, 10.97 CPU s
+reference snapshot 5 group 1 block 5, 10.58 CPU s
+reference snapshot 5 group 2 block 5, 10.31 CPU s
+reference snapshot 5 group 1 block 6, 8.34 CPU s
+reference snapshot 5 group 2 block 6, 8.03 CPU s
+reference snapshot 5 group 1 block 7, 13.94 CPU s
+reference snapshot 5 group 2 block 7, 20.66 CPU s
+reference snapshot 5 group 1 block 8, 23.03 CPU s
+reference snapshot 5 group 2 block 8, 22.80 CPU s
+reference snapshot 5 group 1 block 9, 21.94 CPU s
+reference snapshot 5 group 2 block 9, 18.16 CPU s
+reference snapshot 5 group 1 block 10, 19.20 CPU s
+reference snapshot 5 group 2 block 10, 22.22 CPU s
+reference snapshot 5 group 1 block 11, 22.98 CPU s
+reference snapshot 5 group 2 block 11, 21.45 CPU s
+reference snapshot 5 group 1 block 12, 13.55 CPU s
+reference snapshot 5 group 2 block 12, 11.55 CPU s
+reference snapshot 5 group 1 block 13, 11.89 CPU s
+reference snapshot 5 group 2 block 13, 13.41 CPU s
+reference snapshot 5 group 1 block 14, 12.91 CPU s
+reference snapshot 5 group 2 block 14, 13.17 CPU s
+reference snapshot 5 group 1 block 15, 12.80 CPU s
+reference snapshot 5 group 2 block 15, 12.72 CPU s
+reference snapshot 5 group 1 block 16, 10.53 CPU s
+reference snapshot 5 group 2 block 16, 9.33 CPU s
+reference snapshot 5 group 1 block 17, 13.97 CPU s
+reference snapshot 5 group 2 block 17, 14.50 CPU s
+reference snapshot 5 group 1 block 18, 15.61 CPU s
+reference snapshot 5 group 2 block 18, 14.95 CPU s
+reference snapshot 5 group 1 block 19, 14.81 CPU s
+reference snapshot 5 group 2 block 19, 15.16 CPU s
+reference snapshot 5 group 1 block 20, 13.00 CPU s
+reference snapshot 5 group 2 block 20, 13.19 CPU s
+reference snapshot 5 group 1 block 21, 13.84 CPU s
+reference snapshot 5 group 2 block 21, 13.73 CPU s
+reference snapshot 5 group 1 block 22, 13.27 CPU s
+reference snapshot 5 group 2 block 22, 13.48 CPU s
+reference snapshot 5 group 1 block 23, 13.31 CPU s
+reference snapshot 5 group 2 block 23, 12.92 CPU s
+reference snapshot 5 group 1 block 24, 13.38 CPU s
+reference snapshot 5 group 2 block 24, 10.61 CPU s
+paired snapshot 6 group 1 block 1, 7.48 CPU s
+paired snapshot 6 group 1 block 2, 7.09 CPU s
+paired snapshot 6 group 1 block 3, 6.78 CPU s
+paired snapshot 6 group 1 block 4, 6.66 CPU s
+paired snapshot 6 group 2 block 1, 6.77 CPU s
+paired snapshot 6 group 2 block 2, 6.69 CPU s
+paired snapshot 6 group 2 block 3, 6.73 CPU s
+paired snapshot 6 group 2 block 4, 6.91 CPU s
+paired snapshot 6 group 3 block 1, 6.89 CPU s
+paired snapshot 6 group 3 block 2, 6.98 CPU s
+paired snapshot 6 group 3 block 3, 6.59 CPU s
+paired snapshot 6 group 3 block 4, 6.48 CPU s
+paired snapshot 6 group 4 block 1, 6.41 CPU s
+paired snapshot 6 group 4 block 2, 5.41 CPU s
+paired snapshot 6 group 4 block 3, 5.56 CPU s
+paired snapshot 6 group 4 block 4, 7.25 CPU s
+paired snapshot 6 group 5 block 1, 7.47 CPU s
+paired snapshot 6 group 5 block 2, 6.83 CPU s
+paired snapshot 6 group 5 block 3, 6.80 CPU s
+paired snapshot 6 group 5 block 4, 7.00 CPU s
+paired snapshot 6 group 6 block 1, 6.66 CPU s
+paired snapshot 6 group 6 block 2, 7.56 CPU s
+paired snapshot 6 group 6 block 3, 7.64 CPU s
+paired snapshot 6 group 6 block 4, 7.81 CPU s
+reference snapshot 6 group 1 block 1, 13.44 CPU s
+reference snapshot 6 group 2 block 1, 13.06 CPU s
+reference snapshot 6 group 1 block 2, 12.95 CPU s
+reference snapshot 6 group 2 block 2, 12.98 CPU s
+reference snapshot 6 group 1 block 3, 12.52 CPU s
+reference snapshot 6 group 2 block 3, 12.36 CPU s
+reference snapshot 6 group 1 block 4, 12.72 CPU s
+reference snapshot 6 group 2 block 4, 12.05 CPU s
+reference snapshot 6 group 1 block 5, 11.33 CPU s
+reference snapshot 6 group 2 block 5, 11.80 CPU s
+reference snapshot 6 group 1 block 6, 12.78 CPU s
+reference snapshot 6 group 2 block 6, 12.59 CPU s
+reference snapshot 6 group 1 block 7, 12.83 CPU s
+reference snapshot 6 group 2 block 7, 12.38 CPU s
+reference snapshot 6 group 1 block 8, 12.64 CPU s
+reference snapshot 6 group 2 block 8, 12.36 CPU s
+reference snapshot 6 group 1 block 9, 12.20 CPU s
+reference snapshot 6 group 2 block 9, 12.48 CPU s
+reference snapshot 6 group 1 block 10, 10.72 CPU s
+reference snapshot 6 group 2 block 10, 10.86 CPU s
+reference snapshot 6 group 1 block 11, 11.89 CPU s
+reference snapshot 6 group 2 block 11, 11.86 CPU s
+reference snapshot 6 group 1 block 12, 11.00 CPU s
+reference snapshot 6 group 2 block 12, 10.55 CPU s
+reference snapshot 6 group 1 block 13, 9.77 CPU s
+reference snapshot 6 group 2 block 13, 10.48 CPU s
+reference snapshot 6 group 1 block 14, 11.41 CPU s
+reference snapshot 6 group 2 block 14, 10.66 CPU s
+reference snapshot 6 group 1 block 15, 11.06 CPU s
+reference snapshot 6 group 2 block 15, 11.42 CPU s
+reference snapshot 6 group 1 block 16, 11.17 CPU s
+reference snapshot 6 group 2 block 16, 11.25 CPU s
+reference snapshot 6 group 1 block 17, 11.25 CPU s
+reference snapshot 6 group 2 block 17, 11.23 CPU s
+reference snapshot 6 group 1 block 18, 11.00 CPU s
+reference snapshot 6 group 2 block 18, 10.91 CPU s
+reference snapshot 6 group 1 block 19, 11.44 CPU s
+reference snapshot 6 group 2 block 19, 10.41 CPU s
+reference snapshot 6 group 1 block 20, 8.17 CPU s
+reference snapshot 6 group 2 block 20, 8.19 CPU s
+reference snapshot 6 group 1 block 21, 10.00 CPU s
+reference snapshot 6 group 2 block 21, 10.55 CPU s
+reference snapshot 6 group 1 block 22, 11.27 CPU s
+reference snapshot 6 group 2 block 22, 12.62 CPU s
+reference snapshot 6 group 1 block 23, 11.67 CPU s
+reference snapshot 6 group 2 block 23, 11.45 CPU s
+reference snapshot 6 group 1 block 24, 10.47 CPU s
+reference snapshot 6 group 2 block 24, 10.95 CPU s
+audit snapshot 6 group 1 variant 1
+audit snapshot 6 group 1 variant 2
+audit snapshot 6 group 1 variant 3
+audit snapshot 6 group 1 variant 4
+audit snapshot 6 group 1 variant 5
+audit snapshot 6 group 1 variant 6
+audit snapshot 6 group 2 variant 1
+audit snapshot 6 group 2 variant 2
+audit snapshot 6 group 2 variant 3
+audit snapshot 6 group 2 variant 4
+audit snapshot 6 group 2 variant 5
+audit snapshot 6 group 2 variant 6
+audit snapshot 6 group 3 variant 1
+audit snapshot 6 group 3 variant 2
+audit snapshot 6 group 3 variant 3
+audit snapshot 6 group 3 variant 4
+audit snapshot 6 group 3 variant 5
+audit snapshot 6 group 3 variant 6

@@ -1,0 +1,9 @@
+{
+  "baseline_cases": 9,
+  "power_error": 1.4765966227514582E-14,
+  "azimuth_delta": 0.565222269381611,
+  "tilt_delta": 0.10589385352371437,
+  "synthetic_ks": 0.012389712267039554,
+  "synthetic_lognormal_ks": 0.072594646847402078,
+  "archive_fits": 12
+}

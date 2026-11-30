@@ -1,0 +1,12 @@
+Terminal depth 0.15 seed 652101: 2.77 uW.
+Terminal depth 0.15 seed 652102: 2.82 uW.
+Terminal depth 0.15 seed 652103: 3.01 uW.
+Terminal depth 0.60 seed 652101: 2.92 uW.
+Terminal depth 0.60 seed 652102: 3.13 uW.
+Terminal depth 0.60 seed 652103: 3 uW.
+    terminal_depth_m    whole_map_l2_rse_pct    core_l2_rse_pct    outside_core_l2_rse_pct    cpu_s     analog_variance_pct_of_total    conditional_variance_pct_of_total    conditional_power_share_pct     window_w 
+    ________________    ____________________    _______________    _______________________    ______    ____________________________    _________________________________    ___________________________    __________
+
+          0.15                 99.545               64.734                 99.873             148.53               96.795                             3.206                            84.179               2.8679e-06
+           0.6                 98.346               64.283                 99.403             127.23               83.549                            16.451                            95.899               3.0163e-06
+

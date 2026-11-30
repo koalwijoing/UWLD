@@ -1,0 +1,4 @@
+test,bits,errors,theory_ber,observed_ber,z,pass
+single_tap_noiseless,256,0,0,0,0,1
+single_tap_awgn,500000,33380,0.0668072012688581,0.06676,-0.133672277324637,1
+fractional_tap_conservation_and_first_moment,100,NaN,NaN,NaN,NaN,1

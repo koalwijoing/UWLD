@@ -1,0 +1,29 @@
+{
+  "comparison_file_count": 159,
+  "parents": 2549760,
+  "matched_config_fields": [
+    "distance_m",
+    "wavelength_m",
+    "input_w",
+    "waist_m",
+    "absorption",
+    "scattering",
+    "water_index",
+    "grid",
+    "window_m",
+    "layers",
+    "fov_deg",
+    "main_radius_m",
+    "comparison_radius_m",
+    "particle_n",
+    "particle_k",
+    "diameter_m",
+    "turbulence_spectrum",
+    "wave_seed",
+    "subharmonic_levels",
+    "velocity_mode"
+  ],
+  "closure_rel_max": 3.3084646133829665e-14,
+  "map_power_residual_w": 8.470329472543003e-22,
+  "max_candidate_p_over_q": 6.66666664288994
+}

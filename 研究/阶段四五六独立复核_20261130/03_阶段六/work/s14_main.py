@@ -1,0 +1,66 @@
+
+import csv, os, numpy as np, json
+from scipy.stats import t as td
+OUT = r'E:\UWLD\研究\阶段四五六独立复核_20261130\03_阶段六'
+RES = r'E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\结果'
+ROOT= r'E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130'
+cfg=json.load(open(os.path.join(ROOT,'冻结协议.json'),encoding='utf-8'))
+EDGES=np.r_[-np.inf,cfg['delay_ps_edges'],np.inf]
+crit=td.ppf(1-0.05/(2*2*(EDGES.size-1)*3*3),3)
+cl=list(csv.DictReader(open(os.path.join(OUT,'audit_阶段六_闭合明细.csv'),encoding='utf-8-sig')))
+oerr=max(float(r['scatter_order_sum_rel_err']) for r in cl)
+cerr=max(abs(float(r['CIR_total_minus_sumtaps_W'])) for r in cl)
+cons=list(csv.DictReader(open(os.path.join(RES,'逐组接收时延与功率闭合.csv'),encoding='utf-8-sig')))
+low=max(float(r['lower_overflow_W']) for r in cons); up=max(float(r['upper_overflow_W']) for r in cons)
+pb=list(csv.DictReader(open(os.path.join(RES,'时延分布配对差.csv'),encoding='utf-8-sig')))
+mxb=0; nres=0
+for r in pb:
+    lo=float(r['simultaneous_low']); hi=float(r['simultaneous_high']); sh=float(r['scatter_shape_difference']); se=float(r['paired_se'])
+    mxb=max(mxb, abs(lo-(sh-crit*se)), abs(hi-(sh+crit*se)))
+    nres += (r['resolved']=='True')
+print('order-sum max rel err %.3e ; closure abs %.3e ; lower ovf %.3e upper ovf %.3e ; paired bounds max dev %.3e ; resolved %d ; ncons %d'%(oerr,cerr,low,up,mxb,nres,len(cons)))
+R=[]
+def add(i,mod,claim,rep,mine,method,tol,grade,note):
+    R.append(dict(item_id=i,module=mod,claim=claim,reported=rep,recalc=mine,method=method,tolerance=tol,grade=grade,note=note))
+add('C6-SHA-01','输入指纹','SHA256.csv 全部文件哈希与字节数','105 行','105/105 逐文件重算一致','读 SHA256.csv；hashlib.sha256 分块读取 BASE 下每个文件，比对 sha256 与 bytes','精确相等','A','work/s8_step_sha.py；0 不匹配 0 缺失')
+add('C6-SHA-02','输入指纹','读取输入SHA256复核.csv 前后一致','884 行 match=True','884/884 before==after；884/884 磁盘现文件哈希==after','逐行比对 before/after，并对 884 个现存路径重算 sha256','精确相等','A','0 不一致；884 个路径全部存在')
+add('C6-SHA-03','输入指纹','运行前输入指纹.csv','12 项','12/12 一致','逐路径重算 sha256 与 Hash 比对','精确相等','A','含 冻结协议.json 与阶段三 u3_trace.m/u3_conditional.m 等')
+add('C6-CNT-01','记录计数','原始档含 673,839 条接收贡献记录','673,839','673,839','48 个 arrival MAT 的 events 行数求和（legacy 473,987 + region 199,852）','0','A','work/s1_counts.py；逐文件计数存 work/per_group_counts.npy')
+add('C6-CNT-02','记录计数','来自 48 个快照–MC 组','48','48 = 3 波种子×3 帧×4 MC(legacy 36) + 638000×3 帧×4 MC(region 12)','文件名枚举 + 每个 MAT 内 wave_seed/frame/mc_seed 与文件名交叉校验','0','A','无重复/缺失组')
+add('C6-CNT-03','记录计数','每组 8192 个父包','8192','score_w 形状 (8192,3)，48 文件全部一致','读 score_w','0','A','与冻结协议 parents_per_group 一致')
+add('C6-CNT-04','记录计数','每事件 8 个条件方向（K=8）','8','条件分支候选方向码 0..7，unique=8','events[:,3]（branch==2 行）','0','A','与冻结协议 base_K=8 一致；p.directions=32 是阶段四波动配置字段，不是本 K')
+add('C6-CNT-05','记录计数','记录含普通命中与条件连接','未列数量','branch1(普通)=72 条，branch2(条件)=673,767 条','events[:,2] 逐文件计数','-','A','普通命中仅 72 条，全部在 36 个 legacy 组；普通命中功率占 638000 帧1 全窗散射功率 5.91%（与报告一致，属 A 段口径）')
+add('C6-CNT-06','记录计数','实际碰撞前缀可按父包与阶次复算','可复算','events[:,13]/[:,21] 与 history 同阶累积弧长/扰动积分最大差 0（n=5000 抽样逐位相同）','按 (parent,order) 连接 events 与 history 比对','1e-12 m','A','work/s5_hist.py；arc 恒等式 prefix+terminal=total 误差 0')
+add('C6-CNT-07','记录计数','末段（terminal）深度 0.6 m','0.6 m','末段轴向 dz 最大 0.599846 m；末段弧长==弦长（最大相对 8.5e-10）','history 末阶顶点 z 与接收点 z 差；events[:,14] 与弦长比较','1e-4 m','A','末段在归档精度内为直线段；最大弧长 1.1702 m 对应 60° 极角（p.fov_deg=60）')
+add('C6-CLOS-01','功率闭合','144 项逐 MC 组、逐接收域闭合全部通过','144/144','144/144（19 字段中 18 个逐位相同，index_excess_mean_fs 最大相对差 2.0e-12）','从 events 独立重建 scatter/ball/CIR/矩/分支/阶次/溢出功率，逐字段与 CSV 比对','1e-10 相对','A','audit_阶段六_闭合明细.csv；work/s2_closure.py、s3_diff.py')
+add('C6-CLOS-02','功率闭合','从抽头回算功率的最大绝对差 4.07e-20 W','4.07e-20 W','4.0657581468e-20 W','max |input_w·Σhist − (ball_w + Σscore_w)| over 144 行','1e-10 相对','A','该差值即事件权重和与父包得分和两个独立累积量之差，非恒等式')
+add('C6-CLOS-03','功率闭合','闭合相对量级','—','最大相对 1.516e-15','同上','1e-10','A','比协议 bookkeeping_relative=1e-10 小 5 个数量级，属 float64 舍入')
+add('C6-CLOS-04','功率闭合','输运能量闭合误差最大 5.56e-15','5.56e-15','5.5511151231e-15（max|closure_rel|，48 个 MAT）','读每个 arrival MAT 的 closure_rel 取绝对值最大','1%','A','报告值比复算大 0.16%（末位应舍为 5.55），非实质差异')
+add('C6-CLOS-05','功率闭合','逐阶抽头 3,780 行','3,780','3,780/3,780：bin_gain 与 bin_gain_se 与独立重建完全一致（最大差 0）','用同一箱边界从 events 重建 5 阶×3 区域×21 箱，按 4 组求均值/标准误','0','A','与 结果/CIR逐阶抽头.csv 逐行对齐（7 元键）')
+add('C6-CLOS-06','功率闭合','逐阶功率和 = 总功率','逐阶和=总功率','order1+2+3+4+ 与 scatter_W 相对偏差最大 %.2e；ball+scatter = CIR_total'%oerr,'由逐组复算的 order*_W 求和比对','1e-12','A','order>=4 归入 4+（np.minimum(order,4)）')
+add('C6-CLOS-07','功率闭合','4 个独立 MC 组','4','4（681001–681004，各自独立 events/score_w）','文件名与 MAT 内 mc_seed','0','A','配对统计按同 mc_seed 跨帧配对')
+add('C6-TIME-01','时序变化','同父历史时序差 18 行','18 行','18/18：scatter_delta_nW、paired/independent SE、CRN 相关、TV、L2SE、resolved_bins 逐位相同；mean_delay_delta_ps 最大相对差 2.9e-13','从 events 重算各组各区域散射功率与加权平均超时延，按同 mc_seed 跨帧配对','1e-12 相对','A','audit_阶段六_时序差明细.csv')
+add('C6-TIME-02','时序变化','时延分布配对差 378 行','378 行','378/378：shape 差与 paired_se 逐位相同；resolved 全为 False；同时区间自洽（最大偏差 %.1e）'%mxb,'按临界 t=25.4995（dof=3，756 次比较）判 |mean|>crit·se','0','A','21 箱×3 区域×3 波×2 帧')
+add('C6-TIME-03','时序变化','638000 帧 51 的 0.55 mm 平均时延差 0.0887±0.0145 ps（约 6σ）','0.0887±0.0145 ps','0.088680±0.014538 ps，z=6.100','逐组加权平均超时延 τ̄，跨帧同 mc_seed 配对差 4 组均值/标准误','1e-4 ps','A','算术完全一致；dof=3 的 t 双侧 p=0.0089，按高斯读"6σ"偏乐观（同批 3mm 为 z=2.89, p=0.063）')
+add('C6-TIME-04','时序变化','当前没有箱达到可分辨形状变化判据','resolved_bins 全 0','resolved 0/378（独立复算同样全 0）','21 箱同时区间检验，临界 t(3,1−0.05/756)=25.4995','0 项','A','注意 638000/f51/R055mm 的 TV 距离 0.1172 为 MC L2 标准误 0.0401 的 2.93 倍：形状差异不可忽略，只是过不了逐箱同时区间')
+add('C6-TIME-05','时序变化','3 mm 散射功率跨近邻快照相关系数约 0.997','≈0.997','0.997337（638000 帧1–帧2，R3mm）','corrcoef(4 组散射功率)','1e-3','A','其余 17 组 CRN 相关系数 0.377–1.000，见明细表')
+add('C6-TIME-06','时序变化','按配对标准误、不把同组候选当独立水体试验','方法学声明','成立：跨帧差均用同 mc_seed 配对；配对 SE 比独立 SE 小 1–2 个量级（如 8.2e-10 vs 1.65e-7 W）','读 同父历史时序差.csv 两列 SE 并复算','—','A','CRN 父历史共用使配对差方差大幅收缩，是该结论的前提')
+add('C6-STEP-01','步长','16→32 步配对时延 RMS 差 0.00262/0.00190/0.00130 ps','0.0026209/0.0019045/0.0013015 ps','0.002620859/0.001904458/0.001301502 ps','按 (parent,order,branch,candidate) 连接 legacy_638000_001_681001 与 加密步长对照，dd=[n0Δs+ΔD]/c','1e-6 相对','A','12,985 公共键全匹配；峰值 0.074792/0.074792/0.022881 ps 亦一致')
+add('C6-STEP-02','步长','功率相对变化与各区域路径数','见 CSV','common 12985/8314/1672；dP=−6.68e-4%%/−2.33e-3%%/−1.88e-5%%，与 CSV 逐位相同','score_w 分区求和后 (fine/coarse−1)','0','A','粗/细两侧区域内路径数完全相同')
+add('C6-STEP-03','步长','数值积分步数 = 16（粗）/32（细）','16/32','只能由 解析光程核验.mat 的 integral16_m/integral32_m 字段名与冻结协议 steps=16 attest；events 不编码步数','检查 MAT 变量命名与协议字段','—','B','缺"每条路径离散节点数"证据：归档只存折线顶点，无法从 events 反推步数')
+add('C6-STEP-04','步长','解析代理介质扰动光程 16/32 步 = 0.00016000214/0.00016000013 m','0.00016000214/0.00016000013 m','0.00016000213623/0.000160000133513 m','读 解析光程核验.mat 的 integral16_m/integral32_m','1e-9 m','A','相对 1.6e-4 的误差 1.34e-5 / 8.3e-7，32 步优 16 倍')
+add('C6-STEP-05','步长','均匀介质轴向与斜向飞行时间 n0L/(c cosθ)','定性符合','straight_time_s=[2.2232046945e-8, 2.2344048e-8] s；与 n0L/c 比值 1.000000/1.0050378 → θ=5.739°','用 n0=1.333,L=5 m 复算比值并反解角度','1e-6','A','斜向时延严格等于 n0L/(c·cos5.739°)')
+add('C6-PROT-01','协议一致性','基线 5 m/532 nm/1 mW/24 mm/288/160 层/25 fps/Mie/Nikishov','如述','p: distance_m=5, wavelength=5.32e-7, input_w=1e-3, window=0.024, grid=288, layers=160, fps=25, phase_kind=mie, turbulence_spectrum=nikishov','读 9 个 wave MAT 的 p 结构','0','A','9 个波快照 p 完全一致')
+add('C6-PROT-02','协议一致性','帧 1/2/51 对应 t=0/0.04/2.00 s','0/0.04/2.00','t_s=0/0.04/2.0（9 个 wave MAT 全一致）','读 wave MAT 的 t_s','0','A','与冻结协议 frames、fps=25 自洽')
+add('C6-PROT-03','协议一致性','阶段判定 D=144、C=true','144/true','CSV 144 行；C 项经独立复算成立','读 结果/阶段判定.json + 闭合明细','0','A','A 项（独立光晕）不在本审计范围')
+add('C6-PROT-04','协议一致性','9 个弹道快照回归阶段四原归档（逐位相同）','9 个快照','仅 旧估计器一致性.mat 的 3 个标量 mapDiff=scoreDiff=posDiff=0','读 旧估计器一致性.mat','—','B','缺逐快照对照数据：无法在只读复核目录重算与阶段四归档的逐位比较（需阶段四原始归档）')
+add('C6-PROT-05','协议一致性','关闭散射后散射记录为空','空','解析光程核验.mat non_scattering_returns=0','读该标量','0','A','单标量证据，无逐记录佐证')
+add('C6-ANAL-01','口径','早到/尾部溢出箱功率','未列数值','lower_overflow_W 最大 0 W；upper_overflow_W 最大 %.3e W'%up,'读 逐组接收时延与功率闭合.csv','—','A','散射功率全部落在 −1…5000 ps 箱内，两端溢出相对总功率 <1e-8')
+add('C6-ANAL-02','口径','各散射阶功率占比与平均超时延（自算）','报告未给逐阶数值','legacy 9 案例合并：全窗 1阶 93.35%%/2.157 ps、2阶 4.14%%/12.13 ps、3阶 1.78%%/179.0 ps、4+ 0.74%%/151.8 ps；R3mm 1阶 97.66%%/0.495 ps、4+ 0.40%%/124.5 ps；R055mm 1阶 99.45%%/0.200 ps、4+ 0.026%%/219.2 ps','逐 events 按 min(order,4) 分阶，功率加权求平均超时延','—','A','audit_阶段六_逐阶时延贡献.csv（24 行，含 region 对照）；高阶份额小但平均时延大 2 个量级')
+add('C6-ANAL-03','口径','mean_excess_ps 与 joint_rms_spread_ps 口径','未说明','mean_excess_ps 只含散射记录（不含弹道）；joint_rms_spread_ps 的期望含 ball_w 的零时延质量','按作者定义复算并与自身实现对照','—','A','列名为"平均超时延"实为散射加权均值；两列均已逐位复现，但跨案例比较需注意口径')
+add('C6-ANAL-04','口径','弹道单抽头位置','零超时延单抽头','落在 [0,0.025) ps 箱（0 是箱边界，searchsorted side=right）','读实现与箱边界','—','A','不改变总功率与矩，只影响首箱显示')
+add('C6-ANAL-05','口径','路径弧长与曲线射线口径','"弯曲路径的累积几何弧长"','归档弧长与折线弦长在 1e-9 m 内相同（n=168 段，最大差 3.1e-10 m）','history 相邻顶点弧长增量 vs 弦长','1e-9 m','A','δn~1e-7 对应弯曲弧长差 <1e-9 m，归档分辨率本就无法体现弯曲；口径应理解为 MEX 内部曲线积分，归档只保留折点与弧长')
+w=csv.DictWriter(open(os.path.join(OUT,'audit_阶段六_主表.csv'),'w',encoding='utf-8-sig',newline=''),fieldnames=['item_id','module','claim','reported','recalc','method','tolerance','grade','note'])
+w.writeheader(); w.writerows(R)
+from collections import Counter
+print('items', len(R), dict(Counter(r['grade'] for r in R)))

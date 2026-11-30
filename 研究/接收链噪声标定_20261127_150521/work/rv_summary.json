@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-11-27T15:29:36+08:00",
+  "script": "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\work\\rv_verify.py",
+  "protocol_id": "rnv-20261127-150521",
+  "protocol_created": "2026-11-27T15:05:21+08:00",
+  "tolerances": {
+    "identity_relative": 1e-15,
+    "aggregate_relative": 1e-15,
+    "csv_stored_float_relative": 1e-12,
+    "note": "CSV 浮点由 MATLAB writetable 以约 15 位有效数字保存；逐位同文本统计见 text_match_15g"
+  },
+  "row_counts": {
+    "by_seed_total": 1637,
+    "required": 1061,
+    "required_pass": 1061,
+    "extra": 576,
+    "extra_pass": 576
+  },
+  "counts_by_check": {
+    "C1": {
+      "total": 567,
+      "pass": 567,
+      "fail": 0
+    },
+    "C1x": {
+      "total": 378,
+      "pass": 378,
+      "fail": 0
+    },
+    "C2": {
+      "total": 38,
+      "pass": 38,
+      "fail": 0
+    },
+    "C2x": {
+      "total": 89,
+      "pass": 89,
+      "fail": 0
+    },
+    "C3": {
+      "total": 352,
+      "pass": 352,
+      "fail": 0
+    },
+    "C3x": {
+      "total": 15,
+      "pass": 15,
+      "fail": 0
+    },
+    "C4": {
+      "total": 81,
+      "pass": 81,
+      "fail": 0
+    },
+    "C4x": {
+      "total": 16,
+      "pass": 16,
+      "fail": 0
+    },
+    "C5": {
+      "total": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    "C5x": {
+      "total": 5,
+      "pass": 5,
+      "fail": 0
+    },
+    "C6": {
+      "total": 14,
+      "pass": 14,
+      "fail": 0
+    },
+    "C6x": {
+      "total": 73,
+      "pass": 73,
+      "fail": 0
+    }
+  },
+  "failures": [],
+  "max_relative_deviation_by_check": {
+    "C1": {
+      "dev": 4.112870597611294e-15,
+      "item": "10m_main_prev3mm_seed638003_noise0.40uA | ber_hard_uncoded==hard_errors_uncoded/coded_bits"
+    },
+    "C1x": {
+      "dev": 6.2803698347351e-16,
+      "item": "10m_main_prev3mm_seed638001_noise0.30uA | threshold_uW==2sqrt2*sigma_uA/(R*eta)"
+    },
+    "C3": {
+      "dev": 4.112870597611294e-15,
+      "item": "10m_methods noise=0.4 | hard_ber_run_min"
+    },
+    "C3x": {
+      "dev": 6.830397861061921e-16,
+      "item": "10m_main noise=2 | ber_uncoded_payload==旧档 previous 误码/载荷比特"
+    },
+    "C4": {
+      "dev": 0.0,
+      "item": "legacy_noise_scan 0.05uA | ideal_uncoded_ber vs 参考（相对容差1e-12；15位存储）"
+    }
+  },
+  "roundtrip_15g": {
+    "by_seed": {
+      "match": 129,
+      "mismatch": 0,
+      "examples": []
+    },
+    "5m_by_seed": {
+      "match": 27,
+      "mismatch": 0,
+      "examples": []
+    },
+    "legacy_scan": {
+      "match": 24,
+      "mismatch": 0,
+      "examples": []
+    },
+    "smoke": {
+      "match": 9,
+      "mismatch": 0,
+      "examples": []
+    }
+  },
+  "text_match_15g": {
+    "C1": {
+      "match": 189,
+      "total": 189,
+      "mismatch": 0
+    },
+    "C1x": {
+      "match": 126,
+      "total": 126,
+      "mismatch": 0
+    },
+    "C3": {
+      "match": 168,
+      "total": 168,
+      "mismatch": 0
+    },
+    "C3x": {
+      "match": 1,
+      "total": 1,
+      "mismatch": 0
+    },
+    "C4": {
+      "match": 24,
+      "total": 24,
+      "mismatch": 0
+    }
+  },
+  "input_snapshot": {
+    "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\protocol.json": {
+      "bytes": 14880,
+      "mtime": "2026-11-27T15:09:16+08:00",
+      "sha256": "319D65152229594B510A138B21B4CB11472FD6FDF8FA42E1BB16C4C821911121"
+    },
+    "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\结果\\receiver_noise_by_seed.csv": {
+      "bytes": 22672,
+      "mtime": "2026-11-27T15:15:57+08:00",
+      "sha256": "B53D72DCA631A0A3E7012714F70227CAD52456DD516E330CE4DAD38CB4B6B56F"
+    },
+    "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\receiver_noise_5m_by_seed.csv": {
+      "bytes": 4296,
+      "mtime": "2026-11-27T15:15:31+08:00",
+      "sha256": "02C5EAC7F4E025D159B2EE645F20310BAEC34B76FEF3813F2BC897B9D0F1D86C"
+    },
+    "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\结果\\receiver_noise_summary.csv": {
+      "bytes": 5260,
+      "mtime": "2026-11-27T15:20:26+08:00",
+      "sha256": "0C5B704BBB690626F480C3C2A2665AF3699C7B1C59411DA461CEBAF220A8B872"
+    },
+    "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\结果\\legacy_noise_scan.csv": {
+      "bytes": 5448,
+      "mtime": "2026-11-27T15:12:58+08:00",
+      "sha256": "AC019A416C0BF4C1012B8F3F168A08FA4A2472E47DF138EDD7F492CB1A8C0BF9"
+    },
+    "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\结果\\legacy_regression.csv": {
+      "bytes": 864,
+      "mtime": "2026-11-27T15:12:17+08:00",
+      "sha256": "2F563EAD7A8E55FD8DD619168E1FD1FC6DEEAB0B0B5E8B0E479EC3CF48DCCB5D"
+    },
+    "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521\\结果\\冒烟测试.csv": {
+      "bytes": 1791,
+      "mtime": "2026-11-27T15:08:13+08:00",
+      "sha256": "D2C8E12B96F05CAC4E442347A3C20F2B4295114288591C12203B6E6B2C5626B0"
+    },
+    "C:\\Users\\qq226\\Desktop\\基金\\tmp\\10m接收噪声扫描.csv": {
+      "bytes": 660,
+      "mtime": "2026-11-27T14:53:44+08:00",
+      "sha256": "C5AB202E6AFA01A58B00A9938869B84C87D6E7C5918CDE3D9FFBC28503977655"
+    }
+  }
+}

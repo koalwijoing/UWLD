@@ -3,7 +3,8 @@ function result = uwld_turbulence_stats(params)
 % params 字段：
 %   distance_m, wavelength_m, water_index, chi_t (K²/s), epsilon (m²/s³),
 %   omega（温盐比，[-5, 0)），aperture_m（接收孔径半径 m），
-%   power_w（平均接收功率 W），sigma_a（判决噪声 A），responsivity (A/W), coupling,
+%   power_on_w（逐帧“1”电平接收功率的时间均值 W），可选 receiver。
+%   旧调用的 power_w 表示等概率 OOK 的比特平均接收功率。
 %   turbulence_model: 'lognormal' | 'gamma_gamma' | 'auto'
 %
 % 2026-11-27 修订：原 C_n² 经验式 1e-8 ε^(−1/3) χT (−6.6+7.3/ω²) 来源无法核实，且在
@@ -39,6 +40,10 @@ else
     auto_model = 'gamma_gamma';
 end
 if strcmp(model,'auto'), model = auto_model; end
+if sigma_R2==0
+    model = 'lognormal';
+    regime = '无湍流';
+end
 
 % === 衰落分布参数 ===
 k = 2*pi*params.water_index/params.wavelength_m;
@@ -64,12 +69,27 @@ N_mc = 100000;
 rng_state = rng(42, 'twister');
 h_samples = generate_fading(dist_params, N_mc);
 rng(rng_state);
-gain = params.responsivity * params.coupling * 2 * params.power_w / (2*sqrt(2)*params.sigma_a);
-avg_ber = mean(0.5 * erfc(gain * h_samples));
-ber_no_fading = 0.5 * erfc(gain);
+if isfield(params,'power_on_w')
+    assert(~isfield(params,'power_w'),'请只提供一个接收功率口径。');
+    power_on_w = params.power_on_w;
+else
+    power_on_w = 2*params.power_w;
+end
+validateattributes(power_on_w,{'numeric'},{'real','finite','scalar','nonnegative'});
+config = struct();
+if isfield(params,'receiver'), config = params.receiver; end
+if isfield(params,'responsivity'), config.responsivity_a_w = params.responsivity; end
+if isfield(params,'coupling'), config.coupling = params.coupling; end
+if isfield(params,'sigma_a'), config.decision_noise_rms_a = params.sigma_a; end
+receiver = uwld_receiver_settings(config);
+avg_ber = mean(uwld_ook_midpoint_ber(receiver,power_on_w*h_samples));
+ber_no_fading = uwld_ook_midpoint_ber(receiver,power_on_w);
 
 result = struct();
 result.spectrum = 'Nikishov 2000（A_T=1.863e-2, A_S=1.9e-4, A_TS=9.41e-3）';
+if s.radial_average
+    result.spectrum = 'Nikishov 2000 椭圆谱周向平均（圆孔、平面波参考）';
+end
 result.eta_m = s.eta_m;
 result.C_n2 = s.C_n2_equiv;          % 等效 Kolmogorov C_n²，仅作量级对照
 result.sigma_R2 = sigma_R2;
@@ -83,7 +103,10 @@ result.rytov_valid = sigma_R2 < 1;
 result.dist_params = dist_params;
 result.avg_ber = avg_ber;
 result.ber_no_fading = ber_no_fading;
-result.ber_penalty_dB = -10*log10(ber_no_fading / max(avg_ber, 1e-300));
+result.ber_difference = avg_ber-ber_no_fading;
+result.receiver = receiver;
+result.power_on_w = power_on_w;
+result.power_bit_average_w = power_on_w/2;
 result.fading_samples = h_samples;
 end
 

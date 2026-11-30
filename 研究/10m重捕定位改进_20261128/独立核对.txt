@@ -1,0 +1,5 @@
+640 frames with paired 8 px and 16 px estimates
+16 recovery records and 16 communication rows
+All 8 pooled count groups match the seed tables
+Prior 10 m optical MAT SHA256 matches
+Both MATLAB output markers present

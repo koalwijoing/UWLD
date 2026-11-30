@@ -1,0 +1,67 @@
+file,line,column_start,fixable,severity,message
+uwld_app.m,66,5,0,lint,外层循环索引  'k' 设置在嵌套函数内部。
+uwld_app.m,621,5,0,lint,外层循环索引  'label' 设置在嵌套函数内部。
+uwld_app.m,886,9,0,lint,此关键字可能未与其在第 893 行上的匹配 END 对齐。
+uwld_app.m,902,9,0,lint,此关键字可能未与其在第 911 行上的匹配 END 对齐。
+uwld_app.m,1135,17,0,lint,变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。
+uwld_app.m,1850,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_batch_run.m,42,16,1,lint,要提高性能，请使用 'isscalar' 而不是长度比较。
+uwld_build_dataset.m,190,35,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_cache.m,64,55,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_cache.m,110,8,1,lint,不必要的额外逗号。
+uwld_disk_cells.m,22,9,0,lint,建议不要使用 CORNER。请改用 Computer Vision Toolbox 中的 detectHarrisFeatures 或 detectMinEigenFeatures。
+uwld_disk_cells.m,22,29,0,lint,建议不要使用 CORNER。请改用 Computer Vision Toolbox 中的 detectHarrisFeatures 或 detectMinEigenFeatures。
+uwld_disk_cells.m,23,10,0,lint,建议不要使用 CORNER。请改用 Computer Vision Toolbox 中的 detectHarrisFeatures 或 detectMinEigenFeatures。
+uwld_disk_cells.m,23,30,0,lint,建议不要使用 CORNER。请改用 Computer Vision Toolbox 中的 detectHarrisFeatures 或 detectMinEigenFeatures。
+uwld_export_dataset.m,27,52,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_import_python.m,74,55,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_import_python.m,205,42,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_import_python.m,218,43,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_import_python.m,230,5,0,lint,变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。
+uwld_import_python.m,249,42,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_import_python.m,427,55,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_ldpc_codec.m,14,5,0,lint,以后的版本中将会删除 'dvbs2ldpc'。请对代码进行相应更改后改用 'dvbsLDPCPCM'。
+uwld_link_panel.m,140,39,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_link_panel.m,188,9,0,lint,变量 'busy' 为 uplevel 变量，在 onCleanup 调用的函数中无效。
+uwld_link_panel.m,247,52,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_prepare_adaptive_capture.m,175,62,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_prepare_confirmed_capture.m,209,32,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_receiver_replay.m,210,44,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_receiver_replay.m,296,9,0,lint,变量 'busy' 为 uplevel 变量，在 onCleanup 调用的函数中无效。
+uwld_research_panel.m,38,9,0,lint,此关键字可能未与其在第 49 行上的匹配 END 对齐。
+uwld_research_panel.m,53,9,0,lint,此关键字可能未与其在第 69 行上的匹配 END 对齐。
+uwld_research_panel.m,73,9,0,lint,此关键字可能未与其在第 80 行上的匹配 END 对齐。
+uwld_research_panel.m,84,9,0,lint,此关键字可能未与其在第 111 行上的匹配 END 对齐。
+uwld_research_panel.m,115,9,0,lint,此关键字可能未与其在第 137 行上的匹配 END 对齐。
+uwld_research_panel.m,152,45,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_research_panel.m,153,9,0,lint,此关键字可能未与其在第 173 行上的匹配 END 对齐。
+uwld_research_panel.m,182,34,0,lint,变量 'buttons' 为 uplevel 变量，在 onCleanup 调用的函数中无效。
+uwld_run.m,149,4,1,lint,要提高性能，请使用 'isscalar' 而不是长度比较。
+uwld_run.m,188,8,1,lint,要提高性能，请使用 'isscalar' 而不是长度比较。
+uwld_run_aperture_outage.m,83,38,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_aperture_outage.m,276,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_aperture_outage.m,362,35,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_aperture_outage.m,438,38,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_cir_ook.m,52,39,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_cir_ook.m,256,53,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_cir_ook.m,258,41,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_cir_ook.m,275,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_cir_ook.m,321,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_cir_ook.m,334,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_cir_ook.m,394,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_delay_study.m,72,39,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_delay_study.m,248,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_delay_study.m,292,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_delay_study.m,344,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_ook_waveform.m,74,38,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_ook_waveform.m,290,38,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_ook_waveform.m,357,40,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_ook_waveform.m,411,42,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_receiver_replay.m,105,32,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_receiver_replay.m,113,37,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_receiver_replay.m,147,30,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_receiver_replay.m,172,30,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_tracking_study.m,84,42,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_run_tracking_study.m,91,42,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_study_report.m,54,44,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+uwld_study_report.m,84,44,1,lint,此处之前隐藏了一条代码分析器消息，但该消息不再产生。

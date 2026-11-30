@@ -1,0 +1,81 @@
+{
+  "archive_case": "研究/5m与10m同条件验证_20261127/UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791",
+  "archive_sha256": "39f9f5d80a9b31e3b7939326f27fb1fa6a9d4f8c94987634b0292b4ecbdfe68a",
+  "wave_seeds": [
+    645810,
+    645811,
+    645812
+  ],
+  "receive_seeds": [
+    62331,
+    62332,
+    62333
+  ],
+  "noise_rms_uA": [
+    0.2,
+    0.3,
+    0.325,
+    0.35,
+    0.375,
+    0.4,
+    0.45,
+    0.5,
+    2
+  ],
+  "archive_constraints": {
+    "distance_m": 10,
+    "wavelength_m": 5.32e-7,
+    "input_w": 0.001,
+    "waist_m": 0.0009,
+    "water_index": 1.333,
+    "absorption": 0.05,
+    "scattering": 0.5,
+    "turbulence": true,
+    "mie": true,
+    "chi_t": 0.000004,
+    "epsilon": 0.000001,
+    "nu": 0.000001,
+    "omega": -3,
+    "layers": 160,
+    "grid": 288,
+    "window_m": 0.024,
+    "diameter_m": 0.000001,
+    "particle_n": 1.4,
+    "particle_k": 0,
+    "main_radius_m": 0.003,
+    "fov_deg": 60,
+    "frames": 100,
+    "fps": 25,
+    "subharmonic_levels": 6,
+    "turbulence_spectrum": "nikishov",
+    "mc_seed": 805100,
+    "mc_count": 24,
+    "packets": 76288,
+    "nee": true,
+    "directions": 32
+  },
+  "radius_m": 0.003,
+  "dose": "medium",
+  "method": "previous",
+  "receiver": {
+    "noise_model": "equivalent",
+    "responsivity_a_w": 0.3,
+    "coupling": 0.8,
+    "bit_rate": 1000000,
+    "samples_per_bit": 4,
+    "pilot_bits": 128
+  },
+  "code_rate": "1/2",
+  "power_bin_lower_uW": [
+    0,
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5
+  ],
+  "primary_mask": "At radius 3 mm, all 3 production replay methods are valid. Warmup and exclusions are listed separately. Repeat receive seeds across noise for paired comparisons and vary receive RNG across wave seed index.",
+  "receive_seed_stride": 100,
+  "historical_control": "2 uA in the new cohort for comparison with the separately archived seed 638000. Different scatter archive, excluded from pooled statistics.",
+  "summary": "Counts pooled over valid frames and words; between-wave range and per-wave results. Zero observed errors is a finite-sample result."
+}

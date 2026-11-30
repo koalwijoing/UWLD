@@ -1,0 +1,13 @@
+==== run_localization_benchmark mode=freeze ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 16:23:07
+本轮目录：E:\UWLD\研究\UWLD-Sim光斑定位盲测_20261127_161346
+
+---- 阶段 freeze：写 frozen_protocol.json 并记录指纹 ----
+
+---- 环境与输入 ----
+MATLAB 25.1.0.2943329 (R2025a) (2025a)；Communications Toolbox 25.1
+git HEAD 96c5d72763ed7c2f6861800ad1ea23fe478c9a76
+which uwld_localize: E:\UWLD\uwld_localize.m
+frozen_protocol.json 已写：6F9DDF0B03A0BC9324B0D60DA0827CBDE21DAD3EEC9B16B103F6F967980A6436
+freeze 完成。
+ALL_DONE 2026-11-27 16:23:11

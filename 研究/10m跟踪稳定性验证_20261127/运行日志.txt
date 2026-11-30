@@ -1,0 +1,8 @@
+seed 645810: historical replay matches on 69 shared frames
+seed 645810: fixed and guarded replayed on all 98 eligible frames
+seed 645811: historical replay matches on 86 shared frames
+seed 645811: fixed and guarded replayed on all 98 eligible frames
+seed 645812: historical replay matches on 89 shared frames
+seed 645812: fixed and guarded replayed on all 98 eligible frames
+TRACKING_NUMERIC_PASS
+TRACKING_FIGURES_SAVED

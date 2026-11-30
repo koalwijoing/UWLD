@@ -1,0 +1,203 @@
+[
+ {
+  "label": "10m散射光晕_正式验证",
+  "file": "E:/UWLD_10m散射光晕验证_20261126/正式验证_20261127/SHA256.csv",
+  "base": "E:/UWLD_10m散射光晕验证_20261126/正式验证_20261127",
+  "entries": 412,
+  "bytesOk": 412,
+  "hashOk": 412,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "10m散射光晕_历史重分析",
+  "file": "E:/UWLD_10m散射光晕验证_20261126/历史重分析/SHA256.csv",
+  "base": "E:/UWLD_10m散射光晕验证_20261126/历史重分析",
+  "entries": 18,
+  "bytesOk": 18,
+  "hashOk": 18,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "10m散射光晕_历史重分析_输入",
+  "file": "E:/UWLD_10m散射光晕验证_20261126/历史重分析/输入SHA256.csv",
+  "base": "E:/UWLD_10m散射光晕验证_20261126/历史重分析",
+  "entries": 12,
+  "bytesOk": 12,
+  "hashOk": 12,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "10m散射光晕_接收链配对回放",
+  "file": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127/SHA256.csv",
+  "base": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127",
+  "entries": 24,
+  "bytesOk": 24,
+  "hashOk": 24,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "10m散射光晕_接收链配对回放_输入",
+  "file": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127/输入SHA256.csv",
+  "base": "E:/UWLD_10m散射光晕验证_20261126/接收链配对回放_20261127",
+  "entries": 11,
+  "bytesOk": 0,
+  "hashOk": 11,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "代码审查_交付清单",
+  "file": "E:/UWLD_代码审查_20261126/交付SHA256.csv",
+  "base": "E:/UWLD_代码审查_20261126",
+  "entries": 170,
+  "bytesOk": 169,
+  "hashOk": 166,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [
+   {
+    "rel": "打开整改版UWLD.lnk",
+    "status": "hashed",
+    "expB": 857,
+    "actB": 966,
+    "expS": "6EC8E9904616B6B81D9BACF076FCF406FD5B66C70166E1A748380434342C22D8",
+    "actS": "45C9914148C96185B19A87647F28816D5873558607F2E7AE0331BC916F4D58F8"
+   },
+   {
+    "rel": "phase2\\读写测试_after\\结构不全\\仿真结果.mat",
+    "status": "hashed",
+    "expB": 2360686,
+    "actB": 2360686,
+    "expS": "D2F62572EFEC07232176F4CA5D0104E9DA4AEF197A4ABDB2E373353B33037597",
+    "actS": "2F95EC91A9AC451E56255EC376F0B987D019C7899A03D7D050DA3E0CF9D98F1A"
+   },
+   {
+    "rel": "phase2\\读写测试_after\\临时导出.partial\\仿真结果.mat",
+    "status": "hashed",
+    "expB": 2360947,
+    "actB": 2360947,
+    "expS": "61D342E52AFFD484F35C46AE77C04F51F2D197685307EF6FA8491A6068987969",
+    "actS": "7F184B55A8599341CC34945E1FE0DA8D7687B7A5A52AFF7D87BA697405498811"
+   },
+   {
+    "rel": "phase2\\读写测试_after\\有效旧档\\仿真结果.mat",
+    "status": "hashed",
+    "expB": 2360947,
+    "actB": 2360947,
+    "expS": "61D342E52AFFD484F35C46AE77C04F51F2D197685307EF6FA8491A6068987969",
+    "actS": "7F184B55A8599341CC34945E1FE0DA8D7687B7A5A52AFF7D87BA697405498811"
+   }
+  ],
+  "badCount": 4
+ },
+ {
+  "label": "代码审查_baseline全工程",
+  "file": "E:/UWLD_代码审查_20261126/baseline/全工程SHA256.csv",
+  "base": "E:\\UWLD_代码审查_20261126\\baseline\\UWLD",
+  "entries": 536,
+  "bytesOk": 536,
+  "hashOk": 536,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "代码审查_phase2_scatter",
+  "file": "E:/UWLD_代码审查_20261126/phase2/scatter/SHA256.csv",
+  "base": "E:/UWLD_代码审查_20261126/phase2/scatter",
+  "entries": 40,
+  "bytesOk": 40,
+  "hashOk": 40,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "末端散射分层_交付",
+  "file": "E:/UWLD_末端散射分层_20261126/SHA256.csv",
+  "base": "E:/UWLD_末端散射分层_20261126",
+  "entries": 44,
+  "bytesOk": 44,
+  "hashOk": 44,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "末端散射分层_输入",
+  "file": "E:/UWLD_末端散射分层_20261126/输入SHA256.csv",
+  "base": "E:/UWLD_末端散射分层_20261126",
+  "entries": 3,
+  "bytesOk": 0,
+  "hashOk": 3,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "第二轮技术验收_交付",
+  "file": "E:/UWLD_第二轮技术验收_20261126/SECOND_REVIEW_SHA256.csv",
+  "base": "E:/UWLD_第二轮技术验收_20261126",
+  "entries": 100,
+  "bytesOk": 100,
+  "hashOk": 100,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "高斯单次散射_交付",
+  "file": "E:/UWLD_高斯单次散射_20261126/SHA256.csv",
+  "base": "E:/UWLD_高斯单次散射_20261126",
+  "entries": 37,
+  "bytesOk": 37,
+  "hashOk": 37,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "高斯单次散射_输入",
+  "file": "E:/UWLD_高斯单次散射_20261126/输入SHA256.csv",
+  "base": "E:/UWLD_高斯单次散射_20261126",
+  "entries": 6,
+  "bytesOk": 0,
+  "hashOk": 6,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ },
+ {
+  "label": "代码审查_数据集UWLD-Sim-v0.1",
+  "file": "E:/UWLD_代码审查_20261126/整改版/UWLD/数据集/UWLD-Sim-v0.1/SHA256.csv",
+  "base": "E:/UWLD_代码审查_20261126/整改版/UWLD/数据集/UWLD-Sim-v0.1",
+  "entries": 22,
+  "bytesOk": 22,
+  "hashOk": 22,
+  "missing": 0,
+  "bytesOnly": 0,
+  "bad": [],
+  "badCount": 0
+ }
+]

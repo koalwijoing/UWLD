@@ -1,0 +1,12 @@
+# 复核运行日志 2026-11-30
+- 只读目录: 阶段六_逐路径动态CIR原型_20261130, 阶段四配对功率矩独立验收_20261130, 动态散射估计器与应用验收_20261129
+- 写目录: 04_动态散射统计/{work,日志}
+- 解释器: E:/UWOC/uwoc_mie_baseline/.venv/Scripts/python.exe (numpy 2.5.4, scipy 1.18.1)
+- 脚本与产物:
+  work/probe.py, work/probe4.py, work/probe_units.py (结构探测)
+  work/s6_snapshot_recalc.py -> work/s6_snapshot_recalc.csv (12 行 L2/RSE/LOO, 存档图比对)
+  work/s6_depth_recalc.py -> work/s6_depth_terms.csv, work/s6_depth_power.csv, work/s6_hit_census.csv (9 行分解 + 9 行配对 + 命中普查)
+  work/s4_fps_recalc.py -> work/s4_fps_recalc.csv (4 行 25/50fps L2/SE)
+  work/s6_crn.py (帧间 CRN 相关)
+  work/build_audit.py -> audit_dynamic_scatter.csv (26 条: 18A/4B/4C/0D)
+- 未做: 任何 MATLAB 重跑、原作者统计函数调用、288² 光晕原始父包复算

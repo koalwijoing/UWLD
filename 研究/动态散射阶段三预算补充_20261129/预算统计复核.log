@@ -1,0 +1,4 @@
+PASS 63 old raw MAT verified: every run had 8192 parents
+depth60_K8 768000 x3 extrapolation, whole/center: 10.157083130425177 6.639164437527113
+depth15_product32 768000 x3 extrapolation, whole/center: 10.27953652555661 4.017816638190305
+Budget results written: [('legacy', 32768), ('legacy', 128000), ('legacy', 256000), ('legacy', 768000), ('region60', 32768), ('region_all', 32768)]

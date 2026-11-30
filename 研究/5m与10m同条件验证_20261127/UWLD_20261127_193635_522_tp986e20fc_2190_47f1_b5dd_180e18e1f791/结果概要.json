@@ -1,0 +1,135 @@
+[
+  {
+    "matlab_release": "2025a",
+    "aperture_radii_m": [
+      0.003,
+      0.00055
+    ],
+    "parameters": {
+      "mode": "physics",
+      "wavelength_m": 5.32E-7,
+      "input_w": 0.001,
+      "waist_m": 0.0009,
+      "distance_m": 10,
+      "water_index": 1.333,
+      "absorption": 0.05,
+      "scattering": 0.5,
+      "turbulence": true,
+      "mie": true,
+      "chi_t": 4E-6,
+      "epsilon": 1E-6,
+      "nu": 1E-6,
+      "omega": -3,
+      "layers": 160,
+      "grid": 288,
+      "window_m": 0.024,
+      "velocity_mode": "profile",
+      "vx_m_s": 0,
+      "vy_m_s": 0,
+      "diameter_m": 1E-6,
+      "particle_n": 1.4,
+      "particle_k": 0,
+      "main_radius_m": 0.003,
+      "comparison_radius_m": 0.00055,
+      "dual": true,
+      "fov_deg": 60,
+      "display": "half",
+      "frames": 100,
+      "fps": 25,
+      "decision_noise_rms_a": 4E-7,
+      "wave_seed": 645810,
+      "wave_count": 3,
+      "mc_seed": 805100,
+      "mc_count": 24,
+      "packets": 76288,
+      "nee": true,
+      "directions": 32,
+      "subharmonic_levels": 6,
+      "turbulence_spectrum": "nikishov",
+      "stratified": true,
+      "layer_proposal": [
+        0.84,
+        0.05,
+        0.1,
+        0.01
+      ],
+      "responsivity_a_w": 0.3,
+      "coupling": 0.8
+    },
+    "series": [
+      {
+        "seed": 645810,
+        "mean_w": [
+          3.8046679973576919E-6,
+          2.727895930246601E-7
+        ],
+        "sd_w": [
+          1.8917319699396936E-7,
+          1.3838070886060112E-7
+        ],
+        "scintillation": [
+          0.0024722118058713564,
+          0.25733301368983741
+        ],
+        "centroid_rms_m": 0.00076520598334933656,
+        "mean_width_m": [
+          0.0035495792185294035,
+          0.0032716502972278305
+        ],
+        "max_unattenuated_power_error_rel": 4.4408920985006262E-14
+      },
+      {
+        "seed": 645811,
+        "mean_w": [
+          3.9564164868108983E-6,
+          3.3551719997438184E-7
+        ],
+        "sd_w": [
+          7.1346778466274749E-8,
+          1.0163723211339399E-7
+        ],
+        "scintillation": [
+          0.00032519565205890234,
+          0.091764791303256169
+        ],
+        "centroid_rms_m": 0.00039528296692064886,
+        "mean_width_m": [
+          0.0032683677752732817,
+          0.0031540076910251641
+        ],
+        "max_unattenuated_power_error_rel": 4.1189274213593308E-14
+      },
+      {
+        "seed": 645812,
+        "mean_w": [
+          3.9324640716399E-6,
+          3.680955724381099E-7
+        ],
+        "sd_w": [
+          7.8188496927979331E-8,
+          2.3814579899115314E-7
+        ],
+        "scintillation": [
+          0.00039532674992962105,
+          0.4185666884958
+        ],
+        "centroid_rms_m": 0.00059676896183057169,
+        "mean_width_m": [
+          0.003198727222373572,
+          0.0031567432348895653
+        ],
+        "max_unattenuated_power_error_rel": 4.2299497238218464E-14
+      }
+    ],
+    "scatter_l2_se_native": 0.34914605738735288,
+    "scatter_l2_se_half": 0.18351822462258194,
+    "wave_spectrum_parameters": {
+      "model": "nikishov",
+      "random_generator": "MATLAB RandStream",
+      "matching_method": "none",
+      "outer_scale_m": [],
+      "inner_scale_m": [],
+      "subharmonic_levels": 6
+    }
+  }
+]

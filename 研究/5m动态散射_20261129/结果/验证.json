@@ -1,0 +1,23 @@
+{
+  "limiting_cases": {
+    "production_analog_map_and_circles": true,
+    "zero_gradient_max_landing_delta_m": 5.1854019408273633E-14,
+    "no_scattering_zero_scatter_score": true,
+    "path_absorption": true,
+    "phase_capture_wave_bitwise_identical": true,
+    "zero_frozen_velocity_equal_phase": true,
+    "nonzero_phase_no_scatter_ray_bending": true
+  },
+  "step_refinement": {
+    "both_in_scattered_window": 37,
+    "window_landing_rms_um": 2.6085992089164849,
+    "max_all_scattered_score_change_w": 1.3913204372921527E-17,
+    "changed_hit_by_region": [
+      0,
+      0,
+      0
+    ],
+    "max_ledger_closure_rel": 8.8817841970012523E-16
+  },
+  "wave_power_max_rel_error": 4.6407322429331543E-14
+}

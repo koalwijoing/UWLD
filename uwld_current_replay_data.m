@@ -1,4 +1,4 @@
-function d = uwld_current_replay_data(r,seedIndex,dose,radii)
+function d = uwld_current_replay_data(r,seedIndex,dose,radii,options)
 % 将一个仿真运行结果转换为相机图、对准指令和孔径功率。
 % camera_e 行列沿物理 y、x 递增。power_w 按帧、方法、孔径索引。
 % frame0 从 0 起算。included 取实际回放方法和所有孔径的交集。
@@ -8,6 +8,7 @@ arguments
     seedIndex (1,1) double {mustBeInteger,mustBePositive} = 1
     dose (1,1) string {mustBeMember(dose,["high","medium","low"])} = "medium"
     radii (1,:) double {mustBePositive,mustBeFinite} = []
+    options.IncludeProtected (1,1) logical = false
 end
 time = r.time_s(:);
 nt = numel(time);
@@ -62,4 +63,7 @@ d = struct('level',p.subharmonic_levels,'seed',r.wave_seeds(seedIndex), ...
     'measured_xy_m',[ref.camera_estimate_x_m,ref.camera_estimate_y_m], ...
     'command_xy_m',command,'camera_e',track.camera_e,'camera_axis_m',track.camera_axis_m, ...
     'source',source,'input_w',p.input_w,'guide_noise_seed',track.guide_noise_seed);
+if options.IncludeProtected
+    d.protected = uwld_protected_receiver_stream(r,seedIndex,d);
+end
 end

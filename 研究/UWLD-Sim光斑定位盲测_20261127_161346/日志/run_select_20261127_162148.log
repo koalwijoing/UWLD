@@ -1,0 +1,20 @@
+==== run_localization_benchmark mode=select ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 16:21:48
+本轮目录：E:\UWLD\研究\UWLD-Sim光斑定位盲测_20261127_161346
+
+---- 阶段 select：validation 900 观测候选选型 ----
+预测 900 个观测 × 6 个配置 = 5400 条
+预测完成：5400 条，用时 54.5 s
+M2 胜出：M2_f06；M3 胜出：M3_r9
+    method_id     config_id      n_valid    success_le_1px_rate    median_error_valid_px    selected
+    _________    ____________    _______    ___________________    _____________________    ________
+
+      "M1"       "M1_default"      900            0.96556                 0.16677            true   
+      "M2"       "M2_f06"          900            0.87889                  0.1716            true   
+      "M2"       "M2_f10"          900            0.87889                 0.22518            false  
+      "M2"       "M2_f20"          900            0.87889                 0.33936            false  
+      "M3"       "M3_r6"           900            0.90667                 0.44377            false  
+      "M3"       "M3_r9"           900            0.99444                 0.35381            true   
+
+select 完成。
+ALL_DONE 2026-11-27 16:22:47

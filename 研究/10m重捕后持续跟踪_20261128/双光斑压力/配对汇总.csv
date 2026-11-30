@@ -1,0 +1,3 @@
+cohort,scenario,method,frames,ook_errors,ook_bits,ldpc_errors,info_bits,bad_codewords,codewords,lit_low_power,pointing_rms_m,ook_ber,ldpc_ber
+independent,stress,broad16,354,2300693,14114688,521553,6998400,84,216,4,0.000604117710473126,0.162999918949679,0.0745246056241427
+independent,stress,local16,354,2342784,14114688,599781,6998400,96,216,4,0.000673460280322696,0.165981989825067,0.0857025891632373

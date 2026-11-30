@@ -1,0 +1,4 @@
+method,false_positive_frames,fail_reason_1,fail_reason_2,fail_reason_3
+M2,54,peak_below_threshold,,
+M3r6,4,fit_not_converged,invalid_parameters,peak_below_threshold
+M3r9,15,fit_not_converged,invalid_parameters,peak_below_threshold

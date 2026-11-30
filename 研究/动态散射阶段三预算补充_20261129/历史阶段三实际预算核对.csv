@@ -1,0 +1,121 @@
+﻿file,cohort,design,wave_seed,snapshot_s,mc_seed,parent_count,K,terminal_depth_m
+iid32_652101.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652101,8192,32,0.15
+iid32_652102.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652102,8192,32,0.15
+iid32_652103.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652103,8192,32,0.15
+product32_652101.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652101,8192,32,0.15
+product32_652102.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652102,8192,32,0.15
+product32_652103.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652103,8192,32,0.15
+iid8_652101.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652101,8192,8,0.15
+iid8_652102.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652102,8192,8,0.15
+iid8_652103.mat,angle,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          2,
+                 1], dtype=uint32))                                                   ]",638000,0,652103,8192,8,0.15
+depth15_652101.mat,depth,depth15,638000,0,652101,8192,8,0.15
+depth15_652102.mat,depth,depth15,638000,0,652102,8192,8,0.15
+depth15_652103.mat,depth,depth15,638000,0,652103,8192,8,0.15
+depth60_652101.mat,depth,depth60,638000,0,652101,8192,8,0.6
+depth60_652102.mat,depth,depth60,638000,0,652102,8192,8,0.6
+depth60_652103.mat,depth,depth60,638000,0,652103,8192,8,0.6
+wave638000_f1_beta43_48_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651201,8192,8,0.15
+wave638000_f1_beta43_48_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651202,8192,8,0.15
+wave638000_f1_beta44_48_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651201,8192,8,0.15
+wave638000_f1_beta44_48_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651202,8192,8,0.15
+wave638000_f1_joined24_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651201,8192,8,0.15
+wave638000_f1_joined24_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651202,8192,8,0.15
+wave638000_f1_joined48_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651201,8192,8,0.15
+wave638000_f1_joined48_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651202,8192,8,0.15
+wave638000_f1_joined96_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651201,8192,8,0.15
+wave638000_f1_joined96_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651202,8192,8,0.15
+wave638000_f1_native24_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651201,8192,8,0.15
+wave638000_f1_native24_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0,651202,8192,8,0.15
+wave638000_f2_beta43_48_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651201,8192,8,0.15
+wave638000_f2_beta43_48_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651202,8192,8,0.15
+wave638000_f2_beta44_48_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651201,8192,8,0.15
+wave638000_f2_beta44_48_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651202,8192,8,0.15
+wave638000_f2_joined24_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651201,8192,8,0.15
+wave638000_f2_joined24_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651202,8192,8,0.15
+wave638000_f2_joined48_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651201,8192,8,0.15
+wave638000_f2_joined48_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651202,8192,8,0.15
+wave638000_f2_joined96_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651201,8192,8,0.15
+wave638000_f2_joined96_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651202,8192,8,0.15
+wave638000_f2_native24_651201.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651201,8192,8,0.15
+wave638000_f2_native24_651202.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638000,0.8,651202,8192,8,0.15
+wave638001_f1_beta43_48_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651203,8192,8,0.15
+wave638001_f1_beta43_48_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651204,8192,8,0.15
+wave638001_f1_beta44_48_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651203,8192,8,0.15
+wave638001_f1_beta44_48_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651204,8192,8,0.15
+wave638001_f1_joined24_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651203,8192,8,0.15
+wave638001_f1_joined24_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651204,8192,8,0.15
+wave638001_f1_joined48_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651203,8192,8,0.15
+wave638001_f1_joined48_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651204,8192,8,0.15
+wave638001_f1_joined96_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651203,8192,8,0.15
+wave638001_f1_joined96_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651204,8192,8,0.15
+wave638001_f1_native24_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651203,8192,8,0.15
+wave638001_f1_native24_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0,651204,8192,8,0.15
+wave638001_f2_beta43_48_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651203,8192,8,0.15
+wave638001_f2_beta43_48_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651204,8192,8,0.15
+wave638001_f2_beta44_48_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651203,8192,8,0.15
+wave638001_f2_beta44_48_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651204,8192,8,0.15
+wave638001_f2_joined24_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651203,8192,8,0.15
+wave638001_f2_joined24_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651204,8192,8,0.15
+wave638001_f2_joined48_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651203,8192,8,0.15
+wave638001_f2_joined48_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651204,8192,8,0.15
+wave638001_f2_joined96_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651203,8192,8,0.15
+wave638001_f2_joined96_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651204,8192,8,0.15
+wave638001_f2_native24_651203.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651203,8192,8,0.15
+wave638001_f2_native24_651204.mat,medium,"[('MCOS', 'string', array([3707764736,          2,          1,          1,          1,
+                 1], dtype=uint32))                                                   ]",638001,0.8,651204,8192,8,0.15

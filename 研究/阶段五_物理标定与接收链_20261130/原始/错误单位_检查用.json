@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "mode": "fixture",
+  "device_id": "",
+  "measured_on": "",
+  "record_path": "",
+  "psf_file": "合成相机PSF_检查用.mat",
+  "parameters": {
+    "pixel_m": {
+      "value": 5E-6,
+      "unit": "um",
+      "standard_uncertainty": []
+    },
+    "magnification": {
+      "value": 0.06,
+      "unit": "1",
+      "standard_uncertainty": []
+    },
+    "exposure_s": {
+      "value": [],
+      "unit": "s",
+      "standard_uncertainty": []
+    },
+    "quantum_efficiency": {
+      "value": [],
+      "unit": "1",
+      "standard_uncertainty": []
+    },
+    "fullwell_e": {
+      "value": [],
+      "unit": "e-",
+      "standard_uncertainty": []
+    },
+    "dark_e_per_s": {
+      "value": [],
+      "unit": "e-/(pixel*s)",
+      "standard_uncertainty": []
+    },
+    "read_e": {
+      "value": [],
+      "unit": "e- RMS",
+      "standard_uncertainty": []
+    },
+    "bits": {
+      "value": [],
+      "unit": "bit",
+      "standard_uncertainty": []
+    },
+    "background_e_per_s": {
+      "value": [],
+      "unit": "e-/(pixel*s)",
+      "standard_uncertainty": []
+    },
+    "optical_tap": {
+      "value": [],
+      "unit": "1",
+      "standard_uncertainty": []
+    },
+    "system_gain_dn_per_e": {
+      "value": [],
+      "unit": "DN/e-",
+      "standard_uncertainty": []
+    },
+    "wavelength_m": {
+      "value": [],
+      "unit": "m",
+      "standard_uncertainty": []
+    },
+    "sensor_temperature_k": {
+      "value": [],
+      "unit": "K",
+      "standard_uncertainty": []
+    }
+  }
+}

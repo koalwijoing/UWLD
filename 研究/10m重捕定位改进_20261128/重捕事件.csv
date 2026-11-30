@@ -1,0 +1,17 @@
+wave_seed,cohort,centroid_radius_px,event,return_frame0,geometry_recovery_frames,power_recovery_frames,first_reacquire_frames,dark_false_lock,limited_after_return
+646120,development,8,1,26,0,0,NaN,0,0
+646120,development,8,2,51,12,2,2,0,4
+646230,validation,8,1,26,0,0,NaN,0,0
+646230,validation,8,2,51,3,0,2,0,2
+646231,validation,8,1,26,0,0,NaN,0,0
+646231,validation,8,2,51,3,2,2,0,3
+646232,validation,8,1,26,1,0,2,0,2
+646232,validation,8,2,51,3,0,2,0,4
+646120,development,16,1,26,0,0,NaN,0,0
+646120,development,16,2,51,4,2,2,0,3
+646230,validation,16,1,26,0,0,NaN,0,0
+646230,validation,16,2,51,3,0,2,0,2
+646231,validation,16,1,26,0,0,NaN,0,0
+646231,validation,16,2,51,3,2,2,0,2
+646232,validation,16,1,26,0,0,2,0,2
+646232,validation,16,2,51,3,0,2,0,2

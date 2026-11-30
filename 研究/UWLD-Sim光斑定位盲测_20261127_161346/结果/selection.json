@@ -1,0 +1,11 @@
+{
+  "rule": "先按验证集 900 个观测中'返回有效中心且误差<=1px'的比例降序，再按有效预测误差中位数升序，同分取更简单配置",
+  "selection_metric_note": "success_le_1px_rate 分母为全部 900 个应评观测；median_error_valid_px 只在有效预测上计算",
+  "winner_M2": "M2_f06",
+  "winner_M3": "M3_r9",
+  "winner_M1": "M1_default",
+  "validation_predictions_file": "结果/validation_predictions.csv",
+  "validation_scores_file": "结果/validation_scores.csv",
+  "selection_table_file": "validation_selection.csv",
+  "selected_at": "2026-11-27 16:22:47"
+}

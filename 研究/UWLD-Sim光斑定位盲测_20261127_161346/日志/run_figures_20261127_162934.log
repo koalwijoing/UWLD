@@ -1,0 +1,9 @@
+==== run_localization_benchmark mode=figures ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 16:29:34
+本轮目录：E:\UWLD\研究\UWLD-Sim光斑定位盲测_20261127_161346
+
+---- 阶段 figures：中文图 ----
+示例帧：L6_seed638004_f026_high | L6_seed638004_f026_medium | L6_seed638004_f021_low
+图已写出：5 张
+figures 完成。
+ALL_DONE 2026-11-27 16:30:16

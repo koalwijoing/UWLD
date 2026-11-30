@@ -1,0 +1,13 @@
+{
+  "case": "10 m same-condition archived MATLAB optical case",
+  "wave_seeds": [645810,645811,645812],
+  "camera_dose": "medium",
+  "radii_mm": [3,0.55],
+  "noise_uA": 0.4,
+  "low_power_ideal_ook_ber": [0.1,0.2],
+  "startup_frames": 2,
+  "code_rate": "1/2",
+  "controller": "existing guarded centroid v1, one-frame delay, hold last command on hold, steer toward optical axis on search, clamp to fully covered main disk, speed limit 0.025 m/s",
+  "cohorts": ["historical common intersection for all methods and radii", "all post-startup frames for fixed and guarded if valid"],
+  "outside_window": "unknown received power"
+}

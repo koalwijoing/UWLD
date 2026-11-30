@@ -1,0 +1,1028 @@
+[
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "report_data",
+  "item": "参数控件总数 73",
+  "expected": "73",
+  "actual": "73",
+  "pass": "1",
+  "source": "E:/UWLD/uwld_parameter_help.m"
+ },
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "report_data",
+  "item": "参数分组数 5",
+  "expected": "5",
+  "actual": "5",
+  "pass": "1",
+  "source": "E:/UWLD/uwld_parameter_help.m"
+ },
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "marker_log",
+  "item": "R2025a验收.log 声明 73 控件/5 分组",
+  "expected": "73/5",
+  "actual": "73/5",
+  "pass": "1",
+  "source": "R2025a验收.log"
+ },
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "marker_log",
+  "item": "R2025a分类通过.log 声明 PASS",
+  "expected": "PASS",
+  "actual": "PASS",
+  "pass": "1",
+  "source": "R2025a分类通过.log"
+ },
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "marker_log",
+  "item": "R2025a最终验收.log 为断言失败记录",
+  "expected": "断言失败",
+  "actual": "断言失败",
+  "pass": "1",
+  "source": "R2025a最终验收.log"
+ },
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "marker_log",
+  "item": "失败日志与实际脚本断言行不一致（脚本已改）",
+  "expected": "日志断言含 相机读出噪声 / 现脚本不含",
+  "actual": "现脚本符合",
+  "pass": "1",
+  "source": "verify_parameter_organization.m:59 vs R2025a最终验收.log"
+ },
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "marker_log",
+  "item": "修正顺序：失败日志→脚本修改→PASS 日志",
+  "expected": "T_fail<T_script<T_pass",
+  "actual": "T_fail<T_script<T_pass",
+  "pass": "1",
+  "source": "文件时间戳"
+ },
+ {
+  "dir": "参数分类界面验收_20261128",
+  "check": "structure",
+  "item": "目录内 md 验收报告",
+  "expected": "存在",
+  "actual": "缺失",
+  "pass": "0",
+  "source": "目录清单"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "基线光场算例数 9",
+  "expected": "9",
+  "actual": "9",
+  "pass": "1",
+  "source": "验收指标.json"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "最大窗口功率相对误差",
+  "expected": "1.48e-14",
+  "actual": "1.4765966227514582e-14",
+  "pass": "1",
+  "source": "验收指标.json"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "合成样本 Málaga KS",
+  "expected": "0.0124",
+  "actual": "0.012389712267039554",
+  "pass": "1",
+  "source": "验收指标.json"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "合成样本 对数正态 KS",
+  "expected": "0.0726",
+  "actual": "0.07259464684740208",
+  "pass": "1",
+  "source": "验收指标.json"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "归档拟合组数 12",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "验收指标.json"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "拟合表行数 12",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "归档功率拟合.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "触及搜索边界组数 11",
+  "expected": "11",
+  "actual": "11",
+  "pass": "1",
+  "source": "归档功率拟合.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "闪烁低于模型下限 9 组",
+  "expected": "9",
+  "actual": "9",
+  "pass": "1",
+  "source": "归档功率拟合.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "样本 KS 优于对数正态 2 组",
+  "expected": "2",
+  "actual": "2",
+  "pass": "1",
+  "source": "归档功率拟合.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "5m/3mm Málaga KS (约0.538)",
+  "expected": "0.538",
+  "actual": "0.538046711940209",
+  "pass": "1",
+  "source": "归档功率拟合.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "方向性对照行数 12",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "isotropic 质心x标准差 mm",
+  "expected": "0.135",
+  "actual": "0.135191802815552",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "isotropic 质心y标准差 mm",
+  "expected": "0.102",
+  "actual": "0.10200969981800594",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "isotropic x二阶矩半径 mm",
+  "expected": "1.155",
+  "actual": "1.1548727453183034",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "isotropic y二阶矩半径 mm",
+  "expected": "1.177",
+  "actual": "1.1773074268990733",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt40_az0 质心x标准差 mm",
+  "expected": "0.061",
+  "actual": "0.06114194833789787",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt40_az0 质心y标准差 mm",
+  "expected": "0.114",
+  "actual": "0.11438838465518826",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt40_az0 x二阶矩半径 mm",
+  "expected": "1.147",
+  "actual": "1.1469766976209999",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt40_az0 y二阶矩半径 mm",
+  "expected": "1.176",
+  "actual": "1.1760300367242833",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az0 质心x标准差 mm",
+  "expected": "0.036",
+  "actual": "0.03617804295431987",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az0 质心y标准差 mm",
+  "expected": "0.116",
+  "actual": "0.11560431840572398",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az0 x二阶矩半径 mm",
+  "expected": "1.147",
+  "actual": "1.14695810043255",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az0 y二阶矩半径 mm",
+  "expected": "1.17",
+  "actual": "1.1702633199146333",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az90 质心x标准差 mm",
+  "expected": "0.158",
+  "actual": "0.15795620876607117",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az90 质心y标准差 mm",
+  "expected": "0.039",
+  "actual": "0.03901547657443726",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az90 x二阶矩半径 mm",
+  "expected": "1.167",
+  "actual": "1.16688931137505",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "report_data",
+  "item": "tilt90_az90 y二阶矩半径 mm",
+  "expected": "1.149",
+  "actual": "1.1491558038046732",
+  "pass": "1",
+  "source": "方位角与光斑对照.csv"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "marker_log",
+  "item": "数值终验 WAVE PASS 9 例/1.48e-14",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "数值终验.log"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "marker_log",
+  "item": "数值终验 MALAGA PASS n=1200",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "数值终验.log"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "marker_log",
+  "item": "数值终验 ARCHIVE PASS 12 fits",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "数值终验.log"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "marker_log",
+  "item": "最终界面验收 GUI PASS 22/22",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "最终界面验收.log"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "marker_log",
+  "item": "目录含 2 份失败界面日志（终验/回归）",
+  "expected": "2",
+  "actual": "2",
+  "pass": "1",
+  "source": "界面终验.log + 界面回归.log"
+ },
+ {
+  "dir": "各向异性与Málaga验收_20261128",
+  "check": "manifest",
+  "item": "第二次复核“当前指纹”现存一致项",
+  "expected": "9/9",
+  "actual": "4/9",
+  "pass": "0",
+  "source": "第二次复核当前指纹.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "恒定功率工况数 60",
+  "expected": "60",
+  "actual": "60",
+  "pass": "1",
+  "source": "BER功率噪声汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "4.08µW/2µA 解析 BER",
+  "expected": "0.403306",
+  "actual": "0.403305646958969",
+  "pass": "1",
+  "source": "BER功率噪声汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "4.08µW/2µA 已知门限误码",
+  "expected": "401593",
+  "actual": "401593.0",
+  "pass": "1",
+  "source": "BER功率噪声汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "4.08µW/2µA 生产导频误码",
+  "expected": "402551",
+  "actual": "402551.0",
+  "pass": "1",
+  "source": "BER功率噪声汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "4.08µW/2µA 比特数 996800",
+  "expected": "996800",
+  "actual": "996800.0",
+  "pass": "1",
+  "source": "BER功率噪声汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 工作点数 12",
+  "expected": "12",
+  "actual": "12",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/0.3µA 失败码字",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/0.3µA 码字数 18",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/0.4µA 失败码字",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/0.4µA 码字数 18",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/0.5µA 失败码字",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/0.5µA 译码后BER",
+  "expected": "0.1421",
+  "actual": "0.142069615912209",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/0.5µA 码字数 18",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/2µA 失败码字",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 4.08µW/2µA 码字数 18",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 20µW/2µA 失败码字",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "LDPC 20µW/2µA 码字数 18",
+  "expected": "18",
+  "actual": "18.0",
+  "pass": "1",
+  "source": "LDPC定功率工作点.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 回放档数 10",
+  "expected": "10",
+  "actual": "10",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.2µA OOK BER",
+  "expected": "0.009104",
+  "actual": "0.00910404614209916",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.2µA 含误码码字",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.2µA 码字数 177",
+  "expected": "177",
+  "actual": "177.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.2µA 信息比特 5734800",
+  "expected": "5734800",
+  "actual": "5734800.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.3µA OOK BER",
+  "expected": "0.057498",
+  "actual": "0.0574982304485465",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.3µA 含误码码字",
+  "expected": "0",
+  "actual": "0.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.3µA 码字数 177",
+  "expected": "177",
+  "actual": "177.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.3µA 信息比特 5734800",
+  "expected": "5734800",
+  "actual": "5734800.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.4µA OOK BER",
+  "expected": "0.11834",
+  "actual": "0.118340233887328",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.4µA 译码后BER",
+  "expected": "0.00425",
+  "actual": "0.00425001743739973",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.4µA 含误码码字",
+  "expected": "8",
+  "actual": "8.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.4µA 码字数 177",
+  "expected": "177",
+  "actual": "177.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.4µA 信息比特 5734800",
+  "expected": "5734800",
+  "actual": "5734800.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.5µA OOK BER",
+  "expected": "0.17182",
+  "actual": "0.171819614432852",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.5µA 译码后BER",
+  "expected": "0.154132",
+  "actual": "0.154132140615191",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.5µA 含误码码字",
+  "expected": "177",
+  "actual": "177.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.5µA 码字数 177",
+  "expected": "177",
+  "actual": "177.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效0.5µA 信息比特 5734800",
+  "expected": "5734800",
+  "actual": "5734800.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效2µA OOK BER",
+  "expected": "0.406275",
+  "actual": "0.406274644835696",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效2µA 译码后BER",
+  "expected": "0.40591",
+  "actual": "0.405909709144172",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效2µA 含误码码字",
+  "expected": "177",
+  "actual": "177.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效2µA 码字数 177",
+  "expected": "177",
+  "actual": "177.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "10m 等效2µA 信息比特 5734800",
+  "expected": "5734800",
+  "actual": "5734800.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "0.4µA 译码后误码数 24373",
+  "expected": "24373",
+  "actual": "24373.0",
+  "pass": "1",
+  "source": "10m回放汇总.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "解析方差 vs 独立抽样 最大相对差",
+  "expected": "0.0012",
+  "actual": "0.0012020684649003174",
+  "pass": "1",
+  "source": "物理噪声方差核对.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "回放方差 最大偏差",
+  "expected": "0.0354",
+  "actual": "0.03542186178742194",
+  "pass": "1",
+  "source": "物理噪声方差核对.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "波形采样 vs 4σ² 最大偏差",
+  "expected": "0.055",
+  "actual": "0.054906337189109596",
+  "pass": "1",
+  "source": "物理噪声方差核对.csv"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "marker_log",
+  "item": "archive.log 96帧/3827712/三方法误码",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "archive.log"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "marker_log",
+  "item": "constant.log 60 工况 PASS",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "constant.log"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "marker_log",
+  "item": "ldpc.log 12 点 36 run PASS",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "ldpc.log"
+ },
+ {
+  "dir": "接收机与BER专项_20261128",
+  "check": "report_data",
+  "item": "三方法历史误码可在逐种子CSV找到",
+  "expected": "token 1565384",
+  "actual": "found: 接收机与BER专项_20261128\\archive.log",
+  "pass": "1",
+  "source": "10m逐种子回放.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "24mm/轴比3/90°/3级 中心采样 结构函数比",
+  "expected": "1.596",
+  "actual": "1.59631535062724",
+  "pass": "1",
+  "source": "相位谱格点对照.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "24mm/轴比3/90°/3级 中心采样 梯度方差比",
+  "expected": "1.254",
+  "actual": "1.25389584658944",
+  "pass": "1",
+  "source": "相位谱格点对照.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "24mm/轴比3/90°/3级 面积平均 结构函数比",
+  "expected": "0.932",
+  "actual": "0.931625858199914",
+  "pass": "1",
+  "source": "相位谱格点对照.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "24mm/轴比3/90°/3级 面积平均 梯度方差比",
+  "expected": "0.966",
+  "actual": "0.965926381731098",
+  "pass": "1",
+  "source": "相位谱格点对照.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "相位谱格点表行数 8",
+  "expected": "8",
+  "actual": "8",
+  "pass": "1",
+  "source": "相位谱格点对照.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "相函数对照含 Mie mixture 行",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "相函数接收功率对照.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "相函数对照含 Petzold 行",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "相函数接收功率对照.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "Petzold 参考表 55 个数据点",
+  "expected": "55",
+  "actual": "55",
+  "pass": "1",
+  "source": "E:/UWLD/参数/petzold_average_particle.csv"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "相函数试算 2 种子/16384 光子包",
+  "expected": "2/16384",
+  "actual": "2/16384",
+  "pass": "1",
+  "source": "verify_repairs.m"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "历史回放 3,827,712 比特在本目录可查",
+  "expected": "token 3,827,712",
+  "actual": "found: 项目整改验收_20261128\\整改与验收报告.md",
+  "pass": "1",
+  "source": "本目录 CSV/日志"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "历史三方法误码在本目录可查",
+  "expected": "token 1,565,384",
+  "actual": "found: 项目整改验收_20261128\\整改与验收报告.md",
+  "pass": "1",
+  "source": "本目录 CSV/日志"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "marker_log",
+  "item": "最终交付数值验收 PASS 行数",
+  "expected": "6",
+  "actual": "6",
+  "pass": "1",
+  "source": "最终交付数值验收.log"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "marker_log",
+  "item": "最终交付数值验收含 96 帧归档回归",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "最终交付数值验收.log"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "marker_log",
+  "item": "中间失败日志 3 份（Mie/mkdir/onCleanup）",
+  "expected": "3",
+  "actual": "3",
+  "pass": "1",
+  "source": "数值验收.log + 数值复验.log + 最终数值验收.log"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "marker_log",
+  "item": "界面终验 PASS",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "最终交付界面验收.log"
+ },
+ {
+  "dir": "项目整改验收_20261128",
+  "check": "report_data",
+  "item": "跨目录可复核历史三方法误码",
+  "expected": "token 1,565,384",
+  "actual": "found: 接收机与BER专项_20261128\\接收机与BER专项报告.md",
+  "pass": "1",
+  "source": "接收机与BER专项/archive.log"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "manifest",
+  "item": "README 记录 terminal_scatter_experiment.m 的 SHA256 与实际一致",
+  "expected": "E38D7A5A00C4B333AB1B6E35FEC1DC0B8176DEB33FB5D5D39F0EA8F1BBE36935",
+  "actual": "E38D7A5A00C4B333AB1B6E35FEC1DC0B8176DEB33FB5D5D39F0EA8F1BBE36935",
+  "pass": "1",
+  "source": "README.md + 实际重算"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "manifest",
+  "item": "README 记录 first_flight_strata.m 的 SHA256 与实际一致",
+  "expected": "C940453D99858A760116F168C89EB9C7B76A381B724761DCAE5508668B66256D",
+  "actual": "C940453D99858A760116F168C89EB9C7B76A381B724761DCAE5508668B66256D",
+  "pass": "1",
+  "source": "README.md + 实际重算"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "structure",
+  "item": "README 声称的同目录 diagnostic_compatibility.json",
+  "expected": "存在",
+  "actual": "不存在",
+  "pass": "0",
+  "source": "README.md 第 6 行"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "structure",
+  "item": "目录内交付清单 CSV",
+  "expected": "存在",
+  "actual": "缺失",
+  "pass": "0",
+  "source": "目录清单"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "structure",
+  "item": "目录内运行日志",
+  "expected": "存在",
+  "actual": "缺失",
+  "pass": "0",
+  "source": "目录清单"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "structure",
+  "item": "目录内数据/图产物",
+  "expected": "存在",
+  "actual": "缺失",
+  "pass": "0",
+  "source": "目录清单"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "report_data",
+  "item": "README 声明 384 种子/5.20% 有本地数据支持",
+  "expected": "有",
+  "actual": "无(仅 README 文字)",
+  "pass": "0",
+  "source": "README.md"
+ },
+ {
+  "dir": "末端散射分层_frozen",
+  "check": "report_data",
+  "item": "README 引用的备份路径存在",
+  "expected": "存在",
+  "actual": "存在",
+  "pass": "1",
+  "source": "README.md 第 4 行"
+ }
+]

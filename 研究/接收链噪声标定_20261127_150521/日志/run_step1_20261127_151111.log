@@ -1,0 +1,11 @@
+==== run_receiver_noise_validation mode=step1 ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 15:11:11
+
+---- 环境与输入核对 ----
+MATLAB 25.1.0.2943329 (R2025a) (2025a)；Communications Toolbox 25.1
+uwld_replay_ook        -> E:\UWLD\uwld_replay_ook.m
+uwld_replay_ook_ldpc   -> E:\UWLD\uwld_replay_ook_ldpc.m
+uwld_receiver_session  -> E:\UWLD\uwld_receiver_session.m
+git HEAD: 96c5d72763ed7c2f6861800ad1ea23fe478c9a76（冻结 96c5d72763ed7c2f6861800ad1ea23fe478c9a76）
+
+---- 第 1 步：10 m 旧档精确回归 ----

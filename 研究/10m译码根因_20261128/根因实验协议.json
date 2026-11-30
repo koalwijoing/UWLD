@@ -1,0 +1,30 @@
+{
+  "source_study": "研究/10m通信工作区间_20261128",
+  "prior_pair_study": "研究/10m等均功率配对回放_20261128",
+  "wave_seeds": [
+    645810,
+    645811,
+    645812
+  ],
+  "receive_seeds": [
+    62331,
+    62431,
+    62531
+  ],
+  "noise_uA": [
+    0.2,
+    0.4,
+    0.45
+  ],
+  "fade_limit_uW": 1,
+  "branches": [
+    "camera_previous",
+    "restore_deep_only",
+    "noiseless_camera_previous",
+    "truth_previous",
+    "truth_current",
+    "constant_mean",
+    "constant_exact_receiver"
+  ],
+  "note": "Same archived masks and transmitter/noise per pair. Below 1 µW defined by prior frame-level analysis and corrected only in intervention, on previously valid frames. No BER is imputed to excluded frames. Exact receiver replaces pilot-derived levels and variance with known model parameters for constant mean only."
+}

@@ -1,0 +1,20 @@
+Wave seed 638000, shared-band L2 = 0.457%
+Wave seed 638002, shared-band L2 = 0.4983%
+native24 family 655701, 3.94 s
+native24 family 655702, 3.74 s
+native24 family 655703, 3.67 s
+joined24 family 655701, 3.80 s
+joined24 family 655702, 3.90 s
+joined24 family 655703, 3.77 s
+joined48 family 655701, 5.18 s
+joined48 family 655702, 4.67 s
+joined48 family 655703, 4.52 s
+joined96 family 655701, 5.87 s
+joined96 family 655702, 5.94 s
+joined96 family 655703, 5.96 s
+beta44_48 family 655701, 4.71 s
+beta44_48 family 655702, 4.73 s
+beta44_48 family 655703, 4.62 s
+beta43_48 family 655701, 4.46 s
+beta43_48 family 655702, 4.49 s
+beta43_48 family 655703, 4.50 s

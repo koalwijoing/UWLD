@@ -1,0 +1,86 @@
+[
+ {
+  "stage": "stage2_mie",
+  "run": "results/stage2_7zix10x6",
+  "label": "stage2_mie/stage2_7zix10x6",
+  "entries": 239,
+  "bytesOk": 239,
+  "hashOk": 239,
+  "bytesOnly": 0,
+  "missing": 0,
+  "badCount": 0,
+  "bad": []
+ },
+ {
+  "stage": "stage3_components",
+  "run": "results/stage3_pjmq3f48",
+  "label": "stage3_components/stage3_pjmq3f48",
+  "entries": 375,
+  "bytesOk": 375,
+  "hashOk": 375,
+  "bytesOnly": 0,
+  "missing": 0,
+  "badCount": 0,
+  "bad": []
+ },
+ {
+  "stage": "stage4_nee",
+  "run": "results/stage4_svlyp99x",
+  "label": "stage4_nee/stage4_svlyp99x",
+  "entries": 230,
+  "bytesOk": 230,
+  "hashOk": 230,
+  "bytesOnly": 0,
+  "missing": 0,
+  "badCount": 0,
+  "bad": []
+ },
+ {
+  "stage": "stage5_fine_joint",
+  "run": "results/stage5_2m_ycrufg2a",
+  "label": "stage5_fine_joint/stage5_2m_ycrufg2a",
+  "entries": 190,
+  "bytesOk": 190,
+  "hashOk": 190,
+  "bytesOnly": 0,
+  "missing": 0,
+  "badCount": 0,
+  "bad": []
+ },
+ {
+  "stage": "stage6a_5m_baseline",
+  "run": "results/stage6a_z4w4r0fq",
+  "label": "stage6a_5m_baseline/stage6a_z4w4r0fq",
+  "entries": 22,
+  "bytesOk": 22,
+  "hashOk": 22,
+  "bytesOnly": 0,
+  "missing": 0,
+  "badCount": 0,
+  "bad": []
+ },
+ {
+  "stage": "stage6b_turbulence",
+  "run": "results/stage6b_6z90s9i2",
+  "label": "stage6b_turbulence/stage6b_6z90s9i2",
+  "entries": 213,
+  "bytesOk": 213,
+  "hashOk": 203,
+  "bytesOnly": 10,
+  "missing": 0,
+  "badCount": 0,
+  "bad": []
+ },
+ {
+  "stage": "stage6b_supplement",
+  "run": "results/supplement_2qkxr06g",
+  "label": "stage6b_supplement/supplement_2qkxr06g",
+  "entries": 82,
+  "bytesOk": 82,
+  "hashOk": 82,
+  "bytesOnly": 0,
+  "missing": 0,
+  "badCount": 0,
+  "bad": []
+ }
+]

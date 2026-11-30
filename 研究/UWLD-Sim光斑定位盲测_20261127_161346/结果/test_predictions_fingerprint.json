@@ -1,0 +1,14 @@
+{
+  "test_predictions_file": "test_predictions.csv",
+  "sha256": "C7DD9BA640E472440EE9A3498BF5763BA783D42378A7A140E1CF62437BF0C00A",
+  "bytes": 421261,
+  "rows": 3600,
+  "written_at": "2026-11-27 16:24:17",
+  "frozen_protocol_sha256": "6F9DDF0B03A0BC9324B0D60DA0827CBDE21DAD3EEC9B16B103F6F967980A6436",
+  "code": {
+    "run_localization_benchmark_m": "908572DCB7A03C82FB98A61957DC6F9085D1839AEC6789AC31560BC9A0A4A2F4",
+    "lsb_localize_m": "C901CF24A0A7029C4377B7F5213F6F752876B7E00F594498450235EF852471BE"
+  },
+  "labels_read_in_this_phase": false,
+  "blind_rule": "预测阶段只读取 结果/input_index.csv（无真值列）与 test 划分 MAT 的 camera_e；不读 labels.csv 真值、clean_w 或相邻帧"
+}

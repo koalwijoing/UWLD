@@ -1,0 +1,13 @@
+LDPC constant case 1/12
+LDPC constant case 2/12
+LDPC constant case 3/12
+LDPC constant case 4/12
+LDPC constant case 5/12
+LDPC constant case 6/12
+LDPC constant case 7/12
+LDPC constant case 8/12
+LDPC constant case 9/12
+LDPC constant case 10/12
+LDPC constant case 11/12
+LDPC constant case 12/12
+PASS constant LDPC matrix, 36 runs

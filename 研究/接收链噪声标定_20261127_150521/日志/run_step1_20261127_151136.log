@@ -1,0 +1,25 @@
+==== run_receiver_noise_validation mode=step1 ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 15:11:36
+
+---- 环境与输入核对 ----
+MATLAB 25.1.0.2943329 (R2025a) (2025a)；Communications Toolbox 25.1
+uwld_replay_ook        -> E:\UWLD\uwld_replay_ook.m
+uwld_replay_ook_ldpc   -> E:\UWLD\uwld_replay_ook_ldpc.m
+uwld_receiver_session  -> E:\UWLD\uwld_receiver_session.m
+git HEAD: 96c5d72763ed7c2f6861800ad1ea23fe478c9a76（冻结 96c5d72763ed7c2f6861800ad1ea23fe478c9a76）
+输入 archive_10m              OK
+输入 legacy_sweep_script      OK
+输入 legacy_sweep_csv         OK
+输入 6f_config                OK
+输入 6f_provenance            OK
+输入 6f_background            OK
+输入 6f_L6_seed638000         OK
+输入 6f_L6_seed638001         OK
+输入 6f_L6_seed638002         OK
+
+---- 第 1 步：10 m 旧档精确回归 ----
+归档目录：E:\UWLD\结果\UWLD_20261125_195750_189_tp51364438_0d12_4562_b969_a95bfdb07c38
+归档参数：distance=10 m，fps=25，input_w=0.001 W，waist=0.0009 m
+wave_seeds=638000，aperture_radii_m=0.003
+接收会话建立耗时 2.2 s
+排除原因：warmup=2 帧，aperture_outside_window=1 帧

@@ -1,0 +1,9 @@
+                          passed: 1
+        frozen_matlab_regression: 1
+         maximum_landing_delta_m: 3.4694e-18
+    maximum_parent_score_delta_w: 8.2718e-25
+                   matlab_wall_s: 7.1577
+                      mex_wall_s: 2.2636
+                  exact_hit_mask: 1
+                    speedup_wall: 3.1621
+

@@ -1,0 +1,47 @@
+== grid x magnification (阶段四逐项) == {('1', '0.06'): 16416, ('2', '0.03'): 16416}
+  grid x mag x repeat cells: 8 values {4104}
+
+== 参数表 vs MAT p/receiver 逐项 ==
+  532 nm                 wavelength_m           MAT=5.32e-07                 参数表=5.32e-07             OK
+  5 m                    distance_m             MAT=5.0                      参数表=5.0                  OK
+  0.8 mm 束腰              waist_m                MAT=0.0008                   参数表=0.0008               OK
+  1 mW                   input_w                MAT=0.001                    参数表=0.001                OK
+  a=0.05                 absorption             MAT=0.05                     参数表=0.05                 OK
+  b=0.5                  scattering             MAT=0.5                      参数表=0.5                  OK
+  n=1.333                water_index            MAT=1.333                    参数表=1.333                OK
+  chi_T=4e-6             chi_t                  MAT=4e-06                    参数表=4e-06                OK
+  epsilon=1e-6           epsilon                MAT=1e-06                    参数表=1e-06                OK
+  nu=1e-6                nu                     MAT=1e-06                    参数表=1e-06                OK
+  omega=-3               omega                  MAT=-3.0                     参数表=-3                   OK
+  孔径1 3mm                main_radius_m          MAT=0.003                    参数表=0.003                OK
+  孔径2 0.55mm             comparison_radius_m    MAT=0.00055                  参数表=0.00055              OK
+  半视场 60deg              fov_deg                MAT=60.0                     参数表=60                   OK
+  粒径 1um                 diameter_m             MAT=1e-06                    参数表=1e-06                OK
+  颗粒 n 1.4               particle_n             MAT=1.4                      参数表=1.4                  OK
+  颗粒 k 0                 particle_k             MAT=0.0                      参数表=0                    OK
+  grid 288               grid                   MAT=288.0                    参数表=288                  OK
+  window 24mm            window_m               MAT=0.024                    参数表=0.024                OK
+  响应度 0.30               responsivity_a_w       MAT=0.3                      参数表=0.3                  OK
+  耦合 0.80                coupling               MAT=0.8                      参数表=0.8                  OK
+  噪声 RMS 2uA             decision_noise_rms_a   MAT=2e-06                    参数表=2e-06                OK
+  噪声带宽 500kHz            noise_bandwidth_hz     MAT=500000.0                 参数表=500000               OK
+  比特率 1Mbps              bit_rate               MAT=1000000.0                参数表=1000000.0            OK
+  相机协议: pixel=5e-6, mags=[0.06,0.03], exp=[0.5,4,20]ms, bits=12, QE=0.65, fullwell=12000, dark=0.5, read=2, bg=[500,40000,500000], tap=2e-8
+  -> 参数表相机行与此一致: True
+
+== 5m散射到达光程权重.csv 复算 ==
+  rows = 706
+  R=0.003: n=644 (CSV arrivals=644) sumP=6.377440079432e-07 vs scatter_w=6.37744007943244e-07
+    p99(>=0.99) mine=3.876929e-12 CSV=3.87692932585738e-12 | mean mine=9.587597e-13 CSV=9.47011427720144e-15 | rms mine=6.514248e-12 CSV=6.54327404501969e-13
+  R=0.00055: n=62 (CSV arrivals=62) sumP=6.139823212058e-08 vs scatter_w=6.13982321205839e-08
+    p99(>=0.99) mine=8.653032e-13 CSV=8.65303231564703e-13 | mean mine=2.100791e-13 CSV=5.3119284453571e-16 | rms mine=2.026952e-13 CSV=1.46695677127112e-14
+  aperture_by_seed_w= [[6.62504399906196e-07, 5.9417661140935176e-08], [5.733722117606826e-07, 5.64467681390354e-08], [6.773554121628534e-07, 6.833026708178121e-08]]
+    aperture 0: mean=6.377440079e-07 RSE(ddof1)=5.091410% RSE(ddof0)=4.157119% CSV=5.09140995992979
+    aperture 1: mean=6.139823212e-08 RSE(ddof1)=5.815388% RSE(ddof0)=4.748244% CSV=5.81538792264631
+  s.aperture_w= [6.37744007943244e-07, 6.139823212058393e-08]
+
+== 圆孔面积加权 vs 解析 (独立精确面积) ==
+  R=3mm: pixels=4205 sum(W*frac)/sum(W)= 0.000000006944 analytic=0.999999297522 rel=-1.000000e+00
+      vs 报告存档 R3/R055_rel_error 列 = 0.003 -> see 高斯传播与孔径核验.csv
+  R=0.55mm: pixels=169 sum(W*frac)/sum(W)= 0.000000002629 analytic=0.378875741730 rel=-1.000000e+00
+      vs 报告存档 R3/R055_rel_error 列 = 0.00055 -> see 高斯传播与孔径核验.csv

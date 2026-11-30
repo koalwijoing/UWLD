@@ -1,0 +1,48 @@
+{
+  "snapshot_baseline": "5m, wave638000, 0 s",
+  "verified_with_MATLAB_R2025a": true,
+  "A_region_power": {
+    "passes_current_snapshot": true,
+    "original_R3mm_RSE_pct": 0.4463536081043854,
+    "cv_R3mm_RSE_pct": 0.2958555061519717
+  },
+  "B_joint_optical": {
+    "passes_conditional_numeric_gates": true,
+    "joint_L2_SE_pct": 0.3114275912378783,
+    "centroid_SE_px": [
+      0.006898756759821827,
+      0.0070733061195118645
+    ],
+    "beam_width_SE_pct": [
+      0.2665167676229057,
+      0.31334371553110923
+    ],
+    "aperture_RSE_pct": [
+      0.004517206435551597,
+      0.001676803098724575
+    ]
+  },
+  "C_scattered_halo": {
+    "passes": false,
+    "grid288_L2_SE_pct": 52.912043962446795,
+    "grid144_L2_SE_pct": 29.818296070882628,
+    "center_L2_SE_pct": 22.046350423903153
+  },
+  "formal_cv": {
+    "dynamic_archived_parent_blocks_reused": 144,
+    "static_pair_blocks_recomputed": 144,
+    "reference_seeds": [
+      655101,
+      655102,
+      655103
+    ],
+    "reference_per_seed": 768000,
+    "cv_map_L2_288_pct_at_768000": 65.40321210401518
+  },
+  "medium": {
+    "new_wave_seed": 638002,
+    "paired_3mm_variants_meeting_local_equivalence": 2,
+    "total": 5
+  },
+  "history_entries_checked": 257
+}

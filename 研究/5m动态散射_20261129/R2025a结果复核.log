@@ -1,0 +1,14 @@
+PASS independent saved parent-history check for all nine region means, standard errors and ledgers
+      seed       time_s    shared_window_hits_straight    rms_landing_delta_vs_straight_um    shared_window_hits_t0    rms_landing_delta_vs_t0_um
+    _________    ______    ___________________________    ________________________________    _____________________    __________________________
+
+    6.491e+05       0                  37                              375.87                          37                             0          
+    6.491e+05       0                  31                              366.38                          31                             0          
+    6.491e+05       0                  31                              324.84                          31                             0          
+    6.491e+05     0.8                  37                              281.04                          37                        435.89          
+    6.491e+05     0.8                  31                              291.77                          31                        465.79          
+    6.491e+05     0.8                  32                              311.37                          31                        458.88          
+    6.491e+05     1.6                  37                              325.62                          37                        624.87          
+    6.491e+05     1.6                  31                              302.08                          31                        560.83          
+    6.491e+05     1.6                  32                              327.11                          31                        538.07          
+

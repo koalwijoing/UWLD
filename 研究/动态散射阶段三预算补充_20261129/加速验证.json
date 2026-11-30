@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "frozen_matlab_regression": true,
+  "maximum_landing_delta_m": 3.4694469519536142E-18,
+  "maximum_parent_score_delta_w": 8.2718061255302767E-25,
+  "matlab_wall_s": 7.1577234,
+  "mex_wall_s": 2.2636163,
+  "exact_hit_mask": true,
+  "speedup_wall": 3.1620745088290807
+}

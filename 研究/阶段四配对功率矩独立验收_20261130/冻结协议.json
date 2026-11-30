@@ -1,0 +1,67 @@
+{
+  "physics": "阶段四原5 m配置，532 nm，1 mW，24 mm 288²，160层，25 fps，0级子谐波，60°半视场；原散射算法",
+  "snapshots": [
+    {
+      "id": 1,
+      "wave": 657001,
+      "frame": 2
+    },
+    {
+      "id": 2,
+      "wave": 657001,
+      "frame": 19
+    },
+    {
+      "id": 3,
+      "wave": 657002,
+      "frame": 5
+    },
+    {
+      "id": 4,
+      "wave": 657002,
+      "frame": 16
+    },
+    {
+      "id": 5,
+      "wave": 657003,
+      "frame": 1
+    },
+    {
+      "id": 6,
+      "wave": 657003,
+      "frame": 20
+    }
+  ],
+  "selection": "按时间预先固定各序列前段与后段；运行前未查看光斑或散射结果；记录实际位移、形态覆盖",
+  "paired": {
+    "groups": 6,
+    "block_parents": 16384,
+    "blocks": 4,
+    "candidate_directions": 8,
+    "terminal_m": 0.6
+  },
+  "direct_reference": {
+    "groups": 2,
+    "block_parents": 32000,
+    "blocks": 24,
+    "candidate_directions": 8,
+    "terminal_m": 0.6,
+    "lower_blocks": 8
+  },
+  "static_reference": {
+    "reuse_prior_unseen_MC_groups": 3,
+    "groups_additional": 5,
+    "blocks": 4,
+    "block_parents": 128000,
+    "candidate_directions": 8,
+    "terminal_m": 0.6
+  },
+  "equivalence": {
+    "width_rel_tol_pct": 2,
+    "width_RSE_pct": 2,
+    "reference_RSE_max_pct": 1,
+    "CI": "每快照轴向相对差的95% Welch-Satterthwaite区间，完整区间须在±2%，全部12项均满足。不同轴或不同快照不能凑独立样本；同时报告所有项证据。",
+    "required_budget": "65,536为正式候选，16,384为对照。"
+  },
+  "holds": "不修改生产GUI；新宽度方法全过才允许考虑启动100帧。"
+}

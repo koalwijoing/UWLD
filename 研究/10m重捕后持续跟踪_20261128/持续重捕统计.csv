@@ -1,0 +1,9 @@
+seed,cohort,method,initial_recovery_lag_frames,initial_power_lag_frames,matched_post_recovery_frames,post_geometry_above,post_loss_events3,post_longest_excursion_frames,post_low_power,limited_after_return,dark_false_locks
+646232,development,local16,3,0,23,11,1,11,0,2,0
+646232,development,broad16,3,0,23,8,1,5,0,2,0
+646340,independent,local16,2,0,64,0,0,0,0,1,0
+646340,independent,broad16,2,0,64,0,0,0,0,1,0
+646341,independent,local16,2,0,64,0,0,0,0,1,0
+646341,independent,broad16,2,0,64,0,0,0,0,1,0
+646342,independent,local16,5,4,61,0,0,0,0,4,0
+646342,independent,broad16,5,4,61,0,0,0,0,4,0

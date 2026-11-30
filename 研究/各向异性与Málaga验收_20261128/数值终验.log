@@ -1,0 +1,3 @@
+WAVE PASS cases=9 power_error=1.48e-14 azimuth_delta=0.565222 tilt_delta=0.105894
+MALAGA PASS synthetic n=1200 KS=0.01239 lognormal_KS=0.07259
+ARCHIVE PASS 12 fits

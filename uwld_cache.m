@@ -4,24 +4,33 @@ folder = fullfile(fileparts(mfilename('fullpath')),'缓存');
 hit = false;
 switch stage
     case 'wave'
-        files = {'uwld_wave'};
+        files = {'uwld_wave','uwld_turbulence_geometry','uwld_source_pointing'};
         fields = {'grid','window_m','input_w','waist_m','distance_m','wavelength_m', ...
             'water_index','frames','fps','turbulence','turbulence_spectrum', ...
             'subharmonic_levels','chi_t','epsilon','nu','omega','layers', ...
             'velocity_mode','vx_m_s','vy_m_s','wave_seed'};
         inputs = select_fields(p,fields);
+        inputs.turbulence_geometry = uwld_turbulence_geometry(p);
+        inputs.optional_profiles = select_fields(p,{'pointing_series','phase_profile'},true);
         for name = {'source_x_m','source_y_m','tilt_x_rad','tilt_y_rad'}
             key = name{1};
             inputs.(key) = 0;
             if isfield(p,key), inputs.(key) = p.(key); end
         end
     case 'scatter'
-        files = {'uwld_scatter','uwld_mie_sphere'};
+        files = {'uwld_scatter','uwld_mie_sphere','uwld_scatter_phase','uwld_source_pointing'};
         fields = {'grid','window_m','wavelength_m','distance_m','waist_m','input_w', ...
             'water_index','absorption','scattering','mie','diameter_m','particle_n', ...
             'particle_k','main_radius_m','comparison_radius_m','dual','fov_deg', ...
             'mc_seed','mc_count','packets','nee','directions'};
         inputs = select_fields(p,fields);
+        inputs.launch = uwld_source_pointing(p,0);
+        inputs.particle_distribution = select_fields(p,{'particle_distribution','phase_kind', ...
+            'petzold_table','bubble_fraction','bubble_diameter_m','bubble_n'},true);
+        if isfield(p,'phase_kind') && strcmp(p.phase_kind,'petzold')
+            inputs.petzold_reference = fileread(fullfile(fileparts(folder), ...
+                '参数','petzold_average_particle.csv'));
+        end
     otherwise
         error('UWLD:CacheStage','无法识别缓存模块 %s。',stage);
 end
@@ -63,10 +72,12 @@ catch
 end
 end
 
-function out = select_fields(p,names)
+function out = select_fields(p,names,optional)
+if nargin<3, optional = false; end
 out = struct;
 for k = 1:numel(names)
     name = names{k};
+    if optional && ~isfield(p,name), continue; end
     out.(name) = p.(name);
 end
 end

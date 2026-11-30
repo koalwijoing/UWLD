@@ -1,0 +1,9 @@
+PASS static production regression, zero-gradient paths (1.12e-13 m), absorption, energy and phase capture
+       production_analog_map_and_circles: 1
+       zero_gradient_max_landing_delta_m: 1.1171e-13
+        no_scattering_zero_scatter_score: 1
+                         path_absorption: 1
+    phase_capture_wave_bitwise_identical: 1
+        zero_frozen_velocity_equal_phase: 1
+    nonzero_phase_no_scatter_ray_bending: 1
+

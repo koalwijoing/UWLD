@@ -1,0 +1,50 @@
+{
+  "optical_baseline": "阶段一相同的5 m / 532 nm / 3 mm 与 0.55 mm，160层，288网格，去层活塞代理场",
+  "step": 16,
+  "wave_seed": 638000,
+  "frames_s": [
+    0,
+    0.8
+  ],
+  "K": 8,
+  "ordinary": {
+    "seeds": [
+      650201,
+      650202,
+      650203
+    ],
+    "packets_per_seed": [
+      8192,
+      32768,
+      98304
+    ]
+  },
+  "comparison": {
+    "seeds": [
+      650301,
+      650302,
+      650303
+    ],
+    "methods": [
+      "stratified",
+      "hybrid"
+    ],
+    "packets_per_seed": 16384
+  },
+  "hybrid_confirmation": {
+    "seeds": [
+      650401,
+      650402,
+      650403
+    ],
+    "packets_per_seed": 32768
+  },
+  "targets_pct": {
+    "square": 5,
+    "radius3": 10,
+    "radius055": 10
+  },
+  "compatibility": "3 mm，独立普通MC与混合估计差须在3个标准误内；若要宣称达到30%等效参考，独立MC与混合估计差的95%区间整体落在独立MC均值 ±30% 内。",
+  "pairing": "同一估计器同预算跨时刻及直线参考按种子、父包、碰撞阶次配对。普通MC与混合确认不配对。",
+  "pairing_diagnostic": "少于10条贡献不同的父包时仅列差额和计数。主结果按父历史聚合，另报种子间标准误；95%为正态近似且低ESS/高权重须显式披露。"
+}

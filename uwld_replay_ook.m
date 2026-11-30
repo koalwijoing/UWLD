@@ -1,10 +1,16 @@
-function o = uwld_replay_ook(power_w,frame0,seed,included,fps,tx_on_w)
+function o = uwld_replay_ook(power_w,frame0,seed,included,fps,tx_on_w,receiver)
 % 未编码 NRZ-OOK。power_w 为帧 × 跟踪方式 × 孔径的“1”电平孔径功率 (W)。
 % 归档零起点帧 1 对应历史波形随机流的第一段，0 为启动帧。
 % 所有方式、孔径和子谐波模式（相同 seed/frame0）共用发射比特与电流噪声。
 % 输出逐帧统计；preview 保存每帧前 24 个载荷比特，时间为帧内微秒。
 if nargin<5, fps = 25; end
 if nargin<6, tx_on_w = 1e-3; end
+if nargin<7 || isempty(receiver)
+    receiver = struct();
+elseif isnumeric(receiver)
+    receiver = struct('decision_noise_rms_a',receiver);
+end
+receiver = uwld_receiver_settings(receiver);
 validateattributes(power_w,{'numeric'},{'real','nonempty'},mfilename,'power_w');
 validateattributes(frame0,{'numeric'},{'vector','nonempty','finite','integer','>=',0,'<=',999});
 validateattributes(seed,{'numeric'},{'real','scalar','integer','>=',0,'<=',2^32-1-817001});
@@ -27,10 +33,12 @@ power = reshape(double(power_w),F,[]);
 assert(all(isfinite(power(included,:)) & power(included,:)>=0,'all'), ...
     '共同有效帧的各方式和孔径应有有限非负的接收功率 (W)。');
 
-c = struct('bit_rate',1e6,'samples_per_bit',4,'duration_per_frame_s',1/double(fps), ...
-    'pilot_bits',128,'responsivity_a_w',0.30,'coupling',0.80, ...
-    'decision_noise_rms_a',2e-6,'tx_on_w',double(tx_on_w),'tx_off_w',0, ...
-    'bit_noise_seed',817001+double(seed),'rng_algorithm','mt19937ar');
+c = receiver;
+c.duration_per_frame_s = 1/double(fps);
+c.tx_on_w = double(tx_on_w);
+c.tx_off_w = 0;
+c.bit_noise_seed = 817001+double(seed);
+c.rng_algorithm = 'mt19937ar';
 c.bits_per_frame = floor(c.bit_rate/double(fps));
 c.payload_bits = c.bits_per_frame-c.pilot_bits;
 c.sample_noise_rms_a = c.decision_noise_rms_a*sqrt(c.samples_per_bit);
@@ -38,6 +46,9 @@ pilot = repmat(logical([0 1]),1,c.pilot_bits/2);
 payloadIdx = c.pilot_bits+1:c.bits_per_frame;
 K = 24;
 assert(c.payload_bits>=K,'当前帧率下，每帧须容纳 OOK 导频与至少 24 个载荷比特。');
+assert(c.bits_per_frame<=2e6,'单帧回放超过 200 万比特，请缩短光场帧间隔。');
+legacy_format = fps==25 && c.bit_rate==1e6 && c.samples_per_bit==4 && ...
+    c.pilot_bits==128 && strcmp(c.noise_model,'equivalent');
 previewIdx = payloadIdx(1:K);
 sampleCount = K*c.samples_per_bit;
 pv.symbol1 = previewIdx.';
@@ -55,7 +66,7 @@ threshold = nan(F,M,A);
 lastFrame = max(frame0(included));
 historical = RandStream('mt19937ar','Seed',c.bit_noise_seed);
 framed = RandStream('mrg32k3a','Seed',c.bit_noise_seed);
-if fps~=25
+if ~legacy_format
     c.rng_algorithm = 'mrg32k3a';
 elseif lastFrame>99
     c.rng_algorithm = 'mt19937ar_frames_1_to_99_then_mrg32k3a';
@@ -64,7 +75,7 @@ rowAt = zeros(1,lastFrame+1);
 rowAt(frame0(included)+1) = find(included);
 for f = 1:lastFrame
     i = rowAt(f+1);
-    isHistoricalFrame = fps==25 && f<=99;
+    isHistoricalFrame = legacy_format && f<=99;
     if isHistoricalFrame
         % 旧归档的跳过帧也消耗对应随机数，保证任意帧子集可精确复算。
         bits = rand(historical,1,c.payload_bits)<0.5;
@@ -82,12 +93,17 @@ for f = 1:lastFrame
     tx = double([pilot,bits]);
     pv.tx_bit(:,i) = bits(1:K).';
     for g = 1:M*A
-        on = c.responsivity_a_w*c.coupling*power(i,g);
+        [on,sigma0,sigma1] = uwld_receiver_noise(c,power(i,g));
         previewSamples = previewNoise+on*tx(previewIdx);
         if isHistoricalFrame
             measured = mean(noise+on*tx,1);
-        else
+        elseif strcmp(c.noise_model,'equivalent')
             measured = meanNoise+on*tx;
+            measured(previewIdx) = mean(previewSamples,1);
+        else
+            sigma = sigma0+(sigma1-sigma0)*tx;
+            measured = meanNoise./c.decision_noise_rms_a.*sigma+on*tx;
+            previewSamples = previewNoise./c.decision_noise_rms_a.*sigma(previewIdx)+on*tx(previewIdx);
             measured(previewIdx) = mean(previewSamples,1);
         end
         training = measured(1:c.pilot_bits);

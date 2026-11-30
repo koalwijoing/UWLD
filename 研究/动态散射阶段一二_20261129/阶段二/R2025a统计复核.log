@@ -1,0 +1,14 @@
+        region        reference_w     hybrid_w     hybrid_minus_analog_w    independent_se_w      lo95_w         hi95_w          z         difference_within_three_se    equivalent_within_30_pct
+    ______________    ___________    __________    _____________________    ________________    ___________    __________    __________    __________________________    ________________________
+
+    "24 mm 方窗"      3.0869e-06      3.241e-06          1.5415e-07            1.2962e-07       -9.9902e-08     4.082e-07        1.1892              true                         true           
+    "3 mm 圆孔"       6.6282e-07     6.6239e-07         -4.3053e-10            4.7245e-08       -9.3031e-08     9.217e-08    -0.0091128              true                         true           
+    "0.55 mm 圆孔"    5.8097e-08     6.6977e-08            8.88e-09            1.2558e-08       -1.5734e-08    3.3494e-08        0.7071              true                         false          
+
+                        radius3_rse_pass: 1
+    radius3_statistical_compatibility_t0: 1
+            radius3_equivalence_30pct_t0: 1
+                         square_rse_pass: 1
+                      radius055_rse_pass: 1
+          paired_uncertainty_all_regions: 1
+

@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "wave_case": {
+    "distance_m": 5,
+    "grid": 288,
+    "aperture_m": [
+      0.003,
+      0.00055
+    ],
+    "wave_seeds": [
+      638000,
+      638001,
+      638002
+    ]
+  },
+  "camera": {
+    "dev": [
+      638000
+    ],
+    "evaluation": [
+      638001,
+      638002
+    ],
+    "region_mm": 3,
+    "border_min_mm": 2.5,
+    "robust_iterations": 5,
+    "huber_c": 1.345,
+    "saturation_dn": 4095,
+    "local_opening_width_mm": 2,
+    "baseline_tol_um": 0.001,
+    "comparison": "灰度加权质心为主。同背景同曝光同功率及倍率作逐组配对；弱背景成功率差容差 −2 个百分点，中背景均方误差比 <1 且成功率同步提高；按独立波动种子报告，不将同序列帧当独立海水实验。"
+  },
+  "link": {
+    "photon_seed": 680201,
+    "photon_groups": 3,
+    "photons_per_group": 262144,
+    "ber_seed": 680331,
+    "bits_static": 500000,
+    "bit_rate_bps": 1000000,
+    "decision_noise_rms_a": 0.000002,
+    "awgn_z_limit": 4,
+    "max_wave_width_relative_error": 0.002,
+    "max_circle_power_relative_error": 0.005,
+    "energy_relative_error": 1e-12,
+    "scope": "固定同 5 m 光学基线，直线散射到达时延及连续增益分别进入两种回放；模拟接收机。"
+  },
+  "production": "只读，所有输出写入本阶段独立目录"
+}

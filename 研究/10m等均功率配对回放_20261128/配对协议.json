@@ -1,0 +1,39 @@
+{
+  "prior_study": "研究/10m通信工作区间_20261128",
+  "waves": [
+    645810,
+    645811,
+    645812
+  ],
+  "noise_uA": [
+    0.2,
+    0.3,
+    0.4,
+    0.45
+  ],
+  "receiver_seeds_by_wave": [
+    [
+      62331,
+      62332,
+      62333
+    ],
+    [
+      62431,
+      62432,
+      62433
+    ],
+    [
+      62531,
+      62532,
+      62533
+    ]
+  ],
+  "branches": [
+    "dynamic",
+    "constant_at_valid_frame_mean"
+  ],
+  "power_definition": "Only replace the dynamic power on the already valid frame mask, by that wave realization's arithmetic mean. Frames have equal duration. Original valid power values, exclusions and masks are preserved in the dynamic branch.",
+  "receive_definition": "Two columns in a single production call per codec use identical payload bits, pilot symbols, noise and valid frames. Codec modes are analyzed separately.",
+  "baseline_definition": "Exactly compare dynamic error counts and denominators against previous replay table for every pair.",
+  "summary": "Report pooled errors and word error rate; keep per-wave paired deltas. BER uses common valid payload only, and mask exclusions are listed separately."
+}

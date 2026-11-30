@@ -1,0 +1,3 @@
+family 653101 16384/32768 parents; block 1 5.03 wall s
+family 653101 32768/32768 parents; block 2 4.72 wall s
+CHECKPOINT family 653101 32768 parents

@@ -1,0 +1,3 @@
+PASS 63 arms, 3,108 codeword records, 4 optical deep fades and unchanged non-overlapping words
+PASS joint ideal aggregates: 146 / 148 words, 348250 information bit errors
+PASS 75 prior SHA256 entries

@@ -1,0 +1,7 @@
+{错误使用 assert
+Camera Poisson sampling requires poissrnd.
+
+出错 u6_camera (第 11 行)
+assert(exist('poissrnd','file')==2,'Camera Poisson sampling requires poissrnd.');
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

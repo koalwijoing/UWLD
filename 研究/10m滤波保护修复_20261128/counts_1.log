@@ -1,0 +1,7 @@
+{错误使用 assert
+断言失败。
+
+出错 verify_protected_receiver (第 24 行)
+assert(all(g.power_w(g.included)>3.5e-6));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

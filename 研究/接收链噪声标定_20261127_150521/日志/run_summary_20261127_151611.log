@@ -1,0 +1,43 @@
+==== run_receiver_noise_validation mode=summary ====
+MATLAB 25.1.0.2943329 (R2025a) | 开始 2026-11-27 15:16:11
+
+---- 环境与输入核对 ----
+MATLAB 25.1.0.2943329 (R2025a) (2025a)；Communications Toolbox 25.1
+uwld_replay_ook        -> E:\UWLD\uwld_replay_ook.m
+uwld_replay_ook_ldpc   -> E:\UWLD\uwld_replay_ook_ldpc.m
+uwld_receiver_session  -> E:\UWLD\uwld_receiver_session.m
+git HEAD: 96c5d72763ed7c2f6861800ad1ea23fe478c9a76（冻结 96c5d72763ed7c2f6861800ad1ea23fe478c9a76）
+输入 archive_10m              OK
+输入 legacy_sweep_script      OK
+输入 legacy_sweep_csv         OK
+输入 6f_config                OK
+输入 6f_provenance            OK
+输入 6f_background            OK
+输入 6f_L6_seed638000         OK
+输入 6f_L6_seed638001         OK
+输入 6f_L6_seed638002         OK
+
+---- 汇总与图 ----
+读入 E:\UWLD\研究\接收链噪声标定_20261127_150521\receiver_noise_5m_by_seed.csv：9 行
+读入 E:\UWLD\研究\接收链噪声标定_20261127_150521\结果\receiver_noise_by_seed.csv：43 行
+旧档未编码回放（上一帧保持；2 µA）：BER = NaN/NaN = NaN
+     case_group        method      radius_mm    noise_rms_uA    n_runs    frames_included_each    hard_errors_total    ber_hard_coded    ldpc_errors_total    ber_ldpc_info    failed_codewords_note    ideal_ber_weighted
+    _____________    __________    _________    ____________    ______    ____________________    _________________    ______________    _________________    _____________    _____________________    __________________
+
+    "10m_main"       "previous"        3            0.1           5                96                        39          2.0402e-06                  0                  0           {'0/295'  }             1.6009e-06    
+    "10m_main"       "previous"        3            0.3           5                96                1.0954e+06            0.057305                  0                  0           {'0/295'  }               0.056642    
+    "10m_main"       "previous"        3            0.4           5                96                 2.261e+06             0.11828              38458          0.0040236           {'13/295' }                0.11732    
+    "10m_main"       "previous"        3            0.5           5                96                3.2847e+06             0.17183         1.4745e+06            0.15427           {'295/295'}                0.17078    
+    "10m_main"       "previous"        3              2           5                96                7.7833e+06             0.40716         3.8919e+06            0.40719           {'295/295'}                0.40598    
+    "10m_methods"    "fixed"           3            0.1           3                96                       391           3.409e-05                  0                  0           {'0/177'  }             3.7377e-05    
+    "10m_methods"    "fixed"           3            0.4           3                96                1.4484e+06             0.12628         1.4191e+05           0.024745           {'27/177' }                0.12533    
+    "10m_methods"    "previous"        3            0.1           3                96                        22          1.9181e-06                  0                  0           {'0/177'  }             1.6009e-06    
+    "10m_methods"    "previous"        3            0.4           3                96                1.3571e+06             0.11833              22241          0.0038783           {'7/177'  }                0.11732    
+    "10m_methods"    "velocity"        3            0.1           3                96                      2575          0.00022451                  0                  0           {'0/177'  }             0.00021921    
+    "10m_methods"    "velocity"        3            0.4           3                96                1.4856e+06             0.12952         1.8398e+05           0.032082           {'40/177' }                0.12849    
+    "5m_control"     "previous"        3            0.1           3                98                         0                   0                  0                  0           {'0/180'  }                      0    
+    "5m_control"     "previous"        3            0.4           3                98                         0                   0                  0                  0           {'0/180'  }             1.3219e-83    
+    "5m_control"     "previous"        3              2           3                98                       652          5.5898e-05                  0                  0           {'0/180'  }             5.4998e-05    
+
+汇总完成：receiver_noise_summary.csv（14 行）
+ALL_DONE 2026-11-27 15:16:34

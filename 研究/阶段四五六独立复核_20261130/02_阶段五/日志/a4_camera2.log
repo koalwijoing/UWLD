@@ -1,0 +1,20 @@
+== 报告表 4ms 灰度加权 (评价, 合计, grid1) ==
+  1 mW bg=1: 边缘中位数 rmse=82.01 q95=115.19 onepix=54.61% | 边缘稳健平面 rmse=127.89 q95=183.35 onepix=19.74% | 开运算 rmse=127.89 q95=183.35 onepix=19.74% | 
+  1 mW bg=2: 边缘中位数 rmse=1506.39 q95=1725.05 onepix=0.00% | 边缘稳健平面 rmse=703.36 q95=882.85 onepix=0.00% | 开运算 rmse=703.36 q95=882.85 onepix=0.00% | 
+  1 mW bg=3: 边缘中位数 rmse=1655.61 q95=1888.38 onepix=0.00% | 边缘稳健平面 rmse=1286.36 q95=1514.46 onepix=0.00% | 开运算 rmse=1286.36 q95=1514.46 onepix=0.00% | 
+  5 mW bg=1: 边缘中位数 rmse=17.64 q95=25.04 onepix=100.00% | 边缘稳健平面 rmse=31.37 q95=43.57 onepix=100.00% | 开运算 rmse=32.02 q95=44.00 onepix=100.00% | 
+  5 mW bg=2: 边缘中位数 rmse=1179.06 q95=1349.36 onepix=0.00% | 边缘稳健平面 rmse=440.67 q95=560.34 onepix=0.00% | 开运算 rmse=440.91 q95=560.64 onepix=0.00% | 
+  5 mW bg=3: 边缘中位数 rmse=1625.52 q95=1856.52 onepix=0.00% | 边缘稳健平面 rmse=1196.53 q95=1417.11 onepix=0.00% | 开运算 rmse=1196.43 q95=1417.11 onepix=0.00% | 
+
+== 灰度质心逐种子配对比较.csv  independent recompute ==
+  max rel diff: {'mse_ratio': 0.0, 'one_pixel_delta_pp': 0.0, 'baseline_rmse_um': 0.0, 'test_rmse_um': 0.0}  structural mismatches: 0
+  mid-bg 稳健平面 mse<1: 24/24   (报告 "24 组均降低")
+  mid-bg 加开运算   mse<1: 24/24
+  weak-bg 稳健平面 guard: 22/48 | 加开运算: 21/48
+  mid-bg 单像元同时提高(稳健平面): 6/24
+
+== 历史逐帧误差最大差 (4.08e-10 um) 独立复算 ==
+  相机定位逐项.csv rows = 32832  cols= ['camera_id', 'grid', 'magnification', 'wave_seed', 'frame', 't_s', 'power_mw', 'exposure_s', 'background_level', 'camera_repeat', 'method', 'peak_snr', 'saturation_fraction', 'truth_offset_mm', 'width_ratio', 'shape_ecc', 'error_um', 'success_one_camera_pixel', 'valid', 'x_mm', 'y_mm', 'truth_x_mm', 'truth_y_mm', 'in_roi', 'method_name']
+  比对 32832 条 (correction=1)  key 缺失=0 NaN 不一致=0
+  max |error_逐帧 - error_ref| = 0.000000e+00 um   (报告/assert 容差 0.001 um; 声明 4.08e-10)
+  one_pixel 与 success_one_camera_pixel 不一致条数 = 0

@@ -29,6 +29,7 @@ require_fields(r,{'parameters','time_s','wave_seeds','waves','aperture_radii_m',
 p = r.parameters;
 require_fields(p,{'subharmonic_levels','distance_m','wavelength_m','display', ...
     'mode','mie','scattering','fps','window_m','input_w'},index);
+uwld_receiver_settings(p);
 t = r.time_s;
 n = numel(r.x_m);
 nt = numel(t);

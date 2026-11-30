@@ -1,0 +1,2 @@
+PASS independent noise terms, 500000 normal samples per level, production preview variance
+PASS 60 constant cases, theory and independent known threshold simulation, 5 seeds

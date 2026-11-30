@@ -1,0 +1,7 @@
+{错误使用 assert
+断言失败。
+
+出错 verify_ui (第 35 行)
+assert(numel(findall(f('uwld_malaga_cdf'),'Type','line'))==2);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

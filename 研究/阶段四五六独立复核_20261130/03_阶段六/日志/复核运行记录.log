@@ -1,0 +1,24 @@
+阶段六 逐路径与 CIR 独立复核 · 运行记录（aud6）
+日期 2026-11-30  解释器 E:/UWOC/uwoc_mie_baseline/.venv/Scripts/python.exe (numpy 2.5.4, scipy 1.18.1)
+只读被复核目录；输出仅写本目录。
+
+1) work/s1_counts.py  枚举 原始/ 下 legacy_*/region_*：48 文件，events 行数合计 673839（legacy 473987 / region 199852）；探测 depth_* 8 文件结构。
+2) work/probe1.py, probe2.py  探测 legacy MAT 变量（events 23 列 / history 10 列 / score_w / closure_rel / map_w）与 wave MAT（p 结构、ball_w、B_w、x_m）。
+3) work/s2_closure.py  逐组重算 19 个字段 × 144 行，并从 events 重建 5 阶×3 区域×21 箱抽头（3780 行）。结果存 work/s2.pkl。
+4) work/s3_diff.py  与 逐组接收时延与功率闭合.csv、CIR逐阶抽头.csv 逐项比对：18/19 字段逐位相同；index_excess_mean_fs 最大相对差 2.0e-12；抽头 bin_gain/bin_gain_se 最大差 0。
+5) work/s4_struct.py  协议结构：branch 计数、候选方向 0..7(K=8)、阶次分布、history 形状、closure_rel 值域、解析/旧估计器/加密步长 MAT 变量表。
+6) work/s5_hist.py  修正 history 列映射（累积弧长=第 9 列、扰动积分=第 10 列）：events 前段与 history 同阶逐位相同（max diff 0，n=5000）；arc/delta 恒等式误差 0；普通命中 72 条、条件 673767 条。
+7) work/s6_bank.py  9 个 legacy 工况 × 4 组建立 (3,5,21) 直方图与加权平均超时延，存 work/bank.pkl。
+8) work/s7_time.py  配对统计：crit=t(3,1-0.05/756)=25.4995；18 行时序差与 378 行配对差逐位复现；resolved 全 0；638000/f51/R055mm z=6.10。
+9) work/s8_step_sha.py  步长对照复算（RMS 0.002620859/0.001904458/0.001301502 ps）；max|CIR_total-Σtaps|=4.065758e-20 W；SHA256 105/105、输入复核 884/884、指纹 12/12。
+10) work/s9_order.py  逐阶功率占比与平均超时延（legacy 9 案 / region 3 案）。
+11) work/s10_term.py, s11_geom.py  末段几何：dz_max=0.599846 m；末段弧长==弦长（rel 8.5e-10）；history 段弧长==弦长（max 3.1e-10 m）。
+12) work/s12_ord.py  普通命中功率占比 5.91%（638000 帧1 全窗，6 条记录）；resolved 列全 False；z 的 t 检验 p。
+13) work/s13_tables.py  写 audit_阶段六_{闭合明细,时序差明细,逐阶时延贡献}.csv。
+14) work/s14_main.py  写 audit_阶段六_主表.csv（38 条，36A/2B）。
+15) work/s15_mat.py, s15b_mat.py, s15c_mat.py  交付 MAT：gain(12,4,3,5,21)、边界 22 与协议一致、组均值/组标准误与 CSV 逐行相同（n=3780）、弹道箱=5、弹道增益==ball_w/input_w。
+16) work/s16_append.py  追加交付物 3 条 → 41 条，A=38 / B=3 / C=0 / D=0。
+17) 撰写 review.md。
+
+结论：阶段六逐路径记录与 CIR 闭合链路的可复算数值全部通过独立复算（A=38），3 项只能给 B（步数=16 本身、9 快照回归阶段四、空间图数值）。
+18) work/s17_check.py  校验 4 个 audit CSV 结构：主表 41 行 9 列、闭合明细 144 行、时序差明细 18 行、逐阶贡献 24 行；A=38 / B=3 / C=0 / D=0。

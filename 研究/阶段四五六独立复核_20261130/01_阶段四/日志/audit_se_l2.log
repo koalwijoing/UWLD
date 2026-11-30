@@ -1,0 +1,24 @@
+﻿rows fin/first: 300 300
+rows differing fin vs first: 28
+    ('638000', '76', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'near_gate'], 0.6764669077755218, 0.6628758364548085)
+    ('638000', '77', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'near_gate'], 0.6553114862799293, 0.6622747792636894)
+    ('638000', '78', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'near_gate'], 0.6671971374749838, 0.6629884148596018)
+    ('638000', '79', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'near_gate'], 0.6639246144860868, 0.663265382426076)
+    ('638000', '80', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'near_gate'], 0.710617009920188, 0.6628754438486381)
+    ('638000', '81', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'pass_all', 'near_gate'], 0.8054729626448339, 0.663135522917826)
+    ('638000', '82', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'near_gate'], 0.7958842667992851, 0.6637606893026405)
+    ('638000', '83', '6', '3', ['mc_groups', 'scatter_R3_RSE_pct', 'joint_L2_pct', 'cx_SE_px', 'cy_SE_px', 'width_x_RSE_pct', 'width_y_RSE_pct', 'joint_R3_RSE_pct', 'joint_R055_RSE_pct', 'near_gate'], 0.772525919917383, 0.6632432833234622)
+width RSE ratio fin/first: min=0.6418 med=0.7599 max=2.3711 (1/sqrt2=0.7071)
+L2 ratio fin/first: min=0.6575 med=0.6633 max=0.6806
+near_gate True in first-pass: 28  mc_groups=6 in first-pass: 8
+snap1 csv cpu: 768k={'683.203125'} 16k={'35.890625'} 65k={'148.96875'}
+snap2 csv cpu: 768k={'560.15625'} 16k={'42.40625'} 65k={'179.34375'}
+
+frame    L2_calc     L2_csv      rel% |  cxSE_calc   cxSE_csv      rel%
+1        2.02972    2.02972    0.0000 |    0.00001    0.01761  -99.9681
+2        2.02174    2.02174    0.0000 |    0.00001    0.01828  -99.9693
+3        2.01940    2.01940    0.0000 |    0.00001    0.01864  -99.9698
+4        2.01259    2.01259   -0.0000 |    0.00001    0.01893  -99.9704
+5        2.01217    2.01217    0.0000 |    0.00001    0.01889  -99.9703
+
+L2 rel-diff: mean=-0.0000% max|.|=0.0000% ; cxSE rel-diff: mean=-99.9772% max|.|=99.9932%

@@ -1,0 +1,2561 @@
+{
+ "10m新种子与失光重捕_20261128": {
+  "dir": "10m新种子与失光重捕_20261128",
+  "path": "E:\\UWLD\\研究\\10m新种子与失光重捕_20261128",
+  "n_files": 39,
+  "size_bytes": 152741920,
+  "manifest": "SHA256.csv",
+  "files": [
+   {
+    "rel": "10m新种子与失光重捕报告.md",
+    "bytes": 5900,
+    "cls": "report"
+   },
+   {
+    "rel": "run_new_wave.m",
+    "bytes": 1360,
+    "cls": "code"
+   },
+   {
+    "rel": "run_reacquisition.m",
+    "bytes": 13695,
+    "cls": "code"
+   },
+   {
+    "rel": "SHA256.csv",
+    "bytes": 5813,
+    "cls": "manifest"
+   },
+   {
+    "rel": "功率与边界核对.csv",
+    "bytes": 291,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "协议.json",
+    "bytes": 868,
+    "cls": "protocol"
+   },
+   {
+    "rel": "回放复核.log",
+    "bytes": 231,
+    "cls": "log"
+   },
+   {
+    "rel": "失光与重捕时序.png",
+    "bytes": 148150,
+    "cls": "figure"
+   },
+   {
+    "rel": "失光重捕事件.csv",
+    "bytes": 1587,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "波动_646120.mat",
+    "bytes": 50709956,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动_646121.mat",
+    "bytes": 50692594,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动_646122.mat",
+    "bytes": 50691748,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动运行_1.log",
+    "bytes": 280,
+    "cls": "log"
+   },
+   {
+    "rel": "波动运行_2.log",
+    "bytes": 157,
+    "cls": "log"
+   },
+   {
+    "rel": "独立核对.txt",
+    "bytes": 207,
+    "cls": "log"
+   },
+   {
+    "rel": "跟踪逐种子.csv",
+    "bytes": 4266,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧光心指令与功率.csv",
+    "bytes": 249729,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "通信汇总.csv",
+    "bytes": 590,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "通信逐种子.csv",
+    "bytes": 1078,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "重捕_646120.csv",
+    "bytes": 710,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "重捕_646121.csv",
+    "bytes": 708,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "重捕_646122.csv",
+    "bytes": 709,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "frozen\\uwld_current_replay_data.m",
+    "bytes": 3406,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_defaults.m",
+    "bytes": 905,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_disk_cells.m",
+    "bytes": 1326,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_guarded_tracker.m",
+    "bytes": 4091,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_ldpc_codec.m",
+    "bytes": 2018,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_load_results.m",
+    "bytes": 3935,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_localize.m",
+    "bytes": 7709,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_receiver_settings.m",
+    "bytes": 865,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook.m",
+    "bytes": 5579,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook_ldpc.m",
+    "bytes": 5067,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_test_guarded_control.m",
+    "bytes": 882,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_tracking.m",
+    "bytes": 8816,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_wave.m",
+    "bytes": 9189,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\原始MAT指纹.txt",
+    "bytes": 66,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\旧跟踪回归.csv",
+    "bytes": 156363,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\案例路径_10m.txt",
+    "bytes": 112,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\配置_10m.json",
+    "bytes": 964,
+    "cls": "frozen_src"
+   }
+  ],
+  "verify": {
+   "rows": 38,
+   "pass": 38,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 0,
+   "header": "path,bytes,sha256",
+   "ok": false
+  }
+ },
+ "10m滤波保护修复_20261128": {
+  "dir": "10m滤波保护修复_20261128",
+  "path": "E:\\UWLD\\研究\\10m滤波保护修复_20261128",
+  "n_files": 16,
+  "size_bytes": 253788,
+  "manifest": "交付SHA256.csv",
+  "files": [
+   {
+    "rel": "5m示例.log",
+    "bytes": 58,
+    "cls": "log"
+   },
+   {
+    "rel": "counts_1.log",
+    "bytes": 174,
+    "cls": "log"
+   },
+   {
+    "rel": "counts_1_replay.log",
+    "bytes": 245,
+    "cls": "log"
+   },
+   {
+    "rel": "counts_2.log",
+    "bytes": 214,
+    "cls": "log"
+   },
+   {
+    "rel": "counts_3.log",
+    "bytes": 214,
+    "cls": "log"
+   },
+   {
+    "rel": "gui_0.log",
+    "bytes": 136,
+    "cls": "log"
+   },
+   {
+    "rel": "verify_protected_receiver.m",
+    "bytes": 5138,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_summary.ps1",
+    "bytes": 1726,
+    "cls": "code"
+   },
+   {
+    "rel": "交付SHA256.csv",
+    "bytes": 3549,
+    "cls": "manifest"
+   },
+   {
+    "rel": "修复与验收.md",
+    "bytes": 2691,
+    "cls": "report"
+   },
+   {
+    "rel": "滤波保护与译码状态.png",
+    "bytes": 237006,
+    "cls": "figure"
+   },
+   {
+    "rel": "独立验收.log",
+    "bytes": 104,
+    "cls": "log"
+   },
+   {
+    "rel": "配对验收_645810.csv",
+    "bytes": 769,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对验收_645811.csv",
+    "bytes": 757,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对验收_645812.csv",
+    "bytes": 766,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "验收汇总.csv",
+    "bytes": 241,
+    "cls": "data_csv"
+   }
+  ],
+  "verify": {
+   "rows": 28,
+   "pass": 27,
+   "mismatch": [
+    {
+     "path": "E:\\UWLD\\使用说明.md",
+     "kind": "sha256",
+     "exp": "02DBCD6614EC9D7289F20223C9C4280D0479DA3525113E5B8CD05B7DDCEFA5EB/",
+     "act": "F9DC2EFD8BDB55F7A71BCF26EE8A15F6EC7971E8BF3CE91F801A49D99049E191/16825"
+    }
+   ],
+   "missing": [],
+   "skipped_big": [
+    "E:\\UWLD\\研究\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "outside": 13,
+   "header": "Path,Hash",
+   "ok": false
+  }
+ },
+ "10m等均功率配对回放_20261128": {
+  "dir": "10m等均功率配对回放_20261128",
+  "path": "E:\\UWLD\\研究\\10m等均功率配对回放_20261128",
+  "n_files": 20,
+  "size_bytes": 151749,
+  "manifest": "交付SHA256.csv",
+  "files": [
+   {
+    "rel": "10m等平均功率配对报告.md",
+    "bytes": 4124,
+    "cls": "report"
+   },
+   {
+    "rel": "plot_10m_mean_power_pair.m",
+    "bytes": 1582,
+    "cls": "code"
+   },
+   {
+    "rel": "run_10m_mean_power_pair.m",
+    "bytes": 6070,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_10m_mean_power_pair.ps1",
+    "bytes": 1852,
+    "cls": "code"
+   },
+   {
+    "rel": "交付SHA256.csv",
+    "bytes": 4382,
+    "cls": "manifest"
+   },
+   {
+    "rel": "动态与等均功率配对.png",
+    "bytes": 106515,
+    "cls": "figure"
+   },
+   {
+    "rel": "四档配对汇总.csv",
+    "bytes": 1117,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "回放_1.log",
+    "bytes": 309,
+    "cls": "log"
+   },
+   {
+    "rel": "回放_2.log",
+    "bytes": 309,
+    "cls": "log"
+   },
+   {
+    "rel": "回放_3.log",
+    "bytes": 309,
+    "cls": "log"
+   },
+   {
+    "rel": "按光场汇总.csv",
+    "bytes": 3106,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "有效与排除帧.csv",
+    "bytes": 135,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "汇总与绘图.log",
+    "bytes": 86,
+    "cls": "log"
+   },
+   {
+    "rel": "独立复核.log",
+    "bytes": 118,
+    "cls": "log"
+   },
+   {
+    "rel": "逐对差值.csv",
+    "bytes": 2288,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对协议.json",
+    "bytes": 1153,
+    "cls": "protocol"
+   },
+   {
+    "rel": "配对原始结果.csv",
+    "bytes": 8979,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对原始结果_645810.csv",
+    "bytes": 3123,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对原始结果_645811.csv",
+    "bytes": 3102,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对原始结果_645812.csv",
+    "bytes": 3090,
+    "cls": "data_csv"
+   }
+  ],
+  "verify": {
+   "rows": 32,
+   "pass": 32,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 13,
+   "header": "Path,Hash",
+   "ok": false
+  }
+ },
+ "10m译码根因_20261128": {
+  "dir": "10m译码根因_20261128",
+  "path": "E:\\UWLD\\研究\\10m译码根因_20261128",
+  "n_files": 39,
+  "size_bytes": 627558,
+  "manifest": "交付SHA256.csv",
+  "files": [
+   {
+    "rel": "0.40uA导频估计敏感性.csv",
+    "bytes": 947,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "0.45uA理想居中且已知接收参数.csv",
+    "bytes": 323,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "10m深衰落与译码根因.png",
+    "bytes": 102148,
+    "cls": "figure"
+   },
+   {
+    "rel": "10m译码根因报告.md",
+    "bytes": 6198,
+    "cls": "report"
+   },
+   {
+    "rel": "ldpc_root_trace.m",
+    "bytes": 6498,
+    "cls": "code"
+   },
+   {
+    "rel": "make_ldpc_root_trace.ps1",
+    "bytes": 2059,
+    "cls": "code"
+   },
+   {
+    "rel": "prepare_root_cause.m",
+    "bytes": 5467,
+    "cls": "code"
+   },
+   {
+    "rel": "run_joint_ideal_check.m",
+    "bytes": 1674,
+    "cls": "code"
+   },
+   {
+    "rel": "run_pilot_sensitivity.m",
+    "bytes": 1836,
+    "cls": "code"
+   },
+   {
+    "rel": "run_root_cause.m",
+    "bytes": 4033,
+    "cls": "code"
+   },
+   {
+    "rel": "summarize_root_cause.m",
+    "bytes": 4342,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_root_counts.ps1",
+    "bytes": 1458,
+    "cls": "code"
+   },
+   {
+    "rel": "交付SHA256.csv",
+    "bytes": 6629,
+    "cls": "manifest"
+   },
+   {
+    "rel": "光场复核.log",
+    "bytes": 189,
+    "cls": "log"
+   },
+   {
+    "rel": "双理想对照.log",
+    "bytes": 171,
+    "cls": "log"
+   },
+   {
+    "rel": "四个深衰落帧.csv",
+    "bytes": 1595,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "导频复核.log",
+    "bytes": 74,
+    "cls": "log"
+   },
+   {
+    "rel": "根因实验协议.json",
+    "bytes": 841,
+    "cls": "protocol"
+   },
+   {
+    "rel": "根因汇总.csv",
+    "bytes": 2094,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "汇总.log",
+    "bytes": 86,
+    "cls": "log"
+   },
+   {
+    "rel": "深衰落与码字对应.csv",
+    "bytes": 20106,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "独立复核.log",
+    "bytes": 203,
+    "cls": "log"
+   },
+   {
+    "rel": "码字根因_645810.csv",
+    "bytes": 48777,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "码字根因_645811.csv",
+    "bytes": 60270,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "码字根因_645812.csv",
+    "bytes": 62427,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "诊断输入_645810.mat",
+    "bytes": 3461,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "诊断输入_645811.mat",
+    "bytes": 3391,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "诊断输入_645812.mat",
+    "bytes": 3390,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "译码_1.log",
+    "bytes": 288,
+    "cls": "log"
+   },
+   {
+    "rel": "译码_2.log",
+    "bytes": 288,
+    "cls": "log"
+   },
+   {
+    "rel": "译码_3.log",
+    "bytes": 288,
+    "cls": "log"
+   },
+   {
+    "rel": "译码根因_645810.csv",
+    "bytes": 2611,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "译码根因_645811.csv",
+    "bytes": 2594,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "译码根因_645812.csv",
+    "bytes": 2591,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐光场译码根因.csv",
+    "bytes": 7520,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧根因_645810.csv",
+    "bytes": 29249,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧根因_645811.csv",
+    "bytes": 30062,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧根因_645812.csv",
+    "bytes": 30150,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐码字根因.csv",
+    "bytes": 171230,
+    "cls": "data_csv"
+   }
+  ],
+  "verify": {
+   "rows": 51,
+   "pass": 51,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [
+    "E:\\UWLD\\研究\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "outside": 13,
+   "header": "Path,Hash",
+   "ok": false
+  }
+ },
+ "10m跟踪稳定性验证_20261127": {
+  "dir": "10m跟踪稳定性验证_20261127",
+  "path": "E:\\UWLD\\研究\\10m跟踪稳定性验证_20261127",
+  "n_files": 25,
+  "size_bytes": 504034,
+  "manifest": "SHA256.csv",
+  "files": [
+   {
+    "rel": "10m跟踪稳定性报告.md",
+    "bytes": 5368,
+    "cls": "report"
+   },
+   {
+    "rel": "run_tracking_stability.m",
+    "bytes": 11073,
+    "cls": "code"
+   },
+   {
+    "rel": "SHA256.csv",
+    "bytes": 3666,
+    "cls": "manifest"
+   },
+   {
+    "rel": "协议.json",
+    "bytes": 626,
+    "cls": "protocol"
+   },
+   {
+    "rel": "原始MAT指纹.txt",
+    "bytes": 66,
+    "cls": "manifest"
+   },
+   {
+    "rel": "案例路径_10m.txt",
+    "bytes": 112,
+    "cls": "other"
+   },
+   {
+    "rel": "独立核对.txt",
+    "bytes": 126,
+    "cls": "log"
+   },
+   {
+    "rel": "跟踪与通信汇总.csv",
+    "bytes": 2821,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "跟踪位置与功率.png",
+    "bytes": 269187,
+    "cls": "figure"
+   },
+   {
+    "rel": "运行日志.txt",
+    "bytes": 420,
+    "cls": "log"
+   },
+   {
+    "rel": "逐帧光心指令与功率.csv",
+    "bytes": 156363,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐种子双孔径功率与误码.csv",
+    "bytes": 3920,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐种子有效率与低功率.csv",
+    "bytes": 3532,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐种子通信误码.csv",
+    "bytes": 3037,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "frozen\\uwld_current_replay_data.m",
+    "bytes": 3406,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_defaults.m",
+    "bytes": 905,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_disk_cells.m",
+    "bytes": 1326,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_guarded_tracker.m",
+    "bytes": 4091,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_ldpc_codec.m",
+    "bytes": 2018,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_load_results.m",
+    "bytes": 3935,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_localize.m",
+    "bytes": 7709,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_receiver_settings.m",
+    "bytes": 865,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook.m",
+    "bytes": 5579,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook_ldpc.m",
+    "bytes": 5067,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_tracking.m",
+    "bytes": 8816,
+    "cls": "frozen_src"
+   }
+  ],
+  "verify": {
+   "rows": 24,
+   "pass": 24,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 0,
+   "header": "path,bytes,sha256",
+   "ok": false
+  }
+ },
+ "10m通信工作区间_20261128": {
+  "dir": "10m通信工作区间_20261128",
+  "path": "E:\\UWLD\\研究\\10m通信工作区间_20261128",
+  "n_files": 34,
+  "size_bytes": 1155433,
+  "manifest": "交付SHA256.csv",
+  "files": [
+   {
+    "rel": "10m工作区间汇总.csv",
+    "bytes": 2355,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "10m通信工作区间.png",
+    "bytes": 167194,
+    "cls": "figure"
+   },
+   {
+    "rel": "10m通信工作区间复核报告.md",
+    "bytes": 5564,
+    "cls": "report"
+   },
+   {
+    "rel": "plot_10m_working_region.m",
+    "bytes": 1701,
+    "cls": "code"
+   },
+   {
+    "rel": "run_10m_working_region.m",
+    "bytes": 7672,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_10m_checkpoints.m",
+    "bytes": 1241,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_10m_working_region.ps1",
+    "bytes": 2118,
+    "cls": "code"
+   },
+   {
+    "rel": "交付SHA256.csv",
+    "bytes": 5710,
+    "cls": "manifest"
+   },
+   {
+    "rel": "关键点复跑.log",
+    "bytes": 160,
+    "cls": "log"
+   },
+   {
+    "rel": "功率分档与OOK误码.csv",
+    "bytes": 5651,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "历史文件保护.log",
+    "bytes": 60,
+    "cls": "log"
+   },
+   {
+    "rel": "各波动种子工作区间.csv",
+    "bytes": 3792,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "回放_1.log",
+    "bytes": 489,
+    "cls": "log"
+   },
+   {
+    "rel": "回放_2.log",
+    "bytes": 489,
+    "cls": "log"
+   },
+   {
+    "rel": "回放_3.log",
+    "bytes": 489,
+    "cls": "log"
+   },
+   {
+    "rel": "回放输入_645810.mat",
+    "bytes": 1148,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "回放输入_645811.mat",
+    "bytes": 1165,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "回放输入_645812.mat",
+    "bytes": 1159,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "独立CSV复核.log",
+    "bytes": 80,
+    "cls": "log"
+   },
+   {
+    "rel": "结果汇总.log",
+    "bytes": 105,
+    "cls": "log"
+   },
+   {
+    "rel": "输入复核.log",
+    "bytes": 177,
+    "cls": "log"
+   },
+   {
+    "rel": "逐帧功率_645810.csv",
+    "bytes": 4733,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧功率_645811.csv",
+    "bytes": 4673,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧功率_645812.csv",
+    "bytes": 4649,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧功率与排除.csv",
+    "bytes": 13919,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧误码.csv",
+    "bytes": 446477,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧误码_645810.csv",
+    "bytes": 126089,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧误码_645811.csv",
+    "bytes": 157519,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐帧误码_645812.csv",
+    "bytes": 163039,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐种子回放.csv",
+    "bytes": 11688,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐种子回放_645810.csv",
+    "bytes": 4023,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐种子回放_645811.csv",
+    "bytes": 4036,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "逐种子回放_645812.csv",
+    "bytes": 4003,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "验证协议.json",
+    "bytes": 2066,
+    "cls": "protocol"
+   }
+  ],
+  "verify": {
+   "rows": 43,
+   "pass": 42,
+   "mismatch": [
+    {
+     "path": "E:\\UWLD\\uwld_current_replay_data.m",
+     "kind": "sha256",
+     "exp": "A6181E4AAC3F81E0D3C664F64DB1B1782F9B6DBA686914F3D30ED929DDC50D72/",
+     "act": "409FB61D6F50996D54EBC711367B03E637CC5D1A5973B10A3B41E5B180FD865F/3562"
+    }
+   ],
+   "missing": [],
+   "skipped_big": [
+    "E:\\UWLD\\研究\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "outside": 10,
+   "header": "Path,Hash",
+   "ok": false
+  }
+ },
+ "10m重捕后持续跟踪_20261128": {
+  "dir": "10m重捕后持续跟踪_20261128",
+  "path": "E:\\UWLD\\研究\\10m重捕后持续跟踪_20261128",
+  "n_files": 44,
+  "size_bytes": 229621393,
+  "manifest": "SHA256.csv",
+  "files": [
+   {
+    "rel": "10m重捕后持续跟踪报告.md",
+    "bytes": 5161,
+    "cls": "report"
+   },
+   {
+    "rel": "run_new_wave.m",
+    "bytes": 1360,
+    "cls": "code"
+   },
+   {
+    "rel": "run_sustained_tracking.m",
+    "bytes": 8849,
+    "cls": "code"
+   },
+   {
+    "rel": "SHA256.csv",
+    "bytes": 6959,
+    "cls": "manifest"
+   },
+   {
+    "rel": "协议.json",
+    "bytes": 1699,
+    "cls": "protocol"
+   },
+   {
+    "rel": "双光斑回放.log",
+    "bytes": 133,
+    "cls": "log"
+   },
+   {
+    "rel": "持续跟踪回放.log",
+    "bytes": 282,
+    "cls": "log"
+   },
+   {
+    "rel": "持续重捕统计.csv",
+    "bytes": 601,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "接收逐种子.csv",
+    "bytes": 2003,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "波动_646340.mat",
+    "bytes": 76192971,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动_646341.mat",
+    "bytes": 76213455,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动_646342.mat",
+    "bytes": 76208727,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动运行_1.log",
+    "bytes": 356,
+    "cls": "log"
+   },
+   {
+    "rel": "波动运行_2.log",
+    "bytes": 196,
+    "cls": "log"
+   },
+   {
+    "rel": "独立核对.txt",
+    "bytes": 260,
+    "cls": "log"
+   },
+   {
+    "rel": "逐帧指令与接收功率.csv",
+    "bytes": 295589,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对汇总.csv",
+    "bytes": 1124,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "重捕后的持续指向误差.png",
+    "bytes": 112363,
+    "cls": "figure"
+   },
+   {
+    "rel": "frozen\\run_reacquisition.m",
+    "bytes": 13695,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_broad_peak_centroid.m",
+    "bytes": 4870,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_current_replay_data.m",
+    "bytes": 3406,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_defaults.m",
+    "bytes": 905,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_disk_cells.m",
+    "bytes": 1326,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_expanded_centroid.m",
+    "bytes": 4095,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_guarded_tracker.m",
+    "bytes": 4091,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_ldpc_codec.m",
+    "bytes": 2018,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_load_results.m",
+    "bytes": 3935,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_localize.m",
+    "bytes": 7709,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_reacquisition_frames.m",
+    "bytes": 4042,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_receiver_settings.m",
+    "bytes": 865,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook.m",
+    "bytes": 5579,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook_ldpc.m",
+    "bytes": 5067,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_test_guarded_control.m",
+    "bytes": 928,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_tracking.m",
+    "bytes": 8816,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_wave.m",
+    "bytes": 9189,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\前轮轨迹.csv",
+    "bytes": 251801,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\原始MAT指纹.txt",
+    "bytes": 66,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\案例路径_10m.txt",
+    "bytes": 112,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\配置_10m.json",
+    "bytes": 964,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "双光斑压力\\持续重捕统计.csv",
+    "bytes": 507,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "双光斑压力\\接收逐种子.csv",
+    "bytes": 856,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "双光斑压力\\逐帧指令与接收功率.csv",
+    "bytes": 117978,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "双光斑压力\\配对汇总.csv",
+    "bytes": 405,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "双光斑压力\\重捕后的持续指向误差.png",
+    "bytes": 116080,
+    "cls": "figure"
+   }
+  ],
+  "verify": {
+   "rows": 45,
+   "pass": 45,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [
+    "E:\\UWLD\\研究\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "outside": 2,
+   "header": "path,bytes,sha256",
+   "ok": false
+  }
+ },
+ "10m重捕定位改进_20261128": {
+  "dir": "10m重捕定位改进_20261128",
+  "path": "E:\\UWLD\\研究\\10m重捕定位改进_20261128",
+  "n_files": 40,
+  "size_bytes": 153000087,
+  "manifest": "SHA256.csv",
+  "files": [
+   {
+    "rel": "10m重捕定位改进报告.md",
+    "bytes": 4223,
+    "cls": "report"
+   },
+   {
+    "rel": "run_centroid_audit.m",
+    "bytes": 11431,
+    "cls": "code"
+   },
+   {
+    "rel": "run_new_wave.m",
+    "bytes": 1360,
+    "cls": "code"
+   },
+   {
+    "rel": "SHA256.csv",
+    "bytes": 6161,
+    "cls": "manifest"
+   },
+   {
+    "rel": "协议.json",
+    "bytes": 1235,
+    "cls": "protocol"
+   },
+   {
+    "rel": "原失败帧局部质心诊断.png",
+    "bytes": 81466,
+    "cls": "figure"
+   },
+   {
+    "rel": "原失败样本首帧局部功率.csv",
+    "bytes": 431,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "回放对照.log",
+    "bytes": 257,
+    "cls": "log"
+   },
+   {
+    "rel": "接收逐种子.csv",
+    "bytes": 1924,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "波动_646230.mat",
+    "bytes": 50691266,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动_646231.mat",
+    "bytes": 50688428,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动_646232.mat",
+    "bytes": 50674732,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "波动运行_1.log",
+    "bytes": 280,
+    "cls": "log"
+   },
+   {
+    "rel": "波动运行_2.log",
+    "bytes": 157,
+    "cls": "log"
+   },
+   {
+    "rel": "独立核对.txt",
+    "bytes": 220,
+    "cls": "log"
+   },
+   {
+    "rel": "独立重捕定位对照.png",
+    "bytes": 100650,
+    "cls": "figure"
+   },
+   {
+    "rel": "逐帧定位与功率.csv",
+    "bytes": 251801,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对结果汇总.csv",
+    "bytes": 1113,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "重捕事件.csv",
+    "bytes": 765,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "frozen\\run_reacquisition.m",
+    "bytes": 13695,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_current_replay_data.m",
+    "bytes": 3406,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_defaults.m",
+    "bytes": 905,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_disk_cells.m",
+    "bytes": 1326,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_expanded_centroid.m",
+    "bytes": 4095,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_guarded_tracker.m",
+    "bytes": 4091,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_ldpc_codec.m",
+    "bytes": 2018,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_load_results.m",
+    "bytes": 3935,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_localize.m",
+    "bytes": 7709,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_reacquisition_frames.m",
+    "bytes": 3329,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_receiver_settings.m",
+    "bytes": 865,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook.m",
+    "bytes": 5579,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_replay_ook_ldpc.m",
+    "bytes": 5067,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_test_guarded_control.m",
+    "bytes": 928,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_tracking.m",
+    "bytes": 8816,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_wave.m",
+    "bytes": 9189,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\原始MAT指纹.txt",
+    "bytes": 66,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\开发轨迹.csv",
+    "bytes": 249729,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\旧跟踪回归.csv",
+    "bytes": 156363,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\案例路径_10m.txt",
+    "bytes": 112,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\配置_10m.json",
+    "bytes": 964,
+    "cls": "frozen_src"
+   }
+  ],
+  "verify": {
+   "rows": 41,
+   "pass": 41,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [
+    "E:\\UWLD\\研究\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "outside": 2,
+   "header": "path,bytes,sha256",
+   "ok": false
+  }
+ },
+ "5m与10m同条件验证_20261127": {
+  "dir": "5m与10m同条件验证_20261127",
+  "path": "E:\\UWLD\\研究\\5m与10m同条件验证_20261127",
+  "n_files": 49,
+  "size_bytes": 623960915,
+  "manifest": "SHA256.csv",
+  "files": [
+   {
+    "rel": "analyze_matched_distance.m",
+    "bytes": 8375,
+    "cls": "code"
+   },
+   {
+    "rel": "audit_frame_exclusions.m",
+    "bytes": 943,
+    "cls": "code"
+   },
+   {
+    "rel": "GUI验收.log",
+    "bytes": 82,
+    "cls": "log"
+   },
+   {
+    "rel": "run_distance_optics.m",
+    "bytes": 1499,
+    "cls": "code"
+   },
+   {
+    "rel": "SHA256.csv",
+    "bytes": 8450,
+    "cls": "manifest"
+   },
+   {
+    "rel": "verify_current_case_ldpc.m",
+    "bytes": 3879,
+    "cls": "code"
+   },
+   {
+    "rel": "同条件距离对照报告.md",
+    "bytes": 5884,
+    "cls": "report"
+   },
+   {
+    "rel": "回放分析.log",
+    "bytes": 3783,
+    "cls": "log"
+   },
+   {
+    "rel": "回放帧审查.log",
+    "bytes": 22,
+    "cls": "log"
+   },
+   {
+    "rel": "回放帧排除明细.csv",
+    "bytes": 192645,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "散射精度.csv",
+    "bytes": 770,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "旧档和分析工具回归.log",
+    "bytes": 1143,
+    "cls": "log"
+   },
+   {
+    "rel": "案例路径_10m.txt",
+    "bytes": 112,
+    "cls": "other"
+   },
+   {
+    "rel": "案例路径_5m.txt",
+    "bytes": 112,
+    "cls": "other"
+   },
+   {
+    "rel": "波动诊断.csv",
+    "bytes": 801,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "距离对照.png",
+    "bytes": 87871,
+    "cls": "figure"
+   },
+   {
+    "rel": "运行_10m.log",
+    "bytes": 1927,
+    "cls": "log"
+   },
+   {
+    "rel": "运行_5m.log",
+    "bytes": 1521,
+    "cls": "log"
+   },
+   {
+    "rel": "逐种子双孔径功率与误码.csv",
+    "bytes": 3920,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对差与种子间95区间.csv",
+    "bytes": 1263,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对汇总.csv",
+    "bytes": 1119,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配对逐帧功率.csv",
+    "bytes": 38042,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "配置_10m.json",
+    "bytes": 964,
+    "cls": "protocol"
+   },
+   {
+    "rel": "配置_5m.json",
+    "bytes": 963,
+    "cls": "protocol"
+   },
+   {
+    "rel": "frozen\\first_flight_strata.m",
+    "bytes": 679,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\run_matched_optics.m",
+    "bytes": 8766,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\terminal_scatter_experiment.m",
+    "bytes": 13963,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_defaults.m",
+    "bytes": 865,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_export.m",
+    "bytes": 1674,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_mie_sphere.m",
+    "bytes": 3121,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "frozen\\uwld_wave.m",
+    "bytes": 9189,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_current_replay_data.m",
+    "bytes": 3406,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_defaults.m",
+    "bytes": 905,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_disk_cells.m",
+    "bytes": 1326,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_ldpc_codec.m",
+    "bytes": 2018,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_load_results.m",
+    "bytes": 3935,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_localize.m",
+    "bytes": 7709,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_receiver_settings.m",
+    "bytes": 865,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_replay_ook.m",
+    "bytes": 5579,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_replay_ook_ldpc.m",
+    "bytes": 5067,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "receiver_source\\uwld_tracking.m",
+    "bytes": 8816,
+    "cls": "frozen_src"
+   },
+   {
+    "rel": "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\仿真结果.mat",
+    "bytes": 310822721,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\子谐波6级_蒙特卡洛账本.csv",
+    "bytes": 8821,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\子谐波6级_逐帧数据.csv",
+    "bytes": 67135,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\结果概要.json",
+    "bytes": 3285,
+    "cls": "protocol"
+   },
+   {
+    "rel": "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat",
+    "bytes": 312535851,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\子谐波6级_蒙特卡洛账本.csv",
+    "bytes": 8821,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\子谐波6级_逐帧数据.csv",
+    "bytes": 67026,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\结果概要.json",
+    "bytes": 3282,
+    "cls": "protocol"
+   }
+  ],
+  "verify": {
+   "rows": 54,
+   "pass": 49,
+   "mismatch": [
+    {
+     "path": "E:\\UWLD\\uwld_app.m",
+     "kind": "sha256",
+     "exp": "8e7fe53dacd7f0c991fb1a5ffa79f96726c321a566ab925c7ef007b25e5083dc/65488",
+     "act": "FE357CB1DBA7CC3CEC01692DF20CA8F6870D506562D456F6CCE72F8ED92476B5/87493"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_link_panel.m",
+     "kind": "sha256",
+     "exp": "7e4bafe84c193a7bdfc21beaeec19ede4690c3ad69f6f9d75f2a7de5bcb0caf3/11639",
+     "act": "411201425096A74AE18E6D195402EA1F7D288C197A209A08A680AE9A2A6D065E/11797"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_receiver_replay.m",
+     "kind": "sha256",
+     "exp": "ba470acaf0db4c81e170475aa1e03484c31c4bf048c531eb462256e0efaa4a96/24921",
+     "act": "ACE73AE84FD0F23CD67ADBD65250B9534834F06A799109BC4CA560E902414778/27925"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_receiver_session.m",
+     "kind": "sha256",
+     "exp": "ffe958cc87dbe1b9d20ec18e65ef9c12b7fc7c0856607256c055abd040773184/1386",
+     "act": "9F3C8C75BBF3BFCF376DB77C5CEA81EF414E875FBE16BA375A96661C9F2E191A/1798"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_run.m",
+     "kind": "sha256",
+     "exp": "dbec39beb95bfbf8af0f842656c021dd17f97520a0c547d878544a6735569b7a/8656",
+     "act": "1D05C98FA0F0E80B8BBAB87CFDFF006BA5BB810E3FEDBAB736D2191C68811C10/9530"
+    }
+   ],
+   "missing": [],
+   "skipped_big": [
+    "E:\\UWLD\\研究\\5m与10m同条件验证_20261127\\UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\仿真结果.mat",
+    "E:\\UWLD\\研究\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "outside": 6,
+   "header": "path,bytes,sha256",
+   "ok": false
+  }
+ },
+ "5m动态散射_20261129": {
+  "dir": "5m动态散射_20261129",
+  "path": "E:\\UWLD\\研究\\5m动态散射_20261129",
+  "n_files": 18,
+  "size_bytes": 11168439,
+  "manifest": "SHA256.csv",
+  "files": [
+   {
+    "rel": "5m动态散射阶段报告.md",
+    "bytes": 5499,
+    "cls": "report"
+   },
+   {
+    "rel": "plot_dynamic_scatter_pilot.m",
+    "bytes": 2231,
+    "cls": "code"
+   },
+   {
+    "rel": "R2025a最小验证.log",
+    "bytes": 424,
+    "cls": "log"
+   },
+   {
+    "rel": "R2025a结果复核.log",
+    "bytes": 1707,
+    "cls": "log"
+   },
+   {
+    "rel": "R2025a运行.log",
+    "bytes": 699,
+    "cls": "log"
+   },
+   {
+    "rel": "run_dynamic_scatter_pilot.m",
+    "bytes": 6983,
+    "cls": "code"
+   },
+   {
+    "rel": "SHA256.csv",
+    "bytes": 3118,
+    "cls": "manifest"
+   },
+   {
+    "rel": "trace_dynamic_scatter.m",
+    "bytes": 8476,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_dynamic_scatter.m",
+    "bytes": 2459,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_dynamic_scatter_results.m",
+    "bytes": 2070,
+    "cls": "code"
+   },
+   {
+    "rel": "结果\\5m三时刻联合光场.png",
+    "bytes": 55164,
+    "cls": "figure"
+   },
+   {
+    "rel": "结果\\5m动态散射快照与功率.png",
+    "bytes": 102804,
+    "cls": "figure"
+   },
+   {
+    "rel": "结果\\共同入窗父历史落点.csv",
+    "bytes": 535,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "结果\\逐种子功率与能量.csv",
+    "bytes": 7365,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "结果\\配对功率汇总.csv",
+    "bytes": 2258,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "结果\\配对父历史与光场.mat",
+    "bytes": 10963904,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "结果\\配置.json",
+    "bytes": 2033,
+    "cls": "protocol"
+   },
+   {
+    "rel": "结果\\验证.json",
+    "bytes": 710,
+    "cls": "protocol"
+   }
+  ],
+  "verify": {
+   "rows": 25,
+   "pass": 25,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 8,
+   "header": "file,bytes,sha256",
+   "ok": false
+  }
+ },
+ "三维光强界面验收_20261128": {
+  "dir": "三维光强界面验收_20261128",
+  "path": "E:\\UWLD\\研究\\三维光强界面验收_20261128",
+  "n_files": 5,
+  "size_bytes": 455304,
+  "manifest": "",
+  "files": [
+   {
+    "rel": "verify_spot_view.m",
+    "bytes": 3885,
+    "cls": "code"
+   },
+   {
+    "rel": "三维光强.png",
+    "bytes": 212440,
+    "cls": "figure"
+   },
+   {
+    "rel": "三维光斑单图.png",
+    "bytes": 47532,
+    "cls": "figure"
+   },
+   {
+    "rel": "二维光斑.png",
+    "bytes": 191354,
+    "cls": "figure"
+   },
+   {
+    "rel": "界面验收.log",
+    "bytes": 93,
+    "cls": "log"
+   }
+  ],
+  "verify": {
+   "rows": 0,
+   "pass": 0,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 0,
+   "header": "",
+   "ok": false
+  }
+ },
+ "参数公式界面验收_20261129": {
+  "dir": "参数公式界面验收_20261129",
+  "path": "E:\\UWLD\\研究\\参数公式界面验收_20261129",
+  "n_files": 4,
+  "size_bytes": 257424,
+  "manifest": "",
+  "files": [
+   {
+    "rel": "R2025a验收.log",
+    "bytes": 109,
+    "cls": "log"
+   },
+   {
+    "rel": "判决噪声模型公式.png",
+    "bytes": 102500,
+    "cls": "figure"
+   },
+   {
+    "rel": "接收孔径与功率公式.png",
+    "bytes": 70416,
+    "cls": "figure"
+   },
+   {
+    "rel": "束腰参数与高斯传播公式.png",
+    "bytes": 84399,
+    "cls": "figure"
+   }
+  ],
+  "verify": {
+   "rows": 0,
+   "pass": 0,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 0,
+   "header": "",
+   "ok": false
+  }
+ },
+ "参数分类界面验收_20261128": {
+  "dir": "参数分类界面验收_20261128",
+  "path": "E:\\UWLD\\研究\\参数分类界面验收_20261128",
+  "n_files": 6,
+  "size_bytes": 162553,
+  "manifest": "",
+  "files": [
+   {
+    "rel": "R2025a分类通过.log",
+    "bytes": 151,
+    "cls": "log"
+   },
+   {
+    "rel": "R2025a最终验收.log",
+    "bytes": 272,
+    "cls": "log"
+   },
+   {
+    "rel": "R2025a验收.log",
+    "bytes": 151,
+    "cls": "log"
+   },
+   {
+    "rel": "verify_parameter_organization.m",
+    "bytes": 3491,
+    "cls": "code"
+   },
+   {
+    "rel": "参数说明与适用条件.png",
+    "bytes": 93221,
+    "cls": "figure"
+   },
+   {
+    "rel": "通信与噪声设置.png",
+    "bytes": 65267,
+    "cls": "figure"
+   }
+  ],
+  "verify": {
+   "rows": 0,
+   "pass": 0,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 0,
+   "header": "",
+   "ok": false
+  }
+ },
+ "各向异性与Málaga验收_20261128": {
+  "dir": "各向异性与Málaga验收_20261128",
+  "path": "E:\\UWLD\\研究\\各向异性与Málaga验收_20261128",
+  "n_files": 24,
+  "size_bytes": 401610,
+  "manifest": "SHA256.csv",
+  "files": [
+   {
+    "rel": "baseline_wave.m",
+    "bytes": 9439,
+    "cls": "code"
+   },
+   {
+    "rel": "compare_directions.m",
+    "bytes": 1883,
+    "cls": "code"
+   },
+   {
+    "rel": "Málaga拟合.png",
+    "bytes": 102354,
+    "cls": "figure"
+   },
+   {
+    "rel": "SHA256.csv",
+    "bytes": 4069,
+    "cls": "manifest"
+   },
+   {
+    "rel": "verify_numerics.m",
+    "bytes": 5648,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_ui.m",
+    "bytes": 2065,
+    "cls": "code"
+   },
+   {
+    "rel": "信道设置.png",
+    "bytes": 84845,
+    "cls": "figure"
+   },
+   {
+    "rel": "各向异性与Málaga验收报告.md",
+    "bytes": 5487,
+    "cls": "report"
+   },
+   {
+    "rel": "归档功率拟合.csv",
+    "bytes": 1498,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "数值终验.log",
+    "bytes": 164,
+    "cls": "log"
+   },
+   {
+    "rel": "数学验收.log",
+    "bytes": 164,
+    "cls": "log"
+   },
+   {
+    "rel": "方位角与光斑对照.csv",
+    "bytes": 2152,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "方向性终验.log",
+    "bytes": 164,
+    "cls": "log"
+   },
+   {
+    "rel": "方向性验收.log",
+    "bytes": 35,
+    "cls": "log"
+   },
+   {
+    "rel": "最终界面验收.log",
+    "bytes": 72,
+    "cls": "log"
+   },
+   {
+    "rel": "界面回归.log",
+    "bytes": 198,
+    "cls": "log"
+   },
+   {
+    "rel": "界面终验.log",
+    "bytes": 230,
+    "cls": "log"
+   },
+   {
+    "rel": "界面验收.log",
+    "bytes": 1155,
+    "cls": "log"
+   },
+   {
+    "rel": "第二次复核与模型口径更正.md",
+    "bytes": 5342,
+    "cls": "report"
+   },
+   {
+    "rel": "第二次复核当前指纹.csv",
+    "bytes": 1068,
+    "cls": "manifest"
+   },
+   {
+    "rel": "验收指标.json",
+    "bytes": 254,
+    "cls": "protocol"
+   },
+   {
+    "rel": "UWLD_20261128_113105_465_tp992c4dc7_2b8f_4d02_8d0e_39b6562822a0\\仿真结果.mat",
+    "bytes": 170765,
+    "cls": "data_mat"
+   },
+   {
+    "rel": "UWLD_20261128_113105_465_tp992c4dc7_2b8f_4d02_8d0e_39b6562822a0\\子谐波0级_逐帧数据.csv",
+    "bytes": 365,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "UWLD_20261128_113105_465_tp992c4dc7_2b8f_4d02_8d0e_39b6562822a0\\结果概要.json",
+    "bytes": 2194,
+    "cls": "protocol"
+   }
+  ],
+  "verify": {
+   "rows": 30,
+   "pass": 22,
+   "mismatch": [
+    {
+     "path": "E:\\UWLD\\uwld_app.m",
+     "kind": "sha256",
+     "exp": "96C9CB447C21B402FCAB1DEE4D560A54F8B75FEB48025A201DA460A55E0B7DF0/",
+     "act": "FE357CB1DBA7CC3CEC01692DF20CA8F6870D506562D456F6CCE72F8ED92476B5/87493"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_defaults.m",
+     "kind": "sha256",
+     "exp": "D4513D4479AF997C28759DE1ED3A99666998BEFBDD26110045861A401507D0F6/",
+     "act": "BF0D99356F2E39C993F4DF9603BA405493C705653890FCF1701EC2FEFD0DAAE4/1572"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_run.m",
+     "kind": "sha256",
+     "exp": "1456FB7CBCBCBB9CEC53F6C399C672307CB94D0980C975432BE9FEFAFC085D07/",
+     "act": "1D05C98FA0F0E80B8BBAB87CFDFF006BA5BB810E3FEDBAB736D2191C68811C10/9530"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_cache.m",
+     "kind": "sha256",
+     "exp": "663CB4FCC252320D8AE8E583395D03A2DEAC17CFAB23842871D0E8909F6047B4/",
+     "act": "665CC285D8B41A0C05159FF61C87ED8972E39A7D8C4D90D695A656975FC563AF/4184"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_wave.m",
+     "kind": "sha256",
+     "exp": "122D223F2F473E92E9274AF926C3D9F1530EDDB3F790BB14048F856C41A060D2/",
+     "act": "E8648C197E922EA085FBEA03B5C0ABE4DCD8AC2B760DB8826F04EB7D02370DD3/13082"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_turbulence_geometry.m",
+     "kind": "sha256",
+     "exp": "4C0A7104F3958185C1A2491D486D6FB4405BCCFF90DA6AF858A4DDB1D2D2664B/",
+     "act": "52952F408DA1BD1128F355B8776896412DB5A3D08EAE3DA023AF572BD5E6FE5D/1754"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_fit_malaga.m",
+     "kind": "sha256",
+     "exp": "90CFAA3E446A38A675AA3BDAE1F88BB52009AF062897975C0157960CC8C71C31/",
+     "act": "ED6C8246EF6A58E5FD7867CFE60AE2A5864C34FAFD59F05DEC88E4439DF9D324/3539"
+    },
+    {
+     "path": "E:\\UWLD\\使用说明.md",
+     "kind": "sha256",
+     "exp": "B54583676D6AD7DDA8B1ED3E74CA25AA873DC6499EB9A64450D1B4B382C9580B/",
+     "act": "F9DC2EFD8BDB55F7A71BCF26EE8A15F6EC7971E8BF3CE91F801A49D99049E191/16825"
+    }
+   ],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 9,
+   "header": "Path,SHA256",
+   "ok": false
+  }
+ },
+ "接收机与BER专项_20261128": {
+  "dir": "接收机与BER专项_20261128",
+  "path": "E:\\UWLD\\研究\\接收机与BER专项_20261128",
+  "n_files": 23,
+  "size_bytes": 617542,
+  "manifest": "交付SHA256.csv",
+  "files": [
+   {
+    "rel": "10m回放汇总.csv",
+    "bytes": 2297,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "10m逐帧功率与排除.csv",
+    "bytes": 3955,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "10m逐种子回放.csv",
+    "bytes": 3599,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "archive.log",
+    "bytes": 491,
+    "cls": "log"
+   },
+   {
+    "rel": "BER功率与噪声曲线.png",
+    "bytes": 304312,
+    "cls": "figure"
+   },
+   {
+    "rel": "BER功率噪声汇总.csv",
+    "bytes": 7429,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "constant.log",
+    "bytes": 174,
+    "cls": "log"
+   },
+   {
+    "rel": "constant_final.log",
+    "bytes": 174,
+    "cls": "log"
+   },
+   {
+    "rel": "ldpc.log",
+    "bytes": 326,
+    "cls": "log"
+   },
+   {
+    "rel": "LDPC定功率工作点.csv",
+    "bytes": 1227,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "LDPC译码工作点.png",
+    "bytes": 137928,
+    "cls": "figure"
+   },
+   {
+    "rel": "plots.log",
+    "bytes": 35,
+    "cls": "log"
+   },
+   {
+    "rel": "plot_ber_special.m",
+    "bytes": 3778,
+    "cls": "code"
+   },
+   {
+    "rel": "run_ber_special.m",
+    "bytes": 10768,
+    "cls": "code"
+   },
+   {
+    "rel": "UI.log",
+    "bytes": 176,
+    "cls": "log"
+   },
+   {
+    "rel": "verify_ber_interface.m",
+    "bytes": 3565,
+    "cls": "code"
+   },
+   {
+    "rel": "交付SHA256.csv",
+    "bytes": 4815,
+    "cls": "manifest"
+   },
+   {
+    "rel": "恒定功率LDPC逐种子.csv",
+    "bytes": 1558,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "恒定功率逐种子.csv",
+    "bytes": 13301,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "接收机与BER专项报告.md",
+    "bytes": 8343,
+    "cls": "report"
+   },
+   {
+    "rel": "湍流统计口径.png",
+    "bytes": 107220,
+    "cls": "figure"
+   },
+   {
+    "rel": "物理噪声方差核对.csv",
+    "bytes": 766,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "验证协议.json",
+    "bytes": 1305,
+    "cls": "protocol"
+   }
+  ],
+  "verify": {
+   "rows": 40,
+   "pass": 38,
+   "mismatch": [
+    {
+     "path": "E:\\UWLD\\uwld_app.m",
+     "kind": "sha256",
+     "exp": "FCCE791CDBF9B44272185B206C5D6C646BF9C4306090885829097FB6A3A8A4EB/",
+     "act": "FE357CB1DBA7CC3CEC01692DF20CA8F6870D506562D456F6CCE72F8ED92476B5/87493"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_wave.m",
+     "kind": "sha256",
+     "exp": "AF09BB03A9E9B748D1EA6FF0BBF47733D1F9DFDC49F0168CB391C21F8C776D18/",
+     "act": "E8648C197E922EA085FBEA03B5C0ABE4DCD8AC2B760DB8826F04EB7D02370DD3/13082"
+    }
+   ],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 19,
+   "header": "Path,Hash",
+   "ok": false
+  }
+ },
+ "项目整改验收_20261128": {
+  "dir": "项目整改验收_20261128",
+  "path": "E:\\UWLD\\研究\\项目整改验收_20261128",
+  "n_files": 16,
+  "size_bytes": 107119,
+  "manifest": "交付SHA256.csv",
+  "files": [
+   {
+    "rel": "R2025a数值终验.log",
+    "bytes": 556,
+    "cls": "log"
+   },
+   {
+    "rel": "R2025a界面终验.log",
+    "bytes": 102,
+    "cls": "log"
+   },
+   {
+    "rel": "verify_cell_sampling.m",
+    "bytes": 2265,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_repairs.m",
+    "bytes": 6671,
+    "cls": "code"
+   },
+   {
+    "rel": "verify_repair_gui.m",
+    "bytes": 1543,
+    "cls": "code"
+   },
+   {
+    "rel": "交付SHA256.csv",
+    "bytes": 8640,
+    "cls": "manifest"
+   },
+   {
+    "rel": "数值复验.log",
+    "bytes": 702,
+    "cls": "log"
+   },
+   {
+    "rel": "数值验收.log",
+    "bytes": 501,
+    "cls": "log"
+   },
+   {
+    "rel": "整改与验收报告.md",
+    "bytes": 5482,
+    "cls": "report"
+   },
+   {
+    "rel": "最终交付数值验收.log",
+    "bytes": 556,
+    "cls": "manifest"
+   },
+   {
+    "rel": "最终交付界面验收.log",
+    "bytes": 102,
+    "cls": "manifest"
+   },
+   {
+    "rel": "最终数值验收.log",
+    "bytes": 1151,
+    "cls": "log"
+   },
+   {
+    "rel": "界面验收.log",
+    "bytes": 102,
+    "cls": "log"
+   },
+   {
+    "rel": "相位谱格点对照.csv",
+    "bytes": 822,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "相函数接收功率对照.csv",
+    "bytes": 200,
+    "cls": "data_csv"
+   },
+   {
+    "rel": "研究工具验收.png",
+    "bytes": 77724,
+    "cls": "figure"
+   }
+  ],
+  "verify": {
+   "rows": 83,
+   "pass": 68,
+   "mismatch": [
+    {
+     "path": "E:\\UWLD\\uwld_app.m",
+     "kind": "sha256",
+     "exp": "ABC1930141FD1164EB41F15F384AE5F6C4927C539DB64CDFB0621C709A590C76/",
+     "act": "FE357CB1DBA7CC3CEC01692DF20CA8F6870D506562D456F6CCE72F8ED92476B5/87493"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_ber_mitigation.m",
+     "kind": "sha256",
+     "exp": "C8C80F426B816D65DB8512B5798160DF12C476DD2D891872A234A07A371006D6/",
+     "act": "99358354642B942C6B4C70417B90F33D597572600519B4ED6F3B5D958BAF7C80/4460"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_current_replay_data.m",
+     "kind": "sha256",
+     "exp": "A6181E4AAC3F81E0D3C664F64DB1B1782F9B6DBA686914F3D30ED929DDC50D72/",
+     "act": "409FB61D6F50996D54EBC711367B03E637CC5D1A5973B10A3B41E5B180FD865F/3562"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_link_panel.m",
+     "kind": "sha256",
+     "exp": "49D15547BD4F4AFF260988BAD952CF80D13290EAEDE2A531777C2A2000371D56/",
+     "act": "411201425096A74AE18E6D195402EA1F7D288C197A209A08A680AE9A2A6D065E/11797"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_ook.m",
+     "kind": "sha256",
+     "exp": "66765E9627662665E2BC6F4DF9F03BFB0ACF14DDF9F5DEB76FB7BE3C3A556381/",
+     "act": "794882364D0C11D06CC49A4F75E5A968F082E12135968F615F24FB0379EFF9F9/5434"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_receiver_replay.m",
+     "kind": "sha256",
+     "exp": "D80D353B42DC9B6F1B1C496619033BF000D81C4730D4814D59DB3D8972FB3CD0/",
+     "act": "ACE73AE84FD0F23CD67ADBD65250B9534834F06A799109BC4CA560E902414778/27925"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_receiver_session.m",
+     "kind": "sha256",
+     "exp": "FFE958CC87DBE1B9D20EC18E65EF9C12B7FC7C0856607256C055ABD040773184/",
+     "act": "9F3C8C75BBF3BFCF376DB77C5CEA81EF414E875FBE16BA375A96661C9F2E191A/1798"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_receiver_settings.m",
+     "kind": "sha256",
+     "exp": "351D4E28AC4FD288DF2A552A717903139AAEAE7A8867615F99887D53101A33A3/",
+     "act": "AC4660D524E675C3131D9C485251258FA85A482AF846444E696B3D51603671E2/2105"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_replay_data.m",
+     "kind": "sha256",
+     "exp": "DE44D708900AEAEFB30D779360B39C785CF600C90A375C1C0E671BABB341A960/",
+     "act": "54679D17DA77B39F58D07A182F26D71709B22372501E564214F90285323D88C8/1337"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_replay_ook_ldpc.m",
+     "kind": "sha256",
+     "exp": "467ED60EB7F2D01A4C0AAF98D699388CBEA850AF5971FD7632DE8668A9907FC1/",
+     "act": "858C4F87B9A9B85CDF0C4577F82BA4222A3AF9018CAF26530B3AED9DE4615096/5893"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_scenario_scan.m",
+     "kind": "sha256",
+     "exp": "9A77EF191EA25847CE0AAD7CF444EF135D26F5109BE7D87D66CE24BC0506627C/",
+     "act": "FF179F85DE4A88A8C6C097F12465B9E1C163AFDDC942715F3492BD12667FEE19/4650"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_turbulence_stats.m",
+     "kind": "sha256",
+     "exp": "064EC86A021D674A54C3E8E2150A46C4E1DC9B5C8476B98EBF7C7F964B698CFD/",
+     "act": "28C53DE23EE3A2B19287AAACB775DE0A6FD41D3F5BC3B6660CB07E0BC43BAB37/5020"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_version_stamp.m",
+     "kind": "sha256",
+     "exp": "2AD68755CF7B30816419957D5C25EB1FDAE44E7719E03D782B1D795E2434905B/",
+     "act": "B13865613D29D340379B3A9A1E03C11396B47C06D7917E2A37E99EF5CA2B1244/1257"
+    },
+    {
+     "path": "E:\\UWLD\\uwld_wave.m",
+     "kind": "sha256",
+     "exp": "AF09BB03A9E9B748D1EA6FF0BBF47733D1F9DFDC49F0168CB391C21F8C776D18/",
+     "act": "E8648C197E922EA085FBEA03B5C0ABE4DCD8AC2B760DB8826F04EB7D02370DD3/13082"
+    },
+    {
+     "path": "E:\\UWLD\\使用说明.md",
+     "kind": "sha256",
+     "exp": "D331A6A4FF4C30079A54CBDF25E3BF7C53665A261513A0EDFD6AEC34E56BF564/",
+     "act": "F9DC2EFD8BDB55F7A71BCF26EE8A15F6EC7971E8BF3CE91F801A49D99049E191/16825"
+    }
+   ],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 74,
+   "header": "Path,Hash",
+   "ok": false
+  }
+ },
+ "末端散射分层_frozen": {
+  "dir": "末端散射分层_frozen",
+  "path": "E:\\UWLD\\研究\\末端散射分层_frozen",
+  "n_files": 3,
+  "size_bytes": 15990,
+  "manifest": "",
+  "files": [
+   {
+    "rel": "first_flight_strata.m",
+    "bytes": 679,
+    "cls": "code"
+   },
+   {
+    "rel": "README.md",
+    "bytes": 1348,
+    "cls": "report"
+   },
+   {
+    "rel": "terminal_scatter_experiment.m",
+    "bytes": 13963,
+    "cls": "code"
+   }
+  ],
+  "verify": {
+   "rows": 0,
+   "pass": 0,
+   "mismatch": [],
+   "missing": [],
+   "skipped_big": [],
+   "outside": 0,
+   "header": "",
+   "ok": false
+  }
+ }
+}

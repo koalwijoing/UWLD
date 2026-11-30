@@ -1,0 +1,21 @@
+{
+  "purpose": "基于主快照已完成后的预先登记诊断，分离条件估计空间覆盖对稀有落点方差的影响；不改变主实验",
+  "wave_seed": 638000,
+  "frame": 1,
+  "reference_depth_m": 0.6,
+  "candidates_m": [
+    1.2,
+    2.4
+  ],
+  "mc_seeds": [
+    681001,
+    681002,
+    681003,
+    681004
+  ],
+  "parents_per_group": 8192,
+  "directions_per_event": 8,
+  "aperture_equivalence_margin_pct": 5,
+  "primary_image_requirement_pct": 10,
+  "gates_unchanged": true
+}

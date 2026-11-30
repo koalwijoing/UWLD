@@ -1,0 +1,598 @@
+{
+  "protocol_id": "lsb-20261127_162310",
+  "created": "2026-11-27 16:23:10",
+  "study": "UWLD-Sim v0.1 单帧光斑定位盲测（5 m 既有模拟数据）",
+  "dataset": {
+    "name": "UWLD-Sim v0.1",
+    "root": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1",
+    "sha256_csv": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\SHA256.csv",
+    "sha256_csv_sha256": "63A9C6F68C2549D5270F52F9629A8643266CB9EBA208F5101DDEB91E1EC8E509",
+    "files": [
+      {
+        "file": "README.md",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\README.md",
+        "bytes": 2988,
+        "sha256": "9906E3939E1C2D6115ACCA4CDE64CB98280EAFEF242023D7FFC7C008BAFB8D86",
+        "expected_sha256": "9906E3939E1C2D6115ACCA4CDE64CB98280EAFEF242023D7FFC7C008BAFB8D86",
+        "pass": 1
+      },
+      {
+        "file": "labels.csv",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\labels.csv",
+        "bytes": 283263,
+        "sha256": "8A52232AA0D911B374F3058C295131F20A613CCA673BA0450590A4263CE04834",
+        "expected_sha256": "8A52232AA0D911B374F3058C295131F20A613CCA673BA0450590A4263CE04834",
+        "pass": 1
+      },
+      {
+        "file": "manifest.csv",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\manifest.csv",
+        "bytes": 866824,
+        "sha256": "E190C32D5E7E3645B5A5C8ABC9FDAB4E1EFA49F79E1A5B9CF6F974A184C0BE35",
+        "expected_sha256": "E190C32D5E7E3645B5A5C8ABC9FDAB4E1EFA49F79E1A5B9CF6F974A184C0BE35",
+        "pass": 1
+      },
+      {
+        "file": "metadata.json",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\metadata.json",
+        "bytes": 3093,
+        "sha256": "87ED888C16FD7AEB5D7E9118FD6F3620846E553380D4420049B5E4AB42070275",
+        "expected_sha256": "87ED888C16FD7AEB5D7E9118FD6F3620846E553380D4420049B5E4AB42070275",
+        "pass": 1
+      },
+      {
+        "file": "sequence_sources.csv",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequence_sources.csv",
+        "bytes": 1181,
+        "sha256": "1CA9DC131C768A930434005D922E9047932877372A61301B2C6466A5DC6D8730",
+        "expected_sha256": "1CA9DC131C768A930434005D922E9047932877372A61301B2C6466A5DC6D8730",
+        "pass": 1
+      },
+      {
+        "file": "splits.csv",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\splits.csv",
+        "bytes": 91,
+        "sha256": "E3C377E9A9DCD5514DEDB849EEFAD79AD3BE5E0A7ED2422FC04A5C2DB56D2A51",
+        "expected_sha256": "E3C377E9A9DCD5514DEDB849EEFAD79AD3BE5E0A7ED2422FC04A5C2DB56D2A51",
+        "pass": 1
+      },
+      {
+        "file": "validation.json",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\validation.json",
+        "bytes": 719,
+        "sha256": "C0E1AC02E437527915E721DD8006AC5965B6576728ADEA96C5B5E30AC5D57402",
+        "expected_sha256": "C0E1AC02E437527915E721DD8006AC5965B6576728ADEA96C5B5E30AC5D57402",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L0_seed638000.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L0_seed638000.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "20F66971A813F8E2AAC918E780298771133099DEE6B2349D90EBDBDDBBA6E332",
+        "expected_sha256": "20F66971A813F8E2AAC918E780298771133099DEE6B2349D90EBDBDDBBA6E332",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L0_seed638001.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L0_seed638001.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "D1DD1FD6A9D5B42D4AC8A6BEF9C786D37776ABC0BEFBD61F2C98BD309EF47AFA",
+        "expected_sha256": "D1DD1FD6A9D5B42D4AC8A6BEF9C786D37776ABC0BEFBD61F2C98BD309EF47AFA",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L0_seed638002.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L0_seed638002.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "2399D710715EA1193B7A2C2035115A13F7EE8CFA8EBFA4B22B38488E7A3AED0C",
+        "expected_sha256": "2399D710715EA1193B7A2C2035115A13F7EE8CFA8EBFA4B22B38488E7A3AED0C",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L0_seed638003.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L0_seed638003.mat",
+        "bytes": 4.1560584E+7,
+        "sha256": "78C9801A0A59F77CA6876509555437D159A8C221873477FF26D9269DFE1A2EA3",
+        "expected_sha256": "78C9801A0A59F77CA6876509555437D159A8C221873477FF26D9269DFE1A2EA3",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L0_seed638004.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L0_seed638004.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "7FBD4D1F079F2134040DC247074BD83DC65738D778458E4182CDB062F6BB4326",
+        "expected_sha256": "7FBD4D1F079F2134040DC247074BD83DC65738D778458E4182CDB062F6BB4326",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L3_seed638000.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L3_seed638000.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "CA6AA94BBF59C30BDE6EAC8B54CB98FBC03BC7C2C98C5A7A9706820CCCB9BC42",
+        "expected_sha256": "CA6AA94BBF59C30BDE6EAC8B54CB98FBC03BC7C2C98C5A7A9706820CCCB9BC42",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L3_seed638001.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L3_seed638001.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "0AAD077A3B10FF7725DDEE296590925F5B43526E7CA184B506D8D8D5E35CF3E9",
+        "expected_sha256": "0AAD077A3B10FF7725DDEE296590925F5B43526E7CA184B506D8D8D5E35CF3E9",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L3_seed638002.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L3_seed638002.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "51562E3255C4228DDD2CE0A04CA50CA02F5AE051FB451379FE41D784A5F8EFD7",
+        "expected_sha256": "51562E3255C4228DDD2CE0A04CA50CA02F5AE051FB451379FE41D784A5F8EFD7",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L3_seed638003.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L3_seed638003.mat",
+        "bytes": 4.1560584E+7,
+        "sha256": "1C4AA4CF5ECB9633C3B22F7D0A707A4399588505DFCFFCB89D72F2EE131F6B20",
+        "expected_sha256": "1C4AA4CF5ECB9633C3B22F7D0A707A4399588505DFCFFCB89D72F2EE131F6B20",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L3_seed638004.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L3_seed638004.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "5DEBC0325653FF663C288EFA4720C5F9BD3DE5A1419C5BF6D4EE2D8261658F69",
+        "expected_sha256": "5DEBC0325653FF663C288EFA4720C5F9BD3DE5A1419C5BF6D4EE2D8261658F69",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L6_seed638000.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L6_seed638000.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "FAB0B999295A6A42798C0F5DA3BD05FFAEA7DAF50C4A4B85F9E6CFB34F15E6CA",
+        "expected_sha256": "FAB0B999295A6A42798C0F5DA3BD05FFAEA7DAF50C4A4B85F9E6CFB34F15E6CA",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L6_seed638001.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L6_seed638001.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "30668A8D48A93965B330F167D5A32F1D181FC2A008FFFEF0CF820D9861C22242",
+        "expected_sha256": "30668A8D48A93965B330F167D5A32F1D181FC2A008FFFEF0CF820D9861C22242",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L6_seed638002.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L6_seed638002.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "AE285F61F7E84F09A6DD1E5A57DC9E311EE5F695D7EA405FD5A9BAC6C419F5FD",
+        "expected_sha256": "AE285F61F7E84F09A6DD1E5A57DC9E311EE5F695D7EA405FD5A9BAC6C419F5FD",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L6_seed638003.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L6_seed638003.mat",
+        "bytes": 4.1560584E+7,
+        "sha256": "D800292697924F019A0C215DD51EA09C3B0D6C15150D1CB789452A33325ED235",
+        "expected_sha256": "D800292697924F019A0C215DD51EA09C3B0D6C15150D1CB789452A33325ED235",
+        "pass": 1
+      },
+      {
+        "file": "sequences/L6_seed638004.mat",
+        "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\sequences\\L6_seed638004.mat",
+        "bytes": 4.1560576E+7,
+        "sha256": "BD4CBCE607DE9E09E6B98EC6581E5560CF92EB8761B0408C59DC036FE946E6E6",
+        "expected_sha256": "BD4CBCE607DE9E09E6B98EC6581E5560CF92EB8761B0408C59DC036FE946E6E6",
+        "pass": 1
+      }
+    ],
+    "counters": {
+      "train": {
+        "n_frames": 900,
+        "n_observations": 2700,
+        "n_sequences": 9,
+        "n_wave_seeds": 3
+      },
+      "validation": {
+        "n_frames": 300,
+        "n_observations": 900,
+        "n_sequences": 3,
+        "n_wave_seeds": 1
+      },
+      "test": {
+        "n_frames": 300,
+        "n_observations": 900,
+        "n_sequences": 3,
+        "n_wave_seeds": 1
+      }
+    }
+  },
+  "splits": {
+    "train": "638000/638001/638002",
+    "validation": "638003",
+    "test": "638004",
+    "test_only_one_independent_wave_seed": true
+  },
+  "coordinates": {
+    "dataset": "UWLD-Sim v0.1",
+    "pixel_pitch_m": 0.00016666666666666666,
+    "pixel_pitch_mm": 0.16666666666666666,
+    "x_m_first": -0.011916666666666667,
+    "x_m_last": 0.011916666666666666,
+    "y_m_first": 0.011916666666666666,
+    "y_m_last": -0.011916666666666667,
+    "col0_formula": "col0 = (x_m - x_m_first)/pixel_pitch_m",
+    "row0_formula": "row0 = (y_m_first - y_m)/pixel_pitch_m",
+    "physical_origin_col0": 71.5,
+    "physical_origin_row0": 71.5,
+    "truth_mapping_max_abs_residual_col_px": 5.6843418860808015E-14,
+    "truth_mapping_max_abs_residual_row_px": 5.6843418860808015E-14,
+    "camera_e_layout": "camera_e(行,列,帧1基,信号档1基)：行沿物理 −y，列沿物理 +x",
+    "image_coordinate": "零基连续像素坐标 [col0,row0]，左上 [0,0]，列向右、行向下，值域 [0,143]；1 基索引 = 零基 + 1",
+    "plot_note": "imagesc 叠加时列、行各 +1",
+    "grid_pixels": 144,
+    "window_m": 0.024,
+    "truth_definition": "无噪联合场整窗能量质心（labels.csv truth_col0/truth_row0）"
+  },
+  "methods": {
+    "M0": {
+      "method_id": "M0",
+      "name": "固定光轴",
+      "role": "几何对照",
+      "pred_col0": 71.5,
+      "pred_row0": 71.5
+    },
+    "M1": {
+      "method_id": "M1",
+      "name": "MATLAB 峰值连通域质心",
+      "config_id": "M1_default",
+      "border_pixels": 8,
+      "noise_sd_factor": 4,
+      "peak_fraction": 0.06,
+      "rule": "边带 8px 中位数背景；1.4826*MAD 稳健噪声；扣背景取正；阈值 max(4sd,0.06*峰值)；行优先峰值并列；峰值八连通域；正灰度加权质心；峰值未过阈值记失败"
+    },
+    "M2": {
+      "method_id": "M2",
+      "name": "全图阈值质心",
+      "candidates": [
+        "M2_f06",
+        "M2_f10",
+        "M2_f20"
+      ],
+      "winner_config_id": "M2_f06",
+      "winner_peak_fraction": 0.06,
+      "border_pixels": 8,
+      "noise_sd_factor": 4,
+      "candidate_detail": [
+        {
+          "method_id": "M2",
+          "config_id": "M2_f06",
+          "n_valid": 900,
+          "success_le_1px_count": 791,
+          "success_le_1px_rate": 0.878888888888889,
+          "median_error_valid_px": 0.171597402712033,
+          "rank": 1,
+          "selected": 1
+        },
+        {
+          "method_id": "M2",
+          "config_id": "M2_f10",
+          "n_valid": 900,
+          "success_le_1px_count": 791,
+          "success_le_1px_rate": 0.878888888888889,
+          "median_error_valid_px": 0.22518073393603,
+          "rank": 2,
+          "selected": 0
+        },
+        {
+          "method_id": "M2",
+          "config_id": "M2_f20",
+          "n_valid": 900,
+          "success_le_1px_count": 791,
+          "success_le_1px_rate": 0.878888888888889,
+          "median_error_valid_px": 0.339358498780519,
+          "rank": 3,
+          "selected": 0
+        }
+      ],
+      "rule": "与 M1 相同的边带背景/稳健噪声/阈值规则；保留所有超过阈值的像素，按扣背景正灰度加权质心"
+    },
+    "M3": {
+      "method_id": "M3",
+      "name": "局部二维高斯拟合",
+      "candidates": [
+        "M3_r6",
+        "M3_r9"
+      ],
+      "winner_config_id": "M3_r9",
+      "winner_roi_radius": 9,
+      "border_pixels": 8,
+      "noise_sd_factor": 4,
+      "peak_fraction": 0.06,
+      "optimizer": "lsqnonlin（Optimization Toolbox，trust-region-reflective）",
+      "bounds": "幅度>=0；中心在 ROI 内；宽度>=0.5px 且<ROI 边长",
+      "init": "峰值像素定 ROI，中心/幅度取 ROI 内扣背景峰值，宽度取扣背景正灰度二阶矩",
+      "fit_max_iter": 400,
+      "fit_max_fun_evals": 900,
+      "fit_width_init_px": 0,
+      "fit_abs_param_limit": 0,
+      "failure_rules": "未收敛、参数达到无效边界、中心不可用记失败；ROI 裁边记录并回填原图零基坐标",
+      "candidate_detail": [
+        {
+          "method_id": "M3",
+          "config_id": "M3_r6",
+          "n_valid": 900,
+          "success_le_1px_count": 816,
+          "success_le_1px_rate": 0.906666666666667,
+          "median_error_valid_px": 0.443774825115466,
+          "rank": 2,
+          "selected": 0
+        },
+        {
+          "method_id": "M3",
+          "config_id": "M3_r9",
+          "n_valid": 900,
+          "success_le_1px_count": 895,
+          "success_le_1px_rate": 0.994444444444444,
+          "median_error_valid_px": 0.35381113971715,
+          "rank": 1,
+          "selected": 1
+        }
+      ]
+    }
+  },
+  "selection": {
+    "rule": "先按验证集 900 个观测中'返回有效中心且误差<=1px'的比例降序，再按有效预测误差中位数升序，同分取更简单配置",
+    "winner_M1": "M1_default",
+    "winner_M2": "M2_f06",
+    "winner_M3": "M3_r9",
+    "detail": [
+      {
+        "method_id": "M1",
+        "config_id": "M1_default",
+        "n_observations": 900,
+        "n_valid": 900,
+        "n_fail": 0,
+        "success_le_1px_count": 869,
+        "success_le_1px_rate": 0.965555555555556,
+        "median_error_valid_px": 0.166766571444314,
+        "mean_error_valid_px": 0.278906396736732,
+        "rmse_valid_px": 0.43178756331672,
+        "fail_peak_below_threshold": 0,
+        "fail_empty_mask": 0,
+        "fail_fit_not_converged": 0,
+        "fail_invalid_center": 0,
+        "fail_invalid_parameters": 0,
+        "fail_roi_too_small": 0,
+        "fail_other": 0,
+        "rank": 1,
+        "selected": 1,
+        "simplicity": 0,
+        "rule_note": "排序：有效且误差<=1px 的比例（分母 900）降序；再按有效预测误差中位数升序；同分取更简单配置"
+      },
+      {
+        "method_id": "M2",
+        "config_id": "M2_f06",
+        "n_observations": 900,
+        "n_valid": 900,
+        "n_fail": 0,
+        "success_le_1px_count": 791,
+        "success_le_1px_rate": 0.878888888888889,
+        "median_error_valid_px": 0.171597402712033,
+        "mean_error_valid_px": 0.396259448773999,
+        "rmse_valid_px": 0.647621338938017,
+        "fail_peak_below_threshold": 0,
+        "fail_empty_mask": 0,
+        "fail_fit_not_converged": 0,
+        "fail_invalid_center": 0,
+        "fail_invalid_parameters": 0,
+        "fail_roi_too_small": 0,
+        "fail_other": 0,
+        "rank": 1,
+        "selected": 1,
+        "simplicity": -0.06,
+        "rule_note": "排序：有效且误差<=1px 的比例（分母 900）降序；再按有效预测误差中位数升序；同分取更简单配置"
+      },
+      {
+        "method_id": "M2",
+        "config_id": "M2_f10",
+        "n_observations": 900,
+        "n_valid": 900,
+        "n_fail": 0,
+        "success_le_1px_count": 791,
+        "success_le_1px_rate": 0.878888888888889,
+        "median_error_valid_px": 0.22518073393603,
+        "mean_error_valid_px": 0.420758331892911,
+        "rmse_valid_px": 0.65493527423615,
+        "fail_peak_below_threshold": 0,
+        "fail_empty_mask": 0,
+        "fail_fit_not_converged": 0,
+        "fail_invalid_center": 0,
+        "fail_invalid_parameters": 0,
+        "fail_roi_too_small": 0,
+        "fail_other": 0,
+        "rank": 2,
+        "selected": 0,
+        "simplicity": -0.1,
+        "rule_note": "排序：有效且误差<=1px 的比例（分母 900）降序；再按有效预测误差中位数升序；同分取更简单配置"
+      },
+      {
+        "method_id": "M2",
+        "config_id": "M2_f20",
+        "n_observations": 900,
+        "n_valid": 900,
+        "n_fail": 0,
+        "success_le_1px_count": 791,
+        "success_le_1px_rate": 0.878888888888889,
+        "median_error_valid_px": 0.339358498780519,
+        "mean_error_valid_px": 0.484962821431444,
+        "rmse_valid_px": 0.680123132456836,
+        "fail_peak_below_threshold": 0,
+        "fail_empty_mask": 0,
+        "fail_fit_not_converged": 0,
+        "fail_invalid_center": 0,
+        "fail_invalid_parameters": 0,
+        "fail_roi_too_small": 0,
+        "fail_other": 0,
+        "rank": 3,
+        "selected": 0,
+        "simplicity": -0.2,
+        "rule_note": "排序：有效且误差<=1px 的比例（分母 900）降序；再按有效预测误差中位数升序；同分取更简单配置"
+      },
+      {
+        "method_id": "M3",
+        "config_id": "M3_r6",
+        "n_observations": 900,
+        "n_valid": 900,
+        "n_fail": 0,
+        "success_le_1px_count": 816,
+        "success_le_1px_rate": 0.906666666666667,
+        "median_error_valid_px": 0.443774825115466,
+        "mean_error_valid_px": 0.491845299846695,
+        "rmse_valid_px": 0.591094639512883,
+        "fail_peak_below_threshold": 0,
+        "fail_empty_mask": 0,
+        "fail_fit_not_converged": 0,
+        "fail_invalid_center": 0,
+        "fail_invalid_parameters": 0,
+        "fail_roi_too_small": 0,
+        "fail_other": 0,
+        "rank": 2,
+        "selected": 0,
+        "simplicity": -6,
+        "rule_note": "排序：有效且误差<=1px 的比例（分母 900）降序；再按有效预测误差中位数升序；同分取更简单配置"
+      },
+      {
+        "method_id": "M3",
+        "config_id": "M3_r9",
+        "n_observations": 900,
+        "n_valid": 900,
+        "n_fail": 0,
+        "success_le_1px_count": 895,
+        "success_le_1px_rate": 0.994444444444444,
+        "median_error_valid_px": 0.35381113971715,
+        "mean_error_valid_px": 0.37393794690694,
+        "rmse_valid_px": 0.426286065037335,
+        "fail_peak_below_threshold": 0,
+        "fail_empty_mask": 0,
+        "fail_fit_not_converged": 0,
+        "fail_invalid_center": 0,
+        "fail_invalid_parameters": 0,
+        "fail_roi_too_small": 0,
+        "fail_other": 0,
+        "rank": 1,
+        "selected": 1,
+        "simplicity": -9,
+        "rule_note": "排序：有效且误差<=1px 的比例（分母 900）降序；再按有效预测误差中位数升序；同分取更简单配置"
+      }
+    ],
+    "selected_at": "2026-11-27 16:22:47"
+  },
+  "failure_rules": [
+    "peak_below_threshold",
+    "empty_mask",
+    "fit_not_converged",
+    "invalid_center",
+    "invalid_parameters",
+    "roi_too_small"
+  ],
+  "statistics": {
+    "primary_denominator": "全部应评观测（test 900）",
+    "success_thresholds_px": [
+      1,
+      2,
+      5
+    ],
+    "error_stats_scope": "只在有效预测上计算均值/中位数/RMSE/P95/最大值",
+    "paired_rule": "按同一 observation_id 配对；共同有效帧上报告误差差值与样本数",
+    "single_wave_seed_caveat": "test 只含一个独立波动种子 638004，9 组共享真值序列与部分噪声；只作该种子/几何/散射背景下的条件结果"
+  },
+  "test_plan": {
+    "split": "test",
+    "n_observations": 900,
+    "methods": [
+      "M0",
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "expected_predictions": 3600,
+    "groups": {
+      "by_dose": 3,
+      "by_level_dose": 9,
+      "per_group": 100
+    },
+    "prediction_columns": [
+      "observation_id",
+      "frame_id",
+      "split",
+      "wave_seed",
+      "level",
+      "dose",
+      "frame0",
+      "method_id",
+      "config_id",
+      "pred_col0",
+      "pred_row0",
+      "valid",
+      "failure_reason",
+      "runtime_ms"
+    ],
+    "scoring_adds": [
+      "truth_col0",
+      "truth_row0",
+      "dx_px",
+      "dy_px",
+      "error_px",
+      "error_mm",
+      "success_le_1px",
+      "success_le_2px",
+      "success_le_5px"
+    ]
+  },
+  "blind_procedure": {
+    "input_table": "结果/input_index.csv（仅索引字段，无真值）",
+    "inference_reads": "结果/input_index.csv + test 划分 MAT 的 camera_e + frozen_protocol.json",
+    "inference_does_not_read": "labels.csv/manifest 真值列/clean_w/相邻帧",
+    "freeze_before_test": true,
+    "prediction_fingerprint": "结果/test_predictions_fingerprint.json",
+    "score_after_predictions": true
+  },
+  "environment": {
+    "matlab_version": "25.1.0.2943329 (R2025a)",
+    "matlab_release": "2025a",
+    "communications_toolbox": "25.1",
+    "optimization_toolbox": "有（lsqnonlin）",
+    "git_head": "96c5d72763ed7c2f6861800ad1ea23fe478c9a76",
+    "git_status_short": [
+      "M 2026AFC0611_GUI改版与功能扩展报告_20261127.md",
+      " M uwld_app.m",
+      " M uwld_ber_mitigation.m",
+      " M uwld_calibration.m",
+      " M uwld_receiver_replay.m",
+      " M uwld_scenario_scan.m",
+      " M 使用说明.md",
+      " M 参数/uwld_calibration.json",
+      "?? uwld_centered_aperture_power.m",
+      "?? 研究/UWLD-Sim光斑定位盲测_20261127_161346/",
+      "?? 研究/verify_gui_20261127.m",
+      "?? 研究/接收链噪声标定_20261127_150521/"
+    ],
+    "which_uwld_localize": "E:\\UWLD\\uwld_localize.m"
+  },
+  "code": {
+    "run_localization_benchmark_m": "908572DCB7A03C82FB98A61957DC6F9085D1839AEC6789AC31560BC9A0A4A2F4",
+    "lsb_localize_m": "C901CF24A0A7029C4377B7F5213F6F752876B7E00F594498450235EF852471BE"
+  },
+  "run_budget": {
+    "validation_observations": 900,
+    "test_observations": 900,
+    "test_methods": 4,
+    "test_predictions": 3600,
+    "selection_predictions": 5400
+  },
+  "notes": [
+    "本协议在读取任何 test 图像之前写入",
+    "测试集揭晓后若发现程序错误：保留原结果、记录原因与更正版本，并整批复算受影响方法",
+    "性能低于预期时保留本次盲测数值"
+  ]
+}

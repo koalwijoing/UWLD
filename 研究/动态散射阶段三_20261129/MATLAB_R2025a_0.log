@@ -1,0 +1,10 @@
+PASS phase-2 exact-physics regression of scores and map.
+Halo iid8 seed 652101, 8.5 s, window 2.77 uW
+Halo iid32 seed 652101, 11.1 s, window 2.79 uW
+Halo product32 seed 652101, 11.0 s, window 2.8 uW
+Halo iid8 seed 652102, 7.7 s, window 2.82 uW
+Halo iid32 seed 652102, 10.7 s, window 2.78 uW
+Halo product32 seed 652102, 10.4 s, window 2.79 uW
+Halo iid8 seed 652103, 8.0 s, window 3.01 uW
+Halo iid32 seed 652103, 10.8 s, window 3.02 uW
+Halo product32 seed 652103, 11.0 s, window 3 uW

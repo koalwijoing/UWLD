@@ -6,15 +6,17 @@ options = [];
 busy = false;
 setRuns = @set_runs;
 root = fileparts(mfilename('fullpath'));
-ink = [0.12 0.23 0.30];
+C = uwld_ui_theme();
+ink = C.text;
 color = [0.13 0.37 0.56; 0.17 0.54 0.39; 0.79 0.36 0.17];
 names = ["固定孔径","理想居中","延迟一帧"];
 methods = ["fixed","ideal","delayed"];
 lineStyles = {'-','--','-'};
-page = uigridlayout(tab,[5 1],'RowHeight',{49,21,'1x',182,30},'RowSpacing',7);
+page = uigridlayout(tab,[5 1],'RowHeight',{49,21,'1x',182,30},'RowSpacing',8, ...
+    'Padding',[12 10 12 8],'BackgroundColor',C.panel);
 controls = uigridlayout(page,[2 9],'RowHeight',{19,25}, ...
     'ColumnWidth',{80,92,99,92,70,104,83,'1x',122}, ...
-    'RowSpacing',3,'ColumnSpacing',8,'Padding',[0 0 0 0]);
+    'RowSpacing',3,'ColumnSpacing',8,'Padding',[7 0 7 0],'BackgroundColor',C.panel);
 mode = dropdown(1,'子谐波级数');
 mode.Tag = 'uwld_link_level';
 seed = dropdown(2,'波动种子');
@@ -22,22 +24,25 @@ dose = dropdown(3,'相机信号档');
 dose.Items = {'高','中','低'};
 dose.ItemsData = {'high','medium','low'};
 dose.Value = 'medium';
-responsivity = number(4,'响应度 (A/W)',0.30,[realmin Inf]);
-coupling = number(5,'耦合效率',0.80,[0 1]);
-noise = number(6,'判决噪声 (µA)',2,[realmin Inf]);
+defaults = uwld_defaults();
+responsivity = number(4,'响应度 (A/W)',defaults.responsivity_a_w,[realmin Inf]);
+coupling = number(5,'耦合效率',defaults.coupling,[0 1]);
+noise = number(6,'判决噪声 (µA)',defaults.decision_noise_rms_a*1e6,[realmin Inf]);
+noise.Tag = 'uwld_link_noise';
+noise.Tooltip = '载入案例时采用案例记录的判决噪声。可在此调整后单独计算跟踪与 BER。';
 radius = dropdown(7,'显示半径');
 radius.Tag = 'uwld_link_radius';
 radius.ValueChangedFcn = @(~,~) draw_curves();
 runButton = uibutton(controls,'Text','计算跟踪与 BER','Tag','uwld_link_run', ...
-    'BackgroundColor',ink,'FontColor','white','FontWeight','bold','ButtonPushedFcn',@calculate);
+    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold','ButtonPushedFcn',@calculate);
 place(runButton,2,8);
 dataButton = uibutton(controls,'Text','打开模拟数据集','ButtonPushedFcn',@open_dataset);
 place(dataButton,2,9);
 formula = uilabel(page,'Text','等概 OOK · P₀ = 0 · I₁ = 响应度 × 耦合效率 × 孔径功率 · BER = Q(I₁/2σ)', ...
-    'FontColor',[0.30 0.39 0.44],'Tooltip', ...
+    'FontColor',C.mute,'Tooltip', ...
     '假定本帧信道增益已知，取中点判决阈值。σ 是判决电流噪声标准差。');
 formula.Layout.Row = 2;
-plots = uigridlayout(page,[1 2],'Padding',[0 0 0 0],'ColumnSpacing',12);
+plots = uigridlayout(page,[1 2],'Padding',[9 4 8 4],'ColumnSpacing',14,'BackgroundColor',C.white);
 plots.Layout.Row = 3;
 powerAxes = uiaxes(plots,'Tag','uwld_link_power');
 berAxes = uiaxes(plots,'Tag','uwld_link_ber');
@@ -45,11 +50,15 @@ summary = uitable(page,'ColumnName',{'半径 (mm)','方式','有效帧', ...
     '均值 (µW)','标准差 (µW)','闪烁指数','指向 RMS (µm)','平均 BER'}, ...
     'ColumnWidth',{83,110,74,'auto','auto','auto','auto','auto'},'RowName',{},'Tag','uwld_link_table');
 summary.Layout.Row = 4;
-footer = uigridlayout(page,[1 2],'Padding',[0 0 0 0],'ColumnWidth',{'1x',122});
+summary.BackgroundColor = [C.white; C.panel];
+footer = uigridlayout(page,[1 2],'Padding',[0 0 0 0],'ColumnWidth',{'1x',122},'BackgroundColor',C.panel);
 footer.Layout.Row = 5;
 status = uilabel(footer,'Tag','uwld_link_status','FontColor',ink);
 exportButton = uibutton(footer,'Text','导出分析','Enable','off','ButtonPushedFcn',@export_analysis);
 mode.ValueChangedFcn = @(~,~) set_seeds();
+set(findall(page,'-property','FontName'),'FontName',C.font);
+set([powerAxes berAxes],'Color',C.white,'XColor',C.mute,'YColor',C.mute, ...
+    'GridColor',C.mute,'GridAlpha',0.18);
 set_runs({});
 
     function w = dropdown(col,label)
@@ -88,6 +97,11 @@ set_runs({});
 
     function set_seeds()
         r = runs{mode.Value};
+        detector = uwld_receiver_settings(r.parameters);
+        responsivity.Value = detector.responsivity_a_w;
+        coupling.Value = detector.coupling;
+        noise.Value = detector.decision_noise_rms_a*1e6;
+        noise.Enable = matlab.lang.OnOffSwitchState(strcmp(detector.noise_model,'equivalent'));
         seed.ItemsData = [];
         seed.Items = cellstr(string(r.wave_seeds));
         seed.ItemsData = 1:numel(r.wave_seeds);
@@ -112,7 +126,7 @@ set_runs({});
         elseif numel(runs{mode.Value}.time_s)<2
             set_status('延迟跟踪至少需要两帧。请选择动态结果。');
         else
-            set_status('设置相机和接收参数后计算。三种方法从第二帧开始配对。');
+            set_status('三种方法从第二帧开始配对。已知两电平中点，采用案例接收机设置。');
             runButton.Enable = 'on';
         end
     end
@@ -127,7 +141,7 @@ set_runs({});
         try
             r = runs{mode.Value};
             settings = struct('responsivity_a_w',responsivity.Value,'coupling',coupling.Value, ...
-                'sigma_a',noise.Value*1e-6);
+                'sigma_a',noise.Value*1e-6,'receiver',r.parameters);
             track = uwld_tracking(r,seed.Value,dose.Value);
             ook = uwld_ook(track.rows,r.parameters.input_w,settings);
             joined = innerjoin(track.summary,ook.summary,'Keys',{'level','seed','radius_m','method'});
@@ -158,9 +172,9 @@ set_runs({});
             if min(joined.n_frames)~=max(joined.n_frames)
                 framesText = sprintf('%d–%d',min(joined.n_frames),max(joined.n_frames));
             end
-            set_status(sprintf('%d 级 · 种子 %d · 1 电平 %.3g mW · 平均发射 %.3g mW · 每组 %s 帧 · 理想阈值', ...
+            set_status(sprintf('%d 级 · 种子 %d · 1 电平 %.3g mW · 平均发射 %.3g mW · 每组 %s 帧 · %s', ...
                 r.parameters.subharmonic_levels,r.wave_seeds(seed.Value),ook.tx_on_w*1e3, ...
-                ook.options.tx_avg_w*1e3,framesText));
+                ook.options.tx_avg_w*1e3,framesText,ook.options.receiver.noise_label));
         catch err
             result = [];
             summary.Data = cell(0,8);

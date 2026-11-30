@@ -1,0 +1,436 @@
+{
+  "protocol_id": "rnv-20261127-150521",
+  "created": "2026-11-27T15:05:21+08:00",
+  "theme": "5 m / 10 m 接收链噪声标定与 DVB-S2 LDPC 1/2 验证",
+  "working_directory": "E:\\UWLD\\研究\\接收链噪声标定_20261127_150521",
+  "environment": {
+    "matlab": "25.1.0.2943329 (R2025a)",
+    "communications_toolbox": "25.1",
+    "os": "Windows",
+    "git_head": "96c5d72763ed7c2f6861800ad1ea23fe478c9a76",
+    "git_branch": "master",
+    "git_status_short": [
+      " M 2026AFC0611_GUI改版与功能扩展报告_20261127.md",
+      " M uwld_app.m",
+      " M uwld_ber_mitigation.m",
+      " M uwld_calibration.m",
+      " M uwld_scenario_scan.m",
+      " M 参数/uwld_calibration.json",
+      "?? uwld_centered_aperture_power.m",
+      "?? 研究/verify_gui_20261127.m"
+    ],
+    "reserved": "本轮不修改生产 GUI、默认参数、历史数据、盲测配置、Mie 与波动传播；保留工作区已有未提交修改"
+  },
+  "units": {
+    "length": "m",
+    "optical_power": "W，口径为 OOK “1”电平的孔径光功率 power_w",
+    "current_rms": "A，decision_noise_rms_a 为判决样本电流 RMS（非谱密度、非暗电流均值）",
+    "table_noise_level": "µA RMS（CSV 列 noise_rms_uA）"
+  },
+  "inputs": [
+    {
+      "id": "archive_10m",
+      "path": "E:\\UWLD\\结果\\UWLD_20261125_195750_189_tp51364438_0d12_4562_b969_a95bfdb07c38\\仿真结果.mat",
+      "sha256": "430B48AEEDB2C5C508F62ED86B753BD6CD0FFFF5A097E6F727A850458A5E3D6D",
+      "use": "10 m 3 mm 接收链回归、第一轮噪声与 LDPC 复现"
+    },
+    {
+      "id": "legacy_sweep_script",
+      "path": "C:\\Users\\qq226\\Desktop\\基金\\tmp\\uwld_public_noise_sweep_20261127.m",
+      "sha256": "1EA6FD24A6ACD81A8A9398F6056D00CCA5762D12EC9A3F0E76D6223645FC3D04",
+      "use": "原噪声扫描脚本，拷贝/核对"
+    },
+    {
+      "id": "legacy_sweep_csv",
+      "path": "C:\\Users\\qq226\\Desktop\\基金\\tmp\\10m接收噪声扫描.csv",
+      "sha256": "C5AB202E6AFA01A58B00A9938869B84C87D6E7C5918CDE3D9FFBC28503977655",
+      "use": "原扫描数据，逐项核对"
+    },
+    {
+      "id": "halo_acceptance",
+      "path": "E:\\UWLD_10m散射光晕验证_20261126\\正式验证_20261127\\10m散射光晕正式验收.md",
+      "use": "144×144 静态光晕验收"
+    },
+    {
+      "id": "halo_paired_replay",
+      "path": "E:\\UWLD_10m散射光晕验证_20261126\\接收链配对回放_20261127",
+      "use": "已明示配对的光晕开/关接收链结果（引用，不重跑）"
+    },
+    {
+      "id": "dataset_5m_readme",
+      "path": "E:\\UWLD\\数据集\\UWLD-Sim-v0.1\\README.md",
+      "use": "5 m UWLD-Sim 数据说明"
+    },
+    {
+      "id": "archive_6f",
+      "path": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j",
+      "use": "5 m 联合归档（L6，3 mm，seed 638000/638001/638002）"
+    },
+    {
+      "id": "6f_config",
+      "path": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j\\config_input.json",
+      "sha256": "105177E721F0695EDCEA1070DA4F7DE7057A0BAE715F7D574B06A37722A81703",
+      "use": "5 m 物理参数：distance 5 m、waist 0.8 mm、input 1 mW、window 24 mm、288/144 网格"
+    },
+    {
+      "id": "6f_provenance",
+      "path": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j\\provenance.json",
+      "sha256": "8959868C7AB2E6842F36C3CD786641AB7FF0E49BA778798AAF9191A6D01FD781",
+      "use": "6F 归档来源"
+    },
+    {
+      "id": "6f_background",
+      "path": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j\\共同散射背景.npz",
+      "sha256": "CFAF6A99C42A8D0AB6F67C7E27664EB5BC83A11B8CF950C9D69C0876E7056235",
+      "use": "5 m 静态散射背景"
+    },
+    {
+      "id": "6f_L6_seed638000",
+      "path": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j\\L6\\seed638000.npz",
+      "sha256": "14EACC52CE65291E177DF5FD4AD3844E2889366409E06BBC4B337892B50461BC",
+      "use": "5 m 光场种子 638000"
+    },
+    {
+      "id": "6f_L6_seed638001",
+      "path": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j\\L6\\seed638001.npz",
+      "sha256": "0CEA2748A0A586754B6FA394E2EAD1EE83DFFB55320C268E7E8DE6FFF8601AAF",
+      "use": "5 m 光场种子 638001"
+    },
+    {
+      "id": "6f_L6_seed638002",
+      "path": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j\\L6\\seed638002.npz",
+      "sha256": "05B1125EA07C24308526BED4DAF15D4D4FDD9D2B9D69DF4F31504346EFB5CC3E",
+      "use": "5 m 光场种子 638002"
+    }
+  ],
+  "frozen_physics": {
+    "responsivity_a_w": 0.3,
+    "coupling": 0.8,
+    "bit_rate_bps": 1000000,
+    "samples_per_bit": 4,
+    "fps": 25,
+    "pilot_bits": 128,
+    "payload_bits_per_frame": 39872,
+    "tx_on_w_source": "归档 parameters.input_w = 1e-3",
+    "ldpc": {
+      "standard": "DVB-S2 normal frame",
+      "rate": "1/2",
+      "n": 64800,
+      "k": 32400,
+      "max_iterations": 50,
+      "llr_model": "128 导频估计 0/1 电平与噪声的高斯 LLR（软判决）"
+    },
+    "rng": {
+      "bit_noise_seed": "817001 + receive_seed",
+      "algorithm": "mrg32k3a",
+      "substream": "frame0+1",
+      "shared": "同一 receive_seed 下各噪声档共享发射比特与单位正态噪声样本，仅噪声 RMS 改变"
+    },
+    "reference_frontend_noise_a_rms": 1e-7,
+    "historical_high_noise_a_rms": 0.000002,
+    "reference_source": "0.10 µA RMS 为低背景光接收前端的仿真参考；PDA36A2 50 Ω/10 dB 输出 192 µV RMS ÷ 2.38 kV/A ≈ 0.081 µA 输入等效 RMS（Thorlabs 手册第 7 页）"
+  },
+  "sequence": {
+    "sequence_type": "旧档/6F 归档仿真光场的 OOK 帧序列回放",
+    "frame0_origin": 0,
+    "methods": [
+      "fixed",
+      "previous",
+      "velocity"
+    ],
+    "method_definition": "fixed=固定光轴；previous=上一帧位置（零阶保持）；velocity=匀速预测",
+    "method_index_selected": 2,
+    "radius_selection": "find(|radii_m - 0.003| < 1e-12)，10 m 旧档半径 3 mm；5 m 对照同样取 3 mm",
+    "radii_10m_m": [
+      0.003
+    ],
+    "radii_5m_m": [
+      0.00055,
+      0.003
+    ]
+  },
+  "frame_masks": {
+    "definition": "included = 所有回放方法 × 所有孔径在同一帧均 included_method 且孔径在接收窗内；warmup = 前 2 帧（帧 0、1）；aperture_outside = 孔径越界帧",
+    "expected_10m": {
+      "included": 96,
+      "excluded_frame0": [
+        0,
+        1,
+        43,
+        44
+      ],
+      "warmup": 2,
+      "aperture_outside": 2,
+      "total_frames": 100
+    },
+    "payload_bits_per_frame": 39872,
+    "total_payload_bits_per_method": 3827712
+  },
+  "step1_regression": {
+    "archive": "E:\\UWLD\\结果\\UWLD_20261125_195750_189_tp51364438_0d12_4562_b969_a95bfdb07c38",
+    "session_call": "runs = uwld_load_results(archive); s = uwld_receiver_session(runs{1},1,\"medium\")",
+    "expected_common_frames": 96,
+    "expected_bits_per_method": 3827712,
+    "expected_legacy_errors_2uA": {
+      "fixed": 1565384,
+      "previous": 1555405,
+      "velocity": 1569290
+    },
+    "expected_prev3mm_power_uW": {
+      "min": 3.404,
+      "mean": 3.965,
+      "max": 4.078
+    },
+    "noise_levels_uA": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      1,
+      2
+    ],
+    "expected_codewords": 59,
+    "expected_info_bits": 1911600,
+    "expected_table": [
+      {
+        "rms_uA": 0.1,
+        "ideal_uncoded_ber": 0.00000160093911976151,
+        "simulated_hard_ber": 0.00000183092697216991,
+        "decoded_ber": 0,
+        "decoded_errors": 0,
+        "information_bits": 1911600,
+        "failed_codewords": 0,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.3,
+        "ideal_uncoded_ber": 0.0566417519937798,
+        "simulated_hard_ber": 0.0573592801841389,
+        "decoded_ber": 0,
+        "decoded_errors": 0,
+        "information_bits": 1911600,
+        "failed_codewords": 0,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.4,
+        "ideal_uncoded_ber": 0.117316143369043,
+        "simulated_hard_ber": 0.11820595312827,
+        "decoded_ber": 0.0056638418079096,
+        "decoded_errors": 10827,
+        "information_bits": 1911600,
+        "failed_codewords": 4,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.5,
+        "ideal_uncoded_ber": 0.170777653116752,
+        "simulated_hard_ber": 0.171691776522285,
+        "decoded_ber": 0.154394224733208,
+        "decoded_errors": 295140,
+        "information_bits": 1911600,
+        "failed_codewords": 59,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 2,
+        "ideal_uncoded_ber": 0.405982938945222,
+        "simulated_hard_ber": 0.406230644486294,
+        "decoded_ber": 0.406538501778615,
+        "decoded_errors": 777139,
+        "information_bits": 1911600,
+        "failed_codewords": 59,
+        "codewords": 59
+      }
+    ],
+    "expected_table_full_csv": [
+      {
+        "rms_uA": 0.05,
+        "ideal_uncoded_ber": 2.21930867390296e-18,
+        "simulated_hard_ber": 0,
+        "decoded_ber": 0,
+        "decoded_errors": 0,
+        "information_bits": 1911600,
+        "failed_codewords": 0,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.1,
+        "ideal_uncoded_ber": 0.00000160093911976151,
+        "simulated_hard_ber": 0.00000183092697216991,
+        "decoded_ber": 0,
+        "decoded_errors": 0,
+        "information_bits": 1911600,
+        "failed_codewords": 0,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.2,
+        "ideal_uncoded_ber": 0.00888582767898001,
+        "simulated_hard_ber": 0.009084013391923,
+        "decoded_ber": 0,
+        "decoded_errors": 0,
+        "information_bits": 1911600,
+        "failed_codewords": 0,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.3,
+        "ideal_uncoded_ber": 0.0566417519937798,
+        "simulated_hard_ber": 0.0573592801841389,
+        "decoded_ber": 0,
+        "decoded_errors": 0,
+        "information_bits": 1911600,
+        "failed_codewords": 0,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.4,
+        "ideal_uncoded_ber": 0.117316143369043,
+        "simulated_hard_ber": 0.11820595312827,
+        "decoded_ber": 0.0056638418079096,
+        "decoded_errors": 10827,
+        "information_bits": 1911600,
+        "failed_codewords": 4,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 0.5,
+        "ideal_uncoded_ber": 0.170777653116752,
+        "simulated_hard_ber": 0.171691776522285,
+        "decoded_ber": 0.154394224733208,
+        "decoded_errors": 295140,
+        "information_bits": 1911600,
+        "failed_codewords": 59,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 1,
+        "ideal_uncoded_ber": 0.317131426583757,
+        "simulated_hard_ber": 0.317533218246495,
+        "decoded_ber": 0.317959824231011,
+        "decoded_errors": 607812,
+        "information_bits": 1911600,
+        "failed_codewords": 59,
+        "codewords": 59
+      },
+      {
+        "rms_uA": 2,
+        "ideal_uncoded_ber": 0.405982938945222,
+        "simulated_hard_ber": 0.406230644486294,
+        "decoded_ber": 0.406538501778615,
+        "decoded_errors": 777139,
+        "information_bits": 1911600,
+        "failed_codewords": 59,
+        "codewords": 59
+      }
+    ]
+  },
+  "step2_validation": {
+    "method_comparison_optional": {
+      "enabled": "last",
+      "methods": [
+        "fixed",
+        "previous",
+        "velocity"
+      ],
+      "noise_levels_uA": [
+        0.1,
+        0.4
+      ],
+      "light_field": "10 m 旧档 power_w 数组",
+      "receive_seeds": [
+        638001,
+        638002,
+        638003
+      ]
+    },
+    "case_10m_main": {
+      "light_field": "10 m 旧档原光场（波动种子 s.seed=638000，单一波动实现）",
+      "method": "previous",
+      "radius_m": 0.003,
+      "noise_levels_uA": [
+        0.1,
+        0.3,
+        0.4,
+        0.5,
+        2
+      ],
+      "receive_seeds": [
+        638001,
+        638002,
+        638003,
+        638004,
+        638005
+      ],
+      "receive_seed_rule": "s.seed + (1:5)",
+      "note": "五个接收种子只反映固定光场上的噪声与比特随机性；波动实现仍是一个"
+    },
+    "case_5m_control": {
+      "light_field": "6F L6 归档光场，seed 638000/638001/638002（三个波动实现）",
+      "method": "previous",
+      "radius_m": 0.003,
+      "noise_levels_uA": [
+        0.1,
+        0.4,
+        2
+      ],
+      "receive_seeds": [
+        638001,
+        638002,
+        638003
+      ],
+      "receive_seed_rule": "wave_seed + 1（固定列表）",
+      "note": "5 m 束腰 0.8 mm，10 m 旧档 0.9 mm；仅作工程案例对照，距离单因素结论需相同物理输入的额外配对"
+    }
+  },
+  "statistics_rules": [
+    "计数与分母配对报告：共同有效帧、编码比特分母、信息比特分母、失败码字数/总码字数",
+    "同一接收种子保留配对；种子间汇总给原始计数与极差/范围，不把帧、比特或重复接收种子当作独立水体试验",
+    "零误码报“0/N，本批未观察到误码”；失败码字报 k/n",
+    "帧相关、共享波动场、同一码字内错误相关，不做独立性显著性检验",
+    "先报告“在什么噪声档开始频繁失败”，再用本码率、时序、帧掩码与接收假设解释",
+    "三个 BER 口径分列：译码前硬判决 BER（编码比特分母）、LDPC 译码后 BER（信息比特分母）、历史未编码回放 BER（载荷比特分母，仅旧档回归）",
+    "理论核对：Pe = 0.5·erfc(R·η·P_on/(2√2·σ))，逐帧计算后按帧载荷加权（本档每帧载荷相同，等价于帧均值）",
+    "有效信息速率按有效帧时长计算；归档失跟帧单独报告，不进入共同有效帧分母"
+  ],
+  "deliverables": [
+    "protocol.json",
+    "run_receiver_noise_validation.m",
+    "receiver_noise_by_seed.csv",
+    "legacy_regression.csv",
+    "receiver_noise_summary.csv",
+    "RECEIVER_NOISE_REPORT.md",
+    "SHA256.csv",
+    "接收机与水槽采集清单.md",
+    "盲测划分方案.md",
+    "中文图（图/）"
+  ],
+  "fixture_5m": {
+    "archive": "E:\\UWOC\\uwoc_joint_channel\\stage6f_low_frequency_joint\\results\\joint_2lfm_r8j",
+    "call": "s = uwld_receiver_session(6, wave_seed, \"medium\")",
+    "params": {
+      "distance_m": 5,
+      "wavelength_m": 5.32e-7,
+      "waist_radius_m": 0.0008,
+      "input_power_w": 0.001,
+      "window_m": 0.024,
+      "frames": 100,
+      "fps": 25,
+      "levels": [
+        0,
+        3,
+        6
+      ],
+      "aperture_radii_m": [
+        0.00055,
+        0.003
+      ],
+      "a_m_inv": 0.05,
+      "b_m_inv": 0.5
+    },
+    "generated_by": "6F joint_6f.py（provenance: python 3.14.7, numpy 2.5.4）"
+  }
+}

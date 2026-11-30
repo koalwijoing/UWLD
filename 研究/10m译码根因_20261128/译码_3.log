@@ -1,0 +1,4 @@
+PASS 645812 / 0.2 uA: archived dynamic and constant counts exactly reproduced
+PASS 645812 / 0.4 uA: archived dynamic and constant counts exactly reproduced
+PASS 645812 / 0.45 uA: archived dynamic and constant counts exactly reproduced
+PASS root cause outputs saved: 21 communication arms

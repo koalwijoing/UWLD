@@ -1,4 +1,4 @@
-function r = uwld_wave(p, progress)
+function r = uwld_wave(p, progress, phase_frames)
 %UWLD_WAVE 相位屏、冻结流和分步菲涅耳传播。
 %   r.power_w 的维度为 y、x、帧，元素为每像素功率 W。
 %   光场在水中以 lambda_0/n 传播，相位 PSD 保留 Python 的真空波数。
@@ -6,6 +6,14 @@ function r = uwld_wave(p, progress)
 %   spectrum_benchmark.py。随机序列使用 MATLAB 的生成器。
 if nargin < 2 || isempty(progress)
     progress = @(~,~) [];
+end
+% 研究接口可选保存指定帧实际施加的逐层相位，默认不分配此数组。
+if nargin < 3
+    phase_frames = [];
+end
+if ~isempty(phase_frames)
+    validateattributes(phase_frames,{'numeric'},{'vector','integer','positive','<=',p.frames,'increasing'});
+    assert(p.turbulence,'保存相位屏需要开启湍流。');
 end
 n = p.grid;
 assert(isscalar(n) && n >= 4 && mod(n,2) == 0, 'FFT 网格须为偶数。');
@@ -16,16 +24,12 @@ f = [0:n/2-1, -n/2:-1]/p.window_m;
 [F_x,F_y] = meshgrid(f,f);
 t = (0:p.frames-1)'/p.fps;
 
-x0 = optional(p,'source_x_m',0);
-y0 = optional(p,'source_y_m',0);
-slopeX = tan(optional(p,'tilt_x_rad',0));
-slopeY = tan(optional(p,'tilt_y_rad',0));
+pointing = uwld_source_pointing(p,t);
+moving = any(diff(pointing,1,1)~=0,'all');
 kMedium = 2*pi*p.water_index/p.wavelength_m;
-envelope = exp(-((X-x0).^2 + (Y-y0).^2)/p.waist_m^2);
-initial = envelope.*exp(1i*kMedium*(slopeX*X + slopeY*Y));
-launchPower = sum(envelope.^2,'all')*dx^2;
-assert(launchPower > 0 && isfinite(launchPower), '发射光束未被网格采样。');
-initial = initial*sqrt(p.input_w/launchPower);
+assert(all(abs(kMedium*tan(pointing(:,3:4)))<pi/dx,'all'), ...
+    'UWLD:PointingNyquist','发射倾角超过该网格的 Nyquist 角度，请增密网格或减小倾角。');
+initial = launch(p,pointing(1,:),X,Y,kMedium,dx);
 propagation = -1i*pi*(p.wavelength_m/p.water_index)*p.distance_m*(F_x.^2 + F_y.^2);
 
 r = struct('x_m',x,'edges_m',[x-dx/2, x(end)+dx/2], ...
@@ -34,7 +38,14 @@ r = struct('x_m',x,'edges_m',[x-dx/2, x(end)+dx/2], ...
 if ~p.turbulence
     clean = abs(propagate(initial,exp(propagation))).^2*dx^2;
     r.power_w = repmat(clean,1,1,p.frames);
-    r.window_power_w(:) = sum(clean,'all');
+    if moving
+        singleStep = exp(propagation);
+        for j = 2:p.frames
+            field = launch(p,pointing(j,:),X,Y,kMedium,dx);
+            r.power_w(:,:,j) = abs(propagate(field,singleStep)).^2*dx^2;
+        end
+    end
+    r.window_power_w = reshape(sum(r.power_w,[1 2]),[],1);
     progress(1,'无湍流菲涅耳传播完成');
     return
 end
@@ -47,6 +58,12 @@ assert(ismember(q,[0 3 6]), '子谐波须为 0、3 或 6 级。');
 assert(q == 0 || p.layers == 160, '3／6 级子谐波须使用 160 层。');
 [cn2,r.spectrum_parameters] = matchedSpectrum(p,spectrum);
 r.spectrum_parameters.subharmonic_levels = q;
+geometry = uwld_turbulence_geometry(p);
+r.spectrum_parameters.geometry = geometry;
+layer_models = layer_settings(p,spectrum,cn2);
+if numel(layer_models)>1
+    r.spectrum_parameters.layer_profile = p.phase_profile;
+end
 
 % 20/40/80 层由 80 个细深度单元分组。160 层各用独立增量。
 % 当一个传播层跨越两种冻结流速度时，先各自平移，再相加。
@@ -70,14 +87,13 @@ kappaX = 2*pi*F_x(:,halfColumns);
 kappaY = 2*pi*F_y(:,halfColumns);
 dk = 2*pi/p.window_m;
 phaseScale = 2*pi*(2*pi/p.wavelength_m)^2*p.distance_m/nFine;
-mass = refractivePSD(p,hypot(kappaX,kappaY),spectrum,cn2)*phaseScale*dk^2;
-mass(1,1) = 0;
-mass(n/2+1,:) = 0;
-mass(:,end) = 0;
-gain = sqrt(mass)/n;  % fft2(white)/N 对应 Python norm='ortho'。
+gain = fft_gain(layer_models(1),kappaX,kappaY,spectrum,geometry,dk,phaseScale,n);
 nativeRng = RandStream('mt19937ar','Seed',p.wave_seed);
 coeff = complex(zeros(n,numel(halfColumns),numel(layerIndex)));
 for j = 1:numel(layerIndex)
+    if numel(layer_models)>1 && j>1 && layerIndex(j)~=layerIndex(j-1)
+        gain = fft_gain(layer_models(layerIndex(j)),kappaX,kappaY,spectrum,geometry,dk,phaseScale,n);
+    end
     if j == 1 || mod(j,8) == 0
         progress(0.15*(j-1)/numel(layerIndex),sprintf('生成相位屏 %d/%d',breaks(j),nFine));
     end
@@ -90,7 +106,7 @@ for j = 1:numel(layerIndex)
 end
 
 if q > 0
-    [basis,lowCoeff,lowFrequency] = lowModes(p,spectrum,cn2,phaseScale,dk,X,Y,q);
+    [basis,lowCoeff,lowFrequency] = lowModes(p,spectrum,layer_models,geometry,phaseScale,dk,X,Y,q);
     fineVelocity = repelem(velocity,cellsPerSpeed,1);
     velocityDot = lowFrequency*fineVelocity.';
 end
@@ -104,12 +120,14 @@ firstTerm = [1,find(diff(layerIndex))+1];
 lastTerm = [firstTerm(2:end)-1,numel(layerIndex)];
 block = 20; % 对应 6E 协议的子谐波计算块。
 framesToCompute = p.frames;
-if ~any(velocity,'all')
+if ~any(velocity,'all') && ~moving
     % 冻结流速度全零时，每帧的相位屏完全相同。
     framesToCompute = 1;
 end
 power = zeros(n,n,framesToCompute);
+phase_capture = zeros(n,n,p.layers,numel(phase_frames),'like',power);
 for frame = 1:framesToCompute
+    capture = find(phase_frames==frame | framesToCompute==1);
     progress(0.15+0.85*(frame-1)/framesToCompute,sprintf('波动传播 %d/%d 帧',frame,framesToCompute));
     seconds = t(frame);
     shifts = complex(zeros(n,numel(halfColumns),8));
@@ -117,6 +135,9 @@ for frame = 1:framesToCompute
         shifts(:,:,speed) = exp(-1i*seconds*(velocity(speed,1)*kappaX + velocity(speed,2)*kappaY));
     end
     u = start;
+    if moving && frame>1
+        u = propagate(launch(p,pointing(frame,:),X,Y,kMedium,dx),halfStep);
+    end
     for first = 1:block:p.layers
         last = min(first+block-1,p.layers);
         if q > 0
@@ -135,6 +156,9 @@ for frame = 1:framesToCompute
             if q > 0
                 phase = phase + reshape(lowPhase(:,layer-first+1),n,n);
             end
+            for capture_index = capture(:).'
+                phase_capture(:,:,layer,capture_index) = phase;
+            end
             u = u.*exp(1i*phase);
             if layer == p.layers
                 u = propagate(u,halfStep);
@@ -144,6 +168,10 @@ for frame = 1:framesToCompute
         end
     end
     power(:,:,frame) = abs(u).^2*dx^2;
+end
+if ~isempty(phase_frames)
+    r.phase_rad = phase_capture;
+    r.phase_time_s = t(phase_frames);
 end
 r.window_power_w = reshape(sum(power,[1 2]),[],1);
 if framesToCompute == p.frames
@@ -159,12 +187,37 @@ function out = propagate(field, transfer)
 out = ifft2(fft2(field).*transfer);
 end
 
-function value = optional(p, name, defaultValue)
-if isfield(p,name)
-    value = p.(name);
-else
-    value = defaultValue;
+function field = launch(p,pointing,X,Y,kMedium,dx)
+envelope = exp(-((X-pointing(1)).^2 + (Y-pointing(2)).^2)/p.waist_m^2);
+phase = kMedium*(tan(pointing(3))*X+tan(pointing(4))*Y);
+launchPower = sum(envelope.^2,'all')*dx^2;
+assert(launchPower>0 && isfinite(launchPower),'发射光束未被网格采样。');
+field = envelope.*exp(1i*phase)*sqrt(p.input_w/launchPower);
 end
+
+function layers = layer_settings(p,spectrum,cn2)
+layers = struct('p',p,'cn2',cn2);
+if ~isfield(p,'phase_profile') || isempty(p.phase_profile), return; end
+profile = p.phase_profile;
+validateattributes(profile,{'numeric'},{'finite','real','2d','ncols',3});
+assert(size(profile,1)>=2 && profile(1,1)==0 && profile(end,1)==1 && ...
+    all(diff(profile(:,1))>0) && all(profile(:,2)>=0 & profile(:,3)>0), ...
+    'UWLD:PhaseProfile','湍流剖面需为递增的归一化光程 0–1、χT≥0、ε>0。');
+depth = ((1:p.layers)'-0.5)/p.layers;
+sample = interp1(profile(:,1),profile(:,2:3),depth,'linear');
+layers = repmat(layers,1,p.layers);
+for j = 1:p.layers
+    p.chi_t = sample(j,1);
+    p.epsilon = sample(j,2);
+    layers(j).p = p;
+    layers(j).cn2 = matchedSpectrum(p,spectrum);
+end
+end
+
+function gain = fft_gain(layer,kx,ky,spectrum,geometry,dk,phaseScale,n)
+mass = screenCellPSD(layer.p,kx,ky,spectrum,layer.cn2,geometry,dk)*phaseScale*dk^2;
+mass(1,1)=0; mass(n/2+1,:)=0; mass(:,end)=0;
+gain = sqrt(mass)/n;
 end
 
 function [cn2,details] = matchedSpectrum(p,model)
@@ -225,19 +278,53 @@ end
 psd(zero) = 0;
 end
 
-function [basis,c,k] = lowModes(p,model,cn2,phaseScale,dk,X,Y,q)
+function psd = screenCellPSD(p,kx,ky,model,cn2,geometry,cell_width)
+if strcmp(geometry.sampling,'center')
+    psd = screenPSD(p,kx,ky,model,cn2,geometry);
+    return
+end
+% 四点 Gauss–Legendre 积分的二维张量积。DC 主频单元由子谐波分级覆盖。
+nodes = [-.861136311594053 -.339981043584856 .339981043584856 .861136311594053]/2;
+weights = [.347854845137454 .652145154862546 .652145154862546 .347854845137454]/2;
+psd = zeros(size(kx));
+for i = 1:4
+    for j = 1:4
+        psd = psd + weights(i)*weights(j)*screenPSD(p, ...
+            kx+nodes(i)*cell_width,ky+nodes(j)*cell_width,model,cn2,geometry);
+    end
+end
+end
+
+function psd = screenPSD(p,kx,ky,model,cn2,geometry)
+k = hypot(kx,ky);
+if geometry.projected_ratio == 1
+    psd = geometry.psd_multiplier*refractivePSD(p,geometry.transverse_scale*k,model,cn2);
+    return
+end
+% k_z=0 相位屏近似下，椭球对称轴投影到横截面。
+% 横向变换的行列式维持连续谱坐标变换的一致性。
+along = kx*cosd(geometry.azimuth_deg) + ky*sind(geometry.azimuth_deg);
+across = ky*cosd(geometry.azimuth_deg) - kx*sind(geometry.azimuth_deg);
+psd = geometry.psd_multiplier * refractivePSD(p,geometry.transverse_scale* ...
+    hypot(geometry.projected_ratio*along,across),model,cn2);
+end
+
+function [basis,c,k] = lowModes(p,model,layers,geometry,phaseScale,dk,X,Y,q)
 % 每级四组独立共轭对，频率步长为 dk/3^j。
 width = dk./(3.^repelem((1:6)',4));
 pairs = repmat([1,0;-1,1;0,1;1,1],6,1);
 vectors = pairs.*width;
-variance = refractivePSD(p,hypot(vectors(:,1),vectors(:,2)),model,cn2).* ...
-           (phaseScale*width.^2);
+variance = zeros(24,numel(layers));
+for j = 1:numel(layers)
+    variance(:,j) = screenCellPSD(layers(j).p,vectors(:,1),vectors(:,2), ...
+        model,layers(j).cn2,geometry,width).*(phaseScale*width.^2);
+end
 lowRng = RandStream('mrg32k3a','Seed',p.wave_seed);
 lowRng.Substream = 66520; % 独立于原生 FFT，实现 3/6 级嵌套前缀。
 noiseReal = randn(lowRng,24,p.layers);
 noiseImag = randn(lowRng,24,p.layers);
 modes = 1:4*q;
-c = complex(noiseReal(modes,:),noiseImag(modes,:)).*sqrt(variance(modes)/2);
+c = complex(noiseReal(modes,:),noiseImag(modes,:)).*sqrt(variance(modes,:)/2);
 k = vectors(modes,:);
 phaseArgument = X(:)*k(:,1).' + Y(:)*k(:,2).';
 % 去掉窗口中心的活塞，并用 cos(theta)-1 的稳定形式。

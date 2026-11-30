@@ -1,0 +1,134 @@
+﻿check,dir,item,expected,actual,pass,source
+RC-D01,接收链噪声标定_20261127_150521,目录文件数,58,58,1,E:\UWLD\研究\接收链噪声标定_20261127_150521
+RC-D02,接收链噪声标定_20261127_150521,目录总字节数,3321151,3321151,1,E:\UWLD\研究\接收链噪声标定_20261127_150521
+RC-D03,接收链噪声标定_20261127_150521,最新 mtime（UTC+8）,2026-11-27 15:32:27,2026-11-27 15:32:27,1,SHA256.csv
+RC-D04,接收链噪声标定_20261127_150521,交付目录内 2026-11-28 00:00（UTC+8）后改动的文件数,0,0,1,
+LC-D01,UWLD-Sim光斑定位盲测_20261127_161346,目录文件数,108,108,1,E:\UWLD\研究\UWLD-Sim光斑定位盲测_20261127_161346
+LC-D02,UWLD-Sim光斑定位盲测_20261127_161346,目录总字节数,5640783,5640783,1,E:\UWLD\研究\UWLD-Sim光斑定位盲测_20261127_161346
+LC-D03,UWLD-Sim光斑定位盲测_20261127_161346,最新 mtime（UTC+8）,2026-11-27 16:43:07,2026-11-27 16:43:07,1,SHA256.csv
+LC-D04,UWLD-Sim光斑定位盲测_20261127_161346,交付目录内 2026-11-28 00:00（UTC+8）后改动的文件数,0,0,1,
+RC-D05,接收链噪声标定_20261127_150521,关键文件存在：RECEIVER_NOISE_REPORT.md,存在,存在,1,RECEIVER_NOISE_REPORT.md
+RC-D06,接收链噪声标定_20261127_150521,关键文件存在：protocol.json,存在,存在,1,protocol.json
+RC-D07,接收链噪声标定_20261127_150521,关键文件存在：SHA256.csv,存在,存在,1,SHA256.csv
+RC-D08,接收链噪声标定_20261127_150521,关键文件存在：结果/receiver_noise_by_seed.csv,存在,存在,1,结果/receiver_noise_by_seed.csv
+RC-D09,接收链噪声标定_20261127_150521,关键文件存在：结果/receiver_noise_summary.csv,存在,存在,1,结果/receiver_noise_summary.csv
+RC-D10,接收链噪声标定_20261127_150521,关键文件存在：receiver_noise_5m_by_seed.csv,存在,存在,1,receiver_noise_5m_by_seed.csv
+RC-D11,接收链噪声标定_20261127_150521,关键文件存在：结果/legacy_regression.csv,存在,存在,1,结果/legacy_regression.csv
+RC-D12,接收链噪声标定_20261127_150521,关键文件存在：结果/legacy_noise_scan.csv,存在,存在,1,结果/legacy_noise_scan.csv
+RC-D13,接收链噪声标定_20261127_150521,关键文件存在：结果/独立复核.csv,存在,存在,1,结果/独立复核.csv
+RC-D14,接收链噪声标定_20261127_150521,关键文件存在：结果/独立复核说明.md,存在,存在,1,结果/独立复核说明.md
+RC-D15,接收链噪声标定_20261127_150521,关键文件存在：work/rv_verify.py,存在,存在,1,work/rv_verify.py
+RC-D16,接收链噪声标定_20261127_150521,关键文件存在：work/rv_summary.json,存在,存在,1,work/rv_summary.json
+RC-D17,接收链噪声标定_20261127_150521,关键文件存在：run_receiver_noise_validation.m,存在,存在,1,run_receiver_noise_validation.m
+RC-D18,接收链噪声标定_20261127_150521,关键文件存在：rnv_measure_methods.m,存在,存在,1,rnv_measure_methods.m
+RC-D19,接收链噪声标定_20261127_150521,关键文件存在：run_5m_validation.m,存在,存在,1,run_5m_validation.m
+RC-D20,接收链噪声标定_20261127_150521,关键文件存在：接收机与水槽采集清单.md,存在,存在,1,接收机与水槽采集清单.md
+RC-D21,接收链噪声标定_20261127_150521,关键文件存在：盲测划分方案.md,存在,存在,1,盲测划分方案.md
+LC-D05,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：UWLD_SIM_LOCALIZATION_REPORT.md,存在,存在,1,UWLD_SIM_LOCALIZATION_REPORT.md
+LC-D06,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：frozen_protocol.json,存在,存在,1,frozen_protocol.json
+LC-D07,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：SHA256.csv,存在,存在,1,SHA256.csv
+LC-D08,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：test_predictions.csv,存在,存在,1,test_predictions.csv
+LC-D09,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：test_scores.csv,存在,存在,1,test_scores.csv
+LC-D10,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：test_summary.csv,存在,存在,1,test_summary.csv
+LC-D11,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：paired_comparison.csv,存在,存在,1,paired_comparison.csv
+LC-D12,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：结果/freeze_fingerprint.json,存在,存在,1,结果/freeze_fingerprint.json
+LC-D13,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：结果/post_freeze_fix_log.md,存在,存在,1,结果/post_freeze_fix_log.md
+LC-D14,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：结果/verification_summary.csv,存在,存在,1,结果/verification_summary.csv
+LC-D15,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：结果/verification_notes.md,存在,存在,1,结果/verification_notes.md
+LC-D16,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：verify_localization_results.m,存在,存在,1,verify_localization_results.m
+LC-D17,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：run_localization_benchmark.m,存在,存在,1,run_localization_benchmark.m
+LC-D18,UWLD-Sim光斑定位盲测_20261127_161346,关键文件存在：lsb_localize.m,存在,存在,1,lsb_localize.m
+RC-F01,接收链噪声标定_20261127_150521,SHA256.csv 条目数,68,68,1,SHA256.csv
+RC-F02,接收链噪声标定_20261127_150521,交付目录内条目 SHA256/字节逐行复算,47/47 一致,47/47 一致,1,SHA256.csv
+RC-F03,接收链噪声标定_20261127_150521,外部引用条目 SHA256/字节逐行复算,21/21 一致,15/21 一致,0,SHA256.csv
+RC-F04,接收链噪声标定_20261127_150521,关键交付物均已列入 SHA256.csv,全部列入,全部列入,1,SHA256.csv
+RC-F05,接收链噪声标定_20261127_150521,SHA256.csv 分类计数,见 actual（信息项）,code=10; input_archive=10; log=13; production_code=11; protocol=1; report=3; result=20,1,SHA256.csv
+LC-F01,UWLD-Sim光斑定位盲测_20261127_161346,SHA256.csv 条目数,98,98,1,SHA256.csv
+LC-F02,UWLD-Sim光斑定位盲测_20261127_161346,交付目录内条目 SHA256/字节逐行复算,74/74 一致,74/74 一致,1,SHA256.csv
+LC-F03,UWLD-Sim光斑定位盲测_20261127_161346,外部引用条目 SHA256/字节逐行复算,24/24 一致,24/24 一致,1,SHA256.csv
+LC-F04,UWLD-Sim光斑定位盲测_20261127_161346,关键交付物均已列入 SHA256.csv,全部列入,全部列入,1,SHA256.csv
+LC-F05,UWLD-Sim光斑定位盲测_20261127_161346,SHA256.csv 分类计数,见 actual（信息项）,code=5; figure=5; input_dataset=23; log=25; production_code=1; protocol=1; report=6; result=32,1,SHA256.csv
+RC-F07,接收链噪声标定_20261127_150521,交付文件 mtime <= SHA256.csv mtime（清单生成后无改动）,0 个晚于清单,0 个,1,SHA256.csv mtime
+RC-F08,接收链噪声标定_20261127_150521,SHA256.csv 生成于报告定稿后,清单 mtime > 报告 mtime,2026-11-27 15:32:27 > 2026-11-27 15:32:26,1,mtime
+RC-F09,接收链噪声标定_20261127_150521,SHA256.csv 最大单文件字节（所有条目均已逐行重算）,信息项,85459004 bytes (81.5 MB)；共重算 68 条,1,SHA256.csv
+LC-F07,UWLD-Sim光斑定位盲测_20261127_161346,交付文件 mtime <= SHA256.csv mtime（清单生成后无改动）,0 个晚于清单,0 个,1,SHA256.csv mtime
+LC-F08,UWLD-Sim光斑定位盲测_20261127_161346,SHA256.csv 生成于报告定稿后,清单 mtime > 报告 mtime,2026-11-27 16:43:07 > 2026-11-27 16:42:57,1,mtime
+LC-F09,UWLD-Sim光斑定位盲测_20261127_161346,SHA256.csv 最大单文件字节（所有条目均已逐行重算）,信息项,41560584 bytes (39.6 MB)；共重算 98 条,1,SHA256.csv
+RC-D30,接收链噪声标定_20261127_150521,图/ 下 4 张 PNG 且可读,4 张有效 PNG,4 张；有效 4,1,图/
+RC-D31,接收链噪声标定_20261127_150521,日志/ 文件数,13,13,1,日志/
+RC-N01,接收链噪声标定_20261127_150521,receiver_noise_by_seed.csv 行数/列数,43 行 x 45 列,43 行 x 45 列,1,结果/receiver_noise_by_seed.csv
+RC-N02,接收链噪声标定_20261127_150521,receiver_noise_5m_by_seed.csv 行数/列数,9 行 x 45 列,9 行 x 45 列,1,receiver_noise_5m_by_seed.csv
+RC-N03,接收链噪声标定_20261127_150521,逐种子记录合计 43+9,52,52,1,两份 by_seed CSV
+RC-N04,接收链噪声标定_20261127_150521,receiver_noise_summary.csv 行数,14,14,1,结果/receiver_noise_summary.csv
+RC-N05,接收链噪声标定_20261127_150521,legacy_regression.csv 检查行数与 pass,17 行且全 pass=1,17 行；pass=1 共 17,1,结果/legacy_regression.csv
+RC-N06,接收链噪声标定_20261127_150521,"旧档回归整数（96 帧/3,827,712 比特/三方法误码）",96; 3827712; 1565384/1555405/1569290,legacy_errors_fixed=1565384; legacy_errors_previous=1555405; legacy_errors_velocity=1569290; payload_bits_per_method=3827712; frames_included=96,1,结果/legacy_regression.csv
+RC-N07,接收链噪声标定_20261127_150521,10 m 0.40 µA / 种子 638001 计数,452557 硬判决错误; 6903 译码后错误; 2/59 失败码字,452557 / 6903 / 2/59,1,结果/receiver_noise_by_seed.csv
+RC-N08,接收链噪声标定_20261127_150521,5 m 2.00 µA / 波动种子 638002 计数,220 硬判决错误; 0 译码后错误; 0/60 失败码字,220 / 0 / 0/60,1,receiver_noise_5m_by_seed.csv
+RC-N09,接收链噪声标定_20261127_150521,10 m 主工况失败码字（0.10/0.30/0.40/0.50/2.00 µA）,0/0/13/295/295,0/0/13/295/295,1,结果/receiver_noise_summary.csv
+RC-N10,接收链噪声标定_20261127_150521,summary 14 组可由 by_seed 加总复算且 BER 整数相除一致,14/14 组一致,14/14 组一致,1,结果/receiver_noise_summary.csv + by_seed
+RC-N11,接收链噪声标定_20261127_150521,报告 §3.2 10 m 汇总表数字 vs summary CSV,"39/1,095,446/2,261,030/3,284,717/7,783,297 等",一致,1,RECEIVER_NOISE_REPORT.md §3.2
+RC-N12,接收链噪声标定_20261127_150521,报告 §3.3 逐种子表 25 组数字 vs by_seed CSV,25/25 一致,25/25 一致,1,RECEIVER_NOISE_REPORT.md §3.3
+RC-N13,接收链噪声标定_20261127_150521,报告 §2.4 八档噪声表 + 原 CSV 逐项 match,8/8 一致，match 全 1,8/8 一致,1,结果/legacy_noise_scan.csv
+RC-N14,接收链噪声标定_20261127_150521,报告 §5 接收方法对照数字 vs by_seed CSV,3 方法 x 2 档 = 6 组一致,6/6 一致,1,结果/receiver_noise_by_seed.csv
+RC-N15,接收链噪声标定_20261127_150521,报告 §4.2 5 m 表 9 组数字 vs 5m CSV,"0/0/216, 0/0/216, 0/0/220",9/9 一致,1,receiver_noise_5m_by_seed.csv
+RC-N16,接收链噪声标定_20261127_150521,3 mm 上一帧“1”电平 3.404418/3.964972/4.078170 µW,5 档一致,5/5 一致,1,结果/receiver_noise_summary.csv
+RC-N25,接收链噪声标定_20261127_150521,报告 §4.2 5 m 功率 min/mean/max（64.365/64.441/64.476 等）vs CSV,3/3 种子一致,3/3 一致,1,receiver_noise_5m_by_seed.csv
+RC-N26,接收链噪声标定_20261127_150521,报告 §5 接收方法功率（2.745/3.854/4.076 等）vs CSV,3/3 方法一致,3/3 一致,1,结果/receiver_noise_by_seed.csv
+RC-N17,接收链噪声标定_20261127_150521,threshold_uW = 2sqrt2*sigma/(R*eta) 逐行验证（52 行）,52/52 一致,52/52 一致,1,by_seed CSV
+RC-N18,接收链噪声标定_20261127_150521,种子派生 bit_noise_seed=817001+receive_seed、receive_seed=wave_seed+1..5,52/52 一致,52/52 一致,1,by_seed CSV
+RC-N19,接收链噪声标定_20261127_150521,"码字/编码比特/信息比特分母（10 m 59/3,823,200/1,911,600；5 m 60/3,888,000/1,944,000）",52/52 一致,52/52 一致,1,by_seed CSV
+RC-N20,接收链噪声标定_20261127_150521,报告声明独立复核 1637 项全部通过,1637 行且 pass 全 1,1637 行；pass=1 1637；pass=0 0,1,结果/独立复核.csv
+RC-N21,接收链噪声标定_20261127_150521,报告 §2/§3/§4/§5 关键数字在原文中出现,全部出现,全部出现,1,RECEIVER_NOISE_REPORT.md
+RC-N22,接收链噪声标定_20261127_150521,报告声明 SHA256 清单 68 条,68,68,1,RECEIVER_NOISE_REPORT.md §9
+RC-N23,接收链噪声标定_20261127_150521,日志/完成标记（最终 step1/10m/summary 含 ALL_DONE；3 个 DONE_*.txt）,3 日志含 ALL_DONE；DONE_step1/10m/summary,"缺失日志: 无；DONE: ['DONE_10m.txt', 'DONE_step1.txt', 'DONE_summary.txt']",1,日志/
+RC-N24,接收链噪声标定_20261127_150521,独立复核时 SHA256.csv 行数 65 与定稿 68 的差异已注明（最终化时序）,复核清单注明复核时版本 65 行、最终化后 68 行,独立复核.csv 注明复核时 65 行：True；当前 SHA256.csv 68 行,1,结果/独立复核.csv C6x 行
+RC-F06,接收链噪声标定_20261127_150521,外部引用生产源码仍与交付时冻结 SHA256 一致,11/11 一致,"6 个已漂移: uwld_replay_ook.m (2026-11-28 12:39:30, 冻结 ED9F1DA8); uwld_replay_ook_ldpc.m (2026-11-28 18:00:37, 冻结 9485DDB5); uwld_current_replay_data.m (2026-11-28 21:55:40, 冻结 A6181E4A); uwld_receiver_session.m (2026-11-28 21:55:40, 冻结 FE34FBEB); uwld_load_results.m (2026-11-27 19:28:45, 冻结 7B9DA23B); uwld_replay_data.m (2026-11-28 21:55:40, 冻结 DE44D708)",0,SHA256.csv production_code 行 + 现盘 mtime
+LC-N01,UWLD-Sim光斑定位盲测_20261127_161346,test_predictions.csv 行数/列数,3600 行,3600 行 x 14 列,1,test_predictions.csv
+LC-N02,UWLD-Sim光斑定位盲测_20261127_161346,test_scores.csv 行数,3600,3600,1,test_scores.csv
+LC-N03,UWLD-Sim光斑定位盲测_20261127_161346,test_summary.csv 行数,64,64,1,test_summary.csv
+LC-N04,UWLD-Sim光斑定位盲测_20261127_161346,paired_comparison.csv 行数,96,96,1,paired_comparison.csv
+LC-N05,UWLD-Sim光斑定位盲测_20261127_161346,validation_scores.csv 行数,5400,5400,1,结果/validation_scores.csv
+LC-N06,UWLD-Sim光斑定位盲测_20261127_161346,labels.csv 帧数,1500,1500,1,E:\UWLD\数据集\UWLD-Sim-v0.1\labels.csv
+LC-N07,UWLD-Sim光斑定位盲测_20261127_161346,测试预测唯一性 observation_id x method_id 且各方法 900,3600 唯一；M0-M3 各 900,"3600 唯一；M0=900, M1=900, M2=900, M3=900",1,test_predictions.csv
+LC-N08,UWLD-Sim光斑定位盲测_20261127_161346,从 predictions+labels 重算逐条 error_px 与 ≤1/2/5 px 标记,3600 条；最大差 ≤1e-9 px,最大差 5.107e-15；不一致 0 处,1,test_scores.csv + labels.csv
+LC-N09,UWLD-Sim光斑定位盲测_20261127_161346,全部观测 ≤1 px 计数（M0/M1/M2/M3）,168/873/798/894,168/873/798/894,1,test_predictions.csv + labels.csv
+LC-N10,UWLD-Sim光斑定位盲测_20261127_161346,全部观测 ≤2 px / ≤5 px 计数,699/900/892/900；900x4,≤2: 699/900/892/900；≤5: 900/900/900/900,1,test_predictions.csv + labels.csv
+LC-N11,UWLD-Sim光斑定位盲测_20261127_161346,全体中位误差（M0/M1/M2/M3）,1.469/0.143/0.154/0.200 px,1.4689/0.1428/0.1540/0.1997,1,test_predictions.csv + labels.csv
+LC-N12,UWLD-Sim光斑定位盲测_20261127_161346,分信号档 ≤1 px 计数（M0 56 各档；M1 300/300/273；M2 300/300/198；M3 300/300/294）,12/12 一致,12/12 一致,1,test_predictions.csv + labels.csv
+LC-N13,UWLD-Sim光斑定位盲测_20261127_161346,test_summary 64 行均可由 predictions+labels 复算,64/64 行一致,64/64 行一致,1,test_summary.csv
+LC-N14,UWLD-Sim光斑定位盲测_20261127_161346,paired_comparison 96 行计数/中位差可由逐条误差复算,96/96 行一致,96/96 行一致,1,paired_comparison.csv
+LC-N15,UWLD-Sim光斑定位盲测_20261127_161346,validation_selection 6 个候选的 ≤1 计数/中位可由 validation_scores 复算,6/6 一致（M1 869、M2 791x3、M3r6 816、M3r9 895）,6/6 一致,1,validation_scores.csv
+LC-N16,UWLD-Sim光斑定位盲测_20261127_161346,报告 §4.1 总表 4 方法数字 vs test_summary CSV,4/4 一致（计数/中位/P95/最大/耗时）,4/4 一致,1,UWLD_SIM_LOCALIZATION_REPORT.md §4.1
+LC-N17,UWLD-Sim光斑定位盲测_20261127_161346,报告 §4.2 分档表 ≤1 计数 vs summary,12/12 一致,12/12 一致,1,UWLD_SIM_LOCALIZATION_REPORT.md §4.2
+LC-N18,UWLD-Sim光斑定位盲测_20261127_161346,报告 §4.2 级数拆分 ≤1 计数（M1 291/290/292 等）vs summary,12/12 一致,12/12 一致,1,UWLD_SIM_LOCALIZATION_REPORT.md §4.2
+LC-N19,UWLD-Sim光斑定位盲测_20261127_161346,报告 §3 验证集选型数字（M1 869、M2 791、M3r9 895 等）vs CSV,6/6 一致,6/6 一致,1,validation_selection.csv
+LC-N20,UWLD-Sim光斑定位盲测_20261127_161346,报告 §2.2 暗场误报数字 vs fixtures_dark_field_100frames.csv,"M2=54, M3r6=4, M3r9=15","{""M2"": 54, ""M3r6"": 4, ""M3r9"": 15}",1,结果/fixtures_dark_field_100frames.csv
+LC-G01,UWLD-Sim光斑定位盲测_20261127_161346,frozen_protocol.json 当前 SHA256 == 冻结记录,6F9DDF0B03A0BC9324B0D60DA0827CBDE21DAD3EEC9B16B103F6F967980A6436,6F9DDF0B03A0BC9324B0D60DA0827CBDE21DAD3EEC9B16B103F6F967980A6436,1,结果/freeze_fingerprint.json
+LC-G02,UWLD-Sim光斑定位盲测_20261127_161346,test_predictions.csv 当前 SHA256 == 预测指纹,C7DD9BA640E472440EE9A3498BF5763BA783D42378A7A140E1CF62437BF0C00A,C7DD9BA640E472440EE9A3498BF5763BA783D42378A7A140E1CF62437BF0C00A,1,结果/test_predictions_fingerprint.json
+LC-G03,UWLD-Sim光斑定位盲测_20261127_161346,test_scores.csv 当前 SHA256 == 评分指纹,DA72C23E369AF4A067CB33F6F91CB13FDEA1D41DAB7DCE223DD2F273F3AE8FC6,DA72C23E369AF4A067CB33F6F91CB13FDEA1D41DAB7DCE223DD2F273F3AE8FC6,1,结果/score_fingerprint.json
+LC-G04,UWLD-Sim光斑定位盲测_20261127_161346,定位算法 lsb_localize.m 当前 SHA256 == 冻结值,C901CF24A0A7029C4377B7F5213F6F752876B7E00F594498450235EF852471BE,C901CF24A0A7029C4377B7F5213F6F752876B7E00F594498450235EF852471BE,1,结果/freeze_fingerprint.json
+LC-G05,UWLD-Sim光斑定位盲测_20261127_161346,盲测驱动当前 SHA256 与冻结值差异已在 post_freeze_fix_log 记录,冻结 908572DC…；当前 952CAB2E…；fix log 记录一致,冻结 908572DC；当前 952CAB2E；log含952CAB2E=True,1,结果/post_freeze_fix_log.md §3/§4
+LC-G06,UWLD-Sim光斑定位盲测_20261127_161346,预测/评分时间顺序（written_at 16:24:17 < scored_at 16:25:35）,先预测后评分且预测阶段 labels_read_in_this_phase=false,2026-11-27 16:24:17 < 2026-11-27 16:25:35；labels_read=False,1,指纹 JSON
+LC-G07,UWLD-Sim光斑定位盲测_20261127_161346,数据集 SHA256.csv 哈希 == 冻结协议记录,63A9C6F68C2549D5270F52F9629A8643266CB9EBA208F5101DDEB91E1EC8E509,63A9C6F68C2549D5270F52F9629A8643266CB9EBA208F5101DDEB91E1EC8E509,1,frozen_protocol.json dataset
+LC-G08,UWLD-Sim光斑定位盲测_20261127_161346,独立复核清单 2024 项全部通过,2024 行且 pass 全 1,2024 行；pass=1 2024,1,结果/verification_summary.csv
+LC-N21,UWLD-Sim光斑定位盲测_20261127_161346,M1/M2 预测中心差（高/中/低档，核对复核意见 65/300 与最大 0.114 px）,高 0/300；中 65/300；最大约 0.114 px,"high: >1e-9 0/300, max 0.0000 px; medium: >1e-9 65/300, max 0.1139 px; low: >1e-9 275/300, max 3.0540 px",1,test_predictions.csv
+LC-N22,UWLD-Sim光斑定位盲测_20261127_161346,报告“M1 与 M2 高、中信号档预测逐位相同”是否成立,应改为：高档一致；中档 65/300 中心差 >1e-9,高档最大差 0.000e+00 px；中档 >1e-9 共 65/300，最大 0.1139 px；报告 L33/L180/L250 写“逐位相同”,0,UWLD_SIM_LOCALIZATION_REPORT.md L33/L180/L250
+LC-N23,UWLD-Sim光斑定位盲测_20261127_161346,报告 L147 对 M3 r9/r6 中位误差方向表述,r9 0.354 < r6 0.444（应写低于）,"CSV: r9=0.3538, r6=0.4438；报告 L147 写 0.354 px 高于 r6（0.444 px 反而更高）",0,UWLD_SIM_LOCALIZATION_REPORT.md L147
+LC-N24,UWLD-Sim光斑定位盲测_20261127_161346,测试耗时换算（42.5 s / 900 观测 = 47.2 ms/观测；/3600 预测 = 11.8 ms/条）,报告应写 47.2 ms/观测 或 11.8 ms/条预测,日志含 42.5 s：True；报告 L257 写约 11.8 ms/观测（4 方法合计）,0,日志/run_test_20261127_162329.log + 报告 L257
+LC-N25,UWLD-Sim光斑定位盲测_20261127_161346,报告“M3 ≤1 px 更多但全体 P95 高于 M1”表述,正确（M1 0.6582 < M3 0.8906）,M1 P95 0.6582；M3 P95 0.8906,1,UWLD_SIM_LOCALIZATION_REPORT.md §4.3
+LC-N26,UWLD-Sim光斑定位盲测_20261127_161346,报告关键数字/分母在原文中出现,全部出现,全部出现,1,UWLD_SIM_LOCALIZATION_REPORT.md
+LC-N27,UWLD-Sim光斑定位盲测_20261127_161346,数据划分 900/300/300 帧、test 仅 1 个波动种子 638004,train=900/val=300/test=300；test seed=[638004],"{'train': 900, 'validation': 300, 'test': 300}；test seeds=[638004]",1,labels.csv + splits.csv
+LC-D20,UWLD-Sim光斑定位盲测_20261127_161346,图/ 下 5 张 PNG 且可读,5 张有效 PNG,5 张；有效 5,1,图/
+LC-D21,UWLD-Sim光斑定位盲测_20261127_161346,日志/ 文件数,25,25,1,日志/
+RC-M01,接收链噪声标定_20261127_150521,意见1 码字跨帧：应写 59 码字中 23 个占 2 帧、36 个占 3 帧，删除每个码字跨 96 帧,已处理,未处理：报告 L162 仍写每个码字跨 96 帧；全文无 23/36 拆分,0,RECEIVER_NOISE_REPORT.md L162
+RC-M02,接收链噪声标定_20261127_150521,意见2 判决模型：注明每比特四采样仅适用于历史未编码回放，LDPC 回放每比特 1 个等效高斯样本,协议/报告/采集清单均注明适用范围,未处理：三份文件均无四采样/每比特四采样适用范围说明,0,protocol.json / RECEIVER_NOISE_REPORT.md / 接收机与水槽采集清单.md
+RC-M03,接收链噪声标定_20261127_150521,意见3 失跟列：aperture_outside / invalid_command / 其他方法排除 独立列 + 实际跟踪丢失判定说明,应拆出 invalid_command 列并说明 lost 判定,部分处理：已有 aperture_outside_frames / other_excluded_frames；但 rnv_measure_methods.m L45/L74 仍把 aperture_outside+invalid_command 合计为 lost_tracking_frames，无 invalid_command 独立列、报告未说明判定方法,0,rnv_measure_methods.m L45/L74；结果/receiver_noise_by_seed.csv 45 列
+RC-M04,接收链噪声标定_20261127_150521,意见4 复现入口：all 注释与实际范围一致，或总入口也跑 5 m,已处理,未处理：驱动 L4 注释仍写全部，all 分支仅 step1+10m+summary，不含 run_5m_validation,0,run_receiver_noise_validation.m L4/L34-37
+RC-M05,接收链噪声标定_20261127_150521,意见5 threshold_uW：附理想未编码 BER 约 0.07865 的参考 BER 与推导,已处理,未处理：报告/协议/清单均无 0.07865 或参考 BER 说明（仅 L199 给 2sqrt2*sigma/(R*eta) 判决阈值）,0,RECEIVER_NOISE_REPORT.md L199
+LC-M01,UWLD-Sim光斑定位盲测_20261127_161346,复核意见1 补齐精确冻结驱动版本（908572DC…）,已处理,未处理：交付内无冻结驱动副本，仅 frozen_protocol/freeze_fingerprint/post_freeze_fix_log 记录哈希,0,目录检索 + 结果/freeze_fingerprint.json
+LC-M02,UWLD-Sim光斑定位盲测_20261127_161346,复核意见2 改用配对暗场重跑（公共 100 帧，四配置；M1 54/M2 54/M3r6 6/M3r9 13）,已处理,未处理：fixtures_dark_field_100frames.csv 仍为 M2=54、M3r6=4、M3r9=15，无 M1；报告 §2.2 同旧值,0,结果/fixtures_dark_field_100frames.csv + 报告 §2.2
+LC-M03,UWLD-Sim光斑定位盲测_20261127_161346,复核意见3a 订正 M1/M2 预测逐位相同：中信号档 65/300 中心差 >1e-9、最大 0.114 px,已处理,未处理：报告 L33/L180/L250 仍写逐位相同；实测中档 65/300、最大 0.114 px,0,UWLD_SIM_LOCALIZATION_REPORT.md L33/L180/L250
+LC-M04,UWLD-Sim光斑定位盲测_20261127_161346,复核意见3b 订正 M3 r9 中位误差方向：0.354 px < r6 0.444 px,已处理,未处理：报告 L147 仍写 0.354 px 高于 r6（0.444 px 反而更高），与 CSV 相反,0,UWLD_SIM_LOCALIZATION_REPORT.md L147
+LC-M05,UWLD-Sim光斑定位盲测_20261127_161346,复核意见3c 订正耗时口径：42.5 s/900 观测 = 47.2 ms/观测，或 11.8 ms/条预测,已处理,未处理：报告 L257 仍写约 11.8 ms/观测（4 方法合计），未写 47.2 ms/观测,0,UWLD_SIM_LOCALIZATION_REPORT.md L257
+LC-M06,UWLD-Sim光斑定位盲测_20261127_161346,复核意见3d M3 ≤1 px 更多但全体 P95 高于 M1 表述,已处理/本就正确,已处理：报告 §4.3 明确 M1 P95 0.658 低于 M3 0.891；数据一致,1,UWLD_SIM_LOCALIZATION_REPORT.md §4.3
+LC-M07,UWLD-Sim光斑定位盲测_20261127_161346,复核意见3c 续：总耗时不足以判断单方法端到端实时性,已处理/应弱化实时性结论,未处理：报告 L257 仍称对 25 fps 单帧任务余量充足；47.2 ms/观测 > 40 ms/帧，且含 I/O，不能据此判断单方法实时性,0,UWLD_SIM_LOCALIZATION_REPORT.md L257

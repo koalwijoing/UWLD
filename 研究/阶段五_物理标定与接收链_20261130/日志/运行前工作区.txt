@@ -1,0 +1,77 @@
+ M 2026AFC0611_GUI改版与功能扩展报告_20261127.md
+ M uwld_app.m
+ M uwld_ber_mitigation.m
+ M uwld_cache.m
+ M uwld_calibration.m
+ M uwld_current_replay_data.m
+ M uwld_defaults.m
+ M uwld_export.m
+ M uwld_link_panel.m
+ M uwld_load_results.m
+ M uwld_mie_sphere.m
+ M uwld_nikishov_scintillation.m
+ M uwld_ook.m
+ M uwld_receiver_replay.m
+ M uwld_receiver_session.m
+ M uwld_replay_data.m
+ M uwld_replay_ook.m
+ M uwld_replay_ook_ldpc.m
+ M uwld_run.m
+ M uwld_scatter.m
+ M uwld_scenario_scan.m
+ M uwld_turbulence_stats.m
+ M uwld_wave.m
+ M 使用说明.md
+ M 参数/uwld_calibration.json
+?? uwld_batch_run.m
+?? uwld_centered_aperture_power.m
+?? uwld_cir_replay.m
+?? uwld_compare_tracking.m
+?? uwld_derived_channel.m
+?? uwld_export_dataset.m
+?? uwld_fit_malaga.m
+?? uwld_import_measurement.m
+?? uwld_malaga_distribution.m
+?? uwld_malaga_intervals.m
+?? uwld_ook_midpoint_ber.m
+?? uwld_parameter_equations.m
+?? uwld_parameter_help.m
+?? uwld_protected_receiver_stream.m
+?? uwld_receiver_noise.m
+?? uwld_receiver_settings.m
+?? uwld_research_panel.m
+?? uwld_scatter_phase.m
+?? uwld_source_pointing.m
+?? uwld_turbulence_geometry.m
+?? uwld_ui_theme.m
+?? uwld_version_stamp.m
+?? 参数/petzold_average_particle.csv
+?? 研究/10m新种子与失光重捕_20261128/
+?? 研究/10m滤波保护修复_20261128/
+?? 研究/10m等均功率配对回放_20261128/
+?? 研究/10m译码根因_20261128/
+?? 研究/10m跟踪稳定性验证_20261127/
+?? 研究/10m通信工作区间_20261128/
+?? 研究/10m重捕后持续跟踪_20261128/
+?? 研究/10m重捕定位改进_20261128/
+?? 研究/2026AFC0611_DeepSeek交接与阶段五执行手册_20261130.md
+?? 研究/5m与10m同条件验证_20261127/
+?? 研究/5m动态散射_20261129/
+?? 研究/UWLD-Sim光斑定位盲测_20261127_161346/
+?? 研究/verify_gui_20261127.m
+?? 研究/三维光强界面验收_20261128/
+?? 研究/动态散射估计器与应用验收_20261129/
+?? 研究/动态散射阶段一二_20261129/
+?? 研究/动态散射阶段三_20261129/
+?? 研究/动态散射阶段三预算补充_20261129/
+?? 研究/动态散射阶段四短序列_20261129/
+?? 研究/参数公式界面验收_20261129/
+?? 研究/参数分类界面验收_20261128/
+?? 研究/各向异性与Málaga验收_20261128/
+?? 研究/接收机与BER专项_20261128/
+?? 研究/接收链噪声标定_20261127_150521/
+?? 研究/阶段五_物理标定与接收链_20261130/
+?? 研究/阶段四配对功率矩独立验收_20261130/
+?? 研究/项目总体复核_20261130_105513/
+?? 研究/项目整改验收_20261128/
+96c5d72763ed7c2f6861800ad1ea23fe478c9a76

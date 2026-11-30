@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "distance_m": 5,
+    "wavelength_nm": 532,
+    "power_mw": 1,
+    "control_mw": 5,
+    "layers": 160,
+    "grid": 288,
+    "window_mm": 24,
+    "fps": 25,
+    "radii_mm": [
+      3,
+      0.55
+    ]
+  },
+  "wave_seeds": [
+    638000,
+    638001,
+    638002
+  ],
+  "frames": 20,
+  "mc_seeds": [
+    656101,
+    656102,
+    656103
+  ],
+  "trial_parent_packets": 16384,
+  "terminal_depth_m": 0.6,
+  "candidate_directions": 8,
+  "steps": 16,
+  "key_A": {
+    "wave_seed": 638000,
+    "frame": 1,
+    "budgets_per_seed": [
+      256000,
+      768000
+    ],
+    "source": "归档中同配置、逐帧相位一致的数据"
+  },
+  "key_B": {
+    "wave_seed": 638001,
+    "frame": 20,
+    "budgets_per_seed": [
+      256000
+    ],
+    "mc_seed_families": [
+      656301,
+      656302,
+      656303
+    ]
+  },
+  "case_design": {
+    "A": "无湍流与固定静态散射",
+    "B": "冻结流动态弹道与固定静态散射",
+    "C": "同一冻结流相位的动态弹道与直接动态散射；圆孔散射用静态基底与配对修正"
+  },
+  "gates": {
+    "radius3CV_rse_pct": 5,
+    "joint_L2_pct": 5,
+    "centroid_SE_px": 0.1,
+    "width_RSE_pct": 2,
+    "joint_aperture_RSE_pct": 1
+  },
+  "localization": {
+    "roi_halfwidth_mm": 3,
+    "threshold_rel_peak": 0.2,
+    "success_px": 1,
+    "truth": "无相机模型时固定定义为消光后弹道光场的全窗光强质心；真值包含实际波动传播/漂移，不用待测联合图"
+  },
+  "bias_status": "全程分区方向候选未用于本轮主动态估计，保留既有合并差异−2.11%及区间[−3.98%,−0.24%]。同物理目标的原有末段候选用16/32步对照。"
+}

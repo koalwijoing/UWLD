@@ -1,18 +1,24 @@
-function view = uwld_receiver_replay(parent)
+function view = uwld_receiver_replay(parent,current_case)
 % 将案例的相机光斑、孔径接收功率和 OOK 数据关联到同一时间。
-% 传入结果子页时内嵌。传入 on/off 时返回独立窗口。
+% 传入结果子页时内嵌。current_case 可提供主窗口已经载入的结果。
+% 传入 on/off 时返回独立窗口。
 if nargin == 0, parent = 'on'; end
-ink = [.12 .23 .30];
-accent = [.02 .40 .43];
-colors = [.23 .35 .58; .74 .33 .09; .02 .46 .40];
-styles = {'-','--','-.'};
-methodNames = {'固定在光轴','沿用上一帧','匀速预测'};
+if nargin < 2, current_case = []; end
+C = uwld_ui_theme();
+ink = C.text;
+accent = C.accent;
+colors = [.23 .35 .58; .74 .33 .09; .52 .39 .56; .02 .46 .40];
+styles = {'-','--',':','-'};
+methodNames = {'固定在光轴','沿用上一帧','匀速预测','滤波保护'};
+protectedIndex = numel(methodNames);
 session = [];
 caseRuns = {};
 caseFolder = "";
 exampleLevels = [0 3 6];
 exampleSeeds = 638000:638004;
 busy = false;
+ldpcKey = [];
+ldpcResult = [];
 
 embedded = isa(parent,'matlab.ui.container.Tab');
 if embedded
@@ -22,36 +28,47 @@ else
     w = min(1320,screen(3)-36);
     h = min(835,screen(4)-94);
     window = uifigure('Name','UWLD · 接收端联合回放','Visible',parent, ...
-        'Tag','uwld_receiver_replay','Color',[.95 .97 .98], ...
+        'Tag','uwld_receiver_replay','Color',C.panel, ...
         'Position',[max(1,round((screen(3)-w)/2)),max(30,round((screen(4)-h)/2)),w,h]);
     parent = window;
 end
 layout = uigridlayout(parent,[5 1],'RowHeight',{28,51,'1.1x','1x',22}, ...
-    'RowSpacing',6,'Padding',[8 6 8 6]);
+    'RowSpacing',9,'Padding',[12 9 12 8],'BackgroundColor',C.panel);
 view = window;
 if embedded, view = layout; end
-sourceBar = uigridlayout(layout,[1 2],'ColumnWidth',{'1x',96}, ...
-    'Padding',[0 0 0 0]);
+sourceColumns = {'1x',121,80};
+if isempty(current_case), sourceColumns{2} = 96; end
+sourceBar = uigridlayout(layout,[1 numel(sourceColumns)],'ColumnWidth',sourceColumns, ...
+    'Padding',[9 0 8 0],'BackgroundColor',C.white);
 sourceLabel = uilabel(sourceBar,'Text','6F 仿真归档 · 5 m · 532 nm', ...
     'Tag','uwld_replay_source','FontColor',ink,'FontWeight','bold');
-importButton = uibutton(sourceBar,'Text','载入案例','Tag','uwld_replay_import', ...
-    'Tooltip','选择包含 MATLAB 或兼容 Python 仿真结果的目录。', ...
-    'ButtonPushedFcn',@import_case);
+uilabel(sourceBar,'Text','判决噪声 (µA)','HorizontalAlignment','right','FontColor',ink);
+receiverNoise = uieditfield(sourceBar,'numeric','Limits',[realmin Inf], ...
+    'Tag','uwld_replay_noise','ValueChangedFcn',@change_noise, ...
+    'Tooltip','初值随案例载入。在此修改可用同一光场重新判决。');
+importButton = [];
+if isempty(current_case)
+    importButton = uibutton(sourceBar,'Text','载入案例','Tag','uwld_replay_import', ...
+        'Tooltip','选择包含 MATLAB 或兼容 Python 仿真结果的目录。', ...
+        'ButtonPushedFcn',@import_case);
+else
+    sourceLabel.Text = '正在准备当前结果';
+end
 controls = uigridlayout(layout,[2 8],'RowHeight',{18,27}, ...
     'ColumnWidth',{86,106,78,120,93,82,'1x',82}, ...
-    'RowSpacing',2,'Padding',[0 0 0 0]);
+    'RowSpacing',2,'Padding',[9 0 9 0],'BackgroundColor',C.panel);
 level = choice(1,'子谐波',{'0 级','3 级','6 级'},exampleLevels,6, ...
     'level',@(~,~)load_sequence());
 seed = choice(2,'波动种子',cellstr(string(exampleSeeds)),exampleSeeds,638004, ...
     'seed',@(~,~)load_sequence());
 dose = choice(3,'相机信号',{'高','中','低'},{'high','medium','low'},'medium', ...
     'dose',@(~,~)load_sequence());
-method = choice(4,'对准方法',methodNames,1:3,3,'method',@select_view);
+method = choice(4,'对准方法',methodNames,1:protectedIndex,protectedIndex,'method',@select_view);
 radius = choice(5,'接收半径',{'0.55 mm','3 mm'},1:2,1,'radius',@select_view);
 position(uilabel(controls,'Text','第几帧','FontColor',ink),1,6);
 frame = uispinner(controls,'Tag','uwld_replay_frame','Limits',[3 100], ...
     'Value',50,'RoundFractionalValues','on','Step',1,'ValueChangedFcn',@set_frame, ...
-    'Tooltip','从 1 开始计帧。三种对准方法使用共同有效帧。');
+    'Tooltip','从 1 开始计帧。原三种方法用共同有效帧，滤波保护用自身有效帧。');
 position(frame,2,6);
 position(uilabel(controls,'Text','沿时间轴选帧','FontColor',ink),1,7);
 slider = uislider(controls,'Tag','uwld_replay_slider','Limits',[3 100], ...
@@ -64,9 +81,10 @@ back = uibutton(frameButtons,'Text','◀','Tooltip','上一帧','ButtonPushedFcn
 next = uibutton(frameButtons,'Text','▶','Tooltip','下一帧','ButtonPushedFcn',@(~,~) step(1));
 top = uigridlayout(layout,[1 2],'ColumnWidth',{'0.9x','1.55x'}, ...
     'ColumnSpacing',10,'Padding',[0 0 0 0]);
-scenePanel = uipanel(top,'Title','接收平面上的相机观测','FontWeight','bold');
+scenePanel = uipanel(top,'Title','接收平面上的相机观测', ...
+    'FontWeight','bold','FontSize',13,'ForegroundColor',ink,'BackgroundColor',C.white,'BorderType','none');
 sceneGrid = uigridlayout(scenePanel,[2 1],'RowHeight',{'1x',21}, ...
-    'RowSpacing',1,'Padding',[4 2 4 1]);
+    'RowSpacing',1,'Padding',[4 2 4 1],'BackgroundColor',C.white);
 sceneAx = uiaxes(sceneGrid,'Tag','uwld_replay_spot');
 spot = imagesc(sceneAx,[0 1],[0 1],zeros(2));
 axis(sceneAx,'xy'); axis(sceneAx,'image');
@@ -79,24 +97,25 @@ xlabel(sceneAx,'x (mm)'); ylabel(sceneAx,'y (mm)');
 cbar = colorbar(sceneAx);
 cbar.Label.String = '相机读数 (e⁻)';
 sceneFooter = uigridlayout(sceneGrid,[1 2],'ColumnWidth',{'1x',77}, ...
-    'Padding',[3 0 3 0],'ColumnSpacing',3);
+    'Padding',[3 0 3 0],'ColumnSpacing',3,'BackgroundColor',C.white);
 sceneNote = uilabel(sceneFooter,'Text','粉 + 无噪光心    白 × 指令    白圈 孔径', ...
     'HorizontalAlignment','center','FontColor',ink);
 fullView = uicheckbox(sceneFooter,'Text','显示全窗','Tag','uwld_replay_fullview', ...
     'Tooltip','局部视图围绕光轴和指令孔径。', ...
     'ValueChangedFcn',@select_view);
 
-powerPanel = uipanel(top,'Title','双孔径接收功率 · 单击曲线区域可跳帧','FontWeight','bold');
+powerPanel = uipanel(top,'Title','双孔径接收功率 · 单击曲线区域可跳帧', ...
+    'FontWeight','bold','FontSize',13,'ForegroundColor',ink,'BackgroundColor',C.white,'BorderType','none');
 powerGrid = uigridlayout(powerPanel,[2 1],'RowHeight',{'1x','1x'}, ...
-    'RowSpacing',1,'Padding',[4 3 6 1]);
+    'RowSpacing',1,'Padding',[4 3 6 1],'BackgroundColor',C.white);
 powerAxes = gobjects(2,1);
-powerLines = gobjects(3,2);
+powerLines = gobjects(numel(methodNames),2);
 markers = gobjects(2,1);
 for axisIndex = 1:2
     ax = uiaxes(powerGrid,'Tag',sprintf('uwld_replay_power%d',axisIndex));
     powerAxes(axisIndex) = ax;
     hold(ax,'on'); grid(ax,'on');
-    for traceIndex = 1:3
+    for traceIndex = 1:numel(methodNames)
         powerLines(traceIndex,axisIndex) = plot(ax,NaN,NaN,styles{traceIndex},'Color',colors(traceIndex,:), ...
             'LineWidth',1.3,'HitTest','off');
     end
@@ -114,9 +133,9 @@ xlabel(powerAxes(2),'信道时间 (s)');
 bottom = uigridlayout(layout,[1 2],'ColumnWidth',{'1.55x','1x'}, ...
     'ColumnSpacing',10,'Padding',[0 0 0 0]);
 wavePanel = uipanel(bottom,'Title','OOK 接收与判决 · 导频后的前 24 个数据比特', ...
-    'FontWeight','bold');
+    'FontWeight','bold','FontSize',13,'ForegroundColor',ink,'BackgroundColor',C.white,'BorderType','none');
 waveGrid = uigridlayout(wavePanel,[2 1],'RowHeight',{45,'1x'}, ...
-    'RowSpacing',0,'Padding',[3 0 6 1]);
+    'RowSpacing',0,'Padding',[3 0 6 1],'BackgroundColor',C.white);
 bitAx = uiaxes(waveGrid,'Tag','uwld_replay_bits');
 bitLine = stairs(bitAx,NaN,NaN,'Color',ink,'LineWidth',1.5);
 ylim(bitAx,[-.22 1.22]); bitAx.YTick = [0 1]; bitAx.XTick = [];
@@ -131,19 +150,39 @@ legend(waveAx,[rxLine,decision,threshold,bad],{'接收电流','积分判决点',
     'Location','northoutside','Orientation','horizontal','FontSize',9,'AutoUpdate','off');
 xlabel(waveAx,'所选帧内的时间 (µs)'); ylabel(waveAx,'电流 (µA)');
 
-statsPanel = uipanel(bottom,'Title','当前孔径的三种对准方法','FontWeight','bold');
-statsGrid = uigridlayout(statsPanel,[3 1],'RowHeight',{30,'1x',47}, ...
-    'Padding',[7 3 7 3],'RowSpacing',3);
+statsTabs = uitabgroup(bottom);
+uncodedTab = uitab(statsTabs,'Title','未编码 OOK');
+ldpcTab = uitab(statsTabs,'Title','LDPC 1/2','Tag','uwld_replay_ldpc_tab');
+statsGrid = uigridlayout(uncodedTab,[3 1],'RowHeight',{25,'1x',42}, ...
+    'Padding',[8 4 8 4],'RowSpacing',4,'BackgroundColor',C.white);
 frameStats = uilabel(statsGrid,'Text','','Tag','uwld_replay_selected','FontColor',ink, ...
     'FontWeight','bold','WordWrap','on');
 stats = uitable(statsGrid,'Tag','uwld_replay_stats','RowName',{}, ...
     'ColumnName',{'方法','本帧 µW','本帧错数','本帧 BER','全段 BER'}, ...
-    'ColumnWidth',{'auto','auto','auto','auto','auto'},'Data',cell(0,5));
+    'ColumnWidth',{82,62,64,66,66},'Data',cell(0,5), ...
+    'BackgroundColor',[C.white; C.panel]);
 counts = uilabel(statsGrid,'Text','','WordWrap','on','FontColor',ink);
+ldpcGrid = uigridlayout(ldpcTab,[4 1],'RowHeight',{25,26,'1x',26}, ...
+    'Padding',[8 4 8 4],'RowSpacing',4,'BackgroundColor',C.white);
+ldpcSelection = uilabel(ldpcGrid,'Text','','FontColor',ink,'FontWeight','bold');
+ldpcButton = uibutton(ldpcGrid,'Text','用当前孔径与对准方法计算', ...
+    'Tag','uwld_replay_ldpc_run','ButtonPushedFcn',@calculate_ldpc, ...
+    'BackgroundColor',accent,'FontColor',C.white);
+ldpcTable = uitable(ldpcGrid,'Tag','uwld_replay_ldpc_stats','RowName',{}, ...
+    'ColumnName',{'统计项目','误码率','错误 / 总数'},'ColumnWidth',{'1x',76,119}, ...
+    'Data',cell(0,3),'BackgroundColor',[C.white; C.panel]);
+ldpcStatus = uilabel(ldpcGrid,'Text','','Tag','uwld_replay_ldpc_status','FontColor',ink);
 status = uilabel(layout,'Tag','uwld_replay_status','FontColor',ink, ...
-    'Text','正在读取 5 m 归档。');
+    'Text','正在准备回放。');
+set(findall(layout,'-property','FontName'),'FontName',C.font);
+set(findall(layout,'Type','uiaxes'),'Color',C.white,'XColor',C.mute,'YColor',C.mute, ...
+    'GridColor',C.mute,'GridAlpha',0.18);
 angle = linspace(0,2*pi,241);
-load_sequence();
+if isempty(current_case)
+    load_sequence();
+else
+    load_sequence(current_case.folder,current_case);
+end
 
     function widget = choice(col,label,items,values,selected,key,callback)
         position(uilabel(controls,'Text',label,'FontColor',ink),1,col);
@@ -162,7 +201,7 @@ load_sequence();
         if ~isequal(folder,0), load_sequence(string(folder)); end
     end
 
-    function load_sequence(folder)
+    function load_sequence(folder,initial)
         if busy, return; end
         busy = true;
         enable_controls(false);
@@ -178,7 +217,15 @@ load_sequence();
             newDose = dose.Value;
             newFrame = frame.Value;
             newRadius = radius.Value;
-            if nargin>0
+            if nargin==2
+                newRuns = initial.runs;
+                newFolder = folder;
+                currentRun = newRuns{initial.run_index};
+                newLevel = currentRun.parameters.subharmonic_levels;
+                newSeed = currentRun.wave_seeds(initial.seed_index);
+                newDose = initial.dose;
+                newFrame = initial.frame;
+            elseif nargin==1
                 newFolder = folder;
                 newFrame = 1;
                 newRadius = 1;
@@ -189,7 +236,7 @@ load_sequence();
             if isempty(newRuns)
                 levels = exampleLevels;
                 seeds = exampleSeeds;
-                data = uwld_receiver_session(newLevel,newSeed,newDose);
+                data = uwld_receiver_session(newLevel,newSeed,newDose,IncludeProtected=true);
                 caption = "6F 仿真归档 · 5 m · 532 nm";
                 path = data.source.folder;
             else
@@ -197,36 +244,42 @@ load_sequence();
                 run = newRuns{find(levels==newLevel,1)};
                 seeds = run.wave_seeds(:).';
                 if ~ismember(newSeed,seeds), newSeed = seeds(1); end
-                data = uwld_receiver_session(run,find(seeds==newSeed,1),newDose);
-                [~,folderName,ext] = fileparts(regexprep(newFolder,'[\\/]+$',''));
-                folderName = folderName+ext;
-                if strlength(folderName)>36, folderName = extractBefore(folderName,36)+"…"; end
-                caption = sprintf('已载入 · %.6g m · %.6g nm · %s', ...
-                    run.parameters.distance_m,run.parameters.wavelength_m*1e9,folderName);
+                data = uwld_receiver_session(run,find(seeds==newSeed,1),newDose,IncludeProtected=true);
+                physics = sprintf('%.6g m · %.6g nm',run.parameters.distance_m,run.parameters.wavelength_m*1e9);
+                if strlength(newFolder)==0
+                    caption = '本次运行 · '+string(physics);
+                else
+                    [~,folderName,ext] = fileparts(regexprep(newFolder,'[\\/]+$',''));
+                    folderName = folderName+ext;
+                    if strlength(folderName)>36, folderName = extractBefore(folderName,36)+"…"; end
+                    caption = '已载入 · '+string(physics)+' · '+folderName;
+                end
                 path = newFolder;
             end
-            valid = find(data.included);
-            assert(~isempty(valid),'该案例没有可用于联合回放的帧。');
+            choices = protectedIndex;
+            if any(data.included), choices = 1:protectedIndex; end
+            selectedMethod = method.Value;
+            if ~ismember(selectedMethod,choices), selectedMethod = protectedIndex; end
             % 更新控件前先完成计算，以便载入失败时仍可查看原案例。
             update_choices(level,compose('%g 级',levels),levels,newLevel);
             update_choices(seed,string(seeds),seeds,newSeed);
             dose.Value = newDose;
             nRadii = numel(data.radii_m);
             update_choices(radius,compose('%g mm',1000*data.radii_m),1:nRadii,min(newRadius,nRadii));
-            limits = [valid(1),max(valid(end),valid(1)+1)];
-            frame.Limits = limits;
-            slider.Limits = limits;
-            [~,nearest] = min(abs(newFrame-valid));
-            frame.Value = valid(nearest);
+            update_choices(method,methodNames(choices),choices,selectedMethod);
             session = data;
+            active = stream_for(selectedMethod);
+            receiverNoise.Value = active.ook.config.decision_noise_rms_a*1e6;
+            update_frame_limits(newFrame);
+            ldpcKey = [];
+            ldpcResult = [];
             caseRuns = newRuns;
             caseFolder = newFolder;
-            set_power_curves(valid);
+            set_power_curves();
             show_frame();
             sourceLabel.Text = caption;
             sourceLabel.Tooltip = path;
-            status.Text = sprintf('相机 %g 帧/s · 未编码 OOK 1 Mb/s · 三种对准方法共用发送比特与电流噪声',session.fps);
-            status.Tooltip = status.Text;
+            show_receiver_settings();
         catch err
             if ~isempty(session)
                 level.Value = session.level;
@@ -254,25 +307,126 @@ load_sequence();
     end
 
     function enable_controls(on)
-        dataInputs = {level,seed,dose,importButton};
+        dataInputs = {level,seed,dose};
+        if ~isempty(importButton), dataInputs{end+1} = importButton; end
         for k = 1:numel(dataInputs)
             item = dataInputs{k};
             item.Enable = matlab.lang.OnOffSwitchState(on);
         end
-        viewInputs = {frame,slider,back,next,method,radius,fullView};
+        viewInputs = {frame,slider,back,next,method,radius,fullView,receiverNoise};
         for k = 1:numel(viewInputs)
             item = viewInputs{k};
             item.Enable = matlab.lang.OnOffSwitchState(on && ~isempty(session));
         end
         if on && ~isempty(session)
+            active = stream_for(method.Value);
+            receiverNoise.Enable = matlab.lang.OnOffSwitchState( ...
+                strcmp(active.ook.config.noise_model,'equivalent'));
             radius.Enable = matlab.lang.OnOffSwitchState(numel(session.radii_m)>1);
-            slider.Enable = matlab.lang.OnOffSwitchState(nnz(session.included)>1);
+            slider.Enable = matlab.lang.OnOffSwitchState(nnz(active.included)>1);
             frame.Enable = slider.Enable;
             update_arrows();
         end
+        update_ldpc();
     end
 
-    function set_power_curves(valid)
+    function change_noise(~,~)
+        if busy || isempty(session), return; end
+        active = stream_for(method.Value);
+        receiver = active.ook.config;
+        if strcmp(receiver.noise_model,'physical'), return; end
+        receiver.decision_noise_rms_a = receiverNoise.Value*1e-6;
+        try
+            updated = session;
+            if any(session.included), updated.ook = calculate_ook(session,receiver); end
+            updated.protected.ook = calculate_ook(session.protected,receiver);
+            session = updated;
+            ldpcKey = [];
+            ldpcResult = [];
+            show_receiver_settings();
+            show_frame();
+        catch err
+            receiverNoise.Value = active.ook.config.decision_noise_rms_a*1e6;
+            status.Text = err.message;
+        end
+    end
+
+    function show_receiver_settings()
+        active = stream_for(method.Value);
+        c = active.ook.config;
+        if strcmp(c.noise_model,'physical')
+            noise_text = sprintf('物理噪声 · %.4g MHz · APD M=%.4g', ...
+                c.noise_bandwidth_hz/1e6,c.apd_gain);
+        else
+            noise_text = sprintf('噪声 %.3g µA RMS',c.decision_noise_rms_a*1e6);
+        end
+        status.Text = sprintf('相机 %g 帧/s · OOK %.3g Mb/s · %s · 响应度 %.3g A/W · 耦合 %.3g', ...
+            session.fps,c.bit_rate*1e-6,noise_text,c.responsivity_a_w,c.coupling);
+        status.Tooltip = status.Text;
+    end
+
+    function calculate_ldpc(~,~)
+        if busy || isempty(session), return; end
+        key = [method.Value radius.Value];
+        busy = true;
+        enable_controls(false);
+        ldpcStatus.Text = '正在重放逐帧功率并译码…';
+        window.Pointer = 'watch';
+        release = onCleanup(@finish_load);
+        drawnow limitrate nocallbacks
+        try
+            [active,mi] = stream_for(key(1));
+            o = uwld_replay_ook_ldpc(active.power_w(:,mi,key(2)), ...
+                session.frame0,session.seed,active.included,session.fps,session.input_w, ...
+                '1/2',active.ook.config);
+            ldpcResult = o;
+            ldpcKey = key;
+            clear release
+        catch err
+            clear release
+            ldpcStatus.Text = err.message;
+            ldpcStatus.Tooltip = err.message;
+        end
+    end
+
+    function update_ldpc()
+        ldpcButton.Enable = 'off';
+        if isempty(session), return; end
+        key = [method.Value radius.Value];
+        ldpcSelection.Text = sprintf('半径 %g mm · %s', ...
+            session.radii_m(key(2))*1e3,methodNames{key(1)});
+        [active,mi] = stream_for(key(1));
+        maskLabel = frame_scope(key(1));
+        if isequal(key,ldpcKey)
+            o = ldpcResult;
+            ldpcTable.Data = {
+                '未编码 OOK',sprintf('%.4g',active.ook.total_ber(mi,key(2))), ...
+                    sprintf('%d / %d',active.ook.total_errors(mi,key(2)),active.ook.total_payload_bits);
+                '译码前硬判决',sprintf('%.4g',o.total_ber_uncoded), ...
+                    sprintf('%d / %d',o.total_errors_uncoded,o.config.coded_bits);
+                '译码后信息比特',sprintf('%.4g',o.total_ber_ldpc), ...
+                    sprintf('%d / %d',o.total_errors_ldpc,o.config.info_bits);
+                '含误码的码字',sprintf('%.3g%%',100*o.codeword_failures/o.config.codewords), ...
+                    sprintf('%d / %d',o.codeword_failures,o.config.codewords)};
+            if o.codeword_failures==o.config.codewords
+                ldpcStatus.Text = sprintf('%d 个%s · 本轮全部码字含误码',nnz(o.included),maskLabel);
+            else
+                ldpcStatus.Text = sprintf('%d 个%s · 净信息速率 %.3g Mb/s', ...
+                    nnz(o.included),maskLabel,o.info_rate_bps*1e-6);
+            end
+        else
+            ldpcTable.Data = cell(0,3);
+            if active.ook.total_payload_bits < 64800
+                ldpcStatus.Text = '有效帧的载荷不足一个 64,800 位码字。';
+            else
+                ldpcStatus.Text = '使用当前案例逐帧孔径功率。';
+                ldpcButton.Enable = matlab.lang.OnOffSwitchState(~busy);
+            end
+        end
+        ldpcStatus.Tooltip = ldpcStatus.Text;
+    end
+
+    function set_power_curves()
         nRadii = numel(session.radii_m);
         second = matlab.lang.OnOffSwitchState(nRadii==2);
         powerAxes(2).Visible = second;
@@ -287,18 +441,18 @@ load_sequence();
             powerPanel.Title = '孔径接收功率 · 单击曲线区域可跳帧';
         end
         xlabel(powerAxes(nRadii),'信道时间 (s)');
-        t = session.time_s(valid);
-        span = t([1,end]);
-        lineMarker = 'none';
-        if numel(valid)==1
-            span = span+[-.5 .5]/session.fps;
-            lineMarker = 'o';
-        end
+        allTimes = session.time_s(session.included | session.protected.included);
+        span = allTimes([1,end]);
+        if span(1)==span(2), span = span+[-.5 .5]/session.fps; end
         for ai = 1:nRadii
             title(powerAxes(ai),sprintf('半径 %g mm',session.radii_m(ai)*1e3));
-            for mi = 1:3
-                set(powerLines(mi,ai),'XData',t, ...
-                    'YData',1e6*session.power_w(valid,mi,ai),'Marker',lineMarker);
+            for j = 1:numel(methodNames)
+                [stream,mi] = stream_for(j);
+                y = 1e6*stream.power_w(:,mi,ai);
+                y(~stream.included) = NaN;
+                lineMarker = 'none';
+                if nnz(stream.included)==1, lineMarker = 'o'; end
+                set(powerLines(j,ai),'XData',session.time_s,'YData',y,'Marker',lineMarker);
             end
             xlim(powerAxes(ai),span);
         end
@@ -308,12 +462,47 @@ load_sequence();
     end
 
     function select_view(varargin)
-        if ~busy && ~isempty(session), show_frame(); end
+        if ~busy && ~isempty(session)
+            update_frame_limits(frame.Value);
+            show_frame();
+        end
+    end
+
+    function update_frame_limits(requestedFrame)
+        active = stream_for(method.Value);
+        valid = find(active.included);
+        limits = [valid(1),max(valid(end),valid(1)+1)];
+        frame.Limits = limits;
+        slider.Limits = limits;
+        [~,nearest] = min(abs(requestedFrame-valid));
+        frame.Value = valid(nearest);
+        slider.Enable = matlab.lang.OnOffSwitchState(numel(valid)>1);
+        frame.Enable = slider.Enable;
+    end
+
+    function [stream,idx] = stream_for(methodId)
+        stream = session;
+        idx = methodId;
+        if methodId==protectedIndex
+            stream = session.protected;
+            idx = 1;
+        end
+    end
+
+    function label = frame_scope(methodId)
+        label = '共同有效帧';
+        if methodId==protectedIndex, label = '滤波保护有效帧'; end
+    end
+
+    function o = calculate_ook(stream,receiver)
+        o = uwld_replay_ook(stream.power_w,session.frame0,session.seed, ...
+            stream.included,session.fps,session.input_w,receiver);
     end
 
     function set_frame(src,~)
         if busy || isempty(session), return; end
-        valid = find(session.included);
+        active = stream_for(method.Value);
+        valid = find(active.included);
         [~,idx] = min(abs(src.Value-valid));
         frame.Value = valid(idx);
         show_frame();
@@ -321,7 +510,8 @@ load_sequence();
 
     function step(direction)
         if busy || isempty(session), return; end
-        valid = find(session.included);
+        active = stream_for(method.Value);
+        valid = find(active.included);
         idx = find(valid==frame.Value,1)+direction;
         frame.Value = valid(min(max(idx,1),numel(valid)));
         show_frame();
@@ -329,7 +519,8 @@ load_sequence();
 
     function pick_time(ax,~)
         if busy || isempty(session), return; end
-        valid = find(session.included);
+        active = stream_for(method.Value);
+        valid = find(active.included);
         point = ax.CurrentPoint;
         [~,idx] = min(abs(session.time_s(valid)-point(1,1)));
         frame.Value = valid(idx);
@@ -337,7 +528,8 @@ load_sequence();
     end
 
     function update_arrows()
-        valid = find(session.included);
+        active = stream_for(method.Value);
+        valid = find(active.included);
         back.Enable = matlab.lang.OnOffSwitchState(frame.Value > valid(1));
         next.Enable = matlab.lang.OnOffSwitchState(frame.Value < valid(end));
     end
@@ -352,7 +544,8 @@ load_sequence();
         fieldEdges = [axisMm(1),axisMm(end)] + [-1 1]*abs(axisMm(2)-axisMm(1))/2;
         set(spot,'CData',session.camera_e(:,:,f),'XData',axisMm([1 end]),'YData',axisMm([1 end]));
         ref = 1e3*session.truth_xy_m(f,:);
-        xy = 1e3*session.command_xy_m(f,:,m);
+        [active,mi] = stream_for(m);
+        xy = 1e3*active.command_xy_m(f,:,mi);
         r = 1e3*session.radii_m(a);
         viewName = '全窗';
         if ~fullView.Value
@@ -368,31 +561,37 @@ load_sequence();
         sceneNote.Tooltip = sprintf('无噪整窗光心 (%.3f, %.3f) mm，指令位置 (%.3f, %.3f) mm。', ...
             ref(1),ref(2),xy(1),xy(2));
         for ai = 1:numel(session.radii_m), markers(ai).Value = session.time_s(f); end
-        sample = session.ook.preview;
+        sample = active.ook.preview;
         centers = sample.bit_time_us(:);
         delta = centers(2)-centers(1);
         bitEdges = [centers-delta/2;centers(end)+delta/2];
         bits = double(sample.tx_bit(:,f));
         set(bitLine,'XData',bitEdges,'YData',[bits;bits(end)]);
         xlim(bitAx,bitEdges([1 end])); xlim(waveAx,bitEdges([1 end]));
-        amps = 1e6*double(sample.decision_a(:,f,m,a));
-        wrong = logical(sample.error(:,f,m,a));
-        set(rxLine,'XData',sample.sample_time_us,'YData',1e6*double(sample.rx_a(:,f,m,a)));
+        amps = 1e6*double(sample.decision_a(:,f,mi,a));
+        wrong = logical(sample.error(:,f,mi,a));
+        set(rxLine,'XData',sample.sample_time_us,'YData',1e6*double(sample.rx_a(:,f,mi,a)));
         set(decision,'XData',centers,'YData',amps);
-        threshold.Value = 1e6*session.ook.threshold_a(f,m,a);
+        threshold.Value = 1e6*active.ook.threshold_a(f,mi,a);
         set(bad,'XData',centers(wrong),'YData',amps(wrong));
         frameStats.Text = sprintf('半径 %g mm   ·   %s   ·   本帧指向误差 %.1f µm', ...
             r,methodNames{m},1e3*hypot(ref(1)-xy(1),ref(2)-xy(2)));
-        values = cell(3,5);
-        for mi = 1:3
-            values(mi,:) = {methodNames{mi},sprintf('%.3f',1e6*session.power_w(f,mi,a)), ...
-                session.ook.errors(f,mi,a),sprintf('%.4g',session.ook.ber(f,mi,a)), ...
-                sprintf('%.4g',session.ook.total_ber(mi,a))};
+        values = cell(numel(methodNames),5);
+        for j = 1:numel(methodNames)
+            [stream,idx] = stream_for(j);
+            values(j,:) = {methodNames{j},'—','—','—','—'};
+            if isempty(stream.ook), continue; end
+            if stream.included(f)
+                values(j,2:4) = {sprintf('%.3f',1e6*stream.power_w(f,idx,a)), ...
+                    stream.ook.errors(f,idx,a),sprintf('%.4g',stream.ook.ber(f,idx,a))};
+            end
+            values{j,5} = sprintf('%.4g',stream.ook.total_ber(idx,a));
         end
         stats.Data = values;
         counts.Text = sprintf(['本帧统计 %d 个数据比特，波形片段 %d 比特中判错 %d 个。' ...
-            '全段 BER 汇总 %d 个共同有效帧。'], ...
-            session.ook.payload_bits,numel(bits),nnz(wrong),nnz(session.included));
+            '当前方法汇总 %d 个%s。'], ...
+            active.ook.payload_bits,numel(bits),nnz(wrong),nnz(active.included),frame_scope(m));
+        update_ldpc();
     end
 end
 

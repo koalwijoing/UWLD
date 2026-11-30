@@ -1,0 +1,3 @@
+case_type,case_id,valid,error_px,note
+x,a,0,NaN,
+y,b,1,1.5,ok

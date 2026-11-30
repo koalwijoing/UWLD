@@ -1,0 +1,6 @@
+{未识别类 'matlab.graphics.GraphicsPlaceholder' 的方法、属性或字段 'Children'。
+
+出错 verify_ui (第 35 行)
+names = get(f('uwld_malaga_cdf').Children,'DisplayName');
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

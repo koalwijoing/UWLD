@@ -1,0 +1,5 @@
+case_tag,method,valid,failure_reason,pass
+const12,M3r9,0,peak_below_threshold,1
+fit_budget_1,M3r9,0,fit_not_converged,1
+wide_blob_sigma25,M3r9,0,invalid_parameters,1
+target_outside_frame,M3r9,0,peak_below_threshold,1

@@ -1,0 +1,28 @@
+{
+  "range": "冻结 5 m、532 nm、0 s、波动种子 638000；24 mm FFT相位场，288²，160层，16步每层",
+  "frozen_estimator": "阶段三 0.60 m 末段条件估计，8个独立候选方向，四段首次自由程；方向混合权重不变",
+  "packets_per_family": [
+    32768,
+    128000,
+    256000,
+    768000
+  ],
+  "chunk_size": 16384,
+  "seed_families": [
+    653101,
+    653102,
+    653103
+  ],
+  "seed_mapping": "family*1000+block, mrg32k3a; 三个独立种子族，各档累积完全相同的前缀块",
+  "targets": {
+    "R3_RSE_pct": 5,
+    "center_L2_RSE_pct": 10,
+    "map144_L2_RSE_pct": 10
+  },
+  "regions": [
+    0.003,
+    0.008,
+    0.012
+  ],
+  "assumptions": "跨种子图像RSE通过三条独立种子族图计算；权重、功率SE从父历史计算。用相同MEX后端对照不同方向提议。"
+}

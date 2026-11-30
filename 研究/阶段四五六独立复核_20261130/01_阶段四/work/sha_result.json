@@ -1,0 +1,11 @@
+{
+ "rows": 834,
+ "ok": 834,
+ "bad_sha": 0,
+ "bad_bytes": 0,
+ "missing": 0,
+ "extra": [],
+ "bad": [],
+ "sum_bytes": 1129783617,
+ "elapsed_s": 1.5419015884399414
+}

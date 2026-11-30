@@ -1,0 +1,887 @@
+{
+ "10m新种子与失光重捕_20261128": {
+  "n": 39,
+  "bytes": 152741920,
+  "cls": {
+   "report": 1,
+   "code": 2,
+   "manifest": 1,
+   "data_csv": 9,
+   "protocol": 1,
+   "log": 4,
+   "figure": 1,
+   "data_mat": 3,
+   "frozen_src": 17
+  },
+  "report": [
+   "10m新种子与失光重捕报告.md"
+  ],
+  "manifest": "SHA256.csv",
+  "man": {
+   "rows": 38,
+   "in_rows": 38,
+   "out_rows": 0,
+   "hit": 38,
+   "in_hit": 38,
+   "out_hit": 0,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": "path,bytes,sha256"
+  },
+  "logs": [
+   "回放复核.log",
+   "波动运行_1.log",
+   "波动运行_2.log",
+   "独立核对.txt"
+  ],
+  "data": [
+   "功率与边界核对.csv",
+   "协议.json",
+   "失光重捕事件.csv",
+   "波动_646120.mat",
+   "波动_646121.mat",
+   "波动_646122.mat",
+   "跟踪逐种子.csv",
+   "逐帧光心指令与功率.csv",
+   "通信汇总.csv",
+   "通信逐种子.csv",
+   "重捕_646120.csv",
+   "重捕_646121.csv",
+   "重捕_646122.csv"
+  ],
+  "figs": [
+   "失光与重捕时序.png"
+  ]
+ },
+ "10m滤波保护修复_20261128": {
+  "n": 16,
+  "bytes": 253788,
+  "cls": {
+   "log": 7,
+   "code": 2,
+   "manifest": 1,
+   "report": 1,
+   "figure": 1,
+   "data_csv": 4
+  },
+  "report": [
+   "修复与验收.md"
+  ],
+  "manifest": "交付SHA256.csv",
+  "man": {
+   "rows": 28,
+   "in_rows": 15,
+   "out_rows": 13,
+   "hit": 27,
+   "in_hit": 15,
+   "out_hit": 12,
+   "mism_in": [],
+   "mism_out": [
+    "E:\\UWLD\\使用说明.md"
+   ],
+   "big": [
+    "..\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "missing": [],
+   "hdr": "Path,Hash"
+  },
+  "logs": [
+   "5m示例.log",
+   "counts_1.log",
+   "counts_1_replay.log",
+   "counts_2.log",
+   "counts_3.log",
+   "gui_0.log",
+   "独立验收.log"
+  ],
+  "data": [
+   "配对验收_645810.csv",
+   "配对验收_645811.csv",
+   "配对验收_645812.csv",
+   "验收汇总.csv"
+  ],
+  "figs": [
+   "滤波保护与译码状态.png"
+  ]
+ },
+ "10m等均功率配对回放_20261128": {
+  "n": 20,
+  "bytes": 151749,
+  "cls": {
+   "report": 1,
+   "code": 3,
+   "manifest": 1,
+   "figure": 1,
+   "data_csv": 8,
+   "log": 5,
+   "protocol": 1
+  },
+  "report": [
+   "10m等平均功率配对报告.md"
+  ],
+  "manifest": "交付SHA256.csv",
+  "man": {
+   "rows": 32,
+   "in_rows": 19,
+   "out_rows": 13,
+   "hit": 32,
+   "in_hit": 19,
+   "out_hit": 13,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": "Path,Hash"
+  },
+  "logs": [
+   "回放_1.log",
+   "回放_2.log",
+   "回放_3.log",
+   "汇总与绘图.log",
+   "独立复核.log"
+  ],
+  "data": [
+   "四档配对汇总.csv",
+   "按光场汇总.csv",
+   "有效与排除帧.csv",
+   "逐对差值.csv",
+   "配对协议.json",
+   "配对原始结果.csv",
+   "配对原始结果_645810.csv",
+   "配对原始结果_645811.csv",
+   "配对原始结果_645812.csv"
+  ],
+  "figs": [
+   "动态与等均功率配对.png"
+  ]
+ },
+ "10m译码根因_20261128": {
+  "n": 39,
+  "bytes": 627558,
+  "cls": {
+   "data_csv": 16,
+   "figure": 1,
+   "report": 1,
+   "code": 8,
+   "manifest": 1,
+   "log": 8,
+   "protocol": 1,
+   "data_mat": 3
+  },
+  "report": [
+   "10m译码根因报告.md"
+  ],
+  "manifest": "交付SHA256.csv",
+  "man": {
+   "rows": 51,
+   "in_rows": 38,
+   "out_rows": 13,
+   "hit": 51,
+   "in_hit": 38,
+   "out_hit": 13,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [
+    "..\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "missing": [],
+   "hdr": "Path,Hash"
+  },
+  "logs": [
+   "光场复核.log",
+   "双理想对照.log",
+   "导频复核.log",
+   "汇总.log",
+   "独立复核.log",
+   "译码_1.log",
+   "译码_2.log",
+   "译码_3.log"
+  ],
+  "data": [
+   "0.40uA导频估计敏感性.csv",
+   "0.45uA理想居中且已知接收参数.csv",
+   "四个深衰落帧.csv",
+   "根因实验协议.json",
+   "根因汇总.csv",
+   "深衰落与码字对应.csv",
+   "码字根因_645810.csv",
+   "码字根因_645811.csv",
+   "码字根因_645812.csv",
+   "诊断输入_645810.mat",
+   "诊断输入_645811.mat",
+   "诊断输入_645812.mat",
+   "译码根因_645810.csv",
+   "译码根因_645811.csv",
+   "译码根因_645812.csv",
+   "逐光场译码根因.csv",
+   "逐帧根因_645810.csv",
+   "逐帧根因_645811.csv",
+   "逐帧根因_645812.csv",
+   "逐码字根因.csv"
+  ],
+  "figs": [
+   "10m深衰落与译码根因.png"
+  ]
+ },
+ "10m跟踪稳定性验证_20261127": {
+  "n": 25,
+  "bytes": 504034,
+  "cls": {
+   "report": 1,
+   "code": 1,
+   "manifest": 2,
+   "protocol": 1,
+   "other": 1,
+   "log": 2,
+   "data_csv": 5,
+   "figure": 1,
+   "frozen_src": 11
+  },
+  "report": [
+   "10m跟踪稳定性报告.md"
+  ],
+  "manifest": "SHA256.csv",
+  "man": {
+   "rows": 24,
+   "in_rows": 24,
+   "out_rows": 0,
+   "hit": 24,
+   "in_hit": 24,
+   "out_hit": 0,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": "path,bytes,sha256"
+  },
+  "logs": [
+   "独立核对.txt",
+   "运行日志.txt"
+  ],
+  "data": [
+   "协议.json",
+   "跟踪与通信汇总.csv",
+   "逐帧光心指令与功率.csv",
+   "逐种子双孔径功率与误码.csv",
+   "逐种子有效率与低功率.csv",
+   "逐种子通信误码.csv"
+  ],
+  "figs": [
+   "跟踪位置与功率.png"
+  ]
+ },
+ "10m通信工作区间_20261128": {
+  "n": 34,
+  "bytes": 1155433,
+  "cls": {
+   "data_csv": 15,
+   "figure": 1,
+   "report": 1,
+   "code": 4,
+   "manifest": 1,
+   "log": 8,
+   "data_mat": 3,
+   "protocol": 1
+  },
+  "report": [
+   "10m通信工作区间复核报告.md"
+  ],
+  "manifest": "交付SHA256.csv",
+  "man": {
+   "rows": 43,
+   "in_rows": 33,
+   "out_rows": 10,
+   "hit": 42,
+   "in_hit": 33,
+   "out_hit": 9,
+   "mism_in": [],
+   "mism_out": [
+    "E:\\UWLD\\uwld_current_replay_data.m"
+   ],
+   "big": [
+    "..\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "missing": [],
+   "hdr": "Path,Hash"
+  },
+  "logs": [
+   "关键点复跑.log",
+   "历史文件保护.log",
+   "回放_1.log",
+   "回放_2.log",
+   "回放_3.log",
+   "独立CSV复核.log",
+   "结果汇总.log",
+   "输入复核.log"
+  ],
+  "data": [
+   "10m工作区间汇总.csv",
+   "功率分档与OOK误码.csv",
+   "各波动种子工作区间.csv",
+   "回放输入_645810.mat",
+   "回放输入_645811.mat",
+   "回放输入_645812.mat",
+   "逐帧功率_645810.csv",
+   "逐帧功率_645811.csv",
+   "逐帧功率_645812.csv",
+   "逐帧功率与排除.csv",
+   "逐帧误码.csv",
+   "逐帧误码_645810.csv",
+   "逐帧误码_645811.csv",
+   "逐帧误码_645812.csv",
+   "逐种子回放.csv",
+   "逐种子回放_645810.csv",
+   "逐种子回放_645811.csv",
+   "逐种子回放_645812.csv",
+   "验证协议.json"
+  ],
+  "figs": [
+   "10m通信工作区间.png"
+  ]
+ },
+ "10m重捕后持续跟踪_20261128": {
+  "n": 44,
+  "bytes": 229621393,
+  "cls": {
+   "report": 1,
+   "code": 2,
+   "manifest": 1,
+   "protocol": 1,
+   "log": 5,
+   "data_csv": 8,
+   "data_mat": 3,
+   "figure": 2,
+   "frozen_src": 21
+  },
+  "report": [
+   "10m重捕后持续跟踪报告.md"
+  ],
+  "manifest": "SHA256.csv",
+  "man": {
+   "rows": 45,
+   "in_rows": 43,
+   "out_rows": 2,
+   "hit": 45,
+   "in_hit": 43,
+   "out_hit": 2,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [
+    "..\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "missing": [],
+   "hdr": "path,bytes,sha256"
+  },
+  "logs": [
+   "双光斑回放.log",
+   "持续跟踪回放.log",
+   "波动运行_1.log",
+   "波动运行_2.log",
+   "独立核对.txt"
+  ],
+  "data": [
+   "协议.json",
+   "持续重捕统计.csv",
+   "接收逐种子.csv",
+   "波动_646340.mat",
+   "波动_646341.mat",
+   "波动_646342.mat",
+   "逐帧指令与接收功率.csv",
+   "配对汇总.csv",
+   "双光斑压力\\持续重捕统计.csv",
+   "双光斑压力\\接收逐种子.csv",
+   "双光斑压力\\逐帧指令与接收功率.csv",
+   "双光斑压力\\配对汇总.csv"
+  ],
+  "figs": [
+   "重捕后的持续指向误差.png",
+   "双光斑压力\\重捕后的持续指向误差.png"
+  ]
+ },
+ "10m重捕定位改进_20261128": {
+  "n": 40,
+  "bytes": 153000087,
+  "cls": {
+   "report": 1,
+   "code": 2,
+   "manifest": 1,
+   "protocol": 1,
+   "figure": 2,
+   "data_csv": 5,
+   "log": 4,
+   "data_mat": 3,
+   "frozen_src": 21
+  },
+  "report": [
+   "10m重捕定位改进报告.md"
+  ],
+  "manifest": "SHA256.csv",
+  "man": {
+   "rows": 41,
+   "in_rows": 39,
+   "out_rows": 2,
+   "hit": 41,
+   "in_hit": 39,
+   "out_hit": 2,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [
+    "..\\5m与10m同条件验证_20261127\\UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "missing": [],
+   "hdr": "path,bytes,sha256"
+  },
+  "logs": [
+   "回放对照.log",
+   "波动运行_1.log",
+   "波动运行_2.log",
+   "独立核对.txt"
+  ],
+  "data": [
+   "协议.json",
+   "原失败样本首帧局部功率.csv",
+   "接收逐种子.csv",
+   "波动_646230.mat",
+   "波动_646231.mat",
+   "波动_646232.mat",
+   "逐帧定位与功率.csv",
+   "配对结果汇总.csv",
+   "重捕事件.csv"
+  ],
+  "figs": [
+   "原失败帧局部质心诊断.png",
+   "独立重捕定位对照.png"
+  ]
+ },
+ "5m与10m同条件验证_20261127": {
+  "n": 49,
+  "bytes": 623960915,
+  "cls": {
+   "code": 4,
+   "log": 6,
+   "manifest": 1,
+   "report": 1,
+   "data_csv": 11,
+   "other": 2,
+   "figure": 1,
+   "protocol": 4,
+   "frozen_src": 17,
+   "data_mat": 2
+  },
+  "report": [
+   "同条件距离对照报告.md"
+  ],
+  "manifest": "SHA256.csv",
+  "man": {
+   "rows": 54,
+   "in_rows": 48,
+   "out_rows": 6,
+   "hit": 49,
+   "in_hit": 48,
+   "out_hit": 1,
+   "mism_in": [],
+   "mism_out": [
+    "E:\\UWLD\\uwld_app.m",
+    "E:\\UWLD\\uwld_link_panel.m",
+    "E:\\UWLD\\uwld_receiver_replay.m",
+    "E:\\UWLD\\uwld_receiver_session.m",
+    "E:\\UWLD\\uwld_run.m"
+   ],
+   "big": [
+    "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\仿真结果.mat",
+    "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat"
+   ],
+   "missing": [],
+   "hdr": "path,bytes,sha256"
+  },
+  "logs": [
+   "GUI验收.log",
+   "回放分析.log",
+   "回放帧审查.log",
+   "旧档和分析工具回归.log",
+   "运行_10m.log",
+   "运行_5m.log"
+  ],
+  "data": [
+   "回放帧排除明细.csv",
+   "散射精度.csv",
+   "波动诊断.csv",
+   "逐种子双孔径功率与误码.csv",
+   "配对差与种子间95区间.csv",
+   "配对汇总.csv",
+   "配对逐帧功率.csv",
+   "配置_10m.json",
+   "配置_5m.json",
+   "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\仿真结果.mat",
+   "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\子谐波6级_蒙特卡洛账本.csv",
+   "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\子谐波6级_逐帧数据.csv",
+   "UWLD_20261127_193539_710_tp1df88d8d_afb4_43f6_9438_9a097a8288b8\\结果概要.json",
+   "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\仿真结果.mat",
+   "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\子谐波6级_蒙特卡洛账本.csv",
+   "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\子谐波6级_逐帧数据.csv",
+   "UWLD_20261127_193635_522_tp986e20fc_2190_47f1_b5dd_180e18e1f791\\结果概要.json"
+  ],
+  "figs": [
+   "距离对照.png"
+  ]
+ },
+ "5m动态散射_20261129": {
+  "n": 18,
+  "bytes": 11168439,
+  "cls": {
+   "report": 1,
+   "code": 5,
+   "log": 3,
+   "manifest": 1,
+   "figure": 2,
+   "data_csv": 3,
+   "data_mat": 1,
+   "protocol": 2
+  },
+  "report": [
+   "5m动态散射阶段报告.md"
+  ],
+  "manifest": "SHA256.csv",
+  "man": {
+   "rows": 25,
+   "in_rows": 17,
+   "out_rows": 8,
+   "hit": 25,
+   "in_hit": 17,
+   "out_hit": 8,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": "file,bytes,sha256"
+  },
+  "logs": [
+   "R2025a最小验证.log",
+   "R2025a结果复核.log",
+   "R2025a运行.log"
+  ],
+  "data": [
+   "结果\\共同入窗父历史落点.csv",
+   "结果\\逐种子功率与能量.csv",
+   "结果\\配对功率汇总.csv",
+   "结果\\配对父历史与光场.mat",
+   "结果\\配置.json",
+   "结果\\验证.json"
+  ],
+  "figs": [
+   "结果\\5m三时刻联合光场.png",
+   "结果\\5m动态散射快照与功率.png"
+  ]
+ },
+ "三维光强界面验收_20261128": {
+  "n": 5,
+  "bytes": 455304,
+  "cls": {
+   "code": 1,
+   "figure": 3,
+   "log": 1
+  },
+  "report": [],
+  "manifest": "",
+  "man": {
+   "rows": 0,
+   "in_rows": 0,
+   "out_rows": 0,
+   "hit": 0,
+   "in_hit": 0,
+   "out_hit": 0,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": ""
+  },
+  "logs": [
+   "界面验收.log"
+  ],
+  "data": [],
+  "figs": [
+   "三维光强.png",
+   "三维光斑单图.png",
+   "二维光斑.png"
+  ]
+ },
+ "参数公式界面验收_20261129": {
+  "n": 4,
+  "bytes": 257424,
+  "cls": {
+   "log": 1,
+   "figure": 3
+  },
+  "report": [],
+  "manifest": "",
+  "man": {
+   "rows": 0,
+   "in_rows": 0,
+   "out_rows": 0,
+   "hit": 0,
+   "in_hit": 0,
+   "out_hit": 0,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": ""
+  },
+  "logs": [
+   "R2025a验收.log"
+  ],
+  "data": [],
+  "figs": [
+   "判决噪声模型公式.png",
+   "接收孔径与功率公式.png",
+   "束腰参数与高斯传播公式.png"
+  ]
+ },
+ "参数分类界面验收_20261128": {
+  "n": 6,
+  "bytes": 162553,
+  "cls": {
+   "log": 3,
+   "code": 1,
+   "figure": 2
+  },
+  "report": [],
+  "manifest": "",
+  "man": {
+   "rows": 0,
+   "in_rows": 0,
+   "out_rows": 0,
+   "hit": 0,
+   "in_hit": 0,
+   "out_hit": 0,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": ""
+  },
+  "logs": [
+   "R2025a分类通过.log",
+   "R2025a最终验收.log",
+   "R2025a验收.log"
+  ],
+  "data": [],
+  "figs": [
+   "参数说明与适用条件.png",
+   "通信与噪声设置.png"
+  ]
+ },
+ "各向异性与Málaga验收_20261128": {
+  "n": 24,
+  "bytes": 401610,
+  "cls": {
+   "code": 4,
+   "figure": 2,
+   "manifest": 2,
+   "report": 2,
+   "data_csv": 3,
+   "log": 8,
+   "protocol": 2,
+   "data_mat": 1
+  },
+  "report": [
+   "各向异性与Málaga验收报告.md",
+   "第二次复核与模型口径更正.md"
+  ],
+  "manifest": "SHA256.csv",
+  "man": {
+   "rows": 30,
+   "in_rows": 21,
+   "out_rows": 9,
+   "hit": 22,
+   "in_hit": 21,
+   "out_hit": 1,
+   "mism_in": [],
+   "mism_out": [
+    "E:\\UWLD\\uwld_app.m",
+    "E:\\UWLD\\uwld_defaults.m",
+    "E:\\UWLD\\uwld_run.m",
+    "E:\\UWLD\\uwld_cache.m",
+    "E:\\UWLD\\uwld_wave.m",
+    "E:\\UWLD\\uwld_turbulence_geometry.m",
+    "E:\\UWLD\\uwld_fit_malaga.m",
+    "E:\\UWLD\\使用说明.md"
+   ],
+   "big": [],
+   "missing": [],
+   "hdr": "Path,SHA256"
+  },
+  "logs": [
+   "数值终验.log",
+   "数学验收.log",
+   "方向性终验.log",
+   "方向性验收.log",
+   "最终界面验收.log",
+   "界面回归.log",
+   "界面终验.log",
+   "界面验收.log"
+  ],
+  "data": [
+   "归档功率拟合.csv",
+   "方位角与光斑对照.csv",
+   "验收指标.json",
+   "UWLD_20261128_113105_465_tp992c4dc7_2b8f_4d02_8d0e_39b6562822a0\\仿真结果.mat",
+   "UWLD_20261128_113105_465_tp992c4dc7_2b8f_4d02_8d0e_39b6562822a0\\子谐波0级_逐帧数据.csv",
+   "UWLD_20261128_113105_465_tp992c4dc7_2b8f_4d02_8d0e_39b6562822a0\\结果概要.json"
+  ],
+  "figs": [
+   "Málaga拟合.png",
+   "信道设置.png"
+  ]
+ },
+ "接收机与BER专项_20261128": {
+  "n": 23,
+  "bytes": 617542,
+  "cls": {
+   "data_csv": 8,
+   "log": 6,
+   "figure": 3,
+   "code": 3,
+   "manifest": 1,
+   "report": 1,
+   "protocol": 1
+  },
+  "report": [
+   "接收机与BER专项报告.md"
+  ],
+  "manifest": "交付SHA256.csv",
+  "man": {
+   "rows": 40,
+   "in_rows": 21,
+   "out_rows": 19,
+   "hit": 38,
+   "in_hit": 21,
+   "out_hit": 17,
+   "mism_in": [],
+   "mism_out": [
+    "E:\\UWLD\\uwld_app.m",
+    "E:\\UWLD\\uwld_wave.m"
+   ],
+   "big": [],
+   "missing": [],
+   "hdr": "Path,Hash"
+  },
+  "logs": [
+   "UI.log",
+   "archive.log",
+   "constant.log",
+   "constant_final.log",
+   "ldpc.log",
+   "plots.log"
+  ],
+  "data": [
+   "10m回放汇总.csv",
+   "10m逐帧功率与排除.csv",
+   "10m逐种子回放.csv",
+   "BER功率噪声汇总.csv",
+   "LDPC定功率工作点.csv",
+   "恒定功率LDPC逐种子.csv",
+   "恒定功率逐种子.csv",
+   "物理噪声方差核对.csv",
+   "验证协议.json"
+  ],
+  "figs": [
+   "BER功率与噪声曲线.png",
+   "LDPC译码工作点.png",
+   "湍流统计口径.png"
+  ]
+ },
+ "项目整改验收_20261128": {
+  "n": 16,
+  "bytes": 107119,
+  "cls": {
+   "log": 8,
+   "code": 3,
+   "manifest": 1,
+   "report": 1,
+   "data_csv": 2,
+   "figure": 1
+  },
+  "report": [
+   "整改与验收报告.md"
+  ],
+  "manifest": "交付SHA256.csv",
+  "man": {
+   "rows": 83,
+   "in_rows": 9,
+   "out_rows": 74,
+   "hit": 68,
+   "in_hit": 9,
+   "out_hit": 59,
+   "mism_in": [],
+   "mism_out": [
+    "E:\\UWLD\\uwld_app.m",
+    "E:\\UWLD\\uwld_ber_mitigation.m",
+    "E:\\UWLD\\uwld_current_replay_data.m",
+    "E:\\UWLD\\uwld_link_panel.m",
+    "E:\\UWLD\\uwld_ook.m",
+    "E:\\UWLD\\uwld_receiver_replay.m",
+    "E:\\UWLD\\uwld_receiver_session.m",
+    "E:\\UWLD\\uwld_receiver_settings.m",
+    "E:\\UWLD\\uwld_replay_data.m",
+    "E:\\UWLD\\uwld_replay_ook_ldpc.m",
+    "E:\\UWLD\\uwld_scenario_scan.m",
+    "E:\\UWLD\\uwld_turbulence_stats.m",
+    "E:\\UWLD\\uwld_version_stamp.m",
+    "E:\\UWLD\\uwld_wave.m",
+    "E:\\UWLD\\使用说明.md"
+   ],
+   "big": [],
+   "missing": [],
+   "hdr": "Path,Hash"
+  },
+  "logs": [
+   "R2025a数值终验.log",
+   "R2025a界面终验.log",
+   "数值复验.log",
+   "数值验收.log",
+   "最终交付数值验收.log",
+   "最终交付界面验收.log",
+   "最终数值验收.log",
+   "界面验收.log"
+  ],
+  "data": [
+   "相位谱格点对照.csv",
+   "相函数接收功率对照.csv"
+  ],
+  "figs": [
+   "研究工具验收.png"
+  ]
+ },
+ "末端散射分层_frozen": {
+  "n": 3,
+  "bytes": 15990,
+  "cls": {
+   "code": 2,
+   "report": 1
+  },
+  "report": [
+   "README.md"
+  ],
+  "manifest": "",
+  "man": {
+   "rows": 0,
+   "in_rows": 0,
+   "out_rows": 0,
+   "hit": 0,
+   "in_hit": 0,
+   "out_hit": 0,
+   "mism_in": [],
+   "mism_out": [],
+   "big": [],
+   "missing": [],
+   "hdr": ""
+  },
+  "logs": [],
+  "data": [],
+  "figs": []
+ }
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "name": "10m旧档MAT",
+  "path": "E:/UWLD/结果/UWLD_20261125_195750_189_tp51364438_0d12_4562_b969_a95bfdb07c38/仿真结果.mat",
+  "bytes": 65450227,
+  "sha256": "430B48AEEDB2C5C508F62ED86B753BD6CD0FFFF5A097E6F727A850458A5E3D6D",
+  "mtime": "2026-11-25T11:57:51.952Z"
+ },
+ {
+  "name": "UWLD-Sim labels.csv",
+  "path": "E:/UWLD/数据集/UWLD-Sim-v0.1/labels.csv",
+  "bytes": 283263,
+  "sha256": "8A52232AA0D911B374F3058C295131F20A613CCA673BA0450590A4263CE04834",
+  "mtime": "2026-11-24T03:36:45.101Z"
+ },
+ {
+  "name": "UWLD-Sim manifest.csv",
+  "path": "E:/UWLD/数据集/UWLD-Sim-v0.1/manifest.csv",
+  "bytes": 866824,
+  "sha256": "E190C32D5E7E3645B5A5C8ABC9FDAB4E1EFA49F79E1A5B9CF6F974A184C0BE35",
+  "mtime": "2026-11-24T03:36:45.213Z"
+ },
+ {
+  "name": "UWLD-Sim README.md",
+  "path": "E:/UWLD/数据集/UWLD-Sim-v0.1/README.md",
+  "bytes": 2988,
+  "sha256": "9906E3939E1C2D6115ACCA4CDE64CB98280EAFEF242023D7FFC7C008BAFB8D86",
+  "mtime": "2026-11-24T03:36:45.400Z"
+ },
+ {
+  "name": "UWLD-Sim SHA256.csv",
+  "path": "E:/UWLD/数据集/UWLD-Sim-v0.1/SHA256.csv",
+  "bytes": 2158,
+  "sha256": "63A9C6F68C2549D5270F52F9629A8643266CB9EBA208F5101DDEB91E1EC8E509",
+  "mtime": "2026-11-24T03:36:49.592Z"
+ },
+ {
+  "name": "旧噪声扫描CSV",
+  "path": "C:/Users/qq226/Desktop/基金/tmp/10m接收噪声扫描.csv",
+  "bytes": 660,
+  "sha256": "C5AB202E6AFA01A58B00A9938869B84C87D6E7C5918CDE3D9FFBC28503977655",
+  "mtime": "2026-11-27T06:53:44.344Z"
+ },
+ {
+  "name": "旧噪声扫描脚本",
+  "path": "C:/Users/qq226/Desktop/基金/tmp/uwld_public_noise_sweep_20261127.m",
+  "bytes": 1419,
+  "sha256": "1EA6FD24A6ACD81A8A9398F6056D00CCA5762D12EC9A3F0E76D6223645FC3D04",
+  "mtime": "2026-11-27T06:52:48.694Z"
+ }
+]
