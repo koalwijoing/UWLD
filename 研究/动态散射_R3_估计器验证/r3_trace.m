@@ -143,7 +143,7 @@ while ~isempty(ids)
     dirPhase = ds_rotate(dir(ids,:),inversePhase(u1),2*pi*u2);
     if options.outer_mix > 0 && b > 0
         rr = rand(outerRng,N,3); rr = rr(ids,:);
-        [vT,~,validT] = r2_outer_target(pos(ids,:),rr,p.distance_m,p.window_m/2,options.outer_half_m);
+        [vT,validT] = r3_outer_target(pos(ids,:),rr,p.distance_m,p.window_m/2,options.outer_half_m);
         inc = dir(ids,:);
         pdfP = r2_phase_pdf(inc,dirPhase,sphere);
         pick = rand(outerRng,N,1); pick = pick(ids,:) < options.outer_mix;
@@ -152,7 +152,8 @@ while ~isempty(ids)
         pdfV = r2_phase_pdf(inc,v,sphere);
         geom = struct('L_m',p.distance_m,'half_m',p.window_m/2,'ring_m',options.outer_half_m,'area_m2',4*((p.window_m/2)^2-options.outer_half_m^2));
         qo = qOuter(pos(ids,:),v,geom);
-        q = (1-options.outer_mix).*pdfV + options.outer_mix.*qo;
+        beta_eff = options.outer_mix.*double(validT);
+        q = (1-beta_eff).*pdfV + beta_eff.*qo;
         q = max(q,1e-300);
         iw(ids) = iw(ids).*pdfV./q;
         dir(ids,:) = v;
@@ -268,4 +269,21 @@ mu = min(1,max(-1,sum(v.*inc,2)));
 j = discretize(mu,[-Inf;sphere.cdf_mu(2:end-1);Inf]);
 p = diff(sphere.unique_cdf)./(2*pi*diff(sphere.cdf_mu));
 pdf = p(j);
+end
+
+
+function [v,valid] = r3_outer_target(position,rr,L,half,ring)
+% 外方环目标点：条带概率按面积计算，返回方向与有效性。
+m=size(position,1); v=zeros(m,3); valid=false(m,1);
+if ring<=0 || ring>=half, return; end
+d=L-position(:,3); A=4*(half^2-ring^2); pL=2*half*(half-ring)/A; pR=pL; pB=2*ring*(half-ring)/A; pT=pB;
+cum=[pL,pL+pR,pL+pR+pB,1]; s=rr(:,1); tx=zeros(m,1); ty=zeros(m,1);
+i1=s<cum(1); i2=s>=cum(1)&s<cum(2); i3=s>=cum(2)&s<cum(3); i4=s>=cum(3);
+tx(i1)=-half+(half-ring)*rr(i1,2); ty(i1)=-half+2*half*rr(i1,3);
+tx(i2)= ring+(half-ring)*rr(i2,2); ty(i2)=-half+2*half*rr(i2,3);
+ty(i3)=-half+(half-ring)*rr(i3,2); tx(i3)=-ring+2*ring*rr(i3,3);
+ty(i4)= ring+(half-ring)*rr(i4,2); tx(i4)=-ring+2*ring*rr(i4,3);
+v=[tx-position(:,1),ty-position(:,2),d];
+r=sqrt(sum(v.^2,2)); valid=d>0 & r>0;
+v(valid,:)=v(valid,:)./r(valid);
 end

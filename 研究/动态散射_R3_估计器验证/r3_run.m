@@ -1,4 +1,4 @@
-function r3_run(worker, design)
+function r3_run(worker, design, frames)
 if nargin<2, design="r3"; end
 root=fileparts(mfilename('fullpath'));
 research=fileparts(root);
@@ -14,11 +14,15 @@ p.packets=cfg.parents_per_group;
 p.wave_seed=cfg.wave_seeds(worker);
 p.frames=max(cfg.frames);
 p.fps=25;
+if nargin<3, frames=cfg.frames; end
+cfg.frames=frames(:);
 dx=p.window_m/p.grid;
 nodes=((0:p.grid-1)-p.grid/2)*dx;
 edges=[nodes-dx/2,nodes(end)+dx/2];
 radii=[p.main_radius_m,p.comparison_radius_m];
 weight={uwld_disk_cells(nodes,edges,dx,radii(1),[0,0]),uwld_disk_cells(nodes,edges,dx,radii(2),[0,0])};
+tag=r3_cache_tag(stage6,root);
+fprintf('CACHE_TAG %s\n',tag);
 u7_wave_selected(p,[],@shot,cfg.frames(:).');
 
     function shot(frame,t,W,phase)
@@ -44,7 +48,7 @@ u7_wave_selected(p,[],@shot,cfg.frames(:).');
             atomic(path,solar);
         end
         for seed=cfg.mc_seeds(:).'
-                name=sprintf('%s_%d_%03d_%d.mat',design,p.wave_seed,frame,seed);
+                name=sprintf('%s_%s_%d_%03d_%d.mat',design,tag,p.wave_seed,frame,seed);
                 out=fullfile(root,'原始',name);
                 if isfile(out), continue; end
                 t0=cputime;
