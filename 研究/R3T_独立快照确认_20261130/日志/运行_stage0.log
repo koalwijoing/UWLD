@@ -1,0 +1,7 @@
+START stage 0 2026-11-30 19:56:28
+R3TC MATLAB 25.1.0.2943329 (R2025a) stage=0 snapshots=6 groups/snapshot=12
+ERR 找不到 s3_advance。
+STK fingerprint L173
+STK r3tc_run L22
+STK run_r3tc L16
+END stage 0 2026-11-30 19:56:29 wall=0.4 s cpu=0.6 s

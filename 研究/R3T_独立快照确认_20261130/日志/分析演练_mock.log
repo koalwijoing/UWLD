@@ -1,0 +1,17 @@
+# 分析脚本 final 路径演练（冻结前，2026-11-30 19:55:07）：临时目录 E:/r3tc_mock_tmp，用开发快照 24 个原始 MAT 的硬链接冒充 6×12×2，演练后删除
+INCOMPLETE-RUN exit 2 INCOMPLETE missing=1 partial=0：按协议不读取任何功率数据。 
+FULL-RUN exit 0
+REGION S1 window diff 0.491% ci95 [-1.392, 2.374] bonf [-2.788, 3.771] sd_g 2.96% corr 0.925
+REGION S1 R3mm diff -0.644% ci95 [-2.707, 1.419] bonf [-4.237, 2.949] sd_g 3.25% corr 0.931
+REGION S1 R055mm diff -3.221% ci95 [-9.470, 3.028] bonf [-14.105, 7.663] sd_g 9.84% corr 0.395
+L2 S1 全窗 legacy 84.01% r3t 83.80% eta 0.978 cpu_ratio 0.983
+L2 S1 中心 legacy 60.32% r3t 60.44% eta 0.986 cpu_ratio 0.983
+RERUN exit 1 判定.json 已存在：按协议 final 只运行一次。
+BASELINE
+  VERDICT pass snapshots passed 6/6 integrity_ok True mean_shift_flags 0 unadjusted95_flags 0
+SHA-MISMATCH
+  VERDICT integrity_fail snapshots passed 6/6 integrity_ok False mean_shift_flags 0 unadjusted95_flags 0
+FIELD-FAIL
+  VERDICT integrity_fail snapshots passed 6/6 integrity_ok False mean_shift_flags 0 unadjusted95_flags 0
+RESTORED
+  VERDICT pass snapshots passed 6/6 integrity_ok True mean_shift_flags 0 unadjusted95_flags 0

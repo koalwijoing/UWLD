@@ -1,0 +1,4 @@
+SELFTEST compared 78 numeric fields, worst relative difference 0
+SELFTEST integrity: all ok=True, bookkeeping max 2.65e-23 W, closure max |5.88e-15|, ordinary events 18
+SELFTEST 3mm diff -0.6442% TOST t=4.501/6.149 pass=True logratio90 [0.9764, 1.0092] leave1out min t 4.017; Bonferroni 99.7222% interval [-4.237%, 2.949%]
+SELFTEST PASS

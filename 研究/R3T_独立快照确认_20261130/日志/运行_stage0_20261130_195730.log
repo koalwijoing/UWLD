@@ -1,0 +1,31 @@
+START stage 0 2026-11-30 19:57:30
+R3TC MATLAB 25.1.0.2943329 (R2025a) stage=0 snapshots=6 groups/snapshot=12
+R3TC TAG 6d2d24457bf3be00 (27 files; 25 shared entries identical to R3T tag d9f2c11bedd66e8e)
+R3TC SRC r3_trace                 e3336b05ea55847b E:\UWLD\研究\动态散射_R3_估计器验证\r3_trace.m
+R3TC SRC r3_conditional           3afd3f02e38641ec E:\UWLD\研究\动态散射_R3_估计器验证\r3_conditional.m
+R3TC SRC r3_multiple              684292b6b2001a65 E:\UWLD\研究\动态散射_R3_估计器验证\r3_multiple.m
+R3TC SRC r3_area_dir              7ea82d482d956a8d E:\UWLD\研究\动态散射_R3_估计器验证\r3_area_dir.m
+R3TC SRC r3_qarea                 dec50482251f0b73 E:\UWLD\研究\动态散射_R3_估计器验证\r3_qarea.m
+R3TC SRC r3_phase_pdf             c3baf0d745c3d475 E:\UWLD\研究\动态散射_R3_估计器验证\r3_phase_pdf.m
+R3TC SRC qOuter                   f84e90c33258a7a5 E:\UWLD\研究\动态散射_R3_估计器验证\qOuter.m
+R3TC SRC p6_trace                 1c596dea90ea9995 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_trace.m
+R3TC SRC p6_conditional           5d9a6468addea795 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_conditional.m
+R3TC SRC p6_advance               103dbcee261677d3 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_advance.m
+R3TC SRC p6_ray_mex               b78688ae3db4a3cd E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_ray_mex.mexw64
+R3TC SRC s3_advance               642dc9be0cde592e E:\UWLD\研究\动态散射阶段三_20261129\s3_advance.m
+R3TC SRC ds_first_flight          5d155a6603386622 E:\UWLD\研究\动态散射阶段一二_20261129\ds_first_flight.m
+R3TC SRC ds_rotate                c9fb1d680529fbb0 E:\UWLD\研究\动态散射阶段一二_20261129\ds_rotate.m
+R3TC SRC ds_medium                bbe1c261665af8fc E:\UWLD\研究\动态散射阶段一二_20261129\ds_medium.m
+R3TC SRC u7_wave_selected         27ac9c88a2e69ad2 E:\UWLD\研究\阶段四配对功率矩独立验收_20261130\u7_wave_selected.m
+R3TC SRC u4_setup                 1d02d87dfa3e3f22 E:\UWLD\研究\动态散射估计器与应用验收_20261129\u4_setup.m
+R3TC SRC u3_setup                 07d9ce3c0c2e86f0 E:\UWLD\研究\动态散射阶段三预算补充_20261129\u3_setup.m
+R3TC SRC uwld_scatter_phase       cd26f04e88a1d396 E:\UWLD\uwld_scatter_phase.m
+R3TC SRC uwld_mie_sphere          6fa253b18a54b9a9 E:\UWLD\uwld_mie_sphere.m
+R3TC SRC uwld_defaults            bf0d99356f2e39c9 E:\UWLD\uwld_defaults.m
+R3TC SRC uwld_source_pointing     6c58661a3343dcf0 E:\UWLD\uwld_source_pointing.m
+R3TC SRC uwld_turbulence_geometry 52952f408da1bd11 E:\UWLD\uwld_turbulence_geometry.m
+R3TC SRC uwld_disk_cells          4749ab99f471661b E:\UWLD\uwld_disk_cells.m
+R3TC SRC 冻结协议(确认)                 264507f0b3806053 E:\UWLD\研究\R3T_独立快照确认_20261130\冻结协议.json
+R3TC SRC 冻结协议(阶段六)                bf69ca5dd1dd5fa8 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\冻结协议.json
+R3TC SRC r3tc_run                 ee4e991b81e3ec48 E:\UWLD\研究\R3T_独立快照确认_20261130\r3tc_run.m
+END stage 0 2026-11-30 19:57:37 wall=7.3 s cpu=6.8 s
