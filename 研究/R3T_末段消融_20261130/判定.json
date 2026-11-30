@@ -1,0 +1,247 @@
+{
+ "tag": "d9f2c11bedd66e8e",
+ "groups": 12,
+ "seeds": [
+  683001,
+  683002,
+  683003,
+  683004,
+  683005,
+  683006,
+  683007,
+  683008,
+  683009,
+  683010,
+  683011,
+  683012
+ ],
+ "integrity_ok": true,
+ "verdict": "pass",
+ "primary": {
+  "region": "R3mm",
+  "groups": 12,
+  "legacy_W": 6.438455943492517e-07,
+  "r3t_W": 6.396980952973848e-07,
+  "diff_pct": -0.6441760397629179,
+  "ci95_lo_pct": -2.707149833760266,
+  "ci95_hi_pct": 1.4187977542344303,
+  "ci90_lo_pct": -2.327451050063245,
+  "ci90_hi_pct": 1.039098970537409,
+  "sd_diff_group_pct": 3.246887339974402,
+  "corr_group": 0.9311532714728225,
+  "sd_legacy_group_pct": 7.273718254787736,
+  "sd_r3t_group_pct": 8.64594016862992,
+  "t_lower": 4.500737215797613,
+  "t_upper": 6.149341655721263,
+  "t_crit": 1.7958848187040433,
+  "tost_pass": true,
+  "ci95_contains_zero": true,
+  "sd_diff_parent_pct": 2.8350947126325505,
+  "parent_kurtosis": 85.01356176235323,
+  "top1_share": 0.014350732042463583,
+  "top10_share": 0.043465846926085475
+ },
+ "secondary": [
+  {
+   "region": "window",
+   "groups": 12,
+   "legacy_W": 3.083888723839337e-06,
+   "r3t_W": 3.0990405505140794e-06,
+   "diff_pct": 0.4913220946532167,
+   "ci95_lo_pct": -1.3916744604293472,
+   "ci95_hi_pct": 2.3743186497357804,
+   "ci90_lo_pct": -1.0451012253495369,
+   "ci90_hi_pct": 2.027745414655971,
+   "sd_diff_group_pct": 2.9636235291512616,
+   "corr_group": 0.9250782157204497,
+   "sd_legacy_group_pct": 5.945989284806482,
+   "sd_r3t_group_pct": 7.419836511589135,
+   "t_lower": 6.198767105374942,
+   "t_upper": 5.412910924396459,
+   "t_crit": 1.7958848187040433,
+   "tost_pass": null,
+   "ci95_contains_zero": true,
+   "sd_diff_parent_pct": 2.5871206392307795,
+   "parent_kurtosis": 14469.440067268128,
+   "top1_share": 0.38245636110795256,
+   "top10_share": 0.4489493910561422
+  },
+  {
+   "region": "R055mm",
+   "groups": 12,
+   "legacy_W": 6.955746907297677e-08,
+   "r3t_W": 6.731692740354166e-08,
+   "diff_pct": -3.2211374267865267,
+   "ci95_lo_pct": -9.47024936804883,
+   "ci95_hi_pct": 3.027974514475776,
+   "ci90_lo_pct": -8.32007469778015,
+   "ci90_hi_pct": 1.8777998442070962,
+   "sd_diff_group_pct": 9.835395150052747,
+   "corr_group": 0.394742841573705,
+   "sd_legacy_group_pct": 9.29067685652808,
+   "sd_r3t_group_pct": 8.552952799044354,
+   "t_lower": 0.6443580547423232,
+   "t_upper": 2.8136859050182386,
+   "t_crit": 1.7958848187040433,
+   "tost_pass": null,
+   "ci95_contains_zero": true,
+   "sd_diff_parent_pct": 10.318634311814252,
+   "parent_kurtosis": 339.7103559572586,
+   "top1_share": 0.021722816149497514,
+   "top10_share": 0.12041525460446222
+  }
+ ],
+ "efficiency": [
+  {
+   "region": "全窗",
+   "groups": 12,
+   "L2_legacy_pct": 84.00797655209126,
+   "L2_r3t_pct": 83.80292215177782,
+   "L2_legacy_4group_equiv_pct": 145.506083629277,
+   "L2_r3t_4group_equiv_pct": 145.15091898961853,
+   "cpu_ratio": 0.9826209488022547,
+   "equal_cpu_variance_ratio": 0.9778298599302292
+  },
+  {
+   "region": "中心",
+   "groups": 12,
+   "L2_legacy_pct": 60.3246918123814,
+   "L2_r3t_pct": 60.44349115658739,
+   "L2_legacy_4group_equiv_pct": 104.48543116997884,
+   "L2_r3t_4group_equiv_pct": 104.69119767004948,
+   "cpu_ratio": 0.9826209488022547,
+   "equal_cpu_variance_ratio": 0.9864949733690618
+  }
+ ],
+ "cpu": {
+  "legacy_cpu_mean_s": 2.7721354166666665,
+  "legacy_cpu_sd_s": 0.4098105731280464,
+  "r3t_cpu_mean_s": 2.7239583333333335,
+  "r3t_cpu_sd_s": 0.48992573455452193,
+  "legacy_wall_mean_s": 2.5919499333333333,
+  "r3t_wall_mean_s": 2.51353395,
+  "cpu_ratio": 0.9826209488022547
+ },
+ "checks": [
+  {
+   "seed": 683001,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 2,
+   "closure_legacy": -4.3298697960381105e-15,
+   "closure_r3t": -4.3298697960381105e-15
+  },
+  {
+   "seed": 683002,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 1,
+   "closure_legacy": -2.9976021664879227e-15,
+   "closure_r3t": -2.9976021664879227e-15
+  },
+  {
+   "seed": 683003,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 1,
+   "closure_legacy": -4.107825191113079e-15,
+   "closure_r3t": -3.885780586188048e-15
+  },
+  {
+   "seed": 683004,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 6,
+   "closure_legacy": -4.3298697960381105e-15,
+   "closure_r3t": -4.107825191113079e-15
+  },
+  {
+   "seed": 683005,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 0,
+   "closure_legacy": -5.88418203051333e-15,
+   "closure_r3t": -5.662137425588298e-15
+  },
+  {
+   "seed": 683006,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 3,
+   "closure_legacy": -3.885780586188048e-15,
+   "closure_r3t": -3.774758283725532e-15
+  },
+  {
+   "seed": 683007,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 0,
+   "closure_legacy": -4.3298697960381105e-15,
+   "closure_r3t": -4.107825191113079e-15
+  },
+  {
+   "seed": 683008,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 1,
+   "closure_legacy": -3.6637359812630166e-15,
+   "closure_r3t": -3.6637359812630166e-15
+  },
+  {
+   "seed": 683009,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 2,
+   "closure_legacy": -4.9960036108132044e-15,
+   "closure_r3t": -5.218048215738236e-15
+  },
+  {
+   "seed": 683010,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 1,
+   "closure_legacy": -2.7755575615628914e-15,
+   "closure_r3t": -2.9976021664879227e-15
+  },
+  {
+   "seed": 683011,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 0,
+   "closure_legacy": -3.6637359812630166e-15,
+   "closure_r3t": -3.4416913763379853e-15
+  },
+  {
+   "seed": 683012,
+   "final_state_identical": true,
+   "ordinary_identical": true,
+   "ordinary_events": 1,
+   "closure_legacy": -3.885780586188048e-15,
+   "closure_r3t": -3.885780586188048e-15
+  }
+ ],
+ "stage1": {
+  "tag": "d9f2c11bedd66e8e",
+  "integrity_ok": true,
+  "stage1_seeds": [
+   683001,
+   683002,
+   683003,
+   683004,
+   683005,
+   683006,
+   683007,
+   683008,
+   683009,
+   683010,
+   683011,
+   683012
+  ],
+  "s_L_rel_pct": 3.3525656114626057,
+  "s_U_rel_pct": 3.179527245371648,
+  "n_required": 6,
+  "N_final": 12,
+  "stage2_seeds": [],
+  "note": "按协议，第一段只用于重估标准差；未计算均值差、区间与等效结论。"
+ }
+}

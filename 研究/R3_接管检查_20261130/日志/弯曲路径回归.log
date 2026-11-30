@@ -1,0 +1,62 @@
+START bent 2026-11-30 18:25:33
+R3C MATLAB 25.1.0.2943329 (R2025a)
+R3C WHICH p6_advance -> E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_advance.m
+R3C WHICH p6_ray_mex -> E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_ray_mex.mexw64
+R3C WHICH ds_medium -> E:\UWLD\研究\动态散射阶段一二_20261129\ds_medium.m
+R3C WHICH u7_wave_selected -> E:\UWLD\研究\阶段四配对功率矩独立验收_20261130\u7_wave_selected.m
+R3C WHICH r3_multiple -> E:\UWLD\研究\动态散射_R3_估计器验证\r3_multiple.m
+R3C WHICH r3_qarea -> E:\UWLD\研究\动态散射_R3_估计器验证\r3_qarea.m
+R3C WHICH r3_phase_pdf -> E:\UWLD\研究\动态散射_R3_估计器验证\r3_phase_pdf.m
+R3C WHICH r3_area_dir -> E:\UWLD\研究\动态散射_R3_估计器验证\r3_area_dir.m
+R3C WHICH ds_first_flight -> E:\UWLD\研究\动态散射阶段一二_20261129\ds_first_flight.m
+R3C WHICH uwld_scatter_phase -> E:\UWLD\uwld_scatter_phase.m
+R3C WHICH s3_advance -> E:\UWLD\研究\动态散射阶段三_20261129\s3_advance.m
+R3C PARAM L=5 half=0.012 K=8 N=8192 a=0.05 b=0.5 fov=60 terminal=0.6 steps=16
+R3C SCAN legacy files=36 conditional_window_hits=473933 curved_entries=7 max_overshoot_um=12.1501
+R3C FIELD seed=638000 frame=1 t=0.00 s B_err=0 W records=1 build+replay_s=0.33
+R3C FIELD seed=638000 frame=2 t=0.04 s B_err=0 W records=1 build+replay_s=0.07
+R3C FIELD seed=638000 frame=51 t=2.00 s B_err=0 W records=1 build+replay_s=0.07
+R3C WAVE seed=638000 frames=[1 2 51] total_wall_s=3.5
+R3C FIELD seed=638001 frame=1 t=0.00 s B_err=0 W records=2 build+replay_s=0.12
+R3C FIELD seed=638001 frame=2 t=0.04 s B_err=0 W records=1 build+replay_s=0.06
+R3C FIELD seed=638001 frame=51 t=2.00 s B_err=0 W records=1 build+replay_s=0.05
+R3C WAVE seed=638001 frames=[1 2 51] total_wall_s=2.8
+R3C REC 1 w638000 f1 mc681001 par5777 ord1 slot2 d=0.2893m over=0.5693um straight_in=0 curved_in=1 edge_in=3.012um exitdiff=0 dirdiff=0 legdiff=0 dndiff=0 code=1 fov=1 half_step_shift=1.1e-07 in=1 p=4.597 qLeg=34.19 wLeg=0.1345 qmix=1.159(fn 1.159) wR3=3.966 floor=1 qStrat=0 Prel=2.2e-16 P=1.8e-09 W
+R3C REC 2 w638000 f2 mc681001 par5777 ord1 slot2 d=0.2893m over=0.5253um straight_in=0 curved_in=1 edge_in=2.506um exitdiff=0 dirdiff=0 legdiff=0 dndiff=0 code=1 fov=1 half_step_shift=1.3e-07 in=1 p=4.597 qLeg=34.19 wLeg=0.1345 qmix=1.159(fn 1.159) wR3=3.966 floor=1 qStrat=0 Prel=2.2e-16 P=1.8e-09 W
+R3C REC 3 w638000 f51 mc681002 par5523 ord1 slot7 d=0.1810m over=0.0316um straight_in=0 curved_in=1 edge_in=0.039um exitdiff=0 dirdiff=0 legdiff=0 dndiff=0 code=1 fov=1 half_step_shift=0 in=1 p=4.335 qLeg=13.87 wLeg=0.3125 qmix=1.094(fn 1.094) wR3=3.964 floor=1 qStrat=0 Prel=0 P=4.417e-09 W
+R3C REC 4 w638001 f1 mc681001 par5186 ord1 slot5 d=0.1088m over=0.6155um straight_in=0 curved_in=1 edge_in=0.083um exitdiff=0 dirdiff=0 legdiff=0 dndiff=0 code=1 fov=1 half_step_shift=0 in=1 p=3.338 qLeg=5.347 wLeg=0.6243 qmix=0.8445(fn 0.8445) wR3=3.953 floor=1 qStrat=0 Prel=-2.2e-16 P=2.606e-10 W
+R3C REC 5 w638001 f1 mc681004 par5045 ord1 slot2 d=0.2987m over=7.8337um straight_in=0 curved_in=1 edge_in=1.571um exitdiff=0 dirdiff=0 legdiff=0 dndiff=0 code=1 fov=1 half_step_shift=4e-08 in=1 p=4.603 qLeg=36.39 wLeg=0.1265 qmix=1.161(fn 1.161) wR3=3.966 floor=1 qStrat=0 Prel=2.2e-16 P=1.686e-09 W
+R3C REC 6 w638001 f2 mc681004 par5045 ord1 slot2 d=0.2987m over=7.6195um straight_in=0 curved_in=1 edge_in=0.747um exitdiff=0 dirdiff=0 legdiff=0 dndiff=0 code=1 fov=1 half_step_shift=2.2e-07 in=1 p=4.605 qLeg=36.39 wLeg=0.1266 qmix=1.161(fn 1.161) wR3=3.966 floor=1 qStrat=0 Prel=4.4e-16 P=1.686e-09 W
+R3C REC 7 w638001 f51 mc681001 par7373 ord1 slot7 d=0.4775m over=12.1501um straight_in=0 curved_in=1 edge_in=3.970um exitdiff=0 dirdiff=0 legdiff=0 dndiff=0 code=1 fov=1 half_step_shift=2.2e-07 in=1 p=4.654 qLeg=91.62 wLeg=0.0508 qmix=1.174(fn 1.174) wR3=3.966 floor=1 qStrat=0 Prel=0 P=6.191e-10 W
+R3C DISTINCT (mc,parent,order,slot) groups=5 of 7 records
+R3C GROUP 1 -> records 4
+R3C GROUP 2 -> records [1 2]
+R3C GROUP 3 -> records 7
+R3C GROUP 4 -> records 3
+R3C GROUP 5 -> records [5 6]
+     design                         file                         cond_window_hits    curved_entries     curved_W     cond_window_W    w_median    w_p99     w_max     w_curved_max    cpu_s 
+    ________    _____________________________________________    ________________    ______________    __________    _____________    ________    ______    ______    ____________    ______
+
+    "r3v2"      "r3v2_78db505fe7d5507e_638000_001_681001.mat"         16697                0                    0     2.8024e-06       0.11217    3.4594    3.9604          NaN       3.9531
+    "r3v2"      "r3v2_78db505fe7d5507e_638000_001_681002.mat"         16634                0                    0     3.5027e-06       0.12392    3.5109    3.9611          NaN       3.9688
+    "r3v2"      "r3v2_78db505fe7d5507e_638000_001_681003.mat"         16488                0                    0     2.9169e-06       0.11119    3.4544    3.9622          NaN       3.9844
+    "r3v2"      "r3v2_78db505fe7d5507e_638000_001_681004.mat"         17014                0                    0       2.88e-06       0.10273    3.5068    3.9619          NaN       3.6406
+    "r3v1"      "r3_638000_001_681001.mat"                            16549                1           5.5577e-08      2.777e-06       0.10844    3.4697    3.9643       3.9643       3.0938
+    "r3v1"      "r3_638000_001_681002.mat"                            16491                0                    0     3.4158e-06       0.11665    3.5371    3.9611          NaN       2.4375
+    "r3v1"      "r3_638000_001_681003.mat"                            16356                0                    0     2.8039e-06       0.10668    3.4544    3.9622          NaN       2.5938
+    "r3v1"      "r3_638000_001_681004.mat"                            16826                0                    0     2.8211e-06       0.10168    3.4945    3.9619          NaN       2.5781
+    "r3v1"      "r3_638000_002_681001.mat"                            16555                1           5.5577e-08     2.7822e-06       0.10883    3.4741    3.9643       3.9643       2.5156
+    "r3v1"      "r3_638000_002_681002.mat"                            16493                1           2.3906e-10     3.4116e-06       0.11688    3.5402    3.9664       3.9664       2.5312
+    "r3v1"      "r3_638000_002_681003.mat"                            16359                0                    0     2.8019e-06       0.10718    3.4544    3.9622          NaN       2.7344
+    "r3v1"      "r3_638000_002_681004.mat"                            16832                0                    0     2.8207e-06        0.1011    3.4978    3.9619          NaN          2.5
+    "r3v1"      "r3_638000_051_681001.mat"                            16542                0                    0      2.721e-06       0.10844    3.4665    3.9604          NaN       2.5938
+    "r3v1"      "r3_638000_051_681002.mat"                            16507                1           2.3906e-10     3.4127e-06       0.11683    3.5642    3.9664       3.9664       2.7031
+    "r3v1"      "r3_638000_051_681003.mat"                            16358                0                    0     2.8011e-06       0.10717    3.4631    3.9622          NaN       2.5938
+    "r3v1"      "r3_638000_051_681004.mat"                            16819                0                    0     2.8244e-06       0.10107    3.5156     3.962          NaN       2.4531
+    "legacy"    "legacy_638000_001_681001.mat"                        12985                1           1.8001e-09     2.8248e-06      0.056801    4.3837    4.8424      0.13445         2.25
+    "legacy"    "legacy_638000_001_681002.mat"                        13204                0                    0     3.0284e-06      0.059939    4.3579    4.8477          NaN       1.9219
+    "legacy"    "legacy_638000_001_681003.mat"                        13234                0                    0     2.9832e-06      0.060794    4.3624    4.8369          NaN       2.0156
+    "legacy"    "legacy_638000_001_681004.mat"                        13226                0                    0     2.9835e-06       0.06684      4.34    4.8455          NaN       2.0781
+
+R3C DONE
+END bent 2026-11-30 18:25:49 wall=15.7 s cpu=35.4 s

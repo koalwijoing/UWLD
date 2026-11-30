@@ -1,0 +1,53 @@
+CPU {'legacy_mean_s': np.float64(2.06640625), 'legacy_sd_s': np.float64(0.13821723447620415), 'r3v2_mean_s': np.float64(3.88671875), 'r3v2_sd_s': np.float64(0.1645577841456206), 'ratio': np.float64(1.8809073724007561), 'paired_group_s': np.float64(5.953125)}
+{'region': 'window', 'legacy_W': np.float64(3e-06), 'r3v2_W': np.float64(3e-06), 'diff_W': np.float64(0.0), 'diff_pct': np.float64(1.201131), 'ci95_lo_pct': np.float64(-17.113576), 'ci95_hi_pct': np.float64(19.515838), 'tost90_pass_5pct': False, 'sd_legacy_group_pct': np.float64(7.462361), 'sd_r3v2_group_pct': np.float64(13.232921), 'corr_group': np.float64(0.497833), 'sd_diff_group_pct': np.float64(11.509829), 'sd_diff_group_ucl80_pct': np.float64(19.884235), 'sd_diff_group_ucl95_pct': np.float64(33.6088), 'sd_legacy_parent_pct': np.float64(5.845097), 'sd_r3v2_parent_pct': np.float64(8.223085), 'corr_parent': np.float64(0.407429), 'sd_diff_parent_pct': np.float64(7.913175), 'sd_diff_parent_boot95_lo_pct': np.float64(3.990322), 'sd_diff_parent_boot95_hi_pct': np.float64(11.893098), 'parent_kurtosis': np.float64(10336.470752), 'top1_parent_var_share': np.float64(0.541418), 'top10_parent_var_share': np.float64(0.927997), 'pixel_legacy_W': np.float64(3e-06), 'pixel_r3v2_W': np.float64(3e-06), 'pixel_vs_photon_legacy_pct': np.float64(0.0)}
+{'region': 'R3mm', 'legacy_W': np.float64(1e-06), 'r3v2_W': np.float64(1e-06), 'diff_W': np.float64(0.0), 'diff_pct': np.float64(3.464603), 'ci95_lo_pct': np.float64(-8.913086), 'ci95_hi_pct': np.float64(15.842291), 'tost90_pass_5pct': False, 'sd_legacy_group_pct': np.float64(4.034877), 'sd_r3v2_group_pct': np.float64(5.557287), 'corr_group': np.float64(-0.297572), 'sd_diff_group_pct': np.float64(7.778726), 'sd_diff_group_ucl80_pct': np.float64(13.438428), 'sd_diff_group_ucl95_pct': np.float64(22.713946), 'sd_legacy_parent_pct': np.float64(4.237734), 'sd_r3v2_parent_pct': np.float64(6.366618), 'corr_parent': np.float64(0.631492), 'sd_diff_parent_pct': np.float64(4.941341), 'sd_diff_parent_boot95_lo_pct': np.float64(2.865467), 'sd_diff_parent_boot95_hi_pct': np.float64(7.486935), 'parent_kurtosis': np.float64(13313.342995), 'top1_parent_var_share': np.float64(0.637195), 'top10_parent_var_share': np.float64(0.666604), 'pixel_legacy_W': np.float64(1e-06), 'pixel_r3v2_W': np.float64(1e-06), 'pixel_vs_photon_legacy_pct': np.float64(-0.186176)}
+{'region': 'R055mm', 'legacy_W': np.float64(0.0), 'r3v2_W': np.float64(0.0), 'diff_W': np.float64(-0.0), 'diff_pct': np.float64(-2.060591), 'ci95_lo_pct': np.float64(-6.315575), 'ci95_hi_pct': np.float64(2.194392), 'tost90_pass_5pct': False, 'sd_legacy_group_pct': np.float64(5.142319), 'sd_r3v2_group_pct': np.float64(5.949125), 'corr_group': np.float64(0.893772), 'sd_diff_group_pct': np.float64(2.674033), 'sd_diff_group_ucl80_pct': np.float64(4.619626), 'sd_diff_group_ucl95_pct': np.float64(7.8082), 'sd_legacy_parent_pct': np.float64(11.623172), 'sd_r3v2_parent_pct': np.float64(12.918603), 'corr_parent': np.float64(0.624133), 'sd_diff_parent_pct': np.float64(10.703026), 'sd_diff_parent_boot95_lo_pct': np.float64(9.554579), 'sd_diff_parent_boot95_hi_pct': np.float64(11.92103), 'parent_kurtosis': np.float64(444.551386), 'top1_parent_var_share': np.float64(0.066759), 'top10_parent_var_share': np.float64(0.283871), 'pixel_legacy_W': np.float64(0.0), 'pixel_r3v2_W': np.float64(0.0), 'pixel_vs_photon_legacy_pct': np.float64(4.294228)}
+window delta0 group_point sigma%=11.52 n80= 47 P(n=8)=0.000 P(n=16)=0.010
+window delta0 group_ucl80 sigma%=19.89 n80= 137 P(n=8)=0.000 P(n=16)=0.000
+window delta0 group_ucl95 sigma%=33.63 n80= 389 P(n=8)=0.000 P(n=16)=0.000
+window delta0 parent_point sigma%=7.92 n80= 23 P(n=8)=0.000 P(n=16)=0.556
+window delta0 parent_boot_hi sigma%=11.90 n80= 50 P(n=8)=0.000 P(n=16)=0.000
+window delta_obs group_point sigma%=11.52 n80= 60 P(n=8)=0.000 P(n=16)=0.010
+window delta_obs group_ucl80 sigma%=19.89 n80= 176 P(n=8)=0.000 P(n=16)=0.000
+window delta_obs group_ucl95 sigma%=33.63 n80= 498 P(n=8)=0.000 P(n=16)=0.000
+window delta_obs parent_point sigma%=7.92 n80= 30 P(n=8)=0.000 P(n=16)=0.482
+window delta_obs parent_boot_hi sigma%=11.90 n80= 65 P(n=8)=0.000 P(n=16)=0.000
+R3mm delta0 group_point sigma%=7.78 n80= 23 P(n=8)=0.000 P(n=16)=0.580
+R3mm delta0 group_ucl80 sigma%=13.44 n80= 64 P(n=8)=0.000 P(n=16)=0.000
+R3mm delta0 group_ucl95 sigma%=22.72 n80= 179 P(n=8)=0.000 P(n=16)=0.000
+R3mm delta0 parent_point sigma%=4.95 n80= 10 P(n=8)=0.645 P(n=16)=0.973
+R3mm delta0 parent_boot_hi sigma%=7.49 n80= 21 P(n=8)=0.045 P(n=16)=0.632
+R3mm delta_obs group_point sigma%=7.78 n80= 167 P(n=8)=0.004 P(n=16)=0.178
+R3mm delta_obs group_ucl80 sigma%=13.44 n80= 494 P(n=8)=0.000 P(n=16)=0.000
+R3mm delta_obs group_ucl95 sigma%=22.72 n80= 1407 P(n=8)=0.000 P(n=16)=0.000
+R3mm delta_obs parent_point sigma%=4.95 n80= 66 P(n=8)=0.194 P(n=16)=0.322
+R3mm delta_obs parent_boot_hi sigma%=7.49 n80= 150 P(n=8)=0.021 P(n=16)=0.190
+R055mm delta0 group_point sigma%=2.69 n80= 5 P(n=8)=0.998 P(n=16)=1.000
+R055mm delta0 group_ucl80 sigma%=4.64 n80= 9 P(n=8)=0.725 P(n=16)=0.986
+R055mm delta0 group_ucl95 sigma%=7.84 n80= 23 P(n=8)=0.000 P(n=16)=0.569
+R055mm delta0 parent_point sigma%=10.72 n80= 41 P(n=8)=0.000 P(n=16)=0.109
+R055mm delta0 parent_boot_hi sigma%=11.94 n80= 51 P(n=8)=0.000 P(n=16)=0.000
+R055mm delta_obs group_point sigma%=2.69 n80= 7 P(n=8)=0.868 P(n=16)=0.994
+R055mm delta_obs group_ucl80 sigma%=4.64 n80= 18 P(n=8)=0.472 P(n=16)=0.775
+R055mm delta_obs group_ucl95 sigma%=7.84 n80= 46 P(n=8)=0.000 P(n=16)=0.377
+R055mm delta_obs parent_point sigma%=10.72 n80= 81 P(n=8)=0.000 P(n=16)=0.077
+R055mm delta_obs parent_boot_hi sigma%=11.94 n80= 100 P(n=8)=0.000 P(n=16)=0.000
+{'wave': 638000, 'frame': 1, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9999999999999999), 'group_sd_pct': np.float64(4.034877368117597), 'mean_W': np.float64(6.259790437869003e-07)}
+{'wave': 638000, 'frame': 2, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9973369659043596), 'group_sd_pct': np.float64(3.9088665686880955), 'mean_W': np.float64(6.241690699160778e-07)}
+{'wave': 638000, 'frame': 51, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9940632373621314), 'group_sd_pct': np.float64(4.309825920287955), 'mean_W': np.float64(6.207141947146261e-07)}
+{'wave': 638001, 'frame': 1, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9952412966757763), 'group_sd_pct': np.float64(4.430895511773539), 'mean_W': np.float64(6.19304037267218e-07)}
+{'wave': 638001, 'frame': 2, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.989788755898402), 'group_sd_pct': np.float64(4.277518458529397), 'mean_W': np.float64(6.199227571417689e-07)}
+{'wave': 638001, 'frame': 51, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9972525813088072), 'group_sd_pct': np.float64(4.186797594401833), 'mean_W': np.float64(6.197501337155076e-07)}
+{'wave': 638002, 'frame': 1, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9732540605580534), 'group_sd_pct': np.float64(3.879365989045133), 'mean_W': np.float64(6.171072517826425e-07)}
+{'wave': 638002, 'frame': 2, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9794999511021475), 'group_sd_pct': np.float64(3.785267150658748), 'mean_W': np.float64(6.180991472426538e-07)}
+{'wave': 638002, 'frame': 51, 'region': 'R3mm', 'corr_with_638000_f1': np.float64(0.9863907822937542), 'group_sd_pct': np.float64(4.079899388999431), 'mean_W': np.float64(6.135815949984169e-07)}
+CONSIST {'region': 'window', 'design': 'legacy', 'mean_W': np.float64(0.0), 'between_group_sd_pct': np.float64(7.46236), 'within_parent_sd_pct_min': np.float64(2.90338), 'within_parent_sd_pct_max': np.float64(7.51054), 'ratio_between_over_within': np.float64(1.27672)}
+CONSIST {'region': 'window', 'design': 'r3v2', 'mean_W': np.float64(0.0), 'between_group_sd_pct': np.float64(13.07586), 'within_parent_sd_pct_min': np.float64(2.59235), 'within_parent_sd_pct_max': np.float64(15.53189), 'ratio_between_over_within': np.float64(1.60936)}
+CONSIST {'region': 'R3mm', 'design': 'legacy', 'mean_W': np.float64(0.0), 'between_group_sd_pct': np.float64(4.03488), 'within_parent_sd_pct_min': np.float64(4.0829), 'within_parent_sd_pct_max': np.float64(4.41559), 'ratio_between_over_within': np.float64(0.95213)}
+CONSIST {'region': 'R3mm', 'design': 'r3v2', 'mean_W': np.float64(0.0), 'between_group_sd_pct': np.float64(5.3712), 'within_parent_sd_pct_min': np.float64(4.10695), 'within_parent_sd_pct_max': np.float64(9.93068), 'ratio_between_over_within': np.float64(0.87287)}
+CONSIST {'region': 'R055mm', 'design': 'legacy', 'mean_W': np.float64(0.0), 'between_group_sd_pct': np.float64(5.14232), 'within_parent_sd_pct_min': np.float64(10.82843), 'within_parent_sd_pct_max': np.float64(12.74413), 'ratio_between_over_within': np.float64(0.4424)}
+CONSIST {'region': 'R055mm', 'design': 'r3v2', 'mean_W': np.float64(0.0), 'between_group_sd_pct': np.float64(6.07429), 'within_parent_sd_pct_min': np.float64(11.36224), 'within_parent_sd_pct_max': np.float64(15.38001), 'ratio_between_over_within': np.float64(0.46049)}
+PROXY {'region': 'window', 'order1_share_legacy': np.float64(0.88447), 'order1_mean_diff_pct': np.float64(-0.74369), 'order1_group_diff_sd_pct': np.float64(2.34953), 'order1_parent_diff_sd_pct': np.float64(1.96576), 'corr_parent': np.float64(0.75524), 'top1_share': np.float64(0.03471), 'top10_share': np.float64(0.20203), 'n80_delta0': 4, 'n90_delta0': 4, 'n80_delta_obs_parent': 4, 'n80_group_point': 4, 'n80_group_ucl80': 8, 'n80_group_ucl95': 18, 'power_at_8': np.float64(1.0), 'power_at_16': np.float64(1.0)}
+PROXY {'region': 'R3mm', 'order1_share_legacy': np.float64(0.97698), 'order1_mean_diff_pct': np.float64(1.60084), 'order1_group_diff_sd_pct': np.float64(4.80555), 'order1_parent_diff_sd_pct': np.float64(2.89569), 'corr_parent': np.float64(0.7625), 'top1_share': np.float64(0.01234), 'top10_share': np.float64(0.07429), 'n80_delta0': 5, 'n90_delta0': 6, 'n80_delta_obs_parent': 7, 'n80_group_point': 10, 'n80_group_ucl80': 26, 'n80_group_ucl95': 69, 'power_at_8': np.float64(0.99327), 'power_at_16': np.float64(1.0)}
+PROXY {'region': 'R055mm', 'order1_share_legacy': np.float64(0.9953), 'order1_mean_diff_pct': np.float64(-1.98515), 'order1_group_diff_sd_pct': np.float64(2.78254), 'order1_parent_diff_sd_pct': np.float64(10.6981), 'corr_parent': np.float64(0.62437), 'top1_share': np.float64(0.06682), 'top10_share': np.float64(0.28413), 'n80_delta0': 41, 'n90_delta0': 51, 'n80_delta_obs_parent': 80, 'n80_group_point': 5, 'n80_group_ucl80': 10, 'n80_group_ucl95': 25, 'power_at_8': 0.0, 'power_at_16': np.float64(0.1109)}
+CLOSURE r3v2 per-group % [-0.0844  1.377   1.7345  0.0259] mean 0.7632% ¡À1.4762 pp (95%)

@@ -1,0 +1,31 @@
+SELFCHECK archived legacy 681001-4 L2 {'全窗': np.float64(93.76), '中心': np.float64(34.93)}
+L2X {'design': 'legacy', 'region': '全窗', 'L2_12_total': np.float64(84.008), 'L2_12_conditional': np.float64(52.1), 'L2_12_conditional_order1': np.float64(46.623), 'ordinary_var_share': 0.856, 'conditional_var_share': 0.144, 'L2_block1': np.float64(95.893), 'L2_block2': np.float64(91.443), 'L2_block3': np.float64(92.251), 'ordinary_hits': 18, 'ordinary_hits_in_region': 18}
+L2X {'design': 'legacy', 'region': '中心', 'L2_12_total': np.float64(60.325), 'L2_12_conditional': np.float64(21.58), 'L2_12_conditional_order1': np.float64(20.848), 'ordinary_var_share': 0.918, 'conditional_var_share': 0.082, 'L2_block1': np.float64(90.909), 'L2_block2': np.float64(34.317), 'L2_block3': np.float64(36.946), 'ordinary_hits': 18, 'ordinary_hits_in_region': 3}
+L2X {'design': 'r3t', 'region': '全窗', 'L2_12_total': np.float64(83.803), 'L2_12_conditional': np.float64(48.24), 'L2_12_conditional_order1': np.float64(39.514), 'ordinary_var_share': 0.88, 'conditional_var_share': 0.12, 'L2_block1': np.float64(95.197), 'L2_block2': np.float64(91.209), 'L2_block3': np.float64(92.41), 'ordinary_hits': 18, 'ordinary_hits_in_region': 18}
+L2X {'design': 'r3t', 'region': '中心', 'L2_12_total': np.float64(60.443), 'L2_12_conditional': np.float64(19.608), 'L2_12_conditional_order1': np.float64(19.6), 'ordinary_var_share': 0.933, 'conditional_var_share': 0.067, 'L2_block1': np.float64(90.493), 'L2_block2': np.float64(32.913), 'L2_block3': np.float64(33.357), 'ordinary_hits': 18, 'ordinary_hits_in_region': 3}
+TOPDIFF window top1 share 0.382
+   seed 683009 parent 7730 legacy sum=0 W []
+   seed 683009 parent 7730 r3t sum=1.709e-07 W ['order4/branch2/5.9e-08W', 'order4/branch2/5.82e-08W', 'order4/branch2/5.24e-08W']
+   seed 683008 parent 6554 legacy sum=5.97e-08 W ['order2/branch2/2.08e-08W', 'order2/branch2/1.92e-08W', 'order2/branch2/1.88e-08W']
+   seed 683008 parent 6554 r3t sum=2.385e-08 W ['order2/branch2/1.36e-08W', 'order2/branch2/1.81e-09W', 'order2/branch2/1.79e-09W']
+   seed 683011 parent 7476 legacy sum=1.121e-07 W ['order2/branch2/6.86e-08W', 'order2/branch2/4.15e-08W', 'order2/branch2/1.37e-09W']
+   seed 683011 parent 7476 r3t sum=8.661e-08 W ['order2/branch2/5.26e-08W', 'order2/branch2/2.07e-08W', 'order1/branch2/4.28e-09W']
+TOPDIFF R3mm top1 share 0.014
+   seed 683008 parent 6554 legacy sum=8.711e-10 W ['order2/branch2/8.71e-10W']
+   seed 683008 parent 6554 r3t sum=8.446e-09 W ['order2/branch2/1.81e-09W', 'order2/branch2/1.75e-09W', 'order2/branch2/1.73e-09W']
+   seed 683002 parent 3562 legacy sum=4.732e-10 W ['order1/branch2/2.1e-10W', 'order1/branch2/1.81e-10W', 'order1/branch2/3.16e-11W']
+   seed 683002 parent 3562 r3t sum=5.342e-09 W ['order2/branch2/1.73e-09W', 'order2/branch2/1.64e-09W', 'order2/branch2/1.61e-09W']
+   seed 683002 parent 7979 legacy sum=4.652e-09 W ['order1/branch2/7.76e-10W', 'order1/branch2/7.69e-10W', 'order1/branch2/7.4e-10W']
+   seed 683002 parent 7979 r3t sum=5.486e-10 W ['order1/branch2/3.33e-10W', 'order1/branch2/1.12e-10W', 'order1/branch2/1.04e-10W']
+TOPDIFF R055mm top1 share 0.022
+   seed 683002 parent 7979 legacy sum=3.665e-09 W ['order1/branch2/7.76e-10W', 'order1/branch2/7.4e-10W', 'order1/branch2/7.36e-10W']
+   seed 683002 parent 7979 r3t sum=0 W []
+   seed 683010 parent 3786 legacy sum=1.718e-11 W ['order1/branch2/1.72e-11W']
+   seed 683010 parent 3786 r3t sum=3.02e-09 W ['order1/branch2/7.73e-10W', 'order1/branch2/7.7e-10W', 'order1/branch2/7.47e-10W']
+   seed 683001 parent 6476 legacy sum=8.823e-10 W ['order1/branch2/8.31e-10W', 'order1/branch2/5.18e-11W']
+   seed 683001 parent 6476 r3t sum=3.83e-09 W ['order1/branch2/7.7e-10W', 'order1/branch2/7.68e-10W', 'order1/branch2/7.67e-10W']
+R055 legacy conditional hits per group mean 1726.8 [1611,1786] group total skew -0.07 median/mean 0.984
+R055 r3t conditional hits per group mean 207.3 [187,237] group total skew -0.21 median/mean 0.995
+TOST_RECHECK n=12 t_lower=4.5007 t_upper=6.1493 t_crit=1.7959 pass=True
+LOGRATIO 90% CI of R3T/legacy (3 mm): [0.9764, 1.0092]
+LEAVE1OUT min(t_lower,t_upper) over 12 drops: 4.017 (t_crit,df=10 = 1.812)

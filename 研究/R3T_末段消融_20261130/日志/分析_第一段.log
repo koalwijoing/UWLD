@@ -1,0 +1,13 @@
+STAGE1 integrity_ok True s_L 3.353% s_U 3.180% n_req 6 N 12 stage2_seeds 0
+CHECK {'seed': 683001, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 2, 'closure_legacy': -4.3298697960381105e-15, 'closure_r3t': -4.3298697960381105e-15}
+CHECK {'seed': 683002, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 1, 'closure_legacy': -2.9976021664879227e-15, 'closure_r3t': -2.9976021664879227e-15}
+CHECK {'seed': 683003, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 1, 'closure_legacy': -4.107825191113079e-15, 'closure_r3t': -3.885780586188048e-15}
+CHECK {'seed': 683004, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 6, 'closure_legacy': -4.3298697960381105e-15, 'closure_r3t': -4.107825191113079e-15}
+CHECK {'seed': 683005, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 0, 'closure_legacy': -5.88418203051333e-15, 'closure_r3t': -5.662137425588298e-15}
+CHECK {'seed': 683006, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 3, 'closure_legacy': -3.885780586188048e-15, 'closure_r3t': -3.774758283725532e-15}
+CHECK {'seed': 683007, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 0, 'closure_legacy': -4.3298697960381105e-15, 'closure_r3t': -4.107825191113079e-15}
+CHECK {'seed': 683008, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 1, 'closure_legacy': -3.6637359812630166e-15, 'closure_r3t': -3.6637359812630166e-15}
+CHECK {'seed': 683009, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 2, 'closure_legacy': -4.9960036108132044e-15, 'closure_r3t': -5.218048215738236e-15}
+CHECK {'seed': 683010, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 1, 'closure_legacy': -2.7755575615628914e-15, 'closure_r3t': -2.9976021664879227e-15}
+CHECK {'seed': 683011, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 0, 'closure_legacy': -3.6637359812630166e-15, 'closure_r3t': -3.4416913763379853e-15}
+CHECK {'seed': 683012, 'final_state_identical': True, 'ordinary_identical': True, 'ordinary_events': 1, 'closure_legacy': -3.885780586188048e-15, 'closure_r3t': -3.885780586188048e-15}

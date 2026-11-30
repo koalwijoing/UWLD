@@ -1,0 +1,68 @@
+START stage 1 2026-11-30 19:06:14
+R3T MATLAB 25.1.0.2943329 (R2025a) stage=1 seeds=[683001 683002 683003 683004 683005 683006 683007 683008 683009 683010 683011 683012]
+R3T TAG d9f2c11bedd66e8e (27 files)
+R3T SRC r3_trace                 e3336b05ea55847b E:\UWLD\研究\动态散射_R3_估计器验证\r3_trace.m
+R3T SRC r3_conditional           3afd3f02e38641ec E:\UWLD\研究\动态散射_R3_估计器验证\r3_conditional.m
+R3T SRC r3_multiple              684292b6b2001a65 E:\UWLD\研究\动态散射_R3_估计器验证\r3_multiple.m
+R3T SRC r3_area_dir              7ea82d482d956a8d E:\UWLD\研究\动态散射_R3_估计器验证\r3_area_dir.m
+R3T SRC r3_qarea                 dec50482251f0b73 E:\UWLD\研究\动态散射_R3_估计器验证\r3_qarea.m
+R3T SRC r3_phase_pdf             c3baf0d745c3d475 E:\UWLD\研究\动态散射_R3_估计器验证\r3_phase_pdf.m
+R3T SRC qOuter                   f84e90c33258a7a5 E:\UWLD\研究\动态散射_R3_估计器验证\qOuter.m
+R3T SRC p6_trace                 1c596dea90ea9995 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_trace.m
+R3T SRC p6_conditional           5d9a6468addea795 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_conditional.m
+R3T SRC p6_advance               103dbcee261677d3 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_advance.m
+R3T SRC p6_ray_mex               b78688ae3db4a3cd E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\p6_ray_mex.mexw64
+R3T SRC s3_advance               642dc9be0cde592e E:\UWLD\研究\动态散射阶段三_20261129\s3_advance.m
+R3T SRC ds_first_flight          5d155a6603386622 E:\UWLD\研究\动态散射阶段一二_20261129\ds_first_flight.m
+R3T SRC ds_rotate                c9fb1d680529fbb0 E:\UWLD\研究\动态散射阶段一二_20261129\ds_rotate.m
+R3T SRC ds_medium                bbe1c261665af8fc E:\UWLD\研究\动态散射阶段一二_20261129\ds_medium.m
+R3T SRC u7_wave_selected         27ac9c88a2e69ad2 E:\UWLD\研究\阶段四配对功率矩独立验收_20261130\u7_wave_selected.m
+R3T SRC u4_setup                 1d02d87dfa3e3f22 E:\UWLD\研究\动态散射估计器与应用验收_20261129\u4_setup.m
+R3T SRC u3_setup                 07d9ce3c0c2e86f0 E:\UWLD\研究\动态散射阶段三预算补充_20261129\u3_setup.m
+R3T SRC uwld_scatter_phase       cd26f04e88a1d396 E:\UWLD\uwld_scatter_phase.m
+R3T SRC uwld_mie_sphere          6fa253b18a54b9a9 E:\UWLD\uwld_mie_sphere.m
+R3T SRC uwld_defaults            bf0d99356f2e39c9 E:\UWLD\uwld_defaults.m
+R3T SRC uwld_source_pointing     6c58661a3343dcf0 E:\UWLD\uwld_source_pointing.m
+R3T SRC uwld_turbulence_geometry 52952f408da1bd11 E:\UWLD\uwld_turbulence_geometry.m
+R3T SRC uwld_disk_cells          4749ab99f471661b E:\UWLD\uwld_disk_cells.m
+R3T SRC 冻结协议(R3T)                8c86be4da05873d8 E:\UWLD\研究\R3T_末段消融_20261130\冻结协议.json
+R3T SRC 冻结协议(阶段六)                bf69ca5dd1dd5fa8 E:\UWLD\研究\阶段六_逐路径动态CIR原型_20261130\冻结协议.json
+R3T SRC r3t_run                  09015c7c154ab8f6 E:\UWLD\研究\R3T_末段消融_20261130\r3t_run.m
+R3T FIELD wave=638000 frame=1 t=0.00 s B_err=0 ball_err=2.03e-20
+R3T RUN legacy seed=683001 events=13497 cpu=2.69 s wall=2.47 s closure=-4.33e-15
+R3T RUN r3t seed=683001 events=13824 cpu=2.12 s wall=2.20 s closure=-4.33e-15
+R3T CHECK seed=683001 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=3.31e-24 closure legacy=-4.33e-15 r3t=-4.33e-15
+R3T RUN r3t seed=683002 events=12802 cpu=2.53 s wall=2.15 s closure=-3e-15
+R3T RUN legacy seed=683002 events=12558 cpu=2.34 s wall=2.05 s closure=-3e-15
+R3T CHECK seed=683002 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3e-15 r3t=-3e-15
+R3T RUN legacy seed=683003 events=13191 cpu=2.41 s wall=2.30 s closure=-4.11e-15
+R3T RUN r3t seed=683003 events=13569 cpu=2.17 s wall=2.11 s closure=-3.89e-15
+R3T CHECK seed=683003 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-4.11e-15 r3t=-3.89e-15
+R3T RUN r3t seed=683004 events=13485 cpu=2.12 s wall=2.03 s closure=-4.11e-15
+R3T RUN legacy seed=683004 events=13106 cpu=2.47 s wall=2.15 s closure=-4.33e-15
+R3T CHECK seed=683004 final_state_identical=1 ordinary_events_identical=1 (n=6) bookkeeping_max=3.31e-24 closure legacy=-4.33e-15 r3t=-4.11e-15
+R3T RUN legacy seed=683005 events=13347 cpu=2.48 s wall=2.19 s closure=-5.88e-15
+R3T RUN r3t seed=683005 events=13664 cpu=2.62 s wall=2.13 s closure=-5.66e-15
+R3T CHECK seed=683005 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=6.62e-24 closure legacy=-5.88e-15 r3t=-5.66e-15
+R3T RUN r3t seed=683006 events=14011 cpu=2.27 s wall=2.19 s closure=-3.77e-15
+R3T RUN legacy seed=683006 events=13573 cpu=2.20 s wall=2.12 s closure=-3.89e-15
+R3T CHECK seed=683006 final_state_identical=1 ordinary_events_identical=1 (n=3) bookkeeping_max=3.31e-24 closure legacy=-3.89e-15 r3t=-3.77e-15
+R3T RUN legacy seed=683007 events=13138 cpu=3.59 s wall=3.20 s closure=-4.33e-15
+R3T RUN r3t seed=683007 events=13381 cpu=3.25 s wall=3.05 s closure=-4.11e-15
+R3T CHECK seed=683007 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=6.62e-24 closure legacy=-4.33e-15 r3t=-4.11e-15
+R3T RUN r3t seed=683008 events=13281 cpu=3.50 s wall=3.10 s closure=-3.66e-15
+R3T RUN legacy seed=683008 events=13007 cpu=3.03 s wall=3.02 s closure=-3.66e-15
+R3T CHECK seed=683008 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=3.31e-24 closure legacy=-3.66e-15 r3t=-3.66e-15
+R3T RUN legacy seed=683009 events=13234 cpu=2.88 s wall=2.91 s closure=-5e-15
+R3T RUN r3t seed=683009 events=13483 cpu=3.08 s wall=2.82 s closure=-5.22e-15
+R3T CHECK seed=683009 final_state_identical=1 ordinary_events_identical=1 (n=2) bookkeeping_max=6.62e-24 closure legacy=-5e-15 r3t=-5.22e-15
+R3T RUN r3t seed=683010 events=13525 cpu=2.97 s wall=2.76 s closure=-3e-15
+R3T RUN legacy seed=683010 events=13378 cpu=2.94 s wall=2.93 s closure=-2.78e-15
+R3T CHECK seed=683010 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-2.78e-15 r3t=-3e-15
+R3T RUN legacy seed=683011 events=13130 cpu=3.06 s wall=2.97 s closure=-3.66e-15
+R3T RUN r3t seed=683011 events=13305 cpu=3.27 s wall=2.80 s closure=-3.44e-15
+R3T CHECK seed=683011 final_state_identical=1 ordinary_events_identical=1 (n=0) bookkeeping_max=2.65e-23 closure legacy=-3.66e-15 r3t=-3.44e-15
+R3T RUN r3t seed=683012 events=13376 cpu=2.78 s wall=2.82 s closure=-3.89e-15
+R3T RUN legacy seed=683012 events=13107 cpu=3.17 s wall=2.80 s closure=-3.89e-15
+R3T CHECK seed=683012 final_state_identical=1 ordinary_events_identical=1 (n=1) bookkeeping_max=6.62e-24 closure legacy=-3.89e-15 r3t=-3.89e-15
+END stage 1 2026-11-30 19:07:23 wall=68.9 s cpu=79.0 s

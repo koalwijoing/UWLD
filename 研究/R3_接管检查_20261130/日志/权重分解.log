@@ -1,0 +1,81 @@
+START weight 2026-11-30 18:28:49
+R3W SELFCHECK legacy mc=681001 max|iw-1|=6.66e-16 (cond 12985, ordinary 0)
+R3W SELFCHECK legacy mc=681002 max|iw-1|=6.66e-16 (cond 13204, ordinary 2)
+R3W SELFCHECK legacy mc=681003 max|iw-1|=6.66e-16 (cond 13234, ordinary 3)
+R3W SELFCHECK legacy mc=681004 max|iw-1|=6.66e-16 (cond 13226, ordinary 1)
+     design        mc       events    conditional    iw_max    iw_median      W_3mm       share_3mm_iw_gt3     W_window     share_window_iw_gt3
+    ________    ________    ______    ___________    ______    _________    __________    ________________    __________    ___________________
+
+    "legacy"    6.81e+05    12985        12985            1        1        5.9987e-07                0       2.8248e-06                 0     
+    "legacy"    6.81e+05    13206        13204            1        1        6.1261e-07                0        3.276e-06                 0     
+    "legacy"    6.81e+05    13237        13234            1        1        6.5743e-07                0       3.3543e-06                 0     
+    "legacy"    6.81e+05    13227        13226            1        1        6.3401e-07                0       3.1073e-06                 0     
+    "r3v2"      6.81e+05    18104        16697       13.259        1        6.2659e-07        0.0002776       2.9022e-06         0.0015449     
+    "r3v2"      6.81e+05    18072        16634       8.6185        1        6.9968e-07         0.083383       3.7967e-06           0.11538     
+    "r3v2"      6.81e+05    17995        16488       13.259        1        6.3097e-07       0.00021935       3.0293e-06        0.00040735     
+    "r3v2"      6.81e+05    18399        17014       13.259        1        6.3343e-07        0.0010677       2.9851e-06         0.0036821     
+
+R3W PAIRDIFF region=1 top1_share=0.541 top10_share=0.928
+R3W   rank1 mc=681002 parent=5196 legacy=6.382e-08 W r3v2=4.295e-07 W diff=3.657e-07 W
+R3W   rank2 mc=681002 parent=7552 legacy=1.238e-07 W r3v2=3.22e-11 W diff=-1.238e-07 W
+R3W   rank3 mc=681003 parent=1909 legacy=1.238e-07 W r3v2=2.408e-10 W diff=-1.236e-07 W
+R3W   rank4 mc=681003 parent=5553 legacy=1.234e-07 W r3v2=2.217e-10 W diff=-1.232e-07 W
+R3W   rank5 mc=681003 parent=7721 legacy=1.238e-07 W r3v2=7.482e-10 W diff=-1.23e-07 W
+R3W PAIRDIFF region=2 top1_share=0.637 top10_share=0.667
+R3W   rank1 mc=681002 parent=5196 legacy=8.749e-09 W r3v2=5.813e-08 W diff=4.938e-08 W
+R3W   rank2 mc=681001 parent=1558 legacy=3.859e-10 W r3v2=5.613e-09 W diff=5.227e-09 W
+R3W   rank3 mc=681002 parent=869 legacy=4.211e-09 W r3v2=1.848e-10 W diff=-4.026e-09 W
+R3W   rank4 mc=681002 parent=717 legacy=4.39e-09 W r3v2=7.719e-10 W diff=-3.619e-09 W
+R3W   rank5 mc=681003 parent=1333 legacy=1.463e-09 W r3v2=4.713e-09 W diff=3.249e-09 W
+R3W PAIRDIFF region=3 top1_share=0.067 top10_share=0.284
+R3W   rank1 mc=681002 parent=717 legacy=4.39e-09 W r3v2=7.719e-10 W diff=-3.619e-09 W
+R3W   rank2 mc=681003 parent=646 legacy=0 W r3v2=3.021e-09 W diff=3.021e-09 W
+R3W   rank3 mc=681002 parent=3426 legacy=1.322e-09 W r3v2=3.75e-09 W diff=2.428e-09 W
+R3W   rank4 mc=681002 parent=4168 legacy=7.716e-10 W r3v2=3.032e-09 W diff=2.26e-09 W
+R3W   rank5 mc=681004 parent=8150 legacy=0 W r3v2=2.179e-09 W diff=2.179e-09 W
+     design        mc        region     parent    order    branch     power_W      iw    p_over_q      leg_m       total_arc_m
+    ________    ________    ________    ______    _____    ______    __________    __    ________    __________    ___________
+
+    "legacy"    6.81e+05    "3mm"        5598       2        2       1.3326e-09    1      3.0308      0.0064978      5.0002   
+    "legacy"    6.81e+05    "3mm"        5598       2        2       1.3278e-09    1      3.0199      0.0066079      5.0003   
+    "legacy"    6.81e+05    "3mm"        5598       2        2       1.1561e-09    1      2.6293       0.006444      5.0001   
+    "legacy"    6.81e+05    "3mm"        5598       2        2       1.1144e-09    1      2.5345      0.0065898      5.0003   
+    "legacy"    6.81e+05    "3mm"        6902       1        2       9.1817e-10    1      4.7098      0.0015106           5   
+    "legacy"    6.81e+05    "window"     8072       1        2       6.0292e-09    1     0.42139        0.15676      5.0003   
+    "legacy"    6.81e+05    "window"      678       1        2       5.9777e-09    1     0.41863        0.16078           5   
+    "legacy"    6.81e+05    "window"      678       1        2       5.9031e-09    1     0.41343        0.16086      5.0001   
+    "legacy"    6.81e+05    "window"      678       1        2       5.8969e-09    1     0.41299        0.16087      5.0001   
+    "legacy"    6.81e+05    "window"     8072       1        2       5.8671e-09    1     0.41011        0.15693      5.0005   
+    "legacy"    6.81e+05    "3mm"        5196       5        2       3.3549e-09    1     0.22122       0.037917      5.0246   
+    "legacy"    6.81e+05    "3mm"        5196       5        2       3.1582e-09    1     0.20822        0.03763      5.0243   
+    "legacy"    6.81e+05    "3mm"        5196       5        2        2.121e-09    1     0.13985       0.037761      5.0245   
+    "legacy"    6.81e+05    "3mm"        7257       2        2       1.3014e-09    1       2.959        0.00601      5.0002   
+    "legacy"    6.81e+05    "3mm"        3333       1        2       9.1867e-10    1      4.7116      0.0011897           5   
+    "legacy"    6.81e+05    "window"     1401       1        1        1.238e-07    1         NaN            NaN           5   
+    "legacy"    6.81e+05    "window"     7552       1        1        1.238e-07    1         NaN            NaN           5   
+    "legacy"    6.81e+05    "window"     5196       5        2       3.9839e-08    1        2.63       0.039934      5.0266   
+    "legacy"    6.81e+05    "window"     5196       5        2       1.2841e-08    1     0.84856       0.041808      5.0285   
+    "legacy"    6.81e+05    "window"      370       2        2       8.5252e-09    1     0.58888        0.13324      5.0002   
+    "legacy"    6.81e+05    "3mm"        1333       2        2       1.2914e-09    1      2.9341       0.004486      5.0002   
+    "legacy"    6.81e+05    "3mm"        5934       1        2        9.184e-10    1      4.7104      0.0012487           5   
+    "legacy"    6.81e+05    "3mm"         393       1        2       9.1809e-10    1      4.7066     0.00031622           5   
+    "legacy"    6.81e+05    "3mm"        3894       1        2       9.1773e-10    1      4.7086      0.0019237           5   
+    "legacy"    6.81e+05    "3mm"        1222       1        2       9.1654e-10    1      4.7012      0.0014043           5   
+    "legacy"    6.81e+05    "window"     1909       1        1        1.238e-07    1         NaN            NaN           5   
+    "legacy"    6.81e+05    "window"     7721       1        1        1.238e-07    1         NaN            NaN           5   
+    "legacy"    6.81e+05    "window"     5553       3        1       1.2344e-07    1         NaN            NaN      5.0577   
+    "legacy"    6.81e+05    "window"     5402       1        2       6.4511e-09    1     0.45015        0.15354      5.0001   
+    "legacy"    6.81e+05    "window"     5402       1        2       6.3006e-09    1     0.43969        0.15369      5.0003   
+    "legacy"    6.81e+05    "3mm"        4731       1        2       9.1795e-10    1      4.7096      0.0018904           5   
+    "legacy"    6.81e+05    "3mm"          37       1        2       9.1776e-10    1      4.7069      0.0011892           5   
+    "legacy"    6.81e+05    "3mm"        7926       1        2       9.1771e-10    1      4.7051     0.00048849           5   
+    "legacy"    6.81e+05    "3mm"        4098       1        2       9.1613e-10    1      4.7005      0.0020151           5   
+    "legacy"    6.81e+05    "3mm"        1386       1        2       9.1566e-10    1      4.6982      0.0020528           5   
+    "legacy"    6.81e+05    "window"     2455       1        1        1.238e-07    1         NaN            NaN      5.0001   
+    "legacy"    6.81e+05    "window"      791       2        2       1.6713e-08    1      1.1075       0.049957      5.0017   
+    "legacy"    6.81e+05    "window"     7620       2        2       8.8913e-09    1     0.58405       0.032435      5.0025   
+    "legacy"    6.81e+05    "window"     5909       3        2       6.8678e-09    1     0.47425        0.13228      5.0035   
+    "legacy"    6.81e+05    "window"     5160       1        2       6.5313e-09    1     0.45522         0.1512      5.0002   
+
+R3W DONE
+END weight 2026-11-30 18:28:51 wall=1.2 s cpu=2.0 s

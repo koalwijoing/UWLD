@@ -1,0 +1,17 @@
+L2 legacy 全部阶次 全窗 93.76% share 1.0000
+L2 legacy 全部阶次 中心 34.93% share 1.0000
+L2 legacy 仅一阶 全窗 93.16% share 0.9337
+L2 legacy 仅一阶 中心 34.93% share 0.9767
+L2 legacy 二阶及以上 全窗 99.95% share 0.0663
+L2 legacy 二阶及以上 中心 95.54% share 0.0233
+L2 r3v2 全部阶次 全窗 93.32% share 1.0000
+L2 r3v2 全部阶次 中心 48.05% share 1.0000
+L2 r3v2 仅一阶 全窗 87.24% share 0.9044
+L2 r3v2 仅一阶 中心 32.32% share 0.9604
+L2 r3v2 二阶及以上 全窗 99.95% share 0.0956
+L2 r3v2 二阶及以上 中心 99.69% share 0.0396
+ORDER1 681001 legacy 2231 r3v2 4187 common 2223 max_abs_diff 0.0
+ORDER1 681002 legacy 2258 r3v2 4207 common 2248 max_abs_diff 0.0
+ORDER1 681003 legacy 2264 r3v2 4264 common 2252 max_abs_diff 0.0
+ORDER1 681004 legacy 2267 r3v2 4194 common 2258 max_abs_diff 0.0
+ORDER1 total_common 8981 max_abs_diff 0.0
