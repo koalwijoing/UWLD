@@ -17,6 +17,7 @@ arguments
     options.terminal_depth_m (1,1) double {mustBePositive} = .15
     options.outer_mix (1,1) double = 0
     options.outer_half_m (1,1) double = .008
+    options.terminal_proposal (1,1) string {mustBeMember(options.terminal_proposal,["legacy","stratified"])} = "legacy"
 end
 n = p.grid;
 N = p.packets;
@@ -113,8 +114,8 @@ while ~isempty(ids)
                 random(:,:,2)=(random(:,:,2)+mod(index,4))/4;
                 random(:,:,3)=(random(:,:,3)+floor(index/4))/8;
             end
-            [scores,addedMap,exposure,top,E] = p6_conditional(p,medium,sphere,inversePhase, ...
-                pos(use,:),dir(use,:),incoming,random,radii,peakXY(use),thresholds,options.proposal,options.detail);
+            [scores,addedMap,exposure,top,E] = r2_conditional(p,medium,sphere,inversePhase, ...
+                pos(use,:),dir(use,:),incoming,random,radii,peakXY(use),thresholds,options.terminal_proposal,options.detail);
             ep=use(E.source_local);
             parts{end+1}=assemble_events(ep,order(ep)+1,2,E.slot,E.xyz_m,E.exit_dir,E.last_dir, ...
                 path(ep),E.leg_m,indexPath(ep),E.leg_dn_m,packet*E.weight_fraction,E.window,E.aperture); %#ok<AGROW>

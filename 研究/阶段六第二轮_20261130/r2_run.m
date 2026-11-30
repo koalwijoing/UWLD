@@ -1,4 +1,4 @@
-function r2_run(worker)
+function r2_run(worker, design)
 root=fileparts(mfilename('fullpath'));
 research=fileparts(root);
 stage6=fullfile(research,'阶段六_逐路径动态CIR原型_20261130');
@@ -36,14 +36,13 @@ u7_wave_selected(p,[],@shot,cfg.frames(:).');
         prior=load(archived,'B');
         err=max(abs(prior.B.map_w-B),[],'all');
         assert(err<1e-18 && max(abs(prior.B.aperture_w-ball))<1e-18);
-        designs="outer";
+        if nargin<2, design="outer"; end
         path=fullfile(root,'原始',sprintf('wave_%d_%03d.mat',p.wave_seed,frame));
         if ~isfile(path)
             solar=struct('x_m',x,'B_w',B,'ball_w',ball,'wave_seed',p.wave_seed,'frame',frame,'t_s',t,'p',p,'previous_max_error_w',err);
             atomic(path,solar);
         end
-        for design=designs
-            for seed=cfg.mc_seeds(:).'
+        for seed=cfg.mc_seeds(:).'
                 name=sprintf('%s_%d_%03d_%d.mat',design,p.wave_seed,frame,seed);
                 out=fullfile(root,'原始',name);
                 if isfile(out), continue; end
@@ -57,12 +56,12 @@ u7_wave_selected(p,[],@shot,cfg.frames(:).');
                 fprintf('Frame %d wave %d design %s MC %d: %d detected contributions (%.2f CPU s)\n', ...
                     frame,p.wave_seed,design,seed,size(r.events,1),cpu);
             end
-        end
     end
 
     function out=run(q,M,seed,t,design)
+        tp="legacy"; if design=="strat", tp="stratified"; end
         out=r2_trace(q,[],seed,cfg.steps,true,medium=M,method="hybrid",time_s=t, ...
-            proposal="legacy",terminal_depth_m=cfg.terminal_m,cone_directions=cfg.base_K,detail=false,outer_mix=0.35);
+            proposal="legacy",terminal_depth_m=cfg.terminal_m,cone_directions=cfg.base_K,detail=false,outer_mix=0.35,terminal_proposal=tp);
     end
 
 end
