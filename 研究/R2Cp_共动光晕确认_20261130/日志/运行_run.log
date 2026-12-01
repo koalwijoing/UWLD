@@ -1,0 +1,15 @@
+START run 2026-12-01 00:46:38
+R2CP MATLAB 25.1.0.2943329 (R2025a) mode=run
+R2C FINGERPRINT 19 files identical to pre-run record
+R2CP CONSTRUCT frames=60 shift_um min=31.4 median=264.3 max=515.6 halo_power_rel_change_max=1.501e-02 halo_min=0.000e+00 checks_passed=1
+R2C PROGRESS Bp 1000/8208 images
+R2C PROGRESS Bp 2000/8208 images
+R2C PROGRESS Bp 3000/8208 images
+R2C PROGRESS Bp 4000/8208 images
+R2C PROGRESS Bp 5000/8208 images
+R2C PROGRESS Bp 6000/8208 images
+R2C PROGRESS Bp 7000/8208 images
+R2C PROGRESS Bp 8000/8208 images
+R2CP CAMERA Bp images=8208 records=98496 cpu=664.6 s wall=562.1 s
+R2CP SHA camera_Bp.mat 00c42e303fcc64b9556f8f5f1aa78f8fcd44d364c4df295f2a0432b0ee8cb5db
+END run 2026-12-01 00:56:11 wall=572.4 s cpu=675.6 s

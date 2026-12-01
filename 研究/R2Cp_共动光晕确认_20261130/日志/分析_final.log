@@ -1,0 +1,13 @@
+E:\UWLD\研究\R2Cp_共动光晕确认_20261130\r2cp_analyze.py:93: RuntimeWarning: Mean of empty slice
+  return np.sqrt(np.nanmean(E ** 2, axis=axis))
+VERDICT sufficient camera sufficient integrity_ok True
+PRIMARY seed=638001 grid=1 1mW C/Bp=1.0007 ci90=[0.9974, 1.0043] bonf=[0.9952, 1.0069] succ C/Bp=47/47 of 76 guard=True Bp/B=0.9911 Bp/D0=1.0010 within=True outside=False
+PRIMARY seed=638001 grid=1 5mW C/Bp=0.9998 ci90=[0.9918, 1.0083] bonf=[0.9865, 1.0138] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9452 Bp/D0=1.0410 within=True outside=False
+PRIMARY seed=638001 grid=2 1mW C/Bp=0.9964 ci90=[0.9863, 1.0053] bonf=[0.9782, 1.0102] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9656 Bp/D0=1.0087 within=True outside=False
+PRIMARY seed=638001 grid=2 5mW C/Bp=0.9884 ci90=[0.9765, 1.0025] bonf=[0.9688, 1.0140] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9112 Bp/D0=1.0295 within=True outside=False
+PRIMARY seed=638002 grid=1 1mW C/Bp=0.9992 ci90=[0.9966, 1.0017] bonf=[0.9947, 1.0032] succ C/Bp=36/36 of 76 guard=True Bp/B=0.9897 Bp/D0=1.0066 within=True outside=False
+PRIMARY seed=638002 grid=1 5mW C/Bp=1.0019 ci90=[0.9948, 1.0095] bonf=[0.9910, 1.0148] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9578 Bp/D0=1.0259 within=True outside=False
+PRIMARY seed=638002 grid=2 1mW C/Bp=1.0004 ci90=[0.9913, 1.0095] bonf=[0.9858, 1.0150] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9708 Bp/D0=1.0033 within=True outside=False
+PRIMARY seed=638002 grid=2 5mW C/Bp=1.0061 ci90=[0.9936, 1.0186] bonf=[0.9848, 1.0267] succ C/Bp=76/76 of 76 guard=True Bp/B=0.9020 Bp/D0=1.0250 within=True outside=False
+EVAL864 {'cells': 864, 'median': 1.0000116758980828, 'q05': 0.9959879500755581, 'q95': 1.0055836095493844, 'beyond_5pct': 5}
+GUARDS {'D0_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'D0_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'B_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'B_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'C_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'C_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}, 'Bp_candidate2': {'weak_pass_of_24': 22, 'mid_pass_of_24': 6}, 'Bp_candidate3': {'weak_pass_of_24': 21, 'mid_pass_of_24': 6}}
