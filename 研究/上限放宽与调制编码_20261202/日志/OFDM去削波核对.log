@@ -1,0 +1,5 @@
+NOCLIP DCO-OFDM        target 1e-02: I/sigma 6.869, 500030 bits, simulated BER 0.009791, theory 0.01, ratio 0.979, tx mean 1.0000 peak 2.566 clip 2.46e-03, 0.18 s, pass 1
+NOCLIP DCO-OFDM        target 1e-03: I/sigma 9.125, 5000052 bits, simulated BER 0.0009892, theory 0.001, ratio 0.989, tx mean 1.0001 peak 2.567 clip 2.41e-03, 0.53 s, pass 1
+NOCLIP DCO-OFDM-16QAM  target 1e-02: I/sigma 14.63, 500092 bits, simulated BER 0.009862, theory 0.01, ratio 0.986, tx mean 0.9998 peak 2.521 clip 2.53e-03, 0.11 s, pass 1
+NOCLIP DCO-OFDM-16QAM  target 1e-03: I/sigma 19.83, 5000052 bits, simulated BER 0.0009844, theory 0.001, ratio 0.984, tx mean 1.0001 peak 2.546 clip 2.46e-03, 0.54 s, pass 1
+NOCLIP all within tolerance 1

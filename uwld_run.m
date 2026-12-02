@@ -153,14 +153,14 @@ end
 
 function check_config(p,levels)
 limits = {
-    'wavelength_m',200e-9,2000e-9; 'input_w',1e-9,1; 'waist_m',1e-5,.1;
-    'distance_m',.01,100; 'water_index',1,2;
+    'wavelength_m',200e-9,2000e-9; 'input_w',1e-9,1000; 'waist_m',1e-5,.1;
+    'distance_m',.01,1000; 'water_index',1,2;
     'absorption',0,20; 'scattering',0,20; 'chi_t',0,.01;
     'epsilon',1e-12,1; 'nu',1e-10,.01; 'omega',-5,-1e-4;
     'vx_m_s',-1,1; 'vy_m_s',-1,1; 'diameter_m',1e-8,50e-6;
     'particle_n',1,3; 'particle_k',0,.2; 'main_radius_m',1e-5,.1;
     'comparison_radius_m',1e-5,.1; 'fov_deg',.01,89.99;
-    'window_m',.002,.2; 'fps',1,120;
+    'window_m',.002,2; 'fps',1,120;
     'frames',1,1000; 'wave_count',1,8; 'mc_count',1,8;
     'wave_seed',0,2147483638; 'mc_seed',0,2147483638; 'packets',256,2000000;
     'directions',1,1024; 'grid',48,576};
@@ -196,6 +196,11 @@ assert(max_radius+dx/sqrt(2)<p.window_m/2,'接收圆孔及其像素边界须完�
 if strcmp(p.mode,'physics')
     assert(dx<=p.waist_m/2 && p.waist_m/2<=p.window_m/4, ...
         '发射束腰采样不足或窗口过窄。请调整网格、窗口或束腰。');
+    % 接收面的衍射束半径与发射端一样不得超过半窗口，否则光斑在 FFT 周期窗口内回绕。
+    beam_m = p.waist_m*hypot(1,p.distance_m*p.wavelength_m/(pi*p.water_index*p.waist_m^2));
+    assert(beam_m<=p.window_m/2,'UWLD:BeamWindow', ...
+        '接收面高斯束半径 %.4g mm 超过半窗口 %.4g mm，光斑会在计算窗口内回绕。请加大窗口或束腰。', ...
+        beam_m*1e3,p.window_m/2*1e3);
     bytes = p.grid^2*p.frames*(p.wave_count*numel(levels)+4)*8;
     assert(bytes<=2*1024^3,'本次光斑阵列预计超过 2 GiB。请减小帧数、网格或种子数。');
 end

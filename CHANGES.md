@@ -103,3 +103,39 @@
 - `uwld_replay_ook.m`：删去单帧 200 万比特的断言。超出时由局部函数 `chunked_frame` 每段至多 2²⁰ 比特计算。
 - `uwld_replay_ook_ldpc.m`：总载荷槽超过 3×10⁷ 时不再报错，由局部函数 `stream_ldpc` 按码字流式编码、分段算 LLR、逐码字译码。
 - 100 Mb/s 下 LDPC 译码每个码字 27–76 ms；100 帧单孔径约 6,000 个码字，需 3–8 分钟。界面没有帧数上限或取消按钮，本次未改界面。
+
+# 2026-12-02 上限放宽与调制编码
+
+**操作人：** Claude Fable 5.2（代理）
+
+距离、“1”电平发射功率与计算窗口的输入上限放宽，并新增接收面束半径检查。「分析工具 → 研究工具 → 调制与编码」可运行 OOK、M-PAM、M-PPM、DCO-OFDM 与未编码、RS、Turbo、LDPC 的组合。旧范围内的仿真输出与改前逐位相同。核对见 [上限放宽与调制编码报告](研究/上限放宽与调制编码_20261202/上限放宽与调制编码报告_20261202.md)。
+
+| 文件 | 改前 SHA256 | 改后 SHA256 | 类型 |
+|------|------|------|------|
+| `uwld_run.m` | 2CF52FB6947C4E2F83AC58FE12E96426A55C147F4455B4073226CB56753B8AF4 | 5019EDE19332BA6A4F240F4F37C0A46EBF16A3C92A4BADC6348945F998245080 | 修改 |
+| `uwld_parameter_help.m` | F243AC54E8E1F8A59CF384CF5D46E26A83E4E4CD88FB95FC5616CD178D3CEF3A | 9872BA34E3757C34B5C9D417286B11E1B4BCD924F961F6905D874FEE0C13173A | 修改 |
+| `uwld_research_panel.m` | 64D4ED05724833CF27ED8593E8864B6F550E46A8E27AEBB181BFE6B87774F52B | AAA412461E5247849DAA058BF71DFC6EAA66E706FA727A821AC85D1D43C3B10F | 修改 |
+| `uwld_imdd_waveform.m` | 43422251016EF18E9D916349A7A6491601A35A88383C152013147EF96E1845D9 | 78AFFCB191297F8A955560C3B8DD53DDE53F873E52AE961CAB2E8819CCEBE4AD | 修改 |
+| `uwld_modem_codec.m` | C6E8D27903D8E18A009C2AF91B637CEAF3E46B686200A771D583D44E0A10EC94 | 1EC83233ACCD3D96F636BC1525CBE45469DC2CE9F58FF29491E263C0709192C9 | 修改 |
+| `使用说明.md` | FBD82D9A733C445347FCDA33B89D519DCCCA8DE77246CA2A2AC4F701387F3CFF | 466309645B5CF8D45B8ACC203BE5058ED4D359815623A0CA3BB6F3DCD3EADF6F | 修改 |
+| `uwld_modem_format.m` | （不存在） | 78210F789A26B806A737F80766B52AB88229C88ECC154072E6E8E365CC52E609 | 新增 |
+| `uwld_modem_replay.m` | （不存在） | 7A25B248AB22CC7C82F40E5566CA82DA3CBE2F8860A688CB6AB41E37BBB3591B | 新增 |
+
+- **改前状态：** `uwld_parameter_help.m` 的改前状态是已提交版本。其余文件的改前状态含 2026-12-01 已有的未提交工作，不是本次操作：
+  - `uwld_run.m`、`使用说明.md`：随动光晕与弹道定位参考的接入。已提交版本的 SHA256 分别为 1D05C98FA0F0E80B8BBAB87CFDFF006BA5BB810E3FEDBAB736D2191C68811C10、F9DC2EFD8BDB55F7A71BCF26EE8A15F6EC7971E8BF3CE91F801A49D99049E191。
+  - `uwld_research_panel.m`：「调制与编码」子页。已提交版本为 8D1FB26E1CDECA8687A90F3D346CA08A9C02B661EFCF309765270BCD0B05B5CA。
+  - `uwld_imdd_waveform.m`、`uwld_modem_codec.m`：未跟踪的新文件。
+  - 本节只记录本次改动，上述已有工作的验证不在本次范围内。
+- **上限（`uwld_run.m` 的 `check_config`）：** `distance_m` 0.01–1000 m（原 100 m），`input_w` 1 nW–1000 W（原 1 W），`window_m` 2 mm–2 m（原 0.2 m）。网格仍不超过 576。
+- **新检查：** 物理仿真模式下，接收面高斯束半径 w₀·√(1+(L/z_R)²) 超过半窗口时报错 `UWLD:BeamWindow`。
+  - 界面默认的 0.8 mm 束腰、24 mm 窗口直接改成 100 m 会被拒绝。
+  - 运行速度优化中两个 100 m 默认水体诊断脚本（`check_100m.m`、`scatter_check.m` 的 turbid100 算例）重跑时会报这个错误。正式研究算例不受影响。
+- **调制与编码：**
+  - `uwld_imdd_waveform.m` 推广到 4/8-PAM、2–16-PPM，并增加 16-QAM DCO-OFDM。已有方式的运算不变。
+  - `uwld_modem_codec.m` 增加 RS(255,223) 硬判决译码。
+  - 新增 `uwld_modem_format.m`（各方式的格式参数）与 `uwld_modem_replay.m`（回放入口）。改前子页调用的 `uwld_modem_replay` 不存在，点击运行即报错。
+- **界面（`uwld_research_panel.m`）：**
+  - 研究工具的子页组改放 1×1 网格。改前只占左下角 250 像素见方，「案例研究」页也随之变小。
+  - 下拉框加入新方式与 RS，信息块上限 64 → 1000，运行时显示进度，状态栏显示线路速率与噪声带宽倍数。
+  - 统计表改用文本显示，种子显示整数。
+- 所有改动文件保持 LF 行尾。新结果的源码指纹（`uwld_version_stamp` 中的 `uwld_run` 一项）随之改变。

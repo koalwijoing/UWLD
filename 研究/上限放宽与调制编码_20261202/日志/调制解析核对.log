@@ -1,0 +1,19 @@
+THEORY OOK             target 1e-02: I/sigma 2.326, 400000 bits, simulated BER 0.009747, theory 0.01, ratio 0.975, tx mean 1.0005 peak 2.000 clip 0.00e+00, 0.17 s, pass 1
+THEORY OOK             target 1e-03: I/sigma 3.09, 2000000 bits, simulated BER 0.000949, theory 0.001, ratio 0.949, tx mean 0.9999 peak 2.000 clip 0.00e+00, 0.27 s, pass 1
+THEORY 4-PAM           target 1e-02: I/sigma 6.649, 400000 bits, simulated BER 0.009808, theory 0.01, ratio 0.981, tx mean 0.9998 peak 2.000 clip 0.00e+00, 0.13 s, pass 1
+THEORY 4-PAM           target 1e-03: I/sigma 9.011, 2000000 bits, simulated BER 0.0009485, theory 0.001, ratio 0.948, tx mean 0.9994 peak 2.000 clip 0.00e+00, 0.38 s, pass 1
+THEORY 8-PAM           target 1e-02: I/sigma 14.82, 400002 bits, simulated BER 0.009832, theory 0.01, ratio 0.983, tx mean 1.0011 peak 2.000 clip 0.00e+00, 0.16 s, pass 1
+THEORY 8-PAM           target 1e-03: I/sigma 20.49, 2000001 bits, simulated BER 0.000979, theory 0.001, ratio 0.979, tx mean 0.9997 peak 2.000 clip 0.00e+00, 0.55 s, pass 1
+THEORY 2-PPM           target 1e-02: I/sigma 1.645, 400000 bits, simulated BER 0.009755, theory 0.01, ratio 0.976, tx mean 1.0000 peak 2.000 clip 0.00e+00, 0.10 s, pass 1
+THEORY 2-PPM           target 1e-03: I/sigma 2.185, 2000000 bits, simulated BER 0.000969, theory 0.001, ratio 0.969, tx mean 1.0000 peak 2.000 clip 0.00e+00, 0.43 s, pass 1
+THEORY 4-PPM           target 1e-02: I/sigma 0.8985, 400000 bits, simulated BER 0.00956, theory 0.01, ratio 0.956, tx mean 1.0000 peak 4.000 clip 0.00e+00, 0.14 s, pass 1
+THEORY 4-PPM           target 1e-03: I/sigma 1.159, 2000000 bits, simulated BER 0.0009845, theory 0.001, ratio 0.985, tx mean 1.0000 peak 4.000 clip 0.00e+00, 0.31 s, pass 1
+THEORY 8-PPM           target 1e-02: I/sigma 0.4847, 400002 bits, simulated BER 0.00957, theory 0.01, ratio 0.957, tx mean 1.0000 peak 8.000 clip 0.00e+00, 0.09 s, pass 1
+THEORY 8-PPM           target 1e-03: I/sigma 0.6112, 2000001 bits, simulated BER 0.001021, theory 0.001, ratio 1.021, tx mean 1.0000 peak 8.000 clip 0.00e+00, 0.35 s, pass 1
+THEORY 16-PPM          target 1e-02: I/sigma 0.259, 400000 bits, simulated BER 0.009407, theory 0.01, ratio 0.941, tx mean 1.0000 peak 16.000 clip 0.00e+00, 0.11 s, pass 1
+THEORY 16-PPM          target 1e-03: I/sigma 0.3206, 2000000 bits, simulated BER 0.0009705, theory 0.001, ratio 0.970, tx mean 1.0000 peak 16.000 clip 0.00e+00, 0.52 s, pass 1
+THEORY DCO-OFDM        target 1e-02: I/sigma 6.869, 400024 bits, simulated BER 0.01012, theory 0.01, ratio 1.012, tx mean 1.0001 peak 2.000 clip 2.44e-03, 0.06 s, pass 1
+THEORY DCO-OFDM        target 1e-03: I/sigma 9.125, 2000058 bits, simulated BER 0.001042, theory 0.001, ratio 1.042, tx mean 1.0000 peak 2.000 clip 2.38e-03, 0.18 s, pass 1
+THEORY DCO-OFDM-16QAM  target 1e-02: I/sigma 14.63, 400024 bits, simulated BER 0.01039, theory 0.01, ratio 1.039, tx mean 0.9999 peak 2.000 clip 2.57e-03, 0.06 s, pass 1
+THEORY DCO-OFDM-16QAM  target 1e-03: I/sigma 19.83, 2000120 bits, simulated BER 0.001173, theory 0.001, ratio 1.173, tx mean 1.0001 peak 2.000 clip 2.43e-03, 0.20 s, pass 0
+THEORY all within tolerance 0

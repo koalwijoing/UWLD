@@ -1,0 +1,33 @@
+CODEC None  k  1024 n  1024 rate 1.0000: noiseless round trip 1 | 未编码，逐比特硬判决
+CODEC RS    k  1784 n  2040 rate 0.8745: noiseless round trip 1 | RS(255,223)，硬判决代数译码，每码字可纠 16 个 8 bit 符号
+CODEC Turbo k  1024 n  3084 rate 0.3320: noiseless round trip 1 | 并行级联双八状态 RSC，双终止，True APP
+CODEC LDPC  k 32400 n 64800 rate 0.5000: noiseless round trip 1 | DVB-S2 normal frame，bp
+CODEC RS with 16 corrupted 8-bit symbols: decoded equal 1 (expected 1), info bit errors 0
+CODEC RS with 17 corrupted 8-bit symbols: decoded equal 0 (expected 0), info bit errors 128
+SCALE OOK    target 1e-02: sample rate 1 MS/s (x1 of case rate), noise RMS 2 uA, Iavg/sigma_case 2.326, 100352 bits, BER 0.01022 vs theory 0.01, ratio 1.022, pass 1
+SCALE 2-PPM  target 1e-02: sample rate 2 MS/s (x2 of case rate), noise RMS 2.828 uA, Iavg/sigma_case 2.326, 100352 bits, BER 0.01045 vs theory 0.01, ratio 1.045, pass 1
+SCALE 4-PPM  target 1e-02: sample rate 2 MS/s (x2 of case rate), noise RMS 2.828 uA, Iavg/sigma_case 1.271, 100352 bits, BER 0.01009 vs theory 0.01, ratio 1.009, pass 1
+SCALE 4-PAM  target 1e-02: sample rate 0.5 MS/s (x0.5 of case rate), noise RMS 1.414 uA, Iavg/sigma_case 4.702, 100352 bits, BER 0.01037 vs theory 0.01, ratio 1.037, pass 1
+SCALE OOK    target 1e-03: sample rate 1 MS/s (x1 of case rate), noise RMS 2 uA, Iavg/sigma_case 3.09, 1000448 bits, BER 0.001016 vs theory 0.001, ratio 1.016, pass 1
+SCALE 2-PPM  target 1e-03: sample rate 2 MS/s (x2 of case rate), noise RMS 2.828 uA, Iavg/sigma_case 3.09, 1000448 bits, BER 0.001023 vs theory 0.001, ratio 1.023, pass 1
+SCALE 4-PPM  target 1e-03: sample rate 2 MS/s (x2 of case rate), noise RMS 2.828 uA, Iavg/sigma_case 1.639, 1000448 bits, BER 0.0009806 vs theory 0.001, ratio 0.981, pass 1
+SCALE 4-PAM  target 1e-03: sample rate 0.5 MS/s (x0.5 of case rate), noise RMS 1.414 uA, Iavg/sigma_case 6.372, 1000448 bits, BER 0.001037 vs theory 0.001, ratio 1.037, pass 1
+GAIN OOK uncoded-target 2e-02 None : line 1 Mb/s, channel BER 0.02074, info BER 0.02074 (1359/65536), failed blocks 64/64, 0.1 s
+GAIN OOK uncoded-target 2e-02 RS   : line 1.143 Mb/s, channel BER 0.02794, info BER 0.02815 (3214/114176), failed blocks 64/64, 0.2 s
+GAIN OOK uncoded-target 2e-02 Turbo: line 3.012 Mb/s, channel BER 0.1197, info BER 0 (0/65536), failed blocks 0/64, 0.8 s
+GAIN OOK uncoded-target 2e-02 LDPC : line 2 Mb/s, channel BER 0.07316, info BER 0 (0/259200), failed blocks 0/8, 0.3 s
+GAIN OOK uncoded-target 1e-03 None : line 1 Mb/s, channel BER 0.0007782, info BER 0.0007782 (51/65536), failed blocks 38/64, 0.1 s
+GAIN OOK uncoded-target 1e-03 RS   : line 1.143 Mb/s, channel BER 0.002007, info BER 0 (0/114176), failed blocks 0/64, 0.1 s
+GAIN OOK uncoded-target 1e-03 Turbo: line 3.012 Mb/s, channel BER 0.03803, info BER 0 (0/65536), failed blocks 0/64, 0.7 s
+GAIN OOK uncoded-target 1e-03 LDPC : line 2 Mb/s, channel BER 0.01454, info BER 0 (0/259200), failed blocks 0/8, 0.2 s
+REPRO same seed identical 1, different seed differs 1
+COMBO OOK             | None info BER 0.000488 coded 0.000488 0.00 s/block | RS info BER 0 coded 0.00147 0.03 s/block | Turbo info BER 0 coded 0.0396 0.01 s/block | LDPC info BER 0 coded 0.0167 0.04 s/block
+COMBO 4-PAM           | None info BER 0.0654 coded 0.0654 0.00 s/block | RS info BER 0.072 coded 0.0738 0.02 s/block | Turbo info BER 0 coded 0.159 0.02 s/block | LDPC info BER 0 coded 0.121 0.09 s/block
+COMBO 8-PAM           | None info BER 0.151 coded 0.151 0.00 s/block | RS info BER 0.153 coded 0.156 0.02 s/block | Turbo info BER 0.0693 coded 0.246 0.01 s/block | LDPC info BER 0.194 coded 0.204 0.13 s/block
+COMBO 2-PPM           | None info BER 0.00293 coded 0.00293 0.00 s/block | RS info BER 0 coded 0.00417 0.02 s/block | Turbo info BER 0 coded 0.0396 0.01 s/block | LDPC info BER 0 coded 0.0169 0.04 s/block
+COMBO 4-PPM           | None info BER 0 coded 0 0.00 s/block | RS info BER 0 coded 0 0.02 s/block | Turbo info BER 0 coded 0.000324 0.02 s/block | LDPC info BER 0 coded 2.31e-05 0.04 s/block
+COMBO 8-PPM           | None info BER 0 coded 0 0.00 s/block | RS info BER 0 coded 0 0.02 s/block | Turbo info BER 0 coded 0 0.02 s/block | LDPC info BER 0 coded 0 0.05 s/block
+COMBO 16-PPM          | None info BER 0 coded 0 0.00 s/block | RS info BER 0 coded 0 0.01 s/block | Turbo info BER 0 coded 0 0.02 s/block | LDPC info BER 0 coded 0 0.05 s/block
+COMBO DCO-OFDM        | None info BER 0.195 coded 0.195 0.01 s/block | RS info BER 0.209 coded 0.209 0.02 s/block | Turbo info BER 0.308 coded 0.31 0.02 s/block | LDPC info BER 0.262 coded 0.265 0.12 s/block
+COMBO DCO-OFDM-16QAM  | None info BER 0.23 coded 0.23 0.01 s/block | RS info BER 0.244 coded 0.246 0.02 s/block | Turbo info BER 0.33 coded 0.334 0.02 s/block | LDPC info BER 0.304 coded 0.304 0.11 s/block
+CODES all checks pass 1

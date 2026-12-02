@@ -1,9 +1,16 @@
 function uwld_research_panel(parent,get_state,get_config)
 % 独立研究操作共用结果选择，正常仿真仍从主界面运行。
 C = uwld_ui_theme();
-layout = uigridlayout(parent,[1 2],'ColumnWidth',{285,'1x'},'Padding',[12 10 12 10]);
+% 子页组放在 1×1 网格中才能铺满父页；直接放在 uitab 中时只有默认的 250 像素见方。
+host = uigridlayout(parent,[1 1],'Padding',[0 0 0 0],'BackgroundColor',C.panel);
+pages = uitabgroup(host,'Tag','uwld_research_pages');
+existing = uitab(pages,'Title','案例研究');
+modem = uitab(pages,'Title','调制与编码','Tag','uwld_modem_tab');
+refresh_modem = modem_page(modem,get_state,C);
+pages.SelectionChangedFcn = @select_page;
+layout = uigridlayout(existing,[1 2],'ColumnWidth',{285,'1x'},'Padding',[12 10 12 10]);
 left = uigridlayout(layout,[11 1],'RowHeight',[repmat({32},1,11)], ...
-    'BackgroundColor',C.panel,'Padding',[6 8 6 8]);
+    'Scrollable','on','BackgroundColor',C.panel,'Padding',[6 8 6 8]);
 right = uigridlayout(layout,[2 1],'RowHeight',{112,'1x'},'Padding',[0 0 0 0]);
 notes = uitextarea(right,'Editable','off','Value', ...
     {'研究工具使用「光斑与功率」页最近选择的工况和种子。'});
@@ -25,6 +32,10 @@ uilabel(left,'Text','通信速率来自案例接收端配置','FontColor',C.mute
     function add_button(caption,callback,tag)
         b = uibutton(left,'Text',caption,'ButtonPushedFcn',callback,'Tag',tag);
         buttons(end+1) = b;
+    end
+
+    function select_page(~,event)
+        if event.NewValue == modem, refresh_modem(); end
     end
 
     function [r,s,state] = selected()
@@ -184,6 +195,128 @@ uilabel(left,'Text','通信速率来自案例接收端配置','FontColor',C.mute
     function present(data,columns)
         view.Data = data;
         view.ColumnName = columns;
+    end
+end
+
+function refresh = modem_page(parent,get_state,C)
+% 用当前案例的静态居中孔径 CIR 重放数字波形，保留独立的仿真与噪声设定。
+refresh = @refresh_case;
+previous_case_rate = NaN;
+layout = uigridlayout(parent,[1 2],'ColumnWidth',{300,'1x'}, ...
+    'Padding',[12 10 12 10],'BackgroundColor',C.panel);
+form = uigridlayout(layout,[8 2],'ColumnWidth',{88,'1x'}, ...
+    'RowHeight',{30,31,31,31,31,31,31,38},'Scrollable','on', ...
+    'Padding',[7 6 7 6],'RowSpacing',7,'BackgroundColor',C.panel);
+heading = uilabel(form,'Text','光强调制与软判决译码','FontWeight','bold','FontColor',C.text);
+heading.Layout.Column = [1 2];
+uilabel(form,'Text','调制方式');
+mode = uidropdown(form,'Items',{'OOK','4-PAM','8-PAM','2-PPM','4-PPM','8-PPM','16-PPM', ...
+    'DCO-OFDM（4-QAM）','DCO-OFDM（16-QAM）'},'ItemsData',{'OOK','4-PAM','8-PAM','2-PPM', ...
+    '4-PPM','8-PPM','16-PPM','DCO-OFDM','DCO-OFDM-16QAM'},'Tag','uwld_modem_modulation', ...
+    'Tooltip','各方式平均发射光功率相同。DCO-OFDM 用直流偏置形成可发射的非负光强。');
+uilabel(form,'Text','纠错编码');
+fec = uidropdown(form,'Items',{'未编码','RS(255,223)','Turbo 1/3','DVB-S2 LDPC 1/2'}, ...
+    'ItemsData',{'None','RS','Turbo','LDPC'},'Tag','uwld_modem_fec', ...
+    'Tooltip','RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。');
+uilabel(form,'Text','孔径半径');
+radius = uidropdown(form,'Items',{'等待载入案例'},'Tag','uwld_modem_aperture', ...
+    'DropDownOpeningFcn',@(~,~)refresh_case(),'Tooltip','从当前案例的实际孔径中选择。');
+uilabel(form,'Text','净速率 (Mb/s)');
+rate = uieditfield(form,'numeric','Value',1,'Limits',[0 Inf],'LowerLimitInclusive','off', ...
+    'Tag','uwld_modem_rate','Tooltip','每秒传输的信息位数。可在回放前调整，初始值取自案例。');
+uilabel(form,'Text','信息块数');
+blocks = uieditfield(form,'numeric','Value',4,'Limits',[1 1000], ...
+    'RoundFractionalValues','on','Tag','uwld_modem_blocks', ...
+    'Tooltip',['每块信息位：未编码与 Turbo 1024、RS 1784、LDPC 32400。' ...
+    '零误码时请结合实际统计位数解读。LDPC 每块译码约 30–80 ms。']);
+uilabel(form,'Text','通信种子');
+seed = uieditfield(form,'numeric','Value',671281,'Limits',[0 2^32-1], ...
+    'RoundFractionalValues','on','ValueDisplayFormat','%.0f','Tag','uwld_modem_seed', ...
+    'Tooltip','控制本次链路回放的信息位和接收机噪声。');
+run = uibutton(form,'Text','运行调制与译码回放','Tag','uwld_modem_run', ...
+    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold','ButtonPushedFcn',@calculate);
+run.Layout.Column = [1 2];
+
+right = uigridlayout(layout,[4 1],'RowHeight',{88,102,'1x','1x'}, ...
+    'Padding',[0 0 0 0],'RowSpacing',6,'BackgroundColor',C.white);
+status = uitextarea(right,'Editable','off','Tag','uwld_modem_status', ...
+    'Value',{'先运行物理仿真或载入含静态孔径数据的结果。'});
+scores = uitable(right,'Tag','uwld_modem_errors','ColumnName', ...
+    {'统计对象','错误数','统计总数','错误率'},'ColumnWidth',{'1x','1x','1x','1x'},'RowName',{});
+tx = uiaxes(right,'Tag','uwld_modem_tx');
+rx = uiaxes(right,'Tag','uwld_modem_rx');
+title(tx,'发射光功率'); ylabel(tx,'功率 (mW)');
+title(rx,'接收电流'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µs)');
+
+    function [r,ap] = refresh_case()
+        r = [];
+        ap = [];
+        state = get_state();
+        if isempty(state.runs)
+            radius.ItemsData = [];
+            radius.Items = {'等待载入案例'};
+            previous_case_rate = NaN;
+            return
+        end
+        r = state.runs{state.run_index};
+        radii = double(r.aperture_radii_m(:).');
+        labels = cellstr(compose('%.6g mm',radii*1e3));
+        if ~isequal(radius.ItemsData,radii)
+            saved = radius.Value;
+            radius.ItemsData = [];
+            radius.Items = labels;
+            radius.ItemsData = radii;
+            if isnumeric(saved) && ismember(saved,radii)
+                radius.Value = saved;
+            elseif isfield(r.parameters,'main_radius_m') && ismember(r.parameters.main_radius_m,radii)
+                radius.Value = r.parameters.main_radius_m;
+            else
+                radius.Value = radii(1);
+            end
+        end
+        ap = find(radii==radius.Value,1);
+        c = uwld_receiver_settings(r.parameters);
+        if c.bit_rate~=previous_case_rate
+            rate.Value = c.bit_rate/1e6;
+            previous_case_rate = c.bit_rate;
+        end
+    end
+
+    function calculate(~,~)
+        run.Enable = 'off';
+        cleanup = onCleanup(@()set(run,'Enable','on')); %#ok<NASGU>
+        scores.Data = cell(0,4);
+        cla(tx); cla(rx);
+        try
+            [r,ap] = refresh_case();
+            assert(~isempty(r),'请运行物理仿真或载入结果，再选择接收孔径。');
+            status.Value = {'正在生成信息位、传播光强波形并统计误码…'};
+            drawnow limitrate nocallbacks
+            x = uwld_modem_replay(r,ap,string(mode.Value),string(fec.Value), ...
+                rate.Value*1e6,blocks.Value,seed.Value,Progress=@show_progress);
+            count = @(v) sprintf('%d',v);
+            share = @(v) sprintf('%.4g',v);
+            scores.Data = {'译码前编码位',count(x.coded_errors),count(x.coded_count),share(x.coded_ber); ...
+                '恢复的信息位',count(x.bit_errors),count(x.bit_count),share(x.ber); ...
+                '含错信息块',count(x.block_errors),count(x.block_count),share(x.block_errors/x.block_count)};
+            t_us = (0:numel(x.tx_preview_w)-1)/x.sample_rate_hz*1e6;
+            stairs(tx,t_us,1e3*x.tx_preview_w,'Color',C.accent);
+            plot(rx,t_us,1e6*x.rx_preview_a,'Color',C.series(3,:));
+            title(tx,'发射光功率 · 首块样值'); ylabel(tx,'功率 (mW)'); grid(tx,'on');
+            title(rx,'接收电流 · 同一时段'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µs)'); grid(rx,'on');
+            status.Value = {sprintf('%s · %s · 半径 %.5g mm · 净速率 %.5g Mb/s · 线路 %.5g Mb/s · 采样 %.5g MS/s', ...
+                x.modulation,fec.Items{strcmp(fec.ItemsData,fec.Value)},x.radius_m*1e3, ...
+                x.net_rate_bps/1e6,x.line_rate_bps/1e6,x.sample_rate_hz/1e6), ...
+                sprintf('发射均值 %.5g mW · 峰值 %.5g mW · 接收均值 %.5g µW · 噪声带宽为案例的 %.4g 倍 · 种子 %u', ...
+                1e3*x.tx_mean_w,1e3*x.tx_peak_w,1e6*x.rx_mean_w,x.noise_bandwidth_ratio,x.seed),char(x.scope)};
+        catch err
+            status.Value = {err.message};
+        end
+    end
+
+    function show_progress(fraction)
+        status.Value = {sprintf('正在回放 %.0f%% …',100*fraction)};
+        drawnow limitrate
     end
 end
 

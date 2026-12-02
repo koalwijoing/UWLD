@@ -1,0 +1,18 @@
+REGRESSION GUI default 5 m, turbulence, 96^2, 4 frames: identical to pre-change uwld_run 1
+REGRESSION 100 m deep-sea static, 288^2: identical to pre-change uwld_run 1
+RUN 200 m deep-sea static, 200 W, window 0.3 m: 0.9 s; beam radius 50 mm; extinction 4.540e-05; analytic ballistic main 7.8510e-03 W, wave-integrated 7.8506e-03 W (ratio 1.0000); scatter 2.348e-05 W; window-power error 6.66e-16
+RUN 200 m, turbulence chiT=1e-7, 2 frames: 2.7 s; beam radius 50 mm; extinction 4.540e-05; analytic ballistic main 7.8510e-03 W, wave-integrated 7.7873e-03 W (ratio 0.9919); scatter 2.348e-05 W; window-power error 4.65e-14
+RUN 200 m, turbulence chiT=1e-7, 2 frames: scintillation main 1.549e-09
+RUN 1000 m deep-sea static, 1000 W, window 0.4 m: 1.5 s; beam radius 50.05 mm; extinction 1.929e-22; analytic ballistic main 1.6668e-19 W, wave-integrated 1.6666e-19 W (ratio 0.9999); scatter 0.000e+00 W; window-power error 1.11e-15
+RUN 300 m, window 2 m, grid 576 (dx 3.47 mm), waist 0.1 m, no scattering: 0.1 s; beam radius 100 mm; extinction 6.144e-06; analytic ballistic main 5.3127e-09 W, wave-integrated 5.3120e-09 W (ratio 0.9999); scatter 0.000e+00 W; window-power error 2.22e-16
+GUARD 100 m with default 0.8 mm waist and 24 mm window: rejected, id UWLD:BeamWindow
+LIMIT distance_m = 1000.5: rejected (MATLAB:uwld_run:notLessEqual)
+LIMIT input_w = 1000.5: rejected (MATLAB:uwld_run:notLessEqual)
+LIMIT window_m = 2.01: rejected (MATLAB:uwld_run:notLessEqual)
+MODEM200 OOK             None  100 Mb/s net: line 100 Mb/s, sample 100 MS/s, taps 2, rms delay 0.4 ps, rx mean 3.949 mW, channel BER 0, info BER 0, 0.1 s
+MODEM200 4-PAM           RS    100 Mb/s net: line 114.3 Mb/s, sample 57.17 MS/s, taps 2, rms delay 0.4 ps, rx mean 4.017 mW, channel BER 0, info BER 0, 0.9 s
+MODEM200 16-PPM          LDPC  100 Mb/s net: line 200 Mb/s, sample 800 MS/s, taps 2, rms delay 0.4 ps, rx mean 3.937 mW, channel BER 0, info BER 0, 0.5 s
+MODEM200 DCO-OFDM        Turbo 100 Mb/s net: line 301.2 Mb/s, sample 388.6 MS/s, taps 2, rms delay 0.4 ps, rx mean 3.94 mW, channel BER 0, info BER 0, 0.3 s
+MODEM200 DCO-OFDM-16QAM  LDPC  100 Mb/s net: line 200 Mb/s, sample 129 MS/s, taps 2, rms delay 0.4 ps, rx mean 3.937 mW, channel BER 0, info BER 0, 0.1 s
+CIR200 existing OOK CIR replay at 100 Mb/s: BER 0 over 100000 bits, taps 2
+LIMITS all checks pass 1

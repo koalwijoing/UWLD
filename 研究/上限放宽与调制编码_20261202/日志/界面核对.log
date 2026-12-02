@@ -1,0 +1,7 @@
+GUI modem tab: 9 modulations OOK/4-PAM/8-PAM/2-PPM/4-PPM/8-PPM/16-PPM/DCO-OFDM/DCO-OFDM-16QAM; 4 codes None/RS/Turbo/LDPC; apertures 3 mm/0.55 mm; default net rate 1 Mb/s; blocks limit [1 1000]
+GUI OOK             None : table rows 3, info BER 0, 0.7 s, status "OOK · 未编码 · 半径 3 mm · 净速率 1 Mb/s · 线路 1 Mb/s · 采样 1 MS/s", pass 1
+GUI 8-PAM           RS   : table rows 3, info BER 0.1155, 1.8 s, status "8-PAM · RS(255,223) · 半径 3 mm · 净速率 1 Mb/s · 线路 1.1435 Mb/s · 采样 0.38117 MS/s", pass 1
+GUI 16-PPM          Turbo: table rows 3, info BER 0, 0.4 s, status "16-PPM · Turbo 1/3 · 半径 3 mm · 净速率 1 Mb/s · 线路 3.0117 Mb/s · 采样 12.047 MS/s", pass 1
+GUI DCO-OFDM-16QAM  LDPC : table rows 3, info BER 0.2525, 1.5 s, status "DCO-OFDM（16-QAM） · DVB-S2 LDPC 1/2 · 半径 3 mm · 净速率 1 Mb/s · 线路 2 Mb/s · 采样 1.2903 MS/s", pass 1
+GUI case-study page: CIR table rows 2, tab group fills page 1 (size [1245 726] px)
+GUI all checks pass 1
