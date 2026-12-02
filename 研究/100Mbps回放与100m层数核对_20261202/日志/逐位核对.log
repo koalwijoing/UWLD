@@ -1,0 +1,11 @@
+UNCODED U1 legacy 1 Mb/s, frames 0-150 (mt19937 then mrg32k3a), 3x2: errors 1293103, base bits 5980800 | prod identical 1 t100 identical 1 t50000 identical 1 t1M identical 1
+UNCODED U2 5 Mb/s physical APD noise, subset of frames, 2x2: errors 1662225, base bits 2798208 | prod identical 1 t100 identical 1 t50000 identical 1 t1M identical 1
+UNCODED U3 50 Mb/s (2e6 bits/frame, largest old-path frame), 1x2: errors 555504, base bits 11999232 | prod identical 1 t50000 identical 1 t1M identical 1
+UNCODED U4 10 Mb/s at 30 fps, 8 samples/bit, 256 pilots, physical, 3x1: errors 1641903, base bits 3330770 | prod identical 1 t100 identical 1 t50000 identical 1 t1M identical 1
+UNCODED U5 2 Mb/s, 1000 pilots (first chunk longer than chunk 100), 2x1: errors 51424, base bits 316000 | prod identical 1 t100 identical 1 t50000 identical 1 t1M identical 1
+LDPC L1 1 Mb/s, 5 frames, 3 codewords + padding, 1x1: codewords 3, raw 27397, coded 26635, info 2832, failed cw 2 | prod identical 1 t100 identical 1 t50000 identical 1 t1M identical 1
+LDPC L2 5 Mb/s physical APD noise, frames 0-8 minus 3, 2x2: codewords 21, raw 766027, coded 745392, info 144791, failed cw 44 | prod identical 1 t50000 identical 1 t1M identical 1
+LDPC L3 2 Mb/s, 1000 pilots (first chunk is pilot only at chunk 100), 1x1: codewords 4, raw 39871, coded 32170, info 0, failed cw 0 | prod identical 1 t100 identical 1 t50000 identical 1 t1M identical 1
+LDPC L4 1 Mb/s at 15 fps (66,666 bits/frame), 3 frames, 1x1: codewords 3, raw 23028, coded 22482, info 0, failed cw 0 | prod identical 1 t100 identical 1 t50000 identical 1 t1M identical 1
+VERIFY all comparisons identical 1
+（MATLAB 在全部结果打印后退出时崩溃：Access violation，libmwcustom_holes_factory.dll；崩溃转储含本机授权信息，未收入。）

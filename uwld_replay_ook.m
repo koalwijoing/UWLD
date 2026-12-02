@@ -43,13 +43,17 @@ c.bits_per_frame = floor(c.bit_rate/double(fps));
 c.payload_bits = c.bits_per_frame-c.pilot_bits;
 c.sample_noise_rms_a = c.decision_noise_rms_a*sqrt(c.samples_per_bit);
 pilot = repmat(logical([0 1]),1,c.pilot_bits/2);
-payloadIdx = c.pilot_bits+1:c.bits_per_frame;
 K = 24;
 assert(c.payload_bits>=K,'当前帧率下，每帧须容纳 OOK 导频与至少 24 个载荷比特。');
-assert(c.bits_per_frame<=2e6,'单帧回放超过 200 万比特，请缩短光场帧间隔。');
+% 单帧不超过 200 万比特时按原代码整帧计算；更长的帧（如 25 帧/s 下的 100 Mb/s）
+% 分段计算，内存不随单帧比特数增长，结果与整帧计算逐位相同。
+chunked = c.bits_per_frame>2e6;
+if ~chunked
+    payloadIdx = c.pilot_bits+1:c.bits_per_frame;
+end
 legacy_format = fps==25 && c.bit_rate==1e6 && c.samples_per_bit==4 && ...
     c.pilot_bits==128 && strcmp(c.noise_model,'equivalent');
-previewIdx = payloadIdx(1:K);
+previewIdx = c.pilot_bits+(1:K);
 sampleCount = K*c.samples_per_bit;
 pv.symbol1 = previewIdx.';
 pv.sample_time_us = ((0:sampleCount-1).'+c.pilot_bits*c.samples_per_bit+0.5) ...
@@ -66,6 +70,10 @@ threshold = nan(F,M,A);
 lastFrame = max(frame0(included));
 historical = RandStream('mt19937ar','Seed',c.bit_noise_seed);
 framed = RandStream('mrg32k3a','Seed',c.bit_noise_seed);
+if chunked
+    % 第二个句柄跳过同一子流里载荷比特所用的均匀数，再抽噪声，抽取次序与整帧代码相同。
+    skipped = RandStream('mrg32k3a','Seed',c.bit_noise_seed);
+end
 if ~legacy_format
     c.rng_algorithm = 'mrg32k3a';
 elseif lastFrame>99
@@ -85,6 +93,19 @@ for f = 1:lastFrame
     else
         if i==0, continue; end
         framed.Substream = f+1;
+        if chunked
+            r = chunked_frame(c,framed,skipped,f,power(i,:),pilot,K);
+            pv.tx_bit(:,i) = r.tx_bit;
+            for g = 1:M*A
+                errorCount(i,g) = r.errors(g);
+                threshold(i,g) = r.mid(g);
+                pv.rx_a(:,i,g) = r.rx_a(:,g);
+                pv.decision_a(:,i,g) = r.decision_a(:,g);
+                pv.decoded(:,i,g) = r.decoded(:,g);
+                pv.error(:,i,g) = r.decoded(:,g)~=pv.tx_bit(:,i);
+            end
+            continue
+        end
         bits = rand(framed,1,c.payload_bits)<0.5;
         % 四个独立高斯样本的积分平均可直接生成。图示时段保留四次采样。
         meanNoise = c.decision_noise_rms_a*randn(framed,1,c.bits_per_frame);
@@ -123,4 +144,80 @@ o = struct('errors',errorCount,'ber',errorCount./c.payload_bits,'threshold_a',th
     'payload_bits',c.payload_bits,'total_payload_bits',totalBits,'total_errors',totalErrors, ...
     'total_ber',totalErrors./totalBits,'preview',pv,'frame0',frame0,'included',included, ...
     'config',c);
+end
+
+function r = chunked_frame(c,framed,skipped,f,power,pilot,K)
+% 单帧超过 200 万比特时分段回放一帧（只用于 mrg32k3a 子流帧）。
+% 整帧代码在子流 f+1 中依次抽：载荷比特 rand、整帧均值噪声 randn、预览四采样 randn。
+% 这里 framed 分段抽载荷比特；skipped 先分段跳过同样多的均匀数，再分段抽均值噪声，
+% 最后抽预览噪声。分段抽取与整段抽取得到同一串随机数，逐元素运算和导频阈值也相同，
+% 所以误码数、阈值和预览量与整帧计算逐位相同。每段至多 2^20 比特。
+chunk = 2^20;
+P = c.pilot_bits;
+G = numel(power);
+skipped.Substream = f+1;
+for a = 1:chunk:c.payload_bits
+    rand(skipped,1,min(chunk,c.payload_bits-a+1));
+end
+on = zeros(1,G);
+sigma0 = on;
+sigma1 = on;
+for g = 1:G
+    [on(g),sigma0(g),sigma1(g)] = uwld_receiver_noise(c,power(g));
+end
+equivalent = strcmp(c.noise_model,'equivalent');
+mid = zeros(1,G);
+errors = zeros(1,G);
+a = 1;
+while a<=c.bits_per_frame
+    if a==1
+        b = min(max(chunk,P+K),c.bits_per_frame);   % 首段含全部导频与预览比特
+    else
+        b = min(a+chunk-1,c.bits_per_frame);
+    end
+    bits = rand(framed,1,b-max(a,P+1)+1)<0.5;
+    if a==1
+        tx = double([pilot,bits]);
+        head = bits(1:K);
+    else
+        tx = double(bits);
+    end
+    meanNoise = c.decision_noise_rms_a*randn(skipped,1,b-a+1);
+    for g = 1:G
+        if equivalent
+            measured = meanNoise+on(g)*tx;
+        else
+            sigma = sigma0(g)+(sigma1(g)-sigma0(g))*tx;
+            measured = meanNoise./c.decision_noise_rms_a.*sigma+on(g)*tx;
+        end
+        if a==1
+            training = measured(1:P);
+            mid(g) = (mean(training(~pilot))+mean(training(pilot)))/2;
+            % 预览比特的判决值要等全部均值噪声抽完后用四采样平均替换，这里先跳过。
+            errors(g) = nnz((measured(P+K+1:end)>=mid(g))~=bits(K+1:end));
+        else
+            errors(g) = errors(g)+nnz((measured>=mid(g))~=bits);
+        end
+    end
+    a = b+1;
+end
+previewNoise = c.sample_noise_rms_a*randn(skipped,c.samples_per_bit,K);
+txPreview = double(head);
+r = struct('tx_bit',head.','mid',mid,'rx_a',zeros(c.samples_per_bit*K,G), ...
+    'decision_a',zeros(K,G),'decoded',false(K,G));
+for g = 1:G
+    if equivalent
+        previewSamples = previewNoise+on(g)*txPreview;
+    else
+        sigma = sigma0(g)+(sigma1(g)-sigma0(g))*txPreview;
+        previewSamples = previewNoise./c.decision_noise_rms_a.*sigma+on(g)*txPreview;
+    end
+    decision = mean(previewSamples,1);
+    received = decision>=mid(g);
+    errors(g) = errors(g)+nnz(received~=head);
+    r.rx_a(:,g) = previewSamples(:);
+    r.decision_a(:,g) = decision.';
+    r.decoded(:,g) = received.';
+end
+r.errors = errors;
 end

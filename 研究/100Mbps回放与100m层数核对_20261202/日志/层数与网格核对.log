@@ -1,0 +1,15 @@
+NOTURB analytic Gaussian W(L)=50.0005 mm: r<=25 mm 0.3935, r<=50 mm 0.8647
+LAYERS chiT 1e-07 grid 288, 6 seeds: 12 s
+LAYERS chiT 1e-07 r<=25 mm   mean 20/40/80/160 = [0.3974 0.39693 0.39705 0.39969]; seed std = [0.0234 0.0238 0.024 0.0257]; paired |20-80|/80 max 3.57e-03; |40-80|/80 max 1.98e-03
+LAYERS chiT 1e-07 r<=50 mm   mean 20/40/80/160 = [0.86414 0.86402 0.86408 0.86364]; seed std = [0.0108 0.0105 0.0106 0.0123]; paired |20-80|/80 max 4.43e-04; |40-80|/80 max 2.96e-04
+LAYERS chiT 1e-07 edge 10 mm mean 20/40/80/160 = [0.0005823 0.00058159 0.00058135 0.00058957]; seed std = [7.52e-05 7.61e-05 7.61e-05 0.000105]; paired |20-80|/80 max 4.82e-03; |40-80|/80 max 1.46e-03
+LAYERS chiT 1e-08 grid 288, 6 seeds: 11 s
+LAYERS chiT 1e-08 r<=25 mm   mean 20/40/80/160 = [0.39675 0.39661 0.39664 0.39707]; seed std = [0.00752 0.00759 0.00759 0.00805]; paired |20-80|/80 max 1.10e-03; |40-80|/80 max 4.52e-04
+LAYERS chiT 1e-08 r<=50 mm   mean 20/40/80/160 = [0.86518 0.86513 0.86515 0.86528]; seed std = [0.004 0.00392 0.00392 0.00427]; paired |20-80|/80 max 2.61e-04; |40-80|/80 max 1.12e-04
+LAYERS chiT 1e-08 edge 10 mm mean 20/40/80/160 = [0.00050215 0.00050215 0.00050208 0.00050391]; seed std = [3.61e-05 3.61e-05 3.6e-05 4.03e-05]; paired |20-80|/80 max 1.25e-03; |40-80|/80 max 5.89e-04
+GRID chiT 4e-06 grid 288 (dx 0.694 mm), 160 layers, 6 seeds, 5 s: mean r<=25 mm / r<=50 mm / edge 10 mm = [0.3898 0.8595 0.000611]; seed std [0.00624 0.00367 1.7e-05]
+GRID chiT 4e-06 grid 576 (dx 0.347 mm), 160 layers, 6 seeds, 22 s: mean r<=25 mm / r<=50 mm / edge 10 mm = [0.3323 0.8078 0.001833]; seed std [0.014 0.0143 0.000139]
+GRID chiT 1e-06 grid 288 (dx 0.694 mm), 160 layers, 6 seeds, 5 s: mean r<=25 mm / r<=50 mm / edge 10 mm = [0.3857 0.8529 0.000775]; seed std [0.0129 0.0105 7.09e-05]
+GRID chiT 1e-06 grid 576 (dx 0.347 mm), 160 layers, 6 seeds, 21 s: mean r<=25 mm / r<=50 mm / edge 10 mm = [0.3336 0.8108 0.001936]; seed std [0.0526 0.0298 0.000336]
+GRID chiT 1e-07 grid 288 (dx 0.694 mm), 160 layers, 6 seeds, 5 s: mean r<=25 mm / r<=50 mm / edge 10 mm = [0.3997 0.8636 0.0005896]; seed std [0.0257 0.0123 0.000105]
+GRID chiT 1e-07 grid 576 (dx 0.347 mm), 160 layers, 6 seeds, 19 s: mean r<=25 mm / r<=50 mm / edge 10 mm = [0.3882 0.8582 0.0006481]; seed std [0.0289 0.0128 8.47e-05]

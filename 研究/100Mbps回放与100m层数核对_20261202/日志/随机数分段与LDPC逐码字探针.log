@@ -1,0 +1,32 @@
+RNG sub 2 N 1000 chunk 1: rand/randn/preview identical 1
+RNG sub 2 N 1000 chunk 7: rand/randn/preview identical 1
+RNG sub 2 N 1000 chunk 64: rand/randn/preview identical 1
+RNG sub 2 N 1000003 chunk 1048576: rand/randn/preview identical 1
+RNG sub 2 N 1000003 chunk 333331: rand/randn/preview identical 1
+RNG sub 2 N 4194304 chunk 1048576: rand/randn/preview identical 1
+RNG sub 2 N 4194304 chunk 1000000: rand/randn/preview identical 1
+RNG sub 2 N 4194304 chunk 333331: rand/randn/preview identical 1
+RNG sub 37 N 1000 chunk 1: rand/randn/preview identical 1
+RNG sub 37 N 1000 chunk 7: rand/randn/preview identical 1
+RNG sub 37 N 1000 chunk 64: rand/randn/preview identical 1
+RNG sub 37 N 1000003 chunk 1048576: rand/randn/preview identical 1
+RNG sub 37 N 1000003 chunk 333331: rand/randn/preview identical 1
+RNG sub 37 N 4194304 chunk 1048576: rand/randn/preview identical 1
+RNG sub 37 N 4194304 chunk 1000000: rand/randn/preview identical 1
+RNG sub 37 N 4194304 chunk 333331: rand/randn/preview identical 1
+RNG sub 101 N 1000 chunk 1: rand/randn/preview identical 1
+RNG sub 101 N 1000 chunk 7: rand/randn/preview identical 1
+RNG sub 101 N 1000 chunk 64: rand/randn/preview identical 1
+RNG sub 101 N 1000003 chunk 1048576: rand/randn/preview identical 1
+RNG sub 101 N 1000003 chunk 333331: rand/randn/preview identical 1
+RNG sub 101 N 4194304 chunk 1048576: rand/randn/preview identical 1
+RNG sub 101 N 4194304 chunk 1000000: rand/randn/preview identical 1
+RNG sub 101 N 4194304 chunk 333331: rand/randn/preview identical 1
+RNG discard-then-randn identical 1; Substream reset to start 1
+RNG NormalTransform Ziggurat
+RNG all chunk checks identical 1
+LDPC snr 1.2: batch==single 1, info errors 0, batch 50.6 ms/cw, single 38.6 ms/cw
+LDPC snr 2.0: batch==single 1, info errors 0, batch 10.0 ms/cw, single 8.6 ms/cw
+LDPC snr 4.0: batch==single 1, info errors 0, batch 4.0 ms/cw, single 4.2 ms/cw
+REPLAY 50 Mb/s 2e6 bits/frame 99 frames x 6 groups: 14.6 s, total errors 561401279, MATLAB mem 3702 -> 3689 MB
+（MATLAB 在全部结果打印后退出时崩溃：Access violation，libmwcustom_holes_factory.dll；崩溃转储含本机授权信息，未收入。）

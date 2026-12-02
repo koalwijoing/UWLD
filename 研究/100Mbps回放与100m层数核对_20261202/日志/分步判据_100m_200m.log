@@ -1,0 +1,56 @@
+=== L=100 m: Rayleigh range 23265 m, no-turbulence beam radius 50.0005 mm; capture fraction r<=25 mm 0.3935, r<=50 mm 0.8647
+    grid 288: dx=0.694 mm, Nyquist angle 0.243 mrad, transfer-function limit per step N*dx^2/lambda_m = 411 m
+    grid 576: dx=0.347 mm, Nyquist angle 0.486 mrad, transfer-function limit per step N*dx^2/lambda_m = 206 m
+chiT=4e-06: total Rytov 179; rho0 0.14 mm (= 0.2 dx at 288, 0.4 dx at 576); long-term spot radius 91.6 mm; window for +/-2 W_LT 0.366 m; grid for dx=rho0/2 over that window N~5.23e+03; long-term capture r<=25 mm 0.139, r<=50 mm 0.449
+    20 layers (dz=5 m): step Rytov 0.36; screen r0 1.38 mm = 1.99 dx at 288
+    40 layers (dz=2.5 m): step Rytov 0.0743; screen r0 2.09 mm = 3.01 dx at 288
+    80 layers (dz=1.25 m): step Rytov 0.0166; screen r0 3.24 mm = 4.66 dx at 288
+   160 layers (dz=0.625 m): step Rytov 0.00397; screen r0 5.09 mm = 7.32 dx at 288
+chiT=1e-06: total Rytov 44.6; rho0 0.291 mm (= 0.42 dx at 288, 0.84 dx at 576); long-term spot radius 62.1 mm; window for +/-2 W_LT 0.249 m; grid for dx=rho0/2 over that window N~1.71e+03; long-term capture r<=25 mm 0.277, r<=50 mm 0.726
+    20 layers (dz=5 m): step Rytov 0.09; screen r0 3.24 mm = 4.66 dx at 288
+    40 layers (dz=2.5 m): step Rytov 0.0186; screen r0 5.09 mm = 7.32 dx at 288
+    80 layers (dz=1.25 m): step Rytov 0.00414; screen r0 8.04 mm = 11.6 dx at 288
+   160 layers (dz=0.625 m): step Rytov 0.000992; screen r0 12.7 mm = 18.3 dx at 288
+chiT=1e-07: total Rytov 4.46; rho0 1.02 mm (= 1.5 dx at 288, 2.9 dx at 576); long-term spot radius 51.1 mm; window for +/-2 W_LT 0.204 m; grid for dx=rho0/2 over that window N~402; long-term capture r<=25 mm 0.380, r<=50 mm 0.853
+    20 layers (dz=5 m): step Rytov 0.009; screen r0 14.7 mm = 21.2 dx at 288
+    40 layers (dz=2.5 m): step Rytov 0.00186; screen r0 23.1 mm = 33.2 dx at 288
+    80 layers (dz=1.25 m): step Rytov 0.000414; screen r0 36 mm = 51.8 dx at 288
+   160 layers (dz=0.625 m): step Rytov 9.92e-05; screen r0 55.8 mm = 80.3 dx at 288
+chiT=1e-08: total Rytov 0.446; rho0 4.12 mm (= 5.9 dx at 288, 12 dx at 576); long-term spot radius 50.1 mm; window for +/-2 W_LT 0.2 m; grid for dx=rho0/2 over that window N~97.1; long-term capture r<=25 mm 0.393, r<=50 mm 0.864
+    20 layers (dz=5 m): step Rytov 0.0009; screen r0 64.2 mm = 92.4 dx at 288
+    40 layers (dz=2.5 m): step Rytov 0.000186; screen r0 99 mm = 142 dx at 288
+    80 layers (dz=1.25 m): step Rytov 4.14e-05; screen r0 152 mm = 219 dx at 288
+   160 layers (dz=0.625 m): step Rytov 9.92e-06; screen r0 233 mm = 335 dx at 288
+chiT=1e-09: total Rytov 0.0446; rho0 18.8 mm (= 27 dx at 288, 54 dx at 576); long-term spot radius 50 mm; window for +/-2 W_LT 0.2 m; grid for dx=rho0/2 over that window N~21.3; long-term capture r<=25 mm 0.393, r<=50 mm 0.865
+    20 layers (dz=5 m): step Rytov 9e-05; screen r0 267 mm = 384 dx at 288
+    40 layers (dz=2.5 m): step Rytov 1.86e-05; screen r0 407 mm = 586 dx at 288
+    80 layers (dz=1.25 m): step Rytov 4.14e-06; screen r0 620 mm = 893 dx at 288
+   160 layers (dz=0.625 m): step Rytov 9.92e-07; screen r0 944 mm = 1.36e+03 dx at 288
+=== L=200 m: Rayleigh range 23265 m, no-turbulence beam radius 50.0018 mm; capture fraction r<=25 mm 0.3934, r<=50 mm 0.8646
+    grid 288: dx=0.694 mm, Nyquist angle 0.243 mrad, transfer-function limit per step N*dx^2/lambda_m = 411 m
+    grid 576: dx=0.347 mm, Nyquist angle 0.486 mrad, transfer-function limit per step N*dx^2/lambda_m = 206 m
+chiT=4e-06: total Rytov 625; rho0 0.098 mm (= 0.14 dx at 288, 0.28 dx at 576); long-term spot radius 225 mm; window for +/-2 W_LT 0.9 m; grid for dx=rho0/2 over that window N~1.84e+04; long-term capture r<=25 mm 0.024, r<=50 mm 0.094
+    20 layers (dz=10 m): step Rytov 1.74; screen r0 0.934 mm = 1.35 dx at 288
+    40 layers (dz=5 m): step Rytov 0.36; screen r0 1.38 mm = 1.99 dx at 288
+    80 layers (dz=2.5 m): step Rytov 0.0743; screen r0 2.09 mm = 3.01 dx at 288
+   160 layers (dz=1.25 m): step Rytov 0.0166; screen r0 3.24 mm = 4.66 dx at 288
+chiT=1e-06: total Rytov 156; rho0 0.201 mm (= 0.29 dx at 288, 0.58 dx at 576); long-term spot radius 118 mm; window for +/-2 W_LT 0.471 m; grid for dx=rho0/2 over that window N~4.68e+03; long-term capture r<=25 mm 0.086, r<=50 mm 0.303
+    20 layers (dz=10 m): step Rytov 0.434; screen r0 2.09 mm = 3.01 dx at 288
+    40 layers (dz=5 m): step Rytov 0.09; screen r0 3.24 mm = 4.66 dx at 288
+    80 layers (dz=2.5 m): step Rytov 0.0186; screen r0 5.09 mm = 7.32 dx at 288
+   160 layers (dz=1.25 m): step Rytov 0.00414; screen r0 8.04 mm = 11.6 dx at 288
+chiT=1e-07: total Rytov 15.6; rho0 0.693 mm (= 1 dx at 288, 2 dx at 576); long-term spot radius 58.8 mm; window for +/-2 W_LT 0.235 m; grid for dx=rho0/2 over that window N~679; long-term capture r<=25 mm 0.303, r<=50 mm 0.764
+    20 layers (dz=10 m): step Rytov 0.0434; screen r0 9.31 mm = 13.4 dx at 288
+    40 layers (dz=5 m): step Rytov 0.009; screen r0 14.7 mm = 21.2 dx at 288
+    80 layers (dz=2.5 m): step Rytov 0.00186; screen r0 23.1 mm = 33.2 dx at 288
+   160 layers (dz=1.25 m): step Rytov 0.000414; screen r0 36 mm = 51.8 dx at 288
+chiT=1e-08: total Rytov 1.56; rho0 2.64 mm (= 3.8 dx at 288, 7.6 dx at 576); long-term spot radius 50.7 mm; window for +/-2 W_LT 0.203 m; grid for dx=rho0/2 over that window N~153; long-term capture r<=25 mm 0.386, r<=50 mm 0.857
+    20 layers (dz=10 m): step Rytov 0.00434; screen r0 41.5 mm = 59.7 dx at 288
+    40 layers (dz=5 m): step Rytov 0.0009; screen r0 64.2 mm = 92.4 dx at 288
+    80 layers (dz=2.5 m): step Rytov 0.000186; screen r0 99 mm = 142 dx at 288
+   160 layers (dz=1.25 m): step Rytov 4.14e-05; screen r0 152 mm = 219 dx at 288
+chiT=1e-09: total Rytov 0.156; rho0 11.9 mm (= 17 dx at 288, 34 dx at 576); long-term spot radius 50 mm; window for +/-2 W_LT 0.2 m; grid for dx=rho0/2 over that window N~33.6; long-term capture r<=25 mm 0.393, r<=50 mm 0.864
+    20 layers (dz=10 m): step Rytov 0.000434; screen r0 174 mm = 251 dx at 288
+    40 layers (dz=5 m): step Rytov 9e-05; screen r0 267 mm = 384 dx at 288
+    80 layers (dz=2.5 m): step Rytov 1.86e-05; screen r0 407 mm = 586 dx at 288
+   160 layers (dz=1.25 m): step Rytov 4.14e-06; screen r0 620 mm = 893 dx at 288

@@ -1,0 +1,4 @@
+CIR OOK     1 Mb/s: 100000 bits, BER 6e-05, rms delay 7.66e-05 ns, taps 2, 0.09 s
+CIR 2-PPM   1 Mb/s: 100000 bits, BER 0, rms delay 7.66e-05 ns, taps 2, 0.01 s
+CIR OOK   100 Mb/s: 100000 bits, BER 6e-05, rms delay 7.66e-05 ns, taps 2, 0.00 s
+CIR 2-PPM 100 Mb/s: 100000 bits, BER 0, rms delay 7.66e-05 ns, taps 2, 0.01 s

@@ -1,0 +1,9 @@
+chiT=4e-06: full spectrum rho0 0.14 mm, W_LT 91.6 mm, capture r<=50 mm 0.449
+    grid 288: band |kx|,|ky| <= 4524 rad/m; truncated rho0 0.153 mm, W_LT 86 mm, estimated capture 0.491; simulated 0.860
+    grid 576: band |kx|,|ky| <= 9048 rad/m; truncated rho0 0.147 mm, W_LT 88.4 mm, estimated capture 0.473; simulated 0.808
+chiT=1e-06: full spectrum rho0 0.291 mm, W_LT 62.1 mm, capture r<=50 mm 0.726
+    grid 288: band |kx|,|ky| <= 4524 rad/m; truncated rho0 0.308 mm, W_LT 60.9 mm, estimated capture 0.740; simulated 0.853
+    grid 576: band |kx|,|ky| <= 9048 rad/m; truncated rho0 0.299 mm, W_LT 61.6 mm, estimated capture 0.732; simulated 0.811
+chiT=1e-07: full spectrum rho0 1.02 mm, W_LT 51.1 mm, capture r<=50 mm 0.853
+    grid 288: band |kx|,|ky| <= 4524 rad/m; truncated rho0 1.03 mm, W_LT 51.1 mm, estimated capture 0.853; simulated 0.864
+    grid 576: band |kx|,|ky| <= 9048 rad/m; truncated rho0 1.03 mm, W_LT 51.1 mm, estimated capture 0.853; simulated 0.858

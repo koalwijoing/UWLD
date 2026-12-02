@@ -1,0 +1,7 @@
+TIME u50old: 50 Mb/s, 2000000 bits/frame, 99 frames x 6 groups: 11.6 s; peak working set 1037 -> 1068 MB (+31 MB); errors 494570 vs Q(on/2sigma) expectation 472456 (ratio 1.047)
+TIME u100: 100 Mb/s, 4000000 bits/frame, 99 frames x 6 groups: 14.5 s; peak working set 1070 -> 1070 MB (+0 MB); errors 995029 vs Q(on/2sigma) expectation 944941 (ratio 1.053)
+TIME ldpc100 on/(2sigma)=1.30: 10 frames, 617 codewords: 16.7 s (27.1 ms/codeword), peak 1084 -> 1299 MB; raw BER 0.0978, coded BER 0.0978, info BER 0, failed codewords 0; 99 frames would be 6110 codewords, about 166 s
+TIME ldpc100 on/(2sigma)=1.12: 10 frames, 617 codewords: 46.7 s (75.7 ms/codeword), peak 1299 -> 1301 MB; raw BER 0.132, coded BER 0.132, info BER 0.012, failed codewords 133; 99 frames would be 6110 codewords, about 462 s
+SESSION 100 Mb/s GUI path: uwld_run 4.7 s, receiver session 3.8 s, 4000000 bits/frame, common frames 10, protected frames 10
+SESSION common BER per method x aperture: [5.74e-05 0.0804;5.71e-05 0.0736;5.71e-05 0.0733]; protected BER: [5.71e-05 0.0737]
+SESSION LDPC button path (method 1, aperture 1): 4.8 s, 617 codewords, info BER 0, net info rate 49.98 Mb/s
