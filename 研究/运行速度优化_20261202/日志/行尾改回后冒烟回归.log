@@ -1,0 +1,2 @@
+SMOKE production E:/UWLD vs base, levels 0 and 6, pool 6 workers: identical 1
+SMOKE UWLD_WORKERS=1 forces serial path: identical to base level 0 1

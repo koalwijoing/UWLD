@@ -1,0 +1,55 @@
+SCAT MATLAB 25.1.0.2943329 (R2025a) threads 6
+SCAT deep100_768k_256_1seed   base   34.51 s | v2 serial   36.34 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+SCAT deep100_768k_256_1seed   v2  4 threads   17.44 s (x1.98 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+SCAT deep100_768k_256_1seed   v2  6 threads   14.41 s (x2.39 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+SCAT gui_default_5m           base    0.46 s | v2 serial    0.40 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+SCAT gui_default_5m           v2  4 threads    0.46 s (x0.99 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+SCAT gui_default_5m           v2  6 threads    0.40 s (x1.16 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+SCAT turbid100_8k_32_2seeds   base    8.87 s | v2 serial    8.96 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+SCAT turbid100_8k_32_2seeds   v2  4 threads   11.05 s (x0.80 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+SCAT turbid100_8k_32_2seeds   v2  6 threads   10.58 s (x0.84 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+SCAT ref5m_288_76k_nodual     base    2.55 s | v2 serial    2.52 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+SCAT ref5m_288_76k_nodual     v2  4 threads    1.70 s (x1.50 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+SCAT ref5m_288_76k_nodual     v2  6 threads    1.40 s (x1.82 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+SCAT petzold_5m_20k           base    4.13 s | v2 serial    0.88 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+SCAT petzold_5m_20k           v2  4 threads    0.85 s (x4.88 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+SCAT petzold_5m_20k           v2  6 threads    0.70 s (x5.89 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+SCAT analog_noNEE_5m          base    0.13 s | v2 serial    0.12 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+SCAT analog_noNEE_5m          v2  4 threads    0.08 s (x1.65 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+SCAT analog_noNEE_5m          v2  6 threads    0.09 s (x1.45 vs base) identical 1
+使用 'Threads' 配置文件的并行池正在关闭。

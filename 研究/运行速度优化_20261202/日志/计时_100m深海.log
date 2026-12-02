@@ -1,0 +1,7 @@
+DS MATLAB 25.1.0.2943329 (R2025a) threads 6
+DS GPU canUseGPU=1 count=1
+DS GPU NVIDIA GeForce RTX 3070 Laptop GPU, 8.6 GB, compute 8.6
+DS static_1f        grid 288 frames 1 levels 0 packets 8192 dirs 32: wall 2.5 s = scatter 0.5 + wave 0.0 + other 1.9; 50 mm ballistic 5.827e-06 W, scatter 1.565e-08 W
+DS static_research  grid 288 frames 1 levels 0 packets 768000 dirs 256: wall 43.2 s = scatter 43.1 + wave 0.0 + other 0.1; 50 mm ballistic 5.827e-06 W, scatter 1.703e-08 W
+DS turb_10f_L0      grid 288 frames 10 levels 0 packets 8192 dirs 32: wall 6.2 s = scatter 0.1 + wave 6.0 + other 0.1; 50 mm ballistic 5.785e-06 W, scatter 1.565e-08 W
+DS turb_51f_L6      grid 288 frames 51 levels 6 packets 8192 dirs 32: wall 34.4 s = scatter 0.1 + wave 34.3 + other 0.1; 50 mm ballistic 5.780e-06 W, scatter 1.565e-08 W

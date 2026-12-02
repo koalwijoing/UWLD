@@ -1,0 +1,5 @@
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+SMOKE production E:/UWLD vs base, levels 0 and 6, pool 6 workers: identical 1
+SMOKE UWLD_WORKERS=1 forces serial path: identical to base level 0 1
+使用 'Threads' 配置文件的并行池正在关闭。

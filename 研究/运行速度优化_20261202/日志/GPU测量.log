@@ -1,0 +1,4 @@
+GPU NVIDIA GeForce RTX 3070 Laptop GPU 7.5 GB free
+GPU cpu reference 12 frames: 6.31 s
+GPU same per-layer work on GPU, 12 frames: 1.15 s (cpu 6.31 s, x5.5)
+GPU one-layer CPU vs GPU: max |diff|/max|value| = 2.956e-13; bitwise equal 0

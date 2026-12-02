@@ -1,0 +1,7 @@
+CHECK 100 m: Rayleigh 5.04 m, beam 1/e2 radius 15.90 mm, window ¡À12.0 mm (0.75 w), pitch 166.7 um
+CHECK Fresnel sampling: lambda_med*L/(N*dx^2) = 9.98 (<=1 means transfer fn sampled; >1 means aliasing risk)
+CHECK fraction of Gaussian inside window square: 0.7548
+CHECK extinction exp(-cL) = 1.300e-24 (c = 0.55 /m), unscattered fraction exp(-bL) = 1.929e-22
+CHECK mean scatterings per photon over L = bL = 50.0
+CHECK run: ballistic 3 mm 9.335e-29 W, scatter 3 mm 0.000e+00 W, joint 9.335e-29 W; window ballistic 1.300e-27 W, halo 9.806e-16 W
+CHECK analytic ballistic in 3 mm: 8.931e-29 W

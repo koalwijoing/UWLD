@@ -1,0 +1,6 @@
+THR MATLAB 25.1.0.2943329 (R2025a), default threads 6, logical cores 14
+THR threads  6 (actual  6): wave 5.07 s, scatter 5m 0.94 s, scatter deep 3.71 s | identical to 6 threads: wave 1, 5m 1, deep 1
+THR threads  1 (actual  1): wave 8.07 s, scatter 5m 0.25 s, scatter deep 5.59 s | identical to 6 threads: wave 1, 5m 1, deep 0
+THR threads 14 (actual 14): wave 4.32 s, scatter 5m 0.22 s, scatter deep 3.82 s | identical to 6 threads: wave 1, 5m 1, deep 1
+THR threads 20 (actual 20): wave 4.05 s, scatter 5m 0.18 s, scatter deep 3.75 s | identical to 6 threads: wave 1, 5m 1, deep 1
+THR scatter deep 1 vs 6: fields differ sphere; map max rel 0.000e+00

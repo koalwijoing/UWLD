@@ -50,6 +50,11 @@ if p.nee
     s.image_estimator = 'mixed_nee_cone_phase_full_pdf';
 end
 inversePhase = griddedInterpolant(sphere.unique_cdf,sphere.cdf_mu,'linear','nearest');
+pool = [];
+if p.nee
+    % NEE 打分按块独立；粗估串行耗时（秒）决定是否新建线程池，已有线程池时直接使用。
+    pool = uwld_parallel_pool(Inf,p.mc_count*p.packets*max(1,p.scattering*p.distance_m)*p.directions*4e-7);
+end
 sumSq = zeros(n);
 sumSqHalf = zeros(n/2);
 ledgers = cell(p.mc_count,1);
@@ -58,7 +63,7 @@ for k = 1:p.mc_count
     seed = s.seed_ids(k);
     report = @(f,msg) progress(((k-1)+f)/p.mc_count,sprintf('Mie 种子 %d · %s',seed,msg));
     report(0,'发射光子包');
-    [map,circle,ledger,s.arrivals(k,:)] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report);
+    [map,circle,ledger,s.arrivals(k,:)] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report,pool);
     half = sumPairs(map);
     d = map-s.map_w;
     s.map_w = s.map_w+d/k;
@@ -77,7 +82,7 @@ s.aperture_w = mean(s.aperture_by_seed_w,1);
 progress(1,'Mie 散射统计完成');
 end
 
-function [map,circle,ledger,arrivals] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report)
+function [map,circle,ledger,arrivals] = traceSeed(p,seed,edges,radii,sphere,inversePhase,report,pool)
 N = p.packets;
 L = p.distance_m;
 a = p.absorption;
@@ -149,7 +154,7 @@ while ~isempty(ids)
         neeReport = @(f) report(scaleStart+(scaleEnd-scaleStart)*f, ...
             sprintf('第 %d 轮混合 NEE，已处理 %.0f%% 碰撞',round,100*f));
         [increment,scores,hits] = scoreEvents(position(ids,:),before,path(ids),p,edges, ...
-            fovCos,packetPower,sphere,inversePhase,neeRng,neeReport);
+            fovCos,packetPower,sphere,inversePhase,neeRng,neeReport,pool);
         map = map+increment;
         historyScore(ids) = historyScore(ids)+scores;
         directionHits = directionHits+hits;
@@ -214,7 +219,7 @@ ledger = struct('seed',seed,'packets',N,'input_power_w',p.input_w, ...
     'nee_scored_directions',directionHits);
 end
 
-function [map,history,hits] = scoreEvents(position,incident,path,p,edges,fovCos,packetPower,sphere,inversePhase,rng,report)
+function [map,history,hits] = scoreEvents(position,incident,path,p,edges,fovCos,packetPower,sphere,inversePhase,rng,report,pool)
 % 接收平面中每个点都在包围球的相切方向锥内。末段透射含未碰撞概率。
 k = p.directions;
 block = max(1,floor(131072/k));
@@ -240,51 +245,135 @@ vector = zeros(pSize,1);
 hits = 0;
 muBinEdges = [-Inf; sphere.mu(2:end-1); Inf];
 extinction = p.absorption+p.scattering;
-lastReport = tic;
-for first = 1:block:m
-    if toc(lastReport) > 1
-        report((first-1)/m);
-        lastReport = tic;
+% 块数少于线程数的两倍时并行开销大于收益，走串行分支。
+if isempty(pool) || ceil(m/block) < 2*pool.NumWorkers
+    lastReport = tic;
+    for first = 1:block:m
+        if toc(lastReport) > 1
+            report((first-1)/m);
+            lastReport = tic;
+        end
+        event = (first:min(first+block-1,m)).';
+        id = repmat(event,k,1);
+        count = numel(id);
+        u = rand(rng,count,3);
+        capDelta = delta(id).*u(:,1);
+        direction = rotateInBasis(axis(id,:),basis(id,:),side(id,:),1-capDelta, ...
+            2*pi*u(:,2),sqrt(capDelta.*max(0,2-capDelta)));
+        physical = u(:,3) < beta(id);
+        direction(physical,:) = rotate(incident(id(physical),:), ...
+            inversePhase(u(physical,1)),2*pi*u(physical,2));
+        accepted = direction(:,3) >= fovCos;
+        id = id(accepted);
+        direction = direction(accepted,:);
+        lastLength = e(id)./direction(:,3);
+        projected = position(id,1:2)+lastLength.*direction(:,1:2);
+        valid = withinBox(projected,edges);
+        id = id(valid);
+        direction = direction(valid,:);
+        lastLength = lastLength(valid);
+        projected = projected(valid,:);
+        if isempty(id)
+            continue
+        end
+        cosine = sum(incident(id,:).*direction,2);
+        bin = discretize(cosine,muBinEdges);
+        phase = sphere.cdf_density_per_sr(bin);
+        % 已落入窗口的方向在锥内，留浮点舍入余量。
+        inCone = inside(id) | sum(axis(id,:).*direction,2) >= 1-delta(id)-32*eps;
+        proposal = (1-beta(id)).*inCone./omega(id)+beta(id).*phase;
+        if any(proposal <= 0)
+            error('UWLD:ScatterProposal','窗口内的 NEE 方向缺少有效提议密度。');
+        end
+        value = eventPower(id).*(phase./proposal).*exp(-extinction*lastLength);
+        index = bins(projected(:,1),projected(:,2),edges,p.grid);
+        vector = vector+accumarray(index,value,[pSize 1]);
+        history(event) = accumarray(id-first+1,value,[numel(event) 1]);
+        hits = hits+nnz(value>0);
     end
-    event = (first:min(first+block-1,m)).';
-    id = repmat(event,k,1);
-    count = numel(id);
-    u = rand(rng,count,3);
-    capDelta = delta(id).*u(:,1);
-    direction = rotateInBasis(axis(id,:),basis(id,:),side(id,:),1-capDelta, ...
-        2*pi*u(:,2),sqrt(capDelta.*max(0,2-capDelta)));
-    physical = u(:,3) < beta(id);
-    direction(physical,:) = rotate(incident(id(physical),:), ...
-        inversePhase(u(physical,1)),2*pi*u(physical,2));
-    accepted = direction(:,3) >= fovCos;
-    id = id(accepted);
-    direction = direction(accepted,:);
-    lastLength = e(id)./direction(:,3);
-    projected = position(id,1:2)+lastLength.*direction(:,1:2);
-    valid = withinBox(projected,edges);
-    id = id(valid);
-    direction = direction(valid,:);
-    lastLength = lastLength(valid);
-    projected = projected(valid,:);
-    if isempty(id)
-        continue
+else
+    % 并行分支：随机数按块顺序在此抽取；各块在线程池中独立计算；结果按块顺序累加。
+    C = struct('k',k,'fovCos',fovCos,'edges',edges,'grid',p.grid,'pSize',pSize, ...
+        'muBinEdges',muBinEdges,'density',sphere.cdf_density_per_sr,'extinction',extinction, ...
+        'inversePhase',inversePhase);
+    starts = 1:block:m;
+    perGroup = 4*pool.NumWorkers;
+    lastReport = tic;
+    for g = 1:perGroup:numel(starts)
+        group = starts(g:min(g+perGroup-1,numel(starts)));
+        if toc(lastReport) > 1
+            report((group(1)-1)/m);
+            lastReport = tic;
+        end
+        B = cell(numel(group),1);
+        for b = 1:numel(group)
+            event = (group(b):min(group(b)+block-1,m)).';
+            B{b} = struct('event',event,'u',rand(rng,numel(event)*k,3),'delta',delta(event), ...
+                'axis',axis(event,:),'basis',basis(event,:),'side',side(event,:),'beta',beta(event), ...
+                'omega',omega(event),'inside',inside(event),'eventPower',eventPower(event), ...
+                'position',position(event,:),'incident',incident(event,:),'e',e(event));
+        end
+        acc = cell(numel(group),1);
+        part = cell(numel(group),1);
+        found = zeros(numel(group),1);
+        parfor b = 1:numel(group)
+            [acc{b},part{b},found(b)] = scoreBlock(B{b},C);
+        end
+        for b = 1:numel(group)
+            if isempty(acc{b})
+                continue
+            end
+            vector = vector+acc{b};
+            history(B{b}.event) = part{b};
+            hits = hits+found(b);
+        end
     end
-    cosine = sum(incident(id,:).*direction,2);
-    bin = discretize(cosine,muBinEdges);
-    phase = sphere.cdf_density_per_sr(bin);
-    % 已落入窗口的方向在锥内，留浮点舍入余量。
-    inCone = inside(id) | sum(axis(id,:).*direction,2) >= 1-delta(id)-32*eps;
-    proposal = (1-beta(id)).*inCone./omega(id)+beta(id).*phase;
-    if any(proposal <= 0)
-        error('UWLD:ScatterProposal','窗口内的 NEE 方向缺少有效提议密度。');
-    end
-    value = eventPower(id).*(phase./proposal).*exp(-extinction*lastLength);
-    index = bins(projected(:,1),projected(:,2),edges,p.grid);
-    vector = vector+accumarray(index,value,[pSize 1]);
-    history(event) = accumarray(id-first+1,value,[numel(event) 1]);
-    hits = hits+nnz(value>0);
 end
 map = reshape(vector,p.grid,p.grid);
+end
+
+function [acc,part,found] = scoreBlock(B,C)
+% 一个块的 NEE 打分；运算与串行分支相同，只把全局事件下标换成块内下标。
+k = C.k;
+nEvent = numel(B.delta);
+id = repmat((1:nEvent).',k,1);
+u = B.u;
+capDelta = B.delta(id).*u(:,1);
+direction = rotateInBasis(B.axis(id,:),B.basis(id,:),B.side(id,:),1-capDelta, ...
+    2*pi*u(:,2),sqrt(capDelta.*max(0,2-capDelta)));
+physical = u(:,3) < B.beta(id);
+direction(physical,:) = rotate(B.incident(id(physical),:), ...
+    C.inversePhase(u(physical,1)),2*pi*u(physical,2));
+accepted = direction(:,3) >= C.fovCos;
+id = id(accepted);
+direction = direction(accepted,:);
+lastLength = B.e(id)./direction(:,3);
+projected = B.position(id,1:2)+lastLength.*direction(:,1:2);
+valid = withinBox(projected,C.edges);
+id = id(valid);
+direction = direction(valid,:);
+lastLength = lastLength(valid);
+projected = projected(valid,:);
+acc = [];
+part = [];
+found = 0;
+if isempty(id)
+    return
+end
+cosine = sum(B.incident(id,:).*direction,2);
+bin = discretize(cosine,C.muBinEdges);
+phase = C.density(bin);
+% 已落入窗口的方向在锥内，留浮点舍入余量。
+inCone = B.inside(id) | sum(B.axis(id,:).*direction,2) >= 1-B.delta(id)-32*eps;
+proposal = (1-B.beta(id)).*inCone./B.omega(id)+B.beta(id).*phase;
+if any(proposal <= 0)
+    error('UWLD:ScatterProposal','窗口内的 NEE 方向缺少有效提议密度。');
+end
+value = B.eventPower(id).*(phase./proposal).*exp(-C.extinction*lastLength);
+index = bins(projected(:,1),projected(:,2),C.edges,C.grid);
+acc = accumarray(index,value,[C.pSize 1]);
+part = accumarray(id,value,[nEvent 1]);
+found = nnz(value>0);
 end
 
 function out = rotate(u,cosine,azimuth)

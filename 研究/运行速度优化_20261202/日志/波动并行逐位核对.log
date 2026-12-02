@@ -1,0 +1,64 @@
+WAVE MATLAB 25.1.0.2943329 (R2025a) threads 6
+WAVE deep100_288_51f_L6     base  26.55 s | v1 serial  27.05 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+WAVE deep100_288_51f_L6     v1  4 threads  16.05 s (x1.65 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+WAVE deep100_288_51f_L6     v1  6 threads  13.57 s (x1.96 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+WAVE ref5m_144_10f_L0       base   1.04 s | v1 serial   1.09 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+WAVE ref5m_144_10f_L0       v1  4 threads   0.64 s (x1.63 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+WAVE ref5m_144_10f_L0       v1  6 threads   0.55 s (x1.88 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+WAVE moving_144_8f_L3       base   0.95 s | v1 serial   1.22 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+WAVE moving_144_8f_L3       v1  4 threads   0.61 s (x1.57 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+WAVE moving_144_8f_L3       v1  6 threads   0.59 s (x1.61 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+WAVE layers40_profile_vk    base   0.62 s | v1 serial   0.57 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+WAVE layers40_profile_vk    v1  4 threads   0.52 s (x1.19 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+WAVE layers40_profile_vk    v1  6 threads   0.45 s (x1.38 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+WAVE frozen_zero_velocity   base   0.17 s | v1 serial   0.17 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+WAVE frozen_zero_velocity   v1  4 threads   0.17 s (x1.00 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+WAVE frozen_zero_velocity   v1  6 threads   0.16 s (x1.04 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+WAVE phase_capture_1_3      base   0.75 s | v1 serial   0.76 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+WAVE phase_capture_1_3      v1  4 threads   0.82 s (x0.92 vs base) identical 1 [serial (by rule)]
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+WAVE phase_capture_1_3      v1  6 threads   0.80 s (x0.94 vs base) identical 1 [serial (by rule)]
+使用 'Threads' 配置文件的并行池正在关闭。
+WAVE no_turbulence          base   0.01 s | v1 serial   0.01 s identical 1
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 4 个工作进程的并行池。
+WAVE no_turbulence          v1  4 threads   0.00 s (x3.85 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。
+正在使用 'Threads' 配置文件启动并行池(parpool)...
+已连接到具有 6 个工作进程的并行池。
+WAVE no_turbulence          v1  6 threads   0.00 s (x2.53 vs base) identical 1 [pool]
+使用 'Threads' 配置文件的并行池正在关闭。

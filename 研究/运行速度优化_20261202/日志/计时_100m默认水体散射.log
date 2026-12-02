@@ -1,0 +1,3 @@
+BENCH base threads 6 MATLAB 25.1.0.2943329 (R2025a)
+BENCH base gui_default packets 8192 directions 32 seeds 2: wall 14.44 s cpu 38.09 s; window 9.806387e-16 W, aperture [0 0] W
+BENCH base study_76k packets 76288 directions 32 seeds 1: wall 59.41 s cpu 169.80 s; window 8.927244e-15 W, aperture [0 0] W

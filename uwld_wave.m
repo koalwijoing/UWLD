@@ -126,48 +126,42 @@ if ~any(velocity,'all') && ~moving
 end
 power = zeros(n,n,framesToCompute);
 phase_capture = zeros(n,n,p.layers,numel(phase_frames),'like',power);
-for frame = 1:framesToCompute
-    capture = find(phase_frames==frame | framesToCompute==1);
-    progress(0.15+0.85*(frame-1)/framesToCompute,sprintf('波动传播 %d/%d 帧',frame,framesToCompute));
-    seconds = t(frame);
-    shifts = complex(zeros(n,numel(halfColumns),8));
-    for speed = 1:8
-        shifts(:,:,speed) = exp(-1i*seconds*(velocity(speed,1)*kappaX + velocity(speed,2)*kappaY));
-    end
-    u = start;
-    if moving && frame>1
-        u = propagate(launch(p,pointing(frame,:),X,Y,kMedium,dx),halfStep);
-    end
-    for first = 1:block:p.layers
-        last = min(first+block-1,p.layers);
-        if q > 0
-            lowAtTime = lowCoeff(:,first:last).*exp(-1i*seconds*velocityDot(:,first:last));
-            lowPhase = basis*[2*real(lowAtTime); -2*imag(lowAtTime)];
-        end
-        for layer = first:last
-            j0 = firstTerm(layer);
-            shifted = coeff(:,:,j0).*shifts(:,:,speedIndex(j0));
-            for j = j0+1:lastTerm(layer)
-                shifted = shifted + coeff(:,:,j).*shifts(:,:,speedIndex(j));
-            end
-            % 补齐二维实 FFT 的负 x 半谱。Nyquist 行列已经置零。
-            fullCoefficients = [shifted, conj(shifted(mirrorRows,mirrorColumns))];
-            phase = ifft2(fullCoefficients,'symmetric')*n^2;
-            if q > 0
-                phase = phase + reshape(lowPhase(:,layer-first+1),n,n);
-            end
-            for capture_index = capture(:).'
-                phase_capture(:,:,layer,capture_index) = phase;
-            end
-            u = u.*exp(1i*phase);
-            if layer == p.layers
-                u = propagate(u,halfStep);
-            else
-                u = propagate(u,fullStep);
-            end
+if q == 0
+    lowCoeff = []; velocityDot = []; basis = [];
+end
+ctx = struct('t',t,'velocity',velocity,'kappaX',kappaX,'kappaY',kappaY, ...
+    'halfColumns',numel(halfColumns),'start',start,'moving',moving,'p',p, ...
+    'pointing',pointing,'X',X,'Y',Y,'kMedium',kMedium,'dx',dx, ...
+    'halfStep',halfStep,'fullStep',fullStep,'block',block,'q',q, ...
+    'lowCoeff',lowCoeff,'velocityDot',velocityDot,'basis',basis, ...
+    'firstTerm',firstTerm,'lastTerm',lastTerm,'coeff',coeff,'speedIndex',speedIndex, ...
+    'mirrorRows',mirrorRows,'mirrorColumns',mirrorColumns,'n',n);
+pool = [];
+if isempty(phase_frames)
+    % 各帧只依赖同一组相位屏系数和该帧时刻，彼此独立；线程池逐帧并行，结果与串行逐位相同。
+    pool = uwld_parallel_pool(framesToCompute,framesToCompute*n^2*p.layers*5e-8);
+end
+if isempty(pool)
+    for frame = 1:framesToCompute
+        capture = find(phase_frames==frame | framesToCompute==1);
+        progress(0.15+0.85*(frame-1)/framesToCompute,sprintf('波动传播 %d/%d 帧',frame,framesToCompute));
+        [power(:,:,frame),phases] = frame_power(frame,ctx,~isempty(capture));
+        for capture_index = capture(:).'
+            phase_capture(:,:,:,capture_index) = phases;
         end
     end
-    power(:,:,frame) = abs(u).^2*dx^2;
+else
+    chunk = pool.NumWorkers;
+    for first = 1:chunk:framesToCompute
+        frames = first:min(first+chunk-1,framesToCompute);
+        progress(0.15+0.85*(first-1)/framesToCompute, ...
+            sprintf('波动传播 %d/%d 帧 · %d 线程并行',first,framesToCompute,pool.NumWorkers));
+        part = zeros(n,n,numel(frames));
+        parfor k = 1:numel(frames)
+            part(:,:,k) = frame_power(frames(k),ctx,false);
+        end
+        power(:,:,frames) = part;
+    end
 end
 if ~isempty(phase_frames)
     r.phase_rad = phase_capture;
@@ -181,6 +175,51 @@ else
     r.window_power_w = repmat(r.window_power_w,p.frames,1);
 end
 progress(1,'波动传播完成');
+end
+
+function [power,phases] = frame_power(frame,c,keepPhases)
+% 单帧分步传播。运算与运算顺序与原逐帧循环相同。
+n = c.n;
+p = c.p;
+phases = [];
+if keepPhases, phases = zeros(n,n,p.layers); end
+seconds = c.t(frame);
+shifts = complex(zeros(n,c.halfColumns,8));
+for speed = 1:8
+    shifts(:,:,speed) = exp(-1i*seconds*(c.velocity(speed,1)*c.kappaX + c.velocity(speed,2)*c.kappaY));
+end
+u = c.start;
+if c.moving && frame>1
+    u = propagate(launch(p,c.pointing(frame,:),c.X,c.Y,c.kMedium,c.dx),c.halfStep);
+end
+for first = 1:c.block:p.layers
+    last = min(first+c.block-1,p.layers);
+    if c.q > 0
+        lowAtTime = c.lowCoeff(:,first:last).*exp(-1i*seconds*c.velocityDot(:,first:last));
+        lowPhase = c.basis*[2*real(lowAtTime); -2*imag(lowAtTime)];
+    end
+    for layer = first:last
+        j0 = c.firstTerm(layer);
+        shifted = c.coeff(:,:,j0).*shifts(:,:,c.speedIndex(j0));
+        for j = j0+1:c.lastTerm(layer)
+            shifted = shifted + c.coeff(:,:,j).*shifts(:,:,c.speedIndex(j));
+        end
+        % 补齐二维实 FFT 的负 x 半谱。Nyquist 行列已经置零。
+        fullCoefficients = [shifted, conj(shifted(c.mirrorRows,c.mirrorColumns))];
+        phase = ifft2(fullCoefficients,'symmetric')*n^2;
+        if c.q > 0
+            phase = phase + reshape(lowPhase(:,layer-first+1),n,n);
+        end
+        if keepPhases, phases(:,:,layer) = phase; end
+        u = u.*exp(1i*phase);
+        if layer == p.layers
+            u = propagate(u,c.halfStep);
+        else
+            u = propagate(u,c.fullStep);
+        end
+    end
+end
+power = abs(u).^2*c.dx^2;
 end
 
 function out = propagate(field, transfer)
