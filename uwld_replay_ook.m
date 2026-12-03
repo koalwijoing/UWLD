@@ -1,8 +1,9 @@
-function o = uwld_replay_ook(power_w,frame0,seed,included,fps,tx_on_w,receiver)
+function o = uwld_replay_ook(power_w,frame0,seed,included,fps,tx_on_w,receiver,progress,useParallel)
 % 未编码 NRZ-OOK。power_w 为帧 × 跟踪方式 × 孔径的“1”电平孔径功率 (W)。
 % 归档零起点帧 1 对应历史波形随机流的第一段，0 为启动帧。
 % 所有方式、孔径和子谐波模式（相同 seed/frame0）共用发射比特与电流噪声。
 % 输出逐帧统计；preview 保存每帧前 24 个载荷比特，时间为帧内微秒。
+% useParallel 启用独立子流帧的线程并行。历史连续随机流仍按原顺序计算。
 if nargin<5, fps = 25; end
 if nargin<6, tx_on_w = 1e-3; end
 if nargin<7 || isempty(receiver)
@@ -10,6 +11,8 @@ if nargin<7 || isempty(receiver)
 elseif isnumeric(receiver)
     receiver = struct('decision_noise_rms_a',receiver);
 end
+if nargin<8 || isempty(progress), progress = @(~) []; end
+if nargin<9, useParallel = false; end
 receiver = uwld_receiver_settings(receiver);
 validateattributes(power_w,{'numeric'},{'real','nonempty'},mfilename,'power_w');
 validateattributes(frame0,{'numeric'},{'vector','nonempty','finite','integer','>=',0,'<=',999});
@@ -68,20 +71,42 @@ errorCount = nan(F,M,A);
 threshold = nan(F,M,A);
 
 lastFrame = max(frame0(included));
+if ~legacy_format
+    c.rng_algorithm = 'mrg32k3a';
+elseif lastFrame>99
+    c.rng_algorithm = 'mt19937ar_frames_1_to_99_then_mrg32k3a';
+end
+if useParallel && ~legacy_format
+    [parts,results] = parallel_frames(power_w,frame0,seed,included,fps,tx_on_w, ...
+        receiver,c.bits_per_frame,M*A,progress);
+    if ~isempty(results)
+        for p = 1:numel(results)
+            rows = parts{p};
+            r = results{p};
+            errorCount(rows,:,:) = r.errors;
+            threshold(rows,:,:) = r.threshold_a;
+            pv.tx_bit(:,rows) = r.preview.tx_bit;
+            pv.rx_a(:,rows,:,:) = r.preview.rx_a;
+            pv.decision_a(:,rows,:,:) = r.preview.decision_a;
+            pv.decoded(:,rows,:,:) = r.preview.decoded;
+            pv.error(:,rows,:,:) = r.preview.error;
+        end
+        progress(1);
+        o = pack_result(errorCount,threshold,pv,frame0,included,c);
+        return
+    end
+end
+
 historical = RandStream('mt19937ar','Seed',c.bit_noise_seed);
 framed = RandStream('mrg32k3a','Seed',c.bit_noise_seed);
 if chunked
     % 第二个句柄跳过同一子流里载荷比特所用的均匀数，再抽噪声，抽取次序与整帧代码相同。
     skipped = RandStream('mrg32k3a','Seed',c.bit_noise_seed);
 end
-if ~legacy_format
-    c.rng_algorithm = 'mrg32k3a';
-elseif lastFrame>99
-    c.rng_algorithm = 'mt19937ar_frames_1_to_99_then_mrg32k3a';
-end
 rowAt = zeros(1,lastFrame+1);
 rowAt(frame0(included)+1) = find(included);
 for f = 1:lastFrame
+    progress((f-1)/lastFrame);
     i = rowAt(f+1);
     isHistoricalFrame = legacy_format && f<=99;
     if isHistoricalFrame
@@ -94,7 +119,8 @@ for f = 1:lastFrame
         if i==0, continue; end
         framed.Substream = f+1;
         if chunked
-            r = chunked_frame(c,framed,skipped,f,power(i,:),pilot,K);
+            r = chunked_frame(c,framed,skipped,f,power(i,:),pilot,K, ...
+                @(part) progress((f-1+part)/lastFrame));
             pv.tx_bit(:,i) = r.tx_bit;
             for g = 1:M*A
                 errorCount(i,g) = r.errors(g);
@@ -138,6 +164,12 @@ for f = 1:lastFrame
         pv.error(:,i,g) = received(1:K).'~=pv.tx_bit(:,i);
     end
 end
+progress(1);
+o = pack_result(errorCount,threshold,pv,frame0,included,c);
+end
+
+function o = pack_result(errorCount,threshold,pv,frame0,included,c)
+[~,M,A] = size(errorCount);
 totalErrors = reshape(sum(errorCount(included,:,:),1),M,A);
 totalBits = nnz(included)*c.payload_bits;
 o = struct('errors',errorCount,'ber',errorCount./c.payload_bits,'threshold_a',threshold, ...
@@ -146,7 +178,55 @@ o = struct('errors',errorCount,'ber',errorCount./c.payload_bits,'threshold_a',th
     'config',c);
 end
 
-function r = chunked_frame(c,framed,skipped,f,power,pilot,K)
+function [parts,results] = parallel_frames(power,frame0,seed,included,fps,tx,receiver,bits,streams,progress)
+rows = find(included);
+parts = {};
+results = {};
+% 估算按帧的随机数与各接收流的判决工作量，短回放可以直接复用现有池。
+serialSeconds = numel(rows)*bits*(streams+2)/8e7;
+progress(0);
+pool = uwld_parallel_pool(numel(rows),serialSeconds);
+if isempty(pool), return; end
+workers = min([pool.NumWorkers,numel(rows),6]);
+if workers<2, return; end
+edges = round(linspace(0,numel(rows),workers+1));
+parts = cell(1,workers);
+for p = 1:workers
+    parts{p} = rows(edges(p)+1:edges(p+1));
+end
+
+jobs = parallel.FevalFuture.empty(1,0);
+try
+    for p = 1:workers
+        i = parts{p};
+        jobs(p) = parfeval(pool,@uwld_replay_ook,1, ...
+            power(i,:,:),frame0(i),seed,true(size(i)),fps,tx,receiver);
+    end
+catch
+    if ~isempty(jobs), cancel(jobs); end
+    return
+end
+cleanup = onCleanup(@() cancel(jobs));
+outputs = cell(size(parts));
+finished = 0;
+while finished<numel(rows)
+    % 限时等待让主线程继续处理进度和停止请求。工作线程不访问 GUI。
+    try
+        [p,result] = fetchNext(jobs,0.1);
+    catch
+        progress(0);
+        return
+    end
+    if ~isempty(p)
+        outputs{p} = result;
+        finished = finished+numel(parts{p});
+    end
+    if finished<numel(rows), progress(finished/numel(rows)); end
+end
+results = outputs;
+end
+
+function r = chunked_frame(c,framed,skipped,f,power,pilot,K,progress)
 % 单帧超过 200 万比特时分段回放一帧（只用于 mrg32k3a 子流帧）。
 % 整帧代码在子流 f+1 中依次抽：载荷比特 rand、整帧均值噪声 randn、预览四采样 randn。
 % 这里 framed 分段抽载荷比特；skipped 先分段跳过同样多的均匀数，再分段抽均值噪声，
@@ -170,6 +250,7 @@ mid = zeros(1,G);
 errors = zeros(1,G);
 a = 1;
 while a<=c.bits_per_frame
+    progress((a-1)/c.bits_per_frame);
     if a==1
         b = min(max(chunk,P+K),c.bits_per_frame);   % 首段含全部导频与预览比特
     else

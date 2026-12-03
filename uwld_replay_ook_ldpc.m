@@ -1,4 +1,4 @@
-function o = uwld_replay_ook_ldpc(power_w, frame0, seed, included, fps, tx_on_w, ldpc_rate, cal)
+function o = uwld_replay_ook_ldpc(power_w, frame0, seed, included, fps, tx_on_w, ldpc_rate, cal, progress)
 % UWLD_REPLAY_OOK_LDPC  DVB-S2 LDPC 编码 NRZ-OOK 回放（软判决）。
 % power_w 为 帧 × 跟踪方式 × 孔径 的“1”电平孔径功率 (W)，与 uwld_replay_ook 相同。
 % 各有效帧导频之后的载荷槽首尾相接成一条比特流，信息比特按 codec.k 分组编码，
@@ -10,6 +10,8 @@ function o = uwld_replay_ook_ldpc(power_w, frame0, seed, included, fps, tx_on_w,
 if nargin < 5 || isempty(fps), fps = 25; end
 if nargin < 6 || isempty(tx_on_w), tx_on_w = 1e-3; end
 if nargin < 7 || isempty(ldpc_rate), ldpc_rate = '1/2'; end
+interactive = nargin>=9 && ~isempty(progress);
+if ~interactive, progress = @(~) []; end
 validateattributes(power_w,{'numeric'},{'real','nonempty'},mfilename,'power_w');
 validateattributes(frame0,{'numeric'},{'vector','nonempty','finite','integer','>=',0,'<=',999});
 validateattributes(seed,{'numeric'},{'real','scalar','integer','>=',0,'<=',2^32-1-817001});
@@ -53,10 +55,10 @@ c.codewords = nCodewords;
 c.coded_bits = nCodewords * codec.n;
 c.info_bits = nCodewords * codec.k;
 
-if streamBits*M*A > 3e7
+if streamBits*M*A > 3e7 || (interactive && nCodewords>16)
     % 超过原整段内存预算（如 100 Mb/s）时按码字流式编码、分段计算 LLR、逐码字译码，
     % 随机数次序与下面的整段代码相同，结果逐位相同。
-    [rawErr,codedErr,infoErr,cwFail] = stream_ldpc(c,codec,receiver,power,rows,frame0);
+    [rawErr,codedErr,infoErr,cwFail] = stream_ldpc(c,codec,receiver,power,rows,frame0,progress);
 else
     % 发射比特流：信息比特 → LDPC → 填充尾部
     rs = RandStream('mrg32k3a','Seed',c.bit_noise_seed);
@@ -69,6 +71,7 @@ else
     llr = zeros(streamBits, M*A);
     rawErr = zeros(Fi, M*A);
     for j = 1:Fi
+        progress(0.75*(j-1)/Fi);
         f = frame0(rows(j));
         rs.Substream = f + 1;
         noise = c.decision_noise_rms_a * randn(rs, c.bits_per_frame, 1);
@@ -105,6 +108,7 @@ else
     infoErr = zeros(1, M*A);
     cwFail = zeros(1, M*A);
     for g = 1:M*A
+        progress(0.75+0.25*(g-1)/(M*A));
         L = llr(1:c.coded_bits, g);
         codedErr(g) = nnz((L < 0) ~= coded);
         dec = codec.decode(L);
@@ -114,6 +118,7 @@ else
     end
 end
 
+progress(1);
 shape = @(v) reshape(v, M, A);
 o = struct( ...
     'raw_errors_per_frame', reshape(rawErr, Fi, M, A), ...
@@ -128,7 +133,7 @@ o = struct( ...
         'k',codec.k,'n',codec.n,'overhead',codec.overhead));
 end
 
-function [rawErr,codedErr,infoErr,cwFail] = stream_ldpc(c,codec,receiver,power,rows,frame0)
+function [rawErr,codedErr,infoErr,cwFail] = stream_ldpc(c,codec,receiver,power,rows,frame0,progress)
 % 流式 LDPC 回放。整段代码的随机数次序：主流（子流 1）先抽全部信息比特，再抽尾部填充；
 % 帧 f 的噪声取自子流 f+1。这里按码字顺序从主流抽信息比特并逐个编码，信息比特用完后
 % 再抽填充；每帧分段（每段至多 2^20 比特）抽噪声、算 LLR；码字的 LLR 收齐即译码。
@@ -164,6 +169,7 @@ for j = 1:Fi
     end
     a = 1;
     while a <= c.bits_per_frame
+        progress(((j-1)+(a-1)/c.bits_per_frame)/Fi);
         if a == 1
             b = min(max(chunk,P),c.bits_per_frame);      % 首段含全部导频
         else
@@ -222,14 +228,19 @@ for j = 1:Fi
         llrQ = [llrQ; part]; %#ok<AGROW>
         used = used + m;
         full = floor(size(llrQ,1)/n);
-        for q = 1:full
-            span = (q-1)*n+1 : q*n;
+        if full>0
+            span = 1:full*n;
+            sent = codedQ(:,1:full);
+            reference = infoQ(:,1:full);
             for g = 1:G
-                Lc = llrQ(span,g);
-                codedErr(g) = codedErr(g) + nnz((Lc < 0) ~= codedQ(:,q));
-                e = codec.decode(Lc) ~= infoQ(:,q);
+                Lc = reshape(llrQ(span,g),n,full);
+                codedErr(g) = codedErr(g) + nnz((Lc < 0) ~= sent);
+                % 保留现有编解码接口按码字识别的 0/1 硬信息约定。
+                hard = all(Lc==0 | Lc==1,1);
+                Lc(:,hard) = 4*(1-2*Lc(:,hard));
+                e = reshape(codec.decode(Lc),k,full) ~= reference;
                 infoErr(g) = infoErr(g) + nnz(e);
-                cwFail(g) = cwFail(g) + any(e);
+                cwFail(g) = cwFail(g) + nnz(any(e,1));
             end
         end
         llrQ(1:full*n,:) = [];

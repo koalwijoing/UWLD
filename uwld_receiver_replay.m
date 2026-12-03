@@ -19,6 +19,8 @@ caseFolder = "";
 exampleLevels = [0 3 6];
 exampleSeeds = 638000:638004;
 busy = false;
+stopRequested = false;
+progressTick = [];
 ldpcKey = [];
 ldpcResult = [];
 modemKey = [];
@@ -226,8 +228,12 @@ modemTable = uitable(modemGrid,'Tag','uwld_replay_modem_stats','RowName',{}, ...
     'ColumnWidth',{'5x','3x','4x','4x','4x'},'Data',cell(0,5), ...
     'BackgroundColor',[C.white; C.panel]);
 modemStatus = uilabel(modemGrid,'Text','','Tag','uwld_replay_modem_status','FontColor',ink);
-status = uilabel(layout,'Tag','uwld_replay_status','FontColor',ink, ...
+replayFooter = uigridlayout(layout,[1 2],'ColumnWidth',{'1x',0}, ...
+    'Padding',[0 0 0 0],'ColumnSpacing',6,'BackgroundColor',C.panel);
+status = uilabel(replayFooter,'Tag','uwld_replay_status','FontColor',ink, ...
     'Text','正在准备回放。');
+stopReplay = uibutton(replayFooter,'Text','停止计算','Tag','uwld_replay_stop', ...
+    'Visible','off','Enable','off','ButtonPushedFcn',@stop_compute);
 set(findall(layout,'-property','FontName'),'FontName',C.font);
 set(findall(layout,'Type','uiaxes'),'Color',C.white,'XColor',C.mute,'YColor',C.mute, ...
     'GridColor',C.mute,'GridAlpha',0.18);
@@ -382,6 +388,12 @@ end
         busy = false;
         if isvalid(layout)
             window.Pointer = 'arrow';
+            if strcmp(stopReplay.Visible,'on')
+                stopReplay.Enable = 'off';
+                stopReplay.Visible = 'off';
+                replayFooter.ColumnWidth = {'1x',0};
+                show_receiver_settings();
+            end
             enable_controls(true);
         end
     end
@@ -444,17 +456,15 @@ end
         if busy || isempty(session) || ~isempty(session.protected.ook), return; end
         busy = true;
         enable_controls(false);
-        counts.Text = '正在逐比特计算 OOK…';
-        window.Pointer = 'watch';
         release = onCleanup(@finish_load);
-        drawnow nocallbacks
+        prepare_compute('未编码 OOK',counts);
         try
-            session = attach_ook(session,receiver);
+            session = attach_ook(session,receiver,@(x) replay_progress(x,'未编码 OOK',counts),true);
             show_frame();
         catch err
-            counts.Text = err.message;
+            clear release
+            if isvalid(layout), counts.Text = err.message; end
         end
-        clear release
     end
 
     function update_ook_button()
@@ -482,22 +492,22 @@ end
         key = [method.Value radius.Value];
         busy = true;
         enable_controls(false);
-        ldpcStatus.Text = '正在重放逐帧功率并译码…';
-        window.Pointer = 'watch';
         release = onCleanup(@finish_load);
-        drawnow limitrate nocallbacks
+        prepare_compute('LDPC 1/2',ldpcStatus);
         try
             [active,mi] = stream_for(key(1));
             o = uwld_replay_ook_ldpc(active.power_w(:,mi,key(2)), ...
                 session.frame0,session.seed,active.included,session.fps,session.input_w, ...
-                '1/2',receiver);
+                '1/2',receiver,@(x) replay_progress(x,'LDPC 1/2',ldpcStatus));
             ldpcResult = o;
             ldpcKey = key;
             clear release
         catch err
             clear release
-            ldpcStatus.Text = err.message;
-            ldpcStatus.Tooltip = err.message;
+            if isvalid(layout)
+                ldpcStatus.Text = err.message;
+                ldpcStatus.Tooltip = err.message;
+            end
         end
     end
 
@@ -564,10 +574,8 @@ end
         settings = modem_settings();
         busy = true;
         enable_controls(false);
-        modemStatus.Text = '正在准备逐帧信道…';
-        window.Pointer = 'watch';
         release = onCleanup(@finish_load);
-        drawnow limitrate nocallbacks
+        prepare_compute('调制与编码',modemStatus);
         try
             if isempty(modemChannel), modemChannel = replay_channel(); end
             a = settings.radius;
@@ -584,7 +592,7 @@ end
                     modemChannel.scatter_w(:,:,a),session.frame0,seedValue,session.included, ...
                     session.fps,session.input_w,receiver,settings.mode,settings.fec, ...
                     settings.rate_bps,settings.blocks,ScatterDelay=delay,Ofdm=caseLink.ofdm, ...
-                    Progress=@(x) modem_progress(share(1)*x));
+                    Progress=@(x) replay_progress(share(1)*x,'调制与编码',modemStatus));
             end
             guardedResult = [];
             if guarded>0
@@ -593,7 +601,7 @@ end
                     session.protected.included,session.fps,session.input_w,receiver, ...
                     settings.mode,settings.fec,settings.rate_bps,settings.blocks, ...
                     ScatterDelay=delay,Ofdm=caseLink.ofdm, ...
-                    Progress=@(x) modem_progress(share(1)+share(2)*x));
+                    Progress=@(x) replay_progress(share(1)+share(2)*x,'调制与编码',modemStatus));
             end
             modemResult = struct('shared',shared,'protected',guardedResult, ...
                 'elapsed_s',toc(started),'seed',seedValue);
@@ -601,14 +609,43 @@ end
             clear release
         catch err
             clear release
-            modemStatus.Text = err.message;
-            modemStatus.Tooltip = err.message;
+            if isvalid(layout)
+                modemStatus.Text = err.message;
+                modemStatus.Tooltip = err.message;
+            end
         end
     end
 
-    function modem_progress(fraction)
-        modemStatus.Text = sprintf('正在回放 %.0f%% …',100*fraction);
-        drawnow limitrate
+    function prepare_compute(name,label)
+        stopRequested = false;
+        progressTick = [];
+        replayFooter.ColumnWidth = {'1x',100};
+        stopReplay.Visible = 'on';
+        stopReplay.Enable = 'on';
+        label.Text = ['正在计算 ' name ' · 0%'];
+        status.Text = label.Text;
+        drawnow nocallbacks
+    end
+
+    function stop_compute(~,~)
+        stopRequested = true;
+        stopReplay.Enable = 'off';
+        status.Text = '正在停止当前回放计算…';
+    end
+
+    function replay_progress(fraction,name,label)
+        if stopRequested || ~isvalid(layout)
+            error('UWLD:ReplayCancelled','已停止本次回放计算。');
+        end
+        if isempty(progressTick) || toc(progressTick)>=0.15 || fraction==1
+            label.Text = sprintf('正在计算 %s · %d%%',name,floor(100*fraction));
+            status.Text = label.Text;
+            drawnow limitrate
+            progressTick = tic;
+            if stopRequested || ~isvalid(layout)
+                error('UWLD:ReplayCancelled','已停止本次回放计算。');
+            end
+        end
     end
 
     function update_modem()
@@ -734,16 +771,21 @@ end
         if methodId==protectedIndex, label = '滤波保护有效帧'; end
     end
 
-    function data = attach_ook(data,settings)
-        if any(data.included)
-            data.ook = calculate_ook(data,data,settings);
+    function data = attach_ook(data,settings,progress,useParallel)
+        if nargin<3, progress = @(~) []; end
+        if nargin<4, useParallel = false; end
+        shared = size(data.power_w,2)*nnz(data.included);
+        share = shared/(shared+nnz(data.protected.included));
+        if shared>0
+            data.ook = calculate_ook(data,data,settings,@(x) progress(share*x),useParallel);
         end
-        data.protected.ook = calculate_ook(data,data.protected,settings);
+        data.protected.ook = calculate_ook(data,data.protected,settings, ...
+            @(x) progress(share+(1-share)*x),useParallel);
     end
 
-    function o = calculate_ook(data,stream,settings)
+    function o = calculate_ook(data,stream,settings,progress,useParallel)
         o = uwld_replay_ook(stream.power_w,data.frame0,data.seed, ...
-            stream.included,data.fps,data.input_w,settings);
+            stream.included,data.fps,data.input_w,settings,progress,useParallel);
     end
 
     function set_frame(src,~)
