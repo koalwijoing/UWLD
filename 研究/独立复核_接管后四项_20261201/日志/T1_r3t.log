@@ -1,0 +1,301 @@
+OK  Bonferroni 区间 t（df=11，双侧 1−0.05/18）: reported=3.8335 recomputed=3.8335 
+OK  TOST 临界值 t0.95,11: reported=1.796 recomputed=1.7959 
+OK  S1 父包末态逐位相同（12 组）: reported=True recomputed=True 
+OK  S1 普通命中逐位相同（12 组，共 23 条）: reported=True recomputed=True 
+OK  S1 逐组功率.csv 72 个组总量（相对差最大）: reported=0 recomputed=0.00e+00 
+OK  S1 全窗 差 (%): reported=-0.15 recomputed=-0.15 
+OK  S1 全窗 95% 下 (%): reported=-1.7 recomputed=-1.7 
+OK  S1 全窗 95% 上 (%): reported=1.41 recomputed=1.41 
+OK  S1 全窗 Bonferroni 下 (%): reported=-2.86 recomputed=-2.86 
+OK  S1 全窗 Bonferroni 上 (%): reported=2.56 recomputed=2.56 
+OK  S1 3 mm legacy 12 组均值 (W): reported=6.5404e-07 recomputed=6.5404e-07 
+OK  S1 3 mm R3-T 12 组均值 (W): reported=6.4986e-07 recomputed=6.4986e-07 
+OK  S1 3 mm 配对差 (%): reported=-0.64 recomputed=-0.64 
+OK  S1 3 mm 90% 区间下限 (%): reported=-2.77 recomputed=-2.77 
+OK  S1 3 mm 90% 区间上限 (%): reported=1.5 recomputed=1.5 
+OK  S1 TOST t 下: reported=3.64 recomputed=3.64 
+OK  S1 TOST t 上: reported=4.75 recomputed=4.75 
+OK  S1 TOST p 下: reported=0.0019 recomputed=0.0019 
+OK  S1 TOST p 上: reported=0.0003 recomputed=0.0003 
+OK  S1 Fieller 90% 比值区间 ⊂ [0.95, 1.05]（与 TOST 判定一致）: reported=通过 recomputed=[0.9722, 1.0149] 
+OK  S1 3 mm Bonferroni 区间下限 (%): reported=-5.2 recomputed=-5.2 
+OK  S1 3 mm Bonferroni 区间上限 (%): reported=3.92 recomputed=3.92 
+OK  S1 对数比值 90% 区间下限: reported=0.972 recomputed=0.972 
+OK  S1 对数比值 90% 区间上限: reported=1.014 recomputed=1.014 
+OK  S1 留一组最小 t（临界 t0.95,10=1.812）: reported=3.21 recomputed=3.21 
+OK  S1 组间 σ_diff (%): reported=4.12 recomputed=4.12 
+OK  S1 逐父包 σ_diff (%): reported=2.8 recomputed=2.8 
+OK  S1 组总量相关: reported=0.84 recomputed=0.84 
+OK  S1 逐父包峰度（Pearson）: reported=66 recomputed=66 
+OK  S1 最大 1 个父包占差方差 (%): reported=0.5 recomputed=0.5 
+OK  S1 最大 10 个父包占差方差 (%): reported=3.4 recomputed=3.4 
+OK  S1 逐父包方差下 TOST t 下: reported=5.48 recomputed=5.48 
+OK  S1 逐父包方差下 TOST t 上: reported=6.76 recomputed=6.76 
+OK  S1 0.55 mm 差 (%): reported=-0.26 recomputed=-0.26 
+OK  S1 0.55 mm 95% 下 (%): reported=-7.22 recomputed=-7.22 
+OK  S1 0.55 mm 95% 上 (%): reported=6.7 recomputed=6.7 
+OK  S1 0.55 mm Bonferroni 下 (%): reported=-12.38 recomputed=-12.38 
+OK  S1 0.55 mm Bonferroni 上 (%): reported=11.86 recomputed=11.86 
+OK  S1 全窗 L2 legacy (%): reported=86.82 recomputed=86.82 
+OK  S1 全窗 L2 R3-T (%): reported=86.55 recomputed=86.55 
+OK  S1 中心 L2 legacy (%): reported=43.79 recomputed=43.79 
+OK  S1 中心 L2 R3-T (%): reported=43.66 recomputed=43.66 
+OK  S1 全窗 L2 折算 4 组 (%): reported=150.4 recomputed=150.4 
+OK  S1 中心 L2 折算 4 组 (%): reported=75.8 recomputed=75.8 
+OK  S1 CPU 比 R3-T/legacy: reported=1.004 recomputed=1.004 
+OK  S1 等 CPU 方差比 全窗: reported=0.998 recomputed=0.998 
+OK  S1 等 CPU 方差比 中心: reported=0.998 recomputed=0.998 
+OK  S2 父包末态逐位相同（12 组）: reported=True recomputed=True 
+OK  S2 普通命中逐位相同（12 组，共 23 条）: reported=True recomputed=True 
+OK  S2 逐组功率.csv 72 个组总量（相对差最大）: reported=0 recomputed=0.00e+00 
+OK  S2 全窗 差 (%): reported=-0.44 recomputed=-0.44 
+OK  S2 全窗 95% 下 (%): reported=-1.88 recomputed=-1.88 
+OK  S2 全窗 95% 上 (%): reported=1.0 recomputed=1.0 
+OK  S2 全窗 Bonferroni 下 (%): reported=-2.95 recomputed=-2.95 
+OK  S2 全窗 Bonferroni 上 (%): reported=2.07 recomputed=2.07 
+OK  S2 3 mm legacy 12 组均值 (W): reported=6.2658e-07 recomputed=6.2658e-07 
+OK  S2 3 mm R3-T 12 组均值 (W): reported=6.2529e-07 recomputed=6.2529e-07 
+OK  S2 3 mm 配对差 (%): reported=-0.21 recomputed=-0.21 
+OK  S2 3 mm 90% 区间下限 (%): reported=-1.95 recomputed=-1.95 
+OK  S2 3 mm 90% 区间上限 (%): reported=1.54 recomputed=1.54 
+OK  S2 TOST t 下: reported=5.13 recomputed=5.13 
+OK  S2 TOST t 上: reported=5.16 recomputed=5.16 
+OK  S2 TOST p 下: reported=0.00017 recomputed=0.00017 
+OK  S2 TOST p 上: reported=0.00016 recomputed=0.00016 
+OK  S2 Fieller 90% 比值区间 ⊂ [0.95, 1.05]（与 TOST 判定一致）: reported=通过 recomputed=[0.9808, 1.0156] 
+OK  S2 3 mm Bonferroni 区间下限 (%): reported=-3.92 recomputed=-3.92 
+OK  S2 3 mm Bonferroni 区间上限 (%): reported=3.51 recomputed=3.51 
+OK  S2 对数比值 90% 区间下限: reported=0.981 recomputed=0.981 
+OK  S2 对数比值 90% 区间上限: reported=1.016 recomputed=1.016 
+OK  S2 留一组最小 t（临界 t0.95,10=1.812）: reported=4.59 recomputed=4.59 
+OK  S2 组间 σ_diff (%): reported=3.36 recomputed=3.36 
+OK  S2 逐父包 σ_diff (%): reported=2.94 recomputed=2.94 
+OK  S2 组总量相关: reported=0.72 recomputed=0.72 
+OK  S2 逐父包峰度（Pearson）: reported=105 recomputed=105 
+OK  S2 最大 1 个父包占差方差 (%): reported=2.1 recomputed=2.1 
+OK  S2 最大 10 个父包占差方差 (%): reported=4.7 recomputed=4.7 
+OK  S2 逐父包方差下 TOST t 下: reported=5.77 recomputed=5.77 
+OK  S2 逐父包方差下 TOST t 上: reported=5.97 recomputed=5.97 
+OK  S2 0.55 mm 差 (%): reported=2.91 recomputed=2.91 
+OK  S2 0.55 mm 95% 下 (%): reported=-4.83 recomputed=-4.83 
+OK  S2 0.55 mm 95% 上 (%): reported=10.65 recomputed=10.65 
+OK  S2 0.55 mm Bonferroni 下 (%): reported=-10.58 recomputed=-10.58 
+OK  S2 0.55 mm Bonferroni 上 (%): reported=16.4 recomputed=16.4 
+OK  S2 全窗 L2 legacy (%): reported=87.83 recomputed=87.83 
+OK  S2 全窗 L2 R3-T (%): reported=86.59 recomputed=86.59 
+OK  S2 中心 L2 legacy (%): reported=22.81 recomputed=22.81 
+OK  S2 中心 L2 R3-T (%): reported=20.9 recomputed=20.9 
+OK  S2 全窗 L2 折算 4 组 (%): reported=152.1 recomputed=152.1 
+OK  S2 中心 L2 折算 4 组 (%): reported=39.5 recomputed=39.5 
+OK  S2 CPU 比 R3-T/legacy: reported=0.983 recomputed=0.983 
+OK  S2 等 CPU 方差比 全窗: reported=0.955 recomputed=0.955 
+OK  S2 等 CPU 方差比 中心: reported=0.825 recomputed=0.825 
+OK  S3 父包末态逐位相同（12 组）: reported=True recomputed=True 
+OK  S3 普通命中逐位相同（12 组，共 23 条）: reported=True recomputed=True 
+OK  S3 逐组功率.csv 72 个组总量（相对差最大）: reported=0 recomputed=0.00e+00 
+OK  S3 全窗 差 (%): reported=-0.61 recomputed=-0.61 
+OK  S3 全窗 95% 下 (%): reported=-1.13 recomputed=-1.13 
+OK  S3 全窗 95% 上 (%): reported=-0.09 recomputed=-0.09 
+OK  S3 全窗 Bonferroni 下 (%): reported=-1.52 recomputed=-1.52 
+OK  S3 全窗 Bonferroni 上 (%): reported=0.3 recomputed=0.3 
+OK  S3 全窗 逐父包方差折算 σ_diff (%): reported=2.05 recomputed=2.05 
+OK  S3 全窗 逐父包峰度: reported=320 recomputed=320 
+OK  S3 全窗 逐父包 95% 区间下限 (%): reported=-1.77 recomputed=-1.77 
+OK  S3 全窗 逐父包 95% 区间上限 (%): reported=0.55 recomputed=0.55 
+OK  S3 全窗 逐父包 z: reported=-1.03 recomputed=-1.03 
+OK  S3 3 mm legacy 12 组均值 (W): reported=6.4398e-07 recomputed=6.4398e-07 
+OK  S3 3 mm R3-T 12 组均值 (W): reported=6.4461e-07 recomputed=6.4461e-07 
+OK  S3 3 mm 配对差 (%): reported=0.1 recomputed=0.1 
+OK  S3 3 mm 90% 区间下限 (%): reported=-1.39 recomputed=-1.39 
+OK  S3 3 mm 90% 区间上限 (%): reported=1.59 recomputed=1.59 
+OK  S3 TOST t 下: reported=6.16 recomputed=6.16 
+OK  S3 TOST t 上: reported=5.83 recomputed=5.83 
+OK  S3 TOST p 下: reported=3.5e-05 recomputed=3.5e-05 
+OK  S3 TOST p 上: reported=5.7e-05 recomputed=5.7e-05 
+OK  S3 Fieller 90% 比值区间 ⊂ [0.95, 1.05]（与 TOST 判定一致）: reported=通过 recomputed=[0.9861, 1.0159] 
+OK  S3 3 mm Bonferroni 区间下限 (%): reported=-3.08 recomputed=-3.08 
+OK  S3 3 mm Bonferroni 区间上限 (%): reported=3.28 recomputed=3.28 
+OK  S3 对数比值 90% 区间下限: reported=0.986 recomputed=0.986 
+OK  S3 对数比值 90% 区间上限: reported=1.016 recomputed=1.016 
+OK  S3 留一组最小 t（临界 t0.95,10=1.812）: reported=5.25 recomputed=5.25 
+OK  S3 组间 σ_diff (%): reported=2.88 recomputed=2.88 
+OK  S3 逐父包 σ_diff (%): reported=2.89 recomputed=2.89 
+OK  S3 组总量相关: reported=0.88 recomputed=0.88 
+OK  S3 逐父包峰度（Pearson）: reported=122 recomputed=122 
+OK  S3 最大 1 个父包占差方差 (%): reported=2.4 recomputed=2.4 
+OK  S3 最大 10 个父包占差方差 (%): reported=5.3 recomputed=5.3 
+OK  S3 逐父包方差下 TOST t 下: reported=6.2 recomputed=6.2 
+OK  S3 逐父包方差下 TOST t 上: reported=5.72 recomputed=5.72 
+OK  S3 0.55 mm 差 (%): reported=0.91 recomputed=0.91 
+OK  S3 0.55 mm 95% 下 (%): reported=-7.53 recomputed=-7.53 
+OK  S3 0.55 mm 95% 上 (%): reported=9.35 recomputed=9.35 
+OK  S3 0.55 mm Bonferroni 下 (%): reported=-13.79 recomputed=-13.79 
+OK  S3 0.55 mm Bonferroni 上 (%): reported=15.61 recomputed=15.61 
+OK  S3 全窗 L2 legacy (%): reported=86.95 recomputed=86.95 
+OK  S3 全窗 L2 R3-T (%): reported=86.54 recomputed=86.54 
+OK  S3 中心 L2 legacy (%): reported=55.26 recomputed=55.26 
+OK  S3 中心 L2 R3-T (%): reported=54.8 recomputed=54.8 
+OK  S3 全窗 L2 折算 4 组 (%): reported=150.6 recomputed=150.6 
+OK  S3 中心 L2 折算 4 组 (%): reported=95.7 recomputed=95.7 
+OK  S3 CPU 比 R3-T/legacy: reported=0.997 recomputed=0.997 
+OK  S3 等 CPU 方差比 全窗: reported=0.988 recomputed=0.988 
+OK  S3 等 CPU 方差比 中心: reported=0.981 recomputed=0.981 
+OK  S4 父包末态逐位相同（12 组）: reported=True recomputed=True 
+OK  S4 普通命中逐位相同（12 组，共 15 条）: reported=True recomputed=True 
+OK  S4 逐组功率.csv 72 个组总量（相对差最大）: reported=0 recomputed=0.00e+00 
+OK  S4 全窗 差 (%): reported=0.18 recomputed=0.18 
+OK  S4 全窗 95% 下 (%): reported=-1.2 recomputed=-1.2 
+OK  S4 全窗 95% 上 (%): reported=1.55 recomputed=1.55 
+OK  S4 全窗 Bonferroni 下 (%): reported=-2.21 recomputed=-2.21 
+OK  S4 全窗 Bonferroni 上 (%): reported=2.57 recomputed=2.57 
+OK  S4 3 mm legacy 12 组均值 (W): reported=6.4363e-07 recomputed=6.4363e-07 
+OK  S4 3 mm R3-T 12 组均值 (W): reported=6.5573e-07 recomputed=6.5573e-07 
+OK  S4 3 mm 配对差 (%): reported=1.88 recomputed=1.88 
+OK  S4 3 mm 90% 区间下限 (%): reported=0.63 recomputed=0.63 
+OK  S4 3 mm 90% 区间上限 (%): reported=3.13 recomputed=3.13 
+OK  S4 TOST t 下: reported=9.86 recomputed=9.86 
+OK  S4 TOST t 上: reported=4.39 recomputed=4.39 
+OK  S4 TOST p 下: reported=4.3e-07 recomputed=4.3e-07 
+OK  S4 TOST p 上: reported=0.00054 recomputed=0.00054 
+OK  S4 Fieller 90% 比值区间 ⊂ [0.95, 1.05]（与 TOST 判定一致）: reported=通过 recomputed=[1.0063, 1.0314] 
+OK  S4 3 mm Bonferroni 区间下限 (%): reported=-0.79 recomputed=-0.79 
+OK  S4 3 mm Bonferroni 区间上限 (%): reported=4.55 recomputed=4.55 
+OK  S4 对数比值 90% 区间下限: reported=1.006 recomputed=1.006 
+OK  S4 对数比值 90% 区间上限: reported=1.032 recomputed=1.032 
+OK  S4 留一组最小 t（临界 t0.95,10=1.812）: reported=3.91 recomputed=3.91 
+OK  S4 组间 σ_diff (%): reported=2.41 recomputed=2.41 
+OK  S4 逐父包 σ_diff (%): reported=2.85 recomputed=2.85 
+OK  S4 组总量相关: reported=0.95 recomputed=0.95 
+OK  S4 逐父包峰度（Pearson）: reported=67 recomputed=67 
+OK  S4 最大 1 个父包占差方差 (%): reported=0.4 recomputed=0.4 
+OK  S4 最大 10 个父包占差方差 (%): reported=3.1 recomputed=3.1 
+OK  S4 逐父包方差下 TOST t 下: reported=8.47 recomputed=8.47 
+OK  S4 逐父包方差下 TOST t 上: reported=3.7 recomputed=3.7 
+OK  S4 0.55 mm 差 (%): reported=3.27 recomputed=3.27 
+OK  S4 0.55 mm 95% 下 (%): reported=-5.66 recomputed=-5.66 
+OK  S4 0.55 mm 95% 上 (%): reported=12.21 recomputed=12.21 
+OK  S4 0.55 mm Bonferroni 下 (%): reported=-12.29 recomputed=-12.29 
+OK  S4 0.55 mm Bonferroni 上 (%): reported=18.84 recomputed=18.84 
+OK  S4 3 mm 逐父包 95% 区间下限 (%): reported=0.27 recomputed=0.27 
+OK  S4 3 mm 逐父包 95% 区间上限 (%): reported=3.49 recomputed=3.49 
+OK  S4 3 mm 逐父包 z: reported=2.29 recomputed=2.29 双侧 p=0.022
+OK  S4 3 mm 配对差中 一阶 条件连接部分 (%): reported=1.86 recomputed=1.86 
+OK  S4 3 mm 配对差中 二阶及以上 条件连接部分 (%): reported=0.02 recomputed=0.02 
+OK  S4 全窗 L2 legacy (%): reported=82.13 recomputed=82.13 
+OK  S4 全窗 L2 R3-T (%): reported=81.17 recomputed=81.17 
+OK  S4 中心 L2 legacy (%): reported=54.01 recomputed=54.01 
+OK  S4 中心 L2 R3-T (%): reported=53.34 recomputed=53.34 
+OK  S4 全窗 L2 折算 4 组 (%): reported=142.3 recomputed=142.3 
+OK  S4 中心 L2 折算 4 组 (%): reported=93.6 recomputed=93.6 
+OK  S4 CPU 比 R3-T/legacy: reported=1.001 recomputed=1.001 
+OK  S4 等 CPU 方差比 全窗: reported=0.977 recomputed=0.977 
+OK  S4 等 CPU 方差比 中心: reported=0.976 recomputed=0.976 
+OK  S5 父包末态逐位相同（12 组）: reported=True recomputed=True 
+OK  S5 普通命中逐位相同（12 组，共 22 条）: reported=True recomputed=True 
+OK  S5 逐组功率.csv 72 个组总量（相对差最大）: reported=0 recomputed=0.00e+00 
+OK  S5 全窗 差 (%): reported=-0.05 recomputed=-0.05 
+OK  S5 全窗 95% 下 (%): reported=-1.28 recomputed=-1.28 
+OK  S5 全窗 95% 上 (%): reported=1.19 recomputed=1.19 
+OK  S5 全窗 Bonferroni 下 (%): reported=-2.2 recomputed=-2.2 
+OK  S5 全窗 Bonferroni 上 (%): reported=2.1 recomputed=2.1 
+OK  S5 3 mm legacy 12 组均值 (W): reported=6.536e-07 recomputed=6.536e-07 
+OK  S5 3 mm R3-T 12 组均值 (W): reported=6.5008e-07 recomputed=6.5008e-07 
+OK  S5 3 mm 配对差 (%): reported=-0.54 recomputed=-0.54 
+OK  S5 3 mm 90% 区间下限 (%): reported=-1.72 recomputed=-1.72 
+OK  S5 3 mm 90% 区间上限 (%): reported=0.65 recomputed=0.65 
+OK  S5 TOST t 下: reported=7.39 recomputed=7.39 
+OK  S5 TOST t 上: reported=7.56 recomputed=7.56 
+OK  S5 TOST p 下: reported=6.9e-06 recomputed=6.9e-06 
+OK  S5 TOST p 上: reported=5.6e-06 recomputed=5.6e-06 
+OK  S5 Fieller 90% 比值区间 ⊂ [0.95, 1.05]（与 TOST 判定一致）: reported=通过 recomputed=[0.9831, 1.0066] 
+OK  S5 3 mm Bonferroni 区间下限 (%): reported=-3.07 recomputed=-3.07 
+OK  S5 3 mm Bonferroni 区间上限 (%): reported=1.99 recomputed=1.99 
+OK  S5 对数比值 90% 区间下限: reported=0.984 recomputed=0.984 
+OK  S5 对数比值 90% 区间上限: reported=1.007 recomputed=1.007 
+OK  S5 留一组最小 t（临界 t0.95,10=1.812）: reported=6.7 recomputed=6.7 
+OK  S5 组间 σ_diff (%): reported=2.29 recomputed=2.29 
+OK  S5 逐父包 σ_diff (%): reported=2.84 recomputed=2.84 
+OK  S5 组总量相关: reported=0.97 recomputed=0.97 
+OK  S5 逐父包峰度（Pearson）: reported=76 recomputed=76 
+OK  S5 最大 1 个父包占差方差 (%): reported=0.6 recomputed=0.6 
+OK  S5 最大 10 个父包占差方差 (%): reported=3.8 recomputed=3.8 
+OK  S5 逐父包方差下 TOST t 下: reported=5.52 recomputed=5.52 
+OK  S5 逐父包方差下 TOST t 上: reported=6.55 recomputed=6.55 
+OK  S5 0.55 mm 差 (%): reported=1.4 recomputed=1.4 
+OK  S5 0.55 mm 95% 下 (%): reported=-5.67 recomputed=-5.67 
+OK  S5 0.55 mm 95% 上 (%): reported=8.46 recomputed=8.46 
+OK  S5 0.55 mm Bonferroni 下 (%): reported=-10.91 recomputed=-10.91 
+OK  S5 0.55 mm Bonferroni 上 (%): reported=13.7 recomputed=13.7 
+OK  S5 全窗 L2 legacy (%): reported=86.56 recomputed=86.56 
+OK  S5 全窗 L2 R3-T (%): reported=85.94 recomputed=85.94 
+OK  S5 中心 L2 legacy (%): reported=54.08 recomputed=54.08 
+OK  S5 中心 L2 R3-T (%): reported=54.14 recomputed=54.14 
+OK  S5 全窗 L2 折算 4 组 (%): reported=149.9 recomputed=149.9 
+OK  S5 中心 L2 折算 4 组 (%): reported=93.7 recomputed=93.7 
+OK  S5 CPU 比 R3-T/legacy: reported=1.028 recomputed=1.028 
+OK  S5 等 CPU 方差比 全窗: reported=1.014 recomputed=1.014 
+OK  S5 等 CPU 方差比 中心: reported=1.03 recomputed=1.03 
+OK  S6 父包末态逐位相同（12 组）: reported=True recomputed=True 
+OK  S6 普通命中逐位相同（12 组，共 20 条）: reported=True recomputed=True 
+OK  S6 逐组功率.csv 72 个组总量（相对差最大）: reported=0 recomputed=0.00e+00 
+OK  S6 全窗 差 (%): reported=-0.03 recomputed=-0.03 
+OK  S6 全窗 95% 下 (%): reported=-0.93 recomputed=-0.93 
+OK  S6 全窗 95% 上 (%): reported=0.86 recomputed=0.86 
+OK  S6 全窗 Bonferroni 下 (%): reported=-1.6 recomputed=-1.6 
+OK  S6 全窗 Bonferroni 上 (%): reported=1.53 recomputed=1.53 
+OK  S6 3 mm legacy 12 组均值 (W): reported=6.1912e-07 recomputed=6.1912e-07 
+OK  S6 3 mm R3-T 12 组均值 (W): reported=6.2228e-07 recomputed=6.2228e-07 
+OK  S6 3 mm 配对差 (%): reported=0.51 recomputed=0.51 
+OK  S6 3 mm 90% 区间下限 (%): reported=-1.41 recomputed=-1.41 
+OK  S6 3 mm 90% 区间上限 (%): reported=2.43 recomputed=2.43 
+OK  S6 TOST t 下: reported=5.28 recomputed=5.28 
+OK  S6 TOST t 上: reported=4.11 recomputed=4.11 
+OK  S6 TOST p 下: reported=0.00013 recomputed=0.00013 
+OK  S6 TOST p 上: reported=0.00086 recomputed=0.00086 
+OK  S6 Fieller 90% 比值区间 ⊂ [0.95, 1.05]（与 TOST 判定一致）: reported=通过 recomputed=[0.9861, 1.0245] 
+OK  S6 3 mm Bonferroni 区间下限 (%): reported=-3.58 recomputed=-3.58 
+OK  S6 3 mm Bonferroni 区间上限 (%): reported=4.6 recomputed=4.6 
+OK  S6 对数比值 90% 区间下限: reported=0.986 recomputed=0.986 
+OK  S6 对数比值 90% 区间上限: reported=1.025 recomputed=1.025 
+OK  S6 留一组最小 t（临界 t0.95,10=1.812）: reported=3.64 recomputed=3.64 
+OK  S6 组间 σ_diff (%): reported=3.7 recomputed=3.7 
+OK  S6 逐父包 σ_diff (%): reported=2.97 recomputed=2.97 
+OK  S6 组总量相关: reported=0.5 recomputed=0.5 
+OK  S6 逐父包峰度（Pearson）: reported=73 recomputed=73 
+OK  S6 最大 1 个父包占差方差 (%): reported=1.1 recomputed=1.1 
+OK  S6 最大 10 个父包占差方差 (%): reported=3.7 recomputed=3.7 
+OK  S6 逐父包方差下 TOST t 下: reported=6.54 recomputed=6.54 
+OK  S6 逐父包方差下 TOST t 上: reported=5.11 recomputed=5.11 
+OK  S6 0.55 mm 差 (%): reported=-2.18 recomputed=-2.18 
+OK  S6 0.55 mm 95% 下 (%): reported=-10.43 recomputed=-10.43 
+OK  S6 0.55 mm 95% 上 (%): reported=6.07 recomputed=6.07 
+OK  S6 0.55 mm Bonferroni 下 (%): reported=-16.54 recomputed=-16.54 
+OK  S6 0.55 mm Bonferroni 上 (%): reported=12.18 recomputed=12.18 
+OK  S6 全窗 L2 legacy (%): reported=86.32 recomputed=86.32 
+OK  S6 全窗 L2 R3-T (%): reported=85.45 recomputed=85.45 
+OK  S6 中心 L2 legacy (%): reported=45.79 recomputed=45.79 
+OK  S6 中心 L2 R3-T (%): reported=44.72 recomputed=44.72 
+OK  S6 全窗 L2 折算 4 组 (%): reported=149.5 recomputed=149.5 
+OK  S6 中心 L2 折算 4 组 (%): reported=79.3 recomputed=79.3 
+OK  S6 CPU 比 R3-T/legacy: reported=0.972 recomputed=0.972 
+OK  S6 等 CPU 方差比 全窗: reported=0.952 recomputed=0.952 
+OK  S6 等 CPU 方差比 中心: reported=0.927 recomputed=0.927 
+OK  6 个快照 TOST 全部通过: reported=6 recomputed=6 
+OK  18 个 Bonferroni 区间都含 0: reported=True recomputed=True 
+OK  未调整 95% 区间不含 0 的格子: reported=S3 全窗 −0.61%；S4 3 mm +1.88% recomputed=S3 window -0.61%；S4 R3mm +1.88% 
+OK  普通命中总条数（72 组）: reported=126 recomputed=126 
+OK  记账最大差 (W) ≤ 5.3e-23: reported=5.29e-23 recomputed=5.29e-23 
+OK  closure_rel 范围: reported=−5.7e-15 至 −2.3e-15 recomputed=-5.7e-15 至 -2.3e-15 
+OK  CPU 每组均值 legacy 范围 (s): reported=2.41–2.83 recomputed=2.41–2.83 
+OK  CPU 每组均值 R3-T 范围 (s): reported=2.37–2.91 recomputed=2.37–2.91 
+OK  等 CPU 方差比 全窗 范围: reported=0.95–1.01 recomputed=0.95–1.01 
+BAD 等 CPU 方差比 中心 范围: reported=0.83–1.03 recomputed=0.82–1.03 
+OK  普通命中落入 3 mm 的快照与条数: reported=S1、S3、S4、S5 各 1 条 recomputed={'S1': 1, 'S2': 0, 'S3': 1, 'S4': 1, 'S5': 1, 'S6': 0} 
+OK  落入 3 mm 的普通命中权重 (W) 与占该快照 12 组均值 (%): reported=1.24e-7 W，约 1.6% recomputed=1.24e-07–1.24e-07 W，1.58–1.60% 
+OK  0.55 mm 组间 σ 范围 (%): reported=10.95–14.07 recomputed=10.95–14.07 
+OK  0.55 mm 逐父包 σ 范围 (%): reported=11.24–12.25 recomputed=11.24–12.25 
+OK  0.55 mm ±5% TOST 功率 80% 所需组数（逐父包 σ）: reported=45–53 recomputed=45–53 精确非中心 t（对样本 sd 积分），真差 0
+OK  0.55 mm ±5% TOST 功率 90% 所需组数（逐父包 σ）: reported=57–67 recomputed=57–67 
+OK  0.55 mm 按组间 σ 上限 80% 功率所需组数: reported=约 70 recomputed=70 
+OK  判定.json verdict: reported=pass recomputed=pass 
+T1 DONE rows=300 not_ok=1 csv_fields_all_match=True

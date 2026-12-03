@@ -1,0 +1,6 @@
+01_R3T_重算核对表.csv rows=300 differences=1
+01b_R3T_阶段六对照.csv rows=6 differences=0
+02a_R2C_相机记录核对.csv rows=144 differences=9
+T0_时序与指纹核对.csv rows=63 differences=0
+Power rows=3 parents=786432 hits=62
+Inventory baseline=4c274f7 files=57 bytes=56350304

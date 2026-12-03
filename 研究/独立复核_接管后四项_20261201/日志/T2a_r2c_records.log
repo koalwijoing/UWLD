@@ -1,0 +1,147 @@
+E:\UWLD\研究\独立复核_接管后四项_20261201\work\t2a_r2c_records.py:71: RuntimeWarning: Mean of empty slice
+  return np.sqrt(np.nanmean(E ** 2, axis=axis))
+OK  四种工况（D0/B/C/B̃）元数据与真值逐位相同（98,496 行 × 13 列）: reported=True recomputed=True 
+OK  每工况记录数: reported=98496 recomputed=98496 
+OK  格数（3 种子 × 2 倍率 × 2 功率 × 3 曝光 × 3 背景 × 3 扣除 × 4 方法）: reported=1296 recomputed=1296 
+OK  相机全部格.csv 1296 格 × 3 工况 × 3 指标（最大相对差）: reported=0 recomputed=0.00e+00 
+OK  638001 倍率 0.06 1 mW RMSE D0 (µm): reported=79.78 recomputed=79.78 
+OK  638001 倍率 0.06 1 mW RMSE B (µm): reported=80.57 recomputed=80.57 
+OK  638001 倍率 0.06 1 mW RMSE C (µm): reported=79.92 recomputed=79.92 
+OK  638001 倍率 0.06 1 mW C/B: reported=0.992 recomputed=0.992 
+OK  638001 倍率 0.06 1 mW C/B 90% 区间下限: reported=0.989 recomputed=0.989 
+OK  638001 倍率 0.06 1 mW C/B 90% 区间上限: reported=0.995 recomputed=0.995 
+OK  638001 倍率 0.06 1 mW C/B Bonferroni 下限: reported=0.986 recomputed=0.986 
+OK  638001 倍率 0.06 1 mW C/B Bonferroni 上限: reported=0.997 recomputed=0.997 
+OK  638001 倍率 0.06 1 mW 成功率 B (%): reported=60.5 recomputed=60.5 
+OK  638001 倍率 0.06 1 mW 成功率 C (%): reported=61.8 recomputed=61.8 
+OK  638001 倍率 0.06 1 mW 成功率差 90% 区间 (pp): reported=[-2.63, 5.26] recomputed=[-2.63, 5.26] 
+OK  638001 倍率 0.06 1 mW 逐格判定: reported=不确定（成功率） recomputed=不确定（成功率） 
+OK  638001 倍率 0.06 1 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=3（+1） 只要有 1 张不一致，按帧间隔自助的 90% 区间就超出 ±2 pp
+OK  638001 倍率 0.06 1 mW B̃/B: reported=1.001 recomputed=1.001 
+OK  638001 倍率 0.06 1 mW B̃/B 90% 区间: reported=[0.999, 1.003] recomputed=[0.999, 1.003] 
+OK  638001 倍率 0.06 5 mW RMSE D0 (µm): reported=16.24 recomputed=16.24 
+OK  638001 倍率 0.06 5 mW RMSE B (µm): reported=17.88 recomputed=17.88 
+OK  638001 倍率 0.06 5 mW RMSE C (µm): reported=16.9 recomputed=16.9 
+OK  638001 倍率 0.06 5 mW C/B: reported=0.945 recomputed=0.945 
+OK  638001 倍率 0.06 5 mW C/B 90% 区间下限: reported=0.933 recomputed=0.933 
+OK  638001 倍率 0.06 5 mW C/B 90% 区间上限: reported=0.958 recomputed=0.958 
+OK  638001 倍率 0.06 5 mW C/B Bonferroni 下限: reported=0.925 recomputed=0.925 
+OK  638001 倍率 0.06 5 mW C/B Bonferroni 上限: reported=0.967 recomputed=0.967 
+OK  638001 倍率 0.06 5 mW 成功率 B (%): reported=100 recomputed=100.0 
+OK  638001 倍率 0.06 5 mW 成功率 C (%): reported=100 recomputed=100.0 
+OK  638001 倍率 0.06 5 mW 成功率差 90% 区间 (pp): reported=[0, 0] recomputed=[0.00, 0.00] 
+OK  638001 倍率 0.06 5 mW 逐格判定: reported=不确定（RMSE） recomputed=不确定（RMSE） 
+OK  638001 倍率 0.06 5 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=0（+0） 
+OK  638001 倍率 0.06 5 mW B̃/B: reported=1.001 recomputed=1.001 
+OK  638001 倍率 0.06 5 mW B̃/B 90% 区间: reported=[0.995, 1.007] recomputed=[0.995, 1.007] 
+OK  638001 倍率 0.03 1 mW RMSE D0 (µm): reported=22.26 recomputed=22.26 
+OK  638001 倍率 0.03 1 mW RMSE B (µm): reported=23.25 recomputed=23.25 
+OK  638001 倍率 0.03 1 mW RMSE C (µm): reported=22.37 recomputed=22.37 
+OK  638001 倍率 0.03 1 mW C/B: reported=0.962 recomputed=0.962 
+OK  638001 倍率 0.03 1 mW C/B 90% 区间下限: reported=0.951 recomputed=0.951 
+BAD 638001 倍率 0.03 1 mW C/B 90% 区间上限: reported=0.975 recomputed=0.974 
+OK  638001 倍率 0.03 1 mW C/B Bonferroni 下限: reported=0.944 recomputed=0.944 
+OK  638001 倍率 0.03 1 mW C/B Bonferroni 上限: reported=0.983 recomputed=0.983 
+OK  638001 倍率 0.03 1 mW 成功率 B (%): reported=100 recomputed=100.0 
+OK  638001 倍率 0.03 1 mW 成功率 C (%): reported=100 recomputed=100.0 
+OK  638001 倍率 0.03 1 mW 成功率差 90% 区间 (pp): reported=[0, 0] recomputed=[0.00, 0.00] 
+OK  638001 倍率 0.03 1 mW 逐格判定: reported=落在 ±5% 内 recomputed=落在 ±5% 内 
+OK  638001 倍率 0.03 1 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=0（+0） 
+OK  638001 倍率 0.03 1 mW B̃/B: reported=1.006 recomputed=1.006 
+OK  638001 倍率 0.03 1 mW B̃/B 90% 区间: reported=[0.999, 1.013] recomputed=[0.999, 1.013] 
+OK  638001 倍率 0.03 5 mW RMSE D0 (µm): reported=6.36 recomputed=6.36 
+OK  638001 倍率 0.03 5 mW RMSE B (µm): reported=7.18 recomputed=7.18 
+OK  638001 倍率 0.03 5 mW RMSE C (µm): reported=6.47 recomputed=6.47 
+OK  638001 倍率 0.03 5 mW C/B: reported=0.901 recomputed=0.901 
+OK  638001 倍率 0.03 5 mW C/B 90% 区间下限: reported=0.87 recomputed=0.87 
+BAD 638001 倍率 0.03 5 mW C/B 90% 区间上限: reported=0.93 recomputed=0.929 
+BAD 638001 倍率 0.03 5 mW C/B Bonferroni 下限: reported=0.85 recomputed=0.849 
+OK  638001 倍率 0.03 5 mW C/B Bonferroni 上限: reported=0.947 recomputed=0.947 
+OK  638001 倍率 0.03 5 mW 成功率 B (%): reported=100 recomputed=100.0 
+OK  638001 倍率 0.03 5 mW 成功率 C (%): reported=100 recomputed=100.0 
+OK  638001 倍率 0.03 5 mW 成功率差 90% 区间 (pp): reported=[0, 0] recomputed=[0.00, 0.00] 
+OK  638001 倍率 0.03 5 mW 逐格判定: reported=不可忽略 recomputed=不可忽略 
+OK  638001 倍率 0.03 5 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=0（+0） 
+OK  638001 倍率 0.03 5 mW B̃/B: reported=1.007 recomputed=1.007 
+OK  638001 倍率 0.03 5 mW B̃/B 90% 区间: reported=[0.995, 1.017] recomputed=[0.995, 1.017] 
+OK  638002 倍率 0.06 1 mW RMSE D0 (µm): reported=86.23 recomputed=86.23 
+OK  638002 倍率 0.06 1 mW RMSE B (µm): reported=87.7 recomputed=87.7 
+OK  638002 倍率 0.06 1 mW RMSE C (µm): reported=86.73 recomputed=86.73 
+OK  638002 倍率 0.06 1 mW C/B: reported=0.989 recomputed=0.989 
+OK  638002 倍率 0.06 1 mW C/B 90% 区间下限: reported=0.986 recomputed=0.986 
+OK  638002 倍率 0.06 1 mW C/B 90% 区间上限: reported=0.992 recomputed=0.992 
+OK  638002 倍率 0.06 1 mW C/B Bonferroni 下限: reported=0.984 recomputed=0.984 
+OK  638002 倍率 0.06 1 mW C/B Bonferroni 上限: reported=0.993 recomputed=0.993 
+OK  638002 倍率 0.06 1 mW 成功率 B (%): reported=47.4 recomputed=47.4 
+OK  638002 倍率 0.06 1 mW 成功率 C (%): reported=47.4 recomputed=47.4 
+OK  638002 倍率 0.06 1 mW 成功率差 90% 区间 (pp): reported=[-2.63, 2.63] recomputed=[-2.63, 2.63] 
+OK  638002 倍率 0.06 1 mW 逐格判定: reported=不确定（成功率） recomputed=不确定（成功率） 
+OK  638002 倍率 0.06 1 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=2（+0） 只要有 1 张不一致，按帧间隔自助的 90% 区间就超出 ±2 pp
+BAD 638002 倍率 0.06 1 mW B̃/B: reported=0.999 recomputed=1.0 
+OK  638002 倍率 0.06 1 mW B̃/B 90% 区间: reported=[0.997, 1.002] recomputed=[0.997, 1.002] 
+OK  638002 倍率 0.06 5 mW RMSE D0 (µm): reported=18.59 recomputed=18.59 
+OK  638002 倍率 0.06 5 mW RMSE B (µm): reported=19.91 recomputed=19.91 
+OK  638002 倍率 0.06 5 mW RMSE C (µm): reported=19.11 recomputed=19.11 
+OK  638002 倍率 0.06 5 mW C/B: reported=0.96 recomputed=0.96 
+OK  638002 倍率 0.06 5 mW C/B 90% 区间下限: reported=0.954 recomputed=0.954 
+OK  638002 倍率 0.06 5 mW C/B 90% 区间上限: reported=0.965 recomputed=0.965 
+OK  638002 倍率 0.06 5 mW C/B Bonferroni 下限: reported=0.95 recomputed=0.95 
+BAD 638002 倍率 0.06 5 mW C/B Bonferroni 上限: reported=0.969 recomputed=0.968 
+OK  638002 倍率 0.06 5 mW 成功率 B (%): reported=100 recomputed=100.0 
+OK  638002 倍率 0.06 5 mW 成功率 C (%): reported=100 recomputed=100.0 
+OK  638002 倍率 0.06 5 mW 成功率差 90% 区间 (pp): reported=[0, 0] recomputed=[0.00, 0.00] 
+OK  638002 倍率 0.06 5 mW 逐格判定: reported=落在 ±5% 内 recomputed=落在 ±5% 内 
+OK  638002 倍率 0.06 5 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=0（+0） 
+OK  638002 倍率 0.06 5 mW B̃/B: reported=1.002 recomputed=1.002 
+OK  638002 倍率 0.06 5 mW B̃/B 90% 区间: reported=[0.995, 1.009] recomputed=[0.995, 1.009] 
+OK  638002 倍率 0.03 1 mW RMSE D0 (µm): reported=27.83 recomputed=27.83 
+OK  638002 倍率 0.03 1 mW RMSE B (µm): reported=28.76 recomputed=28.76 
+OK  638002 倍率 0.03 1 mW RMSE C (µm): reported=27.93 recomputed=27.93 
+OK  638002 倍率 0.03 1 mW C/B: reported=0.971 recomputed=0.971 
+OK  638002 倍率 0.03 1 mW C/B 90% 区间下限: reported=0.962 recomputed=0.962 
+BAD 638002 倍率 0.03 1 mW C/B 90% 区间上限: reported=0.981 recomputed=0.98 
+OK  638002 倍率 0.03 1 mW C/B Bonferroni 下限: reported=0.957 recomputed=0.957 
+OK  638002 倍率 0.03 1 mW C/B Bonferroni 上限: reported=0.987 recomputed=0.987 
+OK  638002 倍率 0.03 1 mW 成功率 B (%): reported=100 recomputed=100.0 
+OK  638002 倍率 0.03 1 mW 成功率 C (%): reported=100 recomputed=100.0 
+OK  638002 倍率 0.03 1 mW 成功率差 90% 区间 (pp): reported=[0, 0] recomputed=[0.00, 0.00] 
+OK  638002 倍率 0.03 1 mW 逐格判定: reported=落在 ±5% 内 recomputed=落在 ±5% 内 
+OK  638002 倍率 0.03 1 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=0（+0） 
+OK  638002 倍率 0.03 1 mW B̃/B: reported=1.003 recomputed=1.003 
+BAD 638002 倍率 0.03 1 mW B̃/B 90% 区间: reported=[0.998, 1.008] recomputed=[0.998, 1.007] 
+OK  638002 倍率 0.03 5 mW RMSE D0 (µm): reported=7.36 recomputed=7.36 
+OK  638002 倍率 0.03 5 mW RMSE B (µm): reported=8.36 recomputed=8.36 
+OK  638002 倍率 0.03 5 mW RMSE C (µm): reported=7.59 recomputed=7.59 
+OK  638002 倍率 0.03 5 mW C/B: reported=0.908 recomputed=0.908 
+OK  638002 倍率 0.03 5 mW C/B 90% 区间下限: reported=0.892 recomputed=0.892 
+OK  638002 倍率 0.03 5 mW C/B 90% 区间上限: reported=0.922 recomputed=0.922 
+BAD 638002 倍率 0.03 5 mW C/B Bonferroni 下限: reported=0.883 recomputed=0.882 
+OK  638002 倍率 0.03 5 mW C/B Bonferroni 上限: reported=0.931 recomputed=0.931 
+OK  638002 倍率 0.03 5 mW 成功率 B (%): reported=100 recomputed=100.0 
+OK  638002 倍率 0.03 5 mW 成功率 C (%): reported=100 recomputed=100.0 
+OK  638002 倍率 0.03 5 mW 成功率差 90% 区间 (pp): reported=[0, 0] recomputed=[0.00, 0.00] 
+OK  638002 倍率 0.03 5 mW 逐格判定: reported=不可忽略 recomputed=不可忽略 
+OK  638002 倍率 0.03 5 mW C 与 B 成功与否不同的图数（净差）: reported=— recomputed=0（+0） 
+OK  638002 倍率 0.03 5 mW B̃/B: reported=0.993 recomputed=0.993 
+OK  638002 倍率 0.03 5 mW B̃/B 90% 区间: reported=[0.982, 1.004] recomputed=[0.982, 1.004] 
+OK  相机臂判定（交并规则）: reported=not_negligible recomputed=not_negligible 
+OK  8 格计数：不可忽略 / 在 ±5% 内 / 不确定: reported=2 / 3 / 3 recomputed=2 / 3 / 3 
+OK  638001 倍率 0.03 5 mW 其他 5 组自助种子（各 20,000 次）的 Bonferroni 上限: reported=<0.95（判不可忽略） recomputed=0.945–0.947 判定对自助种子不敏感
+OK  638002 倍率 0.03 5 mW 其他 5 组自助种子（各 20,000 次）的 Bonferroni 上限: reported=<0.95（判不可忽略） recomputed=0.931–0.932 判定对自助种子不敏感
+OK  C/B 全部 <1（8 格）: reported=0.901–0.992 recomputed=0.901–0.992 
+OK  D0/B 范围: reported=0.880–0.990 recomputed=0.880–0.990 
+OK  C/D0 范围: reported=1.002–1.041 recomputed=1.002–1.041 
+BAD C/D0 90% 区间下限范围: reported=0.984–1.030 recomputed=0.984–1.029 
+OK  C/D0 90% 区间上限范围: reported=1.007–1.063 recomputed=1.007–1.063 
+OK  B̃/B 90% 区间都在 [0.98, 1.02] 内: reported=True recomputed=True 
+OK  回归斜率 638001 倍率 0.03 5 mW x 轴 D0 / C / B: reported=0.999 / 0.993 / 0.990 recomputed=0.999 / 0.993 / 0.990（B̃ 0.989） 
+OK  评价种子格数: reported=864 recomputed=864 
+OK  864 格 C/B 中位数: reported=1.0 recomputed=1.0 
+OK  864 格 C/B 5%–95% 分位: reported=0.983–1.008 recomputed=0.983–1.008 
+OK  864 格 C/B 偏离 >5% 的格数: reported=19 recomputed=19 
+OK  其中弱背景 / 灰度质心: reported=18 / 16 recomputed=18 / 16 
+OK  其中中背景 / 强背景: reported=1 / 0 recomputed=1 / 0 
+OK  864 格 D0/B 中位数与 5%–95% 分位: reported=1.000（0.982–1.013） recomputed=1.000（0.982–1.013） 
+OK  5B 守门：稳健平面 弱/中背景（D0、B、C 相同）: reported=22/24、6/24 recomputed=D0:22/24、6/24; B:22/24、6/24; C:22/24、6/24 
+OK  5B 守门：加局部开运算 弱/中背景（D0、B、C 相同）: reported=21/24、6/24 recomputed=D0:21/24、6/24; B:21/24、6/24; C:21/24、6/24 阶段五报告（twister 659800 随机流）为 7/24，R2-C 演练用同一随机流的回归数据也得 7/24；R2-C 共同随机数下 D0/B/C 都是 6/24。差 1 格来自噪声实现，不是散射模型，报告未说明
+T2a DONE rows=144 not_ok=9
