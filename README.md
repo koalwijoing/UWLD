@@ -30,7 +30,9 @@
 
 **环境**
 
-- MATLAB R2025a 25.1.0.2943329（PCWIN64）
+- MATLAB R2025a 25.1.0.2943329（PCWIN64）。换电脑时，在 MATLAB 中用 `ver` 确认已安装的工具箱，再从本地仓库运行下方命令。
+- Communications Toolbox 用于 RS、Turbo 和 DVB-S2 LDPC 的编解码。光学仿真及未编码回放可单独运行。
+- Parallel Computing Toolbox 可选。启用线程池时可并行计算波动帧和 NEE 散射评分，缺少该工具箱时自动使用串行路径。
 - Python 分析环境：3.14.7（Anaconda），numpy 2.5.4，scipy 1.18.1（用于独立复核；scipy.io 读 v7 MAT）
 - MEX 编译器：Visual Studio 2026 v18.4.3（x64，阶段六逐路径原型使用）
 - git 2.55.0.windows.5
@@ -41,6 +43,14 @@
 addpath('E:/UWLD');
 uwld_app;              % 打开仿真主界面（或 run_uwld）
 ```
+
+Windows 上在项目根目录用 PowerShell 7 运行统一回归。默认检查现有调制与编码、随动光晕及历史回放。回归复制当前源码及必要历史样本到临时目录，命令输出会显示日志和 `summary.csv` 位置。新工作站尚无本地归档可加 `-SkipArchives`，仅跑无需历史数据的三项检查。
+
+```powershell
+pwsh -NoProfile -File '研究/回归/run_all.ps1'
+```
+
+完整版所需的本地 MAT 数据未入库，6F 示例按原入口从外部 UWOC 归档读取。若 MATLAB 不在 PATH，使用 `-Matlab` 指定本机的 `matlab.exe` 路径。
 
 研究阶段复现入口见各目录报告与外层 `v2 交接手册` §10；独立复核脚本在各 `work/` 目录，使用 venv Python 直接运行。
 

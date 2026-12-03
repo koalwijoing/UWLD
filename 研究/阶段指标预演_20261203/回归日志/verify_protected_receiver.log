@@ -1,0 +1,3 @@
+PASS historical legacy receiver exact counts
+PASS R2025a actual GUI, protected default, method switch and 100 percent word error status
+UWLD_REGRESSION_ASSERTIONS_PASSED

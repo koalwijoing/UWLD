@@ -1,0 +1,2 @@
+distance_m,gaussian_radius_m,stationary_aperture_on_w,analytic_ballistic_on_w,scatter_on_w,scatter_rse,mc_arrivals,rms_delay_s,optical_time_s
+100,0.0500004618734186,0.58438447101753,0.582603133945207,0.00178133707232445,0.0252836327090693,1245,3.62371242661348e-12,34.3101047

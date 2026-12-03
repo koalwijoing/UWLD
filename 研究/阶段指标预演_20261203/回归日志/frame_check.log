@@ -1,0 +1,41 @@
+CASE 5 m grid 96 frames 8 radii [0.003 0.00055] run 2.9 s
+A2 synthetic multi-tap channel: 24/24 identical, taps 2-34, static errors in 0
+A 214/214 combinations identical to uwld_modem_replay
+A errors>0 in 196 combinations (decoded bit errors>0 in 169)
+A max taps 34
+    radius_m      method      frames    observed    expected       z        max_frame_z      ber       legacy_ber
+    ________    __________    ______    ________    ________    ________    ___________    ________    __________
+
+      0.003     "fixed"         6        23700       23688      0.084956      0.77989      0.098908     0.098001 
+      0.003     "previous"      6        23700       23688       0.08512      0.77671      0.098908     0.098001 
+      0.003     "velocity"      6        23698       23686      0.082871      0.78355        0.0989     0.097993 
+    0.00055     "fixed"         6        86501       86223         1.184       1.5298         0.361      0.35863 
+    0.00055     "previous"      6        83070       82879       0.81834       1.4634       0.34668      0.34427 
+    0.00055     "velocity"      6        82966       82776       0.81579       1.4598       0.34625      0.34378 
+
+B PASS: |z| max 1.18, per-frame |z| max 1.53, BER / legacy pilot replay 1.007-1.009
+C PASS: identical columns 1, frame subset 1, single-method call equals its column 1
+C coded errors per frame (fixed): [5 0 1 0 7 5]
+D PASS: [true true true true]
+E aperture 3 mm: 3 scattered arrivals
+E aperture 0.55 mm: 0 scattered arrivals
+E PASS: delay profiles equal static CIR source, parts sum to replay power, no-particle case flat
+E scattered share of 1-level power (3 mm, fixed): [0.0083 0.0083 0.0083 0.0083 0.0083 0.0083]
+          mode            fec      frames    seconds     seconds_per_block    ber_fixed     bler_fixed
+    ________________    _______    ______    ________    _________________    __________    __________
+
+    "OOK"               "None"       6       0.019006        0.0010559        0.00032552     0.33333  
+    "OOK"               "RS"         6       0.028084        0.0015603                 0           0  
+    "OOK"               "Turbo"      6        0.14563        0.0080905                 0           0  
+    "OOK"               "LDPC"       6        0.18734         0.010408                 0           0  
+    "16-PPM"            "None"       6       0.015805       0.00087804                 0           0  
+    "16-PPM"            "RS"         6       0.039499        0.0021944                 0           0  
+    "16-PPM"            "Turbo"      6        0.11585         0.006436                 0           0  
+    "16-PPM"            "LDPC"       6        0.35409         0.019672                 0           0  
+    "DCO-OFDM-16QAM"    "None"       6       0.016888       0.00093823           0.18001           1  
+    "DCO-OFDM-16QAM"    "RS"         6       0.035547        0.0019748           0.19226           1  
+    "DCO-OFDM-16QAM"    "Turbo"      6        0.14382        0.0079901           0.30062           1  
+    "DCO-OFDM-16QAM"    "LDPC"       6         1.6733          0.09296           0.25284           1  
+
+FRAME_CHECK PASS (0 failed groups)
+UWLD_REGRESSION_ASSERTIONS_PASSED

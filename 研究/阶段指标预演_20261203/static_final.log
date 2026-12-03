@@ -1,0 +1,10 @@
+100 m static START
+100 m static: optical 3.776 s, hits=1245, scatter RSE 0.0253
+static physical: 48 BER rows
+static equivalent: 96 BER rows
+100 m static DONE rows=96
+101 m static START
+101 m static: optical 0.120 s, hits=1166, scatter RSE 0.0358
+static physical: 48 BER rows
+static equivalent: 96 BER rows
+101 m static DONE rows=96

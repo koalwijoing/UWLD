@@ -1,0 +1,3 @@
+noise_model,rx_on_w,required_on_w,ook_midpoint_power_margin_db,analytic_midpoint_ber
+physical,0.58438447101753,1.6191961172413e-05,45.5739921306627,0
+equivalent,0.58438447101753,0.000457963564240832,31.0586774006827,0
