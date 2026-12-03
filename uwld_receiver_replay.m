@@ -25,6 +25,8 @@ modemKey = [];
 modemResult = [];
 modemChannel = [];
 modemCaseRate = NaN;
+modemCaseLink = "";
+caseLink = uwld_link_settings();
 sessionRun = [];
 sessionSeedIndex = [];
 
@@ -196,12 +198,13 @@ modemMode = uidropdown(modemChoice,'Items',{'OOK','4-PAM','8-PAM','2-PPM','4-PPM
     '16-PPM','DCO-OFDM（4-QAM）','DCO-OFDM（16-QAM）'},'ItemsData',{'OOK','4-PAM','8-PAM', ...
     '2-PPM','4-PPM','8-PPM','16-PPM','DCO-OFDM','DCO-OFDM-16QAM'},'Value','OOK', ...
     'Tag','uwld_replay_modem_modulation','ValueChangedFcn',@(~,~) update_modem(), ...
-    'Tooltip','各方式平均发射光功率相同，等于“1”电平功率的一半。');
+    'Tooltip',['初值取自「仿真设置 → 通信与噪声」。各方式平均发射光功率相同，' ...
+    '等于“1”电平功率的一半；DCO-OFDM 的点数、循环前缀和偏置取自案例。']);
 uilabel(modemChoice,'Text','编码','FontColor',ink);
 modemFec = uidropdown(modemChoice,'Items',{'未编码','RS(255,223)','Turbo 1/3','DVB-S2 LDPC 1/2'}, ...
     'ItemsData',{'None','RS','Turbo','LDPC'},'Value','None','Tag','uwld_replay_modem_fec', ...
     'ValueChangedFcn',@(~,~) update_modem(), ...
-    'Tooltip','RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。');
+    'Tooltip','初值取自「仿真设置 → 通信与噪声」。RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。');
 modemInputs = uigridlayout(modemGrid,[1 5],'ColumnWidth',{76,56,56,44,'1x'}, ...
     'ColumnSpacing',4,'Padding',[0 0 0 0],'BackgroundColor',C.white);
 uilabel(modemInputs,'Text','净速率 Mb/s','FontColor',ink);
@@ -289,6 +292,7 @@ end
                 seeds = exampleSeeds;
                 data = uwld_receiver_session(newLevel,newSeed,newDose,IncludeProtected=true,ComputeOOK=false);
                 newReceiver = uwld_receiver_settings();
+                newLink = uwld_link_settings();
                 caption = "6F 仿真归档 · 5 m · 532 nm";
                 path = data.source.folder;
                 newRun = [];
@@ -302,6 +306,7 @@ end
                 newSeedIndex = find(seeds==newSeed,1);
                 data = uwld_receiver_session(run,newSeedIndex,newDose,IncludeProtected=true,ComputeOOK=false);
                 newReceiver = uwld_receiver_settings(run.parameters);
+                newLink = uwld_link_settings(run.parameters);
                 physics = sprintf('%.6g m · %.6g nm',run.parameters.distance_m,run.parameters.wavelength_m*1e9);
                 if strlength(newFolder)==0
                     caption = '本次运行 · '+string(physics);
@@ -345,6 +350,14 @@ end
             if caseRate~=modemCaseRate
                 modemRate.Value = caseRate/1e6;
                 modemCaseRate = caseRate;
+            end
+            % 调制与编码的初值取自案例；同一案例内在本页的改动保留。
+            caseLink = newLink;
+            linkKey = caseLink.modulation+"|"+caseLink.fec;
+            if linkKey~=modemCaseLink
+                modemMode.Value = char(caseLink.modulation);
+                modemFec.Value = char(caseLink.fec);
+                modemCaseLink = linkKey;
             end
             caseRuns = newRuns;
             caseFolder = newFolder;
@@ -570,7 +583,7 @@ end
                 shared = uwld_replay_modem(modemChannel.ballistic_w(:,:,a), ...
                     modemChannel.scatter_w(:,:,a),session.frame0,seedValue,session.included, ...
                     session.fps,session.input_w,receiver,settings.mode,settings.fec, ...
-                    settings.rate_bps,settings.blocks,ScatterDelay=delay, ...
+                    settings.rate_bps,settings.blocks,ScatterDelay=delay,Ofdm=caseLink.ofdm, ...
                     Progress=@(x) modem_progress(share(1)*x));
             end
             guardedResult = [];
@@ -579,7 +592,8 @@ end
                     modemChannel.protected_scatter_w(:,:,a),session.frame0,seedValue, ...
                     session.protected.included,session.fps,session.input_w,receiver, ...
                     settings.mode,settings.fec,settings.rate_bps,settings.blocks, ...
-                    ScatterDelay=delay,Progress=@(x) modem_progress(share(1)+share(2)*x));
+                    ScatterDelay=delay,Ofdm=caseLink.ofdm, ...
+                    Progress=@(x) modem_progress(share(1)+share(2)*x));
             end
             modemResult = struct('shared',shared,'protected',guardedResult, ...
                 'elapsed_s',toc(started),'seed',seedValue);
@@ -648,6 +662,7 @@ end
             detail = sprintf('%s\n散射到达 %d 个 · RMS 时延 %.3g ns',detail, ...
                 o.scatter_delay.arrivals,1e9*o.scatter_delay.rms_delay_s);
         end
+        if strlength(o.baseband)>0, detail = sprintf('%s\n%s',detail,o.baseband); end
         modemStatus.Tooltip = sprintf('%s\n%s\n通信种子 %u（671281 + 波动种子）',detail,o.scope,x.seed);
     end
 

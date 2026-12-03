@@ -181,19 +181,45 @@ number(g1,4,'视场半角 (°)','fov_deg',1,C);
 g2 = form(g,'结果显示',1,C);
 choice(g2,1,'光斑显示网格','display',{'半网格（2×2 合并）','原生网格'},{'half','native'},C);
 
-% 通信与噪声
-g = sheet(comm,8);
-g1 = form(g,'光电转换与 OOK',5,C);
-setup_R = number(g1,1,'响应度 (A/W)','responsivity_a_w',1,C);
-setup_eta = number(g1,2,'耦合效率','coupling',1,C);
+% 通信与噪声：左列为调制编码与光电转换，右列为判决噪声。调制、编码与 OFDM 参数随案例保存，
+% 只影响回放（不进入光学仿真和缓存），回放页从这里取初值。
+g = uigridlayout(comm,[2 2],'RowHeight',{(64+40*7)+14+(64+40*4),'1x'},'ColumnWidth',{'1x','1x'}, ...
+    'Padding',[16 16 16 12],'ColumnSpacing',18,'RowSpacing',0,'Scrollable','on', ...
+    'BackgroundColor',C.panel);
+comm_left = uigridlayout(g,[2 1],'RowHeight',{64+40*7,64+40*4},'RowSpacing',14, ...
+    'Padding',[0 0 0 0],'BackgroundColor',C.panel);
+comm_left.Layout.Row = 1; comm_left.Layout.Column = 1;
+comm_right = uigridlayout(g,[2 1],'RowHeight',{64+40*8,'1x'},'Padding',[0 0 0 0], ...
+    'BackgroundColor',C.panel);
+comm_right.Layout.Row = 1; comm_right.Layout.Column = 2;
+g1 = form(comm_left,'调制与编码',7,C);
+choice(g1,1,'调制方式','modulation',{'OOK','4-PAM','8-PAM','2-PPM','4-PPM','8-PPM','16-PPM', ...
+    'DCO-OFDM（4-QAM）','DCO-OFDM（16-QAM）'},{'OOK','4-PAM','8-PAM','2-PPM','4-PPM','8-PPM', ...
+    '16-PPM','DCO-OFDM','DCO-OFDM-16QAM'},C);
+choice(g1,2,'纠错编码','fec',{'未编码','RS(255,223)','Turbo 1/3','DVB-S2 LDPC 1/2'}, ...
+    {'None','RS','Turbo','LDPC'},C);
+number(g1,3,'净信息速率 (Mb/s)','bit_rate',1e6,C);
+choice(g1,4,'OFDM 子载波点数','ofdm_fft',{'16','32','64','128','256','512','1024'}, ...
+    [16 32 64 128 256 512 1024],C);
+cp_field = number(g1,5,'OFDM 循环前缀（采样）','ofdm_cp',1,C);
+cp_field.Limits = [0 1024]; cp_field.RoundFractionalValues = 'on';
+bias_field = number(g1,6,'OFDM 直流偏置 (σ)','ofdm_bias_sigma',1,C);
+bias_field.Limits = [1 6];
+link_readout = uilabel(g1,'FontColor',C.mute,'FontSize',12,'Tag','uwld_link_readout', ...
+    'WordWrap','on','Tooltip',['线路速率 = 净速率 ÷ 码率；采样率 = 线路速率 × 调制方式每比特的采样数。' ...
+    '判决噪声与噪声带宽按净速率下的未编码 OOK 填写，回放时按采样率折算。']);
+link_readout.Layout.Row = 7; link_readout.Layout.Column = [1 2];
+g3 = form(comm_left,'光电转换',4,C);
+setup_R = number(g3,1,'响应度 (A/W)','responsivity_a_w',1,C);
+setup_eta = number(g3,2,'耦合效率','coupling',1,C);
 setup_R.Limits = [0.01 2];
 setup_eta.Limits = [0.01 1];
 setup_R.ValueChangedFcn = @update_analysis_receiver;
 setup_eta.ValueChangedFcn = @update_analysis_receiver;
-number(g1,3,'线路比特率 (Mb/s)','bit_rate',1e6,C);
-number(g1,4,'每比特采样数','samples_per_bit',1,C);
-number(g1,5,'每帧导频比特数','pilot_bits',1,C);
-g2 = form(g,'判决噪声',8,C);
+number(g3,3,'OOK 每比特采样数','samples_per_bit',1,C);
+number(g3,4,'OOK 每帧导频比特数','pilot_bits',1,C);
+g2 = form(comm_right,'判决噪声',8,C);
+g2.Parent.Layout.Row = 1;
 choice(g2,1,'噪声模型','noise_model',{'等效高斯 RMS','物理噪声'},{'equivalent','physical'},C);
 fields.noise_model.widget.ValueChangedFcn = @update_analysis_receiver;
 setup_noise = number(g2,2,'噪声 RMS (µA)','decision_noise_rms_a',1e-6,C);
@@ -666,7 +692,8 @@ turb_view_tabs.SelectionChangedFcn = @repaint;
 for tab_group = [setup_views channel_views numeric_views analysis_views result_views scan_fig_tabs turb_view_tabs]
     set(tab_group.Children,'BackgroundColor',C.panel);
 end
-for dependent_key = ["velocity_mode","dual","nee"]
+for dependent_key = ["velocity_mode","dual","nee","modulation","fec","bit_rate","ofdm_fft", ...
+        "ofdm_cp","ofdm_bias_sigma"]
     fields.(dependent_key).widget.ValueChangedFcn = @(~,~) update_dependent();
 end
 update_sampling();
@@ -937,6 +964,29 @@ repaint();
         set([fields.vx_m_s.widget fields.vy_m_s.widget],'Enable',matlab.lang.OnOffSwitchState(uniform_drift));
         fields.comparison_radius_m.widget.Enable = matlab.lang.OnOffSwitchState(fields.dual.widget.Value);
         fields.directions.widget.Enable = matlab.lang.OnOffSwitchState(fields.nee.widget.Value);
+        is_ofdm = startsWith(string(fields.modulation.widget.Value),"DCO-OFDM");
+        set([fields.ofdm_fft.widget fields.ofdm_cp.widget fields.ofdm_bias_sigma.widget], ...
+            'Enable',matlab.lang.OnOffSwitchState(is_ofdm));
+        % 循环前缀不能超过子载波点数：上限随点数变化，超出时先收到上限。
+        cp_widget = fields.ofdm_cp.widget;
+        fft_points = double(fields.ofdm_fft.widget.Value);
+        cp_widget.Value = min(cp_widget.Value,fft_points);
+        cp_widget.Limits = [0 fft_points];
+        update_link_readout();
+    end
+
+    function update_link_readout()
+        % 线路速率、采样率与噪声折算随调制、编码、净速率即时更新。
+        try
+            s = uwld_link_settings(collect());
+            text = sprintf('线路速率 %.4g Mb/s · 采样率 %.4g MS/s · 噪声带宽为填写值的 %.3g 倍', ...
+                s.line_rate_bps/1e6,s.sample_rate_hz/1e6,s.noise_bandwidth_ratio);
+            link_readout.FontColor = C.mute;
+        catch err
+            text = err.message;
+            link_readout.FontColor = C.err;
+        end
+        link_readout.Text = text;
     end
 
     function show_derived(varargin)

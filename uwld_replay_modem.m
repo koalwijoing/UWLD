@@ -11,6 +11,8 @@ function o = uwld_replay_modem(ballistic_w,scatter_w,frame0,seed,included,fps,tx
 % 每个有效帧独立发送 blocks_per_frame 个信息块，块首之前的光路输入为零；块数不超过一帧时长内
 % 线路速率能传的码块数。随机流 mrg32k3a，种子为 seed：帧 f（从 0 起）的信息位取子流 2f+1、
 % 噪声取子流 2f+2，各跟踪方式与孔径共用，所以某一帧的结果与其他帧是否参与无关。
+% options.Ofdm：DCO-OFDM 的子载波点数、循环前缀与直流偏置（见 uwld_modem_format）；为空时取
+% receiver 中的 ofdm_fft、ofdm_cp、ofdm_bias_sigma（案例参数），没有这些字段时为 64、16、3σ。
 arguments
     ballistic_w double {mustBeReal}
     scatter_w double {mustBeReal}
@@ -26,6 +28,7 @@ arguments
     blocks_per_frame (1,1) double {mustBeInteger,mustBePositive,mustBeLessThanOrEqual(blocks_per_frame,1000)} = 1
     options.ScatterDelay = []
     options.Progress = []
+    options.Ofdm = []
 end
 F = numel(frame0);
 assert(size(ballistic_w,1)==F && ndims(ballistic_w)<=3 && isequal(size(scatter_w),size(ballistic_w)), ...
@@ -47,7 +50,9 @@ assert(all(isfinite(ballistic(included)) & ballistic(included)>=0 & ...
     isfinite(scatter(included)) & scatter(included)>=0), 'UWLD:ModemReplayInput', ...
     '有效帧的弹道光与散射光功率须为有限非负值 (W)。');
 
-format = uwld_modem_format(mode);
+ofdm = options.Ofdm;
+if isempty(ofdm), ofdm = uwld_link_settings(receiver).ofdm; end
+format = uwld_modem_format(mode,ofdm);
 codec = uwld_modem_codec(fec);
 base = uwld_receiver_settings(receiver);
 line_rate_bps = net_rate_bps/codec.rate;
@@ -94,7 +99,7 @@ for i = frames(:).'
         noiseStream.Substream = 2*f0+2;
         ce = 0; be = 0; ke = 0;
         for b = 1:N
-            [llr,wave] = uwld_imdd_waveform(coded(:,b),mode,fs,taps_w,scaled,noiseStream);
+            [llr,wave] = uwld_imdd_waveform(coded(:,b),mode,fs,taps_w,scaled,noiseStream,ofdm);
             ce = ce + nnz((llr < 0) ~= coded(:,b));
             wrong = nnz(codec.decode(llr) ~= info(:,b));
             be = be + wrong;
@@ -146,7 +151,8 @@ o = struct('modulation',format.label,'mode',mode,'fec',fec,'codec_algorithm',cod
     'coded_ber',total(codedErr)./(blockCount*codec.n),'ber',total(bitErr)./(blockCount*codec.k), ...
     'bler',total(blockErr)./blockCount, ...
     'tx_mean_w',tx_on_w/2*mean_relative,'tx_peak_w',tx_on_w/2*peak,'clip_fraction',clipped/samples, ...
-    'scatter_delay',delay.summary,'receiver',scaled,'soft_model',soft_model,'scope',scope);
+    'scatter_delay',delay.summary,'receiver',scaled,'soft_model',soft_model,'scope',scope, ...
+    'baseband',format.baseband);
 end
 
 function d = read_profile(profile,fs)

@@ -5,6 +5,7 @@ function x = uwld_modem_replay(r,aperture,mode,fec,net_rate_bps,blocks,seed,opti
 % 噪声：案例的判决噪声对应案例线路速率下的 OOK。接收带宽随采样率成正比，等效噪声 RMS 乘
 % sqrt(采样率/案例线路速率)，物理噪声的等效带宽乘同一比值。
 % 每个信息块独立编码、成形，块首之前的光路输入为零。
+% DCO-OFDM 的子载波点数、循环前缀与直流偏置取自案例参数（uwld_link_settings），可用 options.Ofdm 覆盖。
 arguments
     r (1,1) struct
     aperture (1,1) double {mustBeInteger,mustBePositive}
@@ -14,8 +15,11 @@ arguments
     blocks (1,1) double {mustBeInteger,mustBePositive,mustBeLessThanOrEqual(blocks,1000)} = 4
     seed (1,1) double {mustBeInteger,mustBeNonnegative,mustBeLessThan(seed,4294967296)} = 671281
     options.Progress = []
+    options.Ofdm = []
 end
-format = uwld_modem_format(mode);
+ofdm = options.Ofdm;
+if isempty(ofdm), ofdm = uwld_link_settings(r.parameters).ofdm; end
+format = uwld_modem_format(mode,ofdm);
 codec = uwld_modem_codec(fec);
 assert(aperture<=numel(r.aperture_radii_m),'无所选孔径。');
 receiver = uwld_receiver_settings(r.parameters);
@@ -39,7 +43,7 @@ tick = tic;
 for b = 1:blocks
     info = rand(bitStream,codec.k,1) < 0.5;
     coded = codec.encode(info);
-    [llr,wave] = uwld_imdd_waveform(coded,mode,fs,taps_w,scaled,noiseStream);
+    [llr,wave] = uwld_imdd_waveform(coded,mode,fs,taps_w,scaled,noiseStream,ofdm);
     codedErrors = codedErrors + nnz((llr < 0) ~= coded);
     wrong = nnz(codec.decode(llr) ~= info);
     bitErrors = bitErrors + wrong;
@@ -76,7 +80,8 @@ x = struct('modulation',format.label,'mode',mode,'fec',fec,'codec_algorithm',cod
     'rms_delay_s',sqrt(sum(power_w.*(delay_s-mean_delay).^2)/sum(power_w)), ...
     'receiver',scaled,'soft_model',first.soft_model, ...
     'scope',"静态居中孔径 CIR（弹道光零时延 + 普通 MC 散射时延），已知信道增益的软判决；" + ...
-        "不含湍流衰落与对准误差。各方式平均光功率相同，噪声按采样率折算。");
+        "不含湍流衰落与对准误差。各方式平均光功率相同，噪声按采样率折算。", ...
+    'baseband',format.baseband);
 end
 
 function [taps,delay,power] = cir_taps(r,aperture,fs)

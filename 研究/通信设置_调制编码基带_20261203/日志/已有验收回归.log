@@ -1,0 +1,25 @@
+# regress_check.m 在改后（T）与改前（TB）测试树上同进程连跑的输出（MATLAB 控制台为 GBK，已转为 UTF-8）
+
+## regress.log
+REGRESS verify_comoving_legacy: OK | PASS legacy compare: 5m/10m tracking/crop/replay/protected/axis/plugin; historical 10m [96 3827712 1565384 1555405 1569290]
+REGRESS verify_comoving_integration: OK | PASS 60 archived fields: independent bilinear oracle max 3.74e-23 W, min retained 0.9850 | PASS 5 m run, cache, dual aperture, tracking, replay, crop, plugin, export/load/dataset, 10 m policy
+REGRESS verify_comoving_gui: OK | PASS R2025a GUI: frame refresh, halo/joint power density, ballistic marker, receiver replay
+REGRESS verify_gui_20261127: OK | SCAN noise 2 -> 40 uA, 3 mm range 13.5 -> 8.5 m | BER on=4.1 uW average=2.05 uW: analytic 0.40284112, LDPC 0.40288580 | APERTURE uniform two-frame analytic agreement, uncovered disk rejected | CALIBRATION date-only and invalid dates rejected, complete leap date accepted | GUI scan table responds to noise, BER labels and power curve agree | GUI wide-window result reaches the aperture integration path | LEGACY replay 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors | PASS
+REGRESS verify_protected_receiver: FAIL at line 10 — 位置 1 处的索引超出数组边界。
+REGRESS frame_check: FAIL at line 45 — 错误: <a href="matlab: opentoline('E:\matlab\toolbox\matlab\system\+matlab\System.p',1,0)">文件: System.p 行: 1 列: 0</a>
+无法加载 'E:\matlab\bin\win64\systemobject_mcos.dll'，此错误通常是命名库的依赖关系链中缺失库或库不匹配造成的。详细信息: 'Loading E:\matlab\bin\win64\builtins\system_core\mwsystemobject_mcos_builtinimpl.dllfailed with error: 动态链接库(DLL)初始化例程失败。
+
+: unknown error: unknown error'
+REGRESS frame_gui: FAIL at line 51 — 错误: <a href="matlab: opentoline('E:\matlab\toolbox\matlab\system\+matlab\System.p',1,0)">文件: System.p 行: 1 列: 0</a>
+无法加载 'E:\matlab\bin\win64\systemobject_mcos.dll'，此错误通常是命名库的依赖关系链中缺失库或库不匹配造成的。详细信息: 'Loading E:\matlab\bin\win64\builtins\system_core\mwsystemobject_mcos_builtinimpl.dllfailed with error: 动态链接库(DLL)初始化例程失败。
+
+: unknown error: unknown error'
+REGRESS frame_gui6f: FAIL at line 18 — MEX 文件 'E:\matlab\toolbox\comm\commutilities\commmex\poly2trellis_mex.mexw64' 无效: 找不到指定的模块。
+[MATLAB 进程在此处崩溃（Access violation），崩溃报告含本机信息，未收录]
+
+## regressB.log
+REGRESS verify_comoving_legacy: OK | PASS legacy compare: 5m/10m tracking/crop/replay/protected/axis/plugin; historical 10m [96 3827712 1565384 1555405 1569290]
+REGRESS verify_comoving_integration: OK | PASS 60 archived fields: independent bilinear oracle max 3.74e-23 W, min retained 0.9850 | PASS 5 m run, cache, dual aperture, tracking, replay, crop, plugin, export/load/dataset, 10 m policy
+REGRESS verify_comoving_gui: OK | PASS R2025a GUI: frame refresh, halo/joint power density, ballistic marker, receiver replay
+REGRESS verify_gui_20261127: OK | SCAN noise 2 -> 40 uA, 3 mm range 13.5 -> 8.5 m | BER on=4.1 uW average=2.05 uW: analytic 0.40284112, LDPC 0.40288580 | APERTURE uniform two-frame analytic agreement, uncovered disk rejected | CALIBRATION date-only and invalid dates rejected, complete leap date accepted | GUI scan table responds to noise, BER labels and power curve agree | GUI wide-window result reaches the aperture integration path | LEGACY replay 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors | PASS
+[MATLAB 进程在此处崩溃（Access violation），崩溃报告含本机信息，未收录]

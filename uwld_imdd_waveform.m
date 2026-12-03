@@ -1,8 +1,9 @@
-function [llr,info] = uwld_imdd_waveform(bits,mode,fs,taps_w,receiver,stream)
+function [llr,info] = uwld_imdd_waveform(bits,mode,fs,taps_w,receiver,stream,ofdm)
 % IM/DD real nonnegative optical samples. Each input bit receives one soft
 % output, log P(y|bit=0)/P(y|bit=1). The FIR input before sample 1 is dark.
 % Relative drive has mean 1; taps_w is the received power per tap at mean drive.
 % Formats come from uwld_modem_format: OOK and M-PAM (Gray), M-PPM, DCO-OFDM with 4/16-QAM.
+% ofdm (optional): DCO-OFDM fft points, cyclic prefix and DC bias (see uwld_modem_format); default 64/16/3.
 arguments
     bits (:,1) {mustBeNonempty}
     mode (1,1) string
@@ -10,11 +11,12 @@ arguments
     taps_w (:,1) double {mustBeFinite,mustBeNonnegative,mustBeNonempty}
     receiver (1,1) struct
     stream (1,1) RandStream
+    ofdm = []
 end
 assert((isnumeric(bits) || islogical(bits)) && isreal(bits) && all(bits==0 | bits==1), ...
     'UWLD:Bits','发射比特必须为 0 或 1。');
 bits = logical(bits);
-format = uwld_modem_format(mode);
+format = uwld_modem_format(mode,ofdm);
 c = uwld_receiver_settings(receiver);
 last = find(taps_w>0,1,'last');
 if isempty(last), last = 1; end
@@ -61,7 +63,7 @@ switch format.family
                     zeros(1,size(positive,2));conj(flipud(positive))];
         % sqrt(2D)/N is the RMS of the zero-mean, unit-energy IFFT.
         % Fixed symmetric clipping keeps ensemble mean optical drive equal to 1.
-        scale = N/(3*sqrt(2*D));
+        scale = N/(format.ofdm_bias_sigma*sqrt(2*D));
         ac = scale*real(ifft(spectrum,[],1));
         raw = 1 + [ac(end-cp+1:end,:);ac];
         info.clip_lower_fraction = nnz(raw<0)/numel(raw);
@@ -69,7 +71,7 @@ switch format.family
         info.clip_fraction = info.clip_lower_fraction+info.clip_upper_fraction;
         tx = max(0,min(2,raw(:)));
         info.ofdm_fft = N; info.ofdm_cp = cp;
-        info.ofdm_data_tones = D; info.ofdm_bias_sigma = 3;
+        info.ofdm_data_tones = D; info.ofdm_bias_sigma = format.ofdm_bias_sigma;
 end
 
 % The optical link acts on watts before the configured current/noise model.

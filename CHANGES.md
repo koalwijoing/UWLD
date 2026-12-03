@@ -210,3 +210,40 @@
 - **与静态调制页一致：** 新回放调用与「研究工具 → 调制与编码」相同的成形、噪声折算和编解码代码。只有一帧且信道恒定时，两者的误码数逐位相同（214/214 种组合，含 2–34 个抽头的多径信道）。
 - **约定：** 每个有效帧独立发送设定数目的信息块，块数不超过一帧时长内能传的码块数；接收端已知每帧信道，不计导频开销；四种对准方法共用同一组信息位和噪声（种子 671281 + 波动种子）。
 - **没有改的部分：** `uwld_current_replay_data.m`、`uwld_protected_receiver_stream.m` 的输出字段不变（随动光晕接入验收用冻结输出逐字段比较）；滤波保护的弹道光、散射光拆分在 `uwld_replay_channel.m` 中按同样方式重新积分，并核对两部分之和与原回放功率逐位相同。`uwld_version_stamp` 不记录调制编码回放文件，新结果的源码指纹不变。
+
+# 2026-12-03 接收回放按需计算 OOK、光斑播放改用定时器（CODEX，按用户要求）
+
+**操作人：** CODEX（用户要求）。代码单独提交，在下一节之前；Claude Fable 5.2 的核对与本说明随下一节的提交入库。
+
+- `uwld_receiver_session.m`：新增 `ComputeOOK` 选项（默认开），关闭时只准备相机帧与孔径功率。
+- `uwld_receiver_replay.m`：每帧比特数 × 方法帧数 × 孔径数不超过 3.2×10⁷ 时载入后照常自动算 OOK；更大的算例（如 100 Mb/s）先显示相机与功率，统计表的 OOK 列为“—”，点「计算 OOK」后逐比特回放。LDPC 与调制编码页签改用页面保存的接收机设置。
+- `uwld_app.m`：光斑与功率页的「播放」由 `pause` 循环改为定时器，切页、切结果、开始仿真时停止；进入接收回放前显示“正在准备相机帧和接收功率…”。
+- **核对：** 1 Mb/s 算例载入时照常自动算 OOK；100 Mb/s 算例按下按钮后 1.2 s 算完，全段 BER 与直接调用 `uwld_replay_ook` 相同（`研究/通信设置_调制编码基带_20261203/脚本/codex_ook_check.m`）。已有验收 8 项在含这批改动的代码上都通过（见下一节报告第 2 节）。
+
+# 2026-12-03 通信设置：调制方式、纠错编码与 OFDM 基带参数进入案例
+
+**操作人：** Claude Fable 5.2（代理）
+
+「仿真设置 → 通信与噪声」新增「调制与编码」卡：调制方式、纠错编码、净信息速率与 DCO-OFDM 的子载波点数、循环前缀、直流偏置，随案例保存，不进入光学仿真和缓存；卡片底部即时显示线路速率、采样率与噪声带宽倍数。两个调制编码回放页从案例取初值，OFDM 参数取自案例。默认设置下结果与改前逐位相同。核对见 [通信设置报告](研究/通信设置_调制编码基带_20261203/通信设置报告_20261203.md)。
+
+| 文件 | 改前 SHA256 | 改后 SHA256 | 类型 |
+|------|------|------|------|
+| `uwld_link_settings.m` | （不存在） | 8B8D30EBAA20837B85183739B1A06A5183942E06EF7FBB3D9FBE850C23299BD9 | 新增 |
+| `uwld_defaults.m` | D476E6039133363141D3D7EF8E4F00DDB8283C8DD6A9DED1687F8818A5ECE7D6 | A3D8D9D6A5FAE0A84C993FF631F3450589CFB30125339B115B26DC8155E77F5C | 修改 |
+| `uwld_modem_format.m` | 78210F789A26B806A737F80766B52AB88229C88ECC154072E6E8E365CC52E609 | D67F6B308B3C93B3FE939B84ACA0C33EFEEDD968D4FFC63858C01E46300B46BB | 修改 |
+| `uwld_imdd_waveform.m` | 78AFFCB191297F8A955560C3B8DD53DDE53F873E52AE961CAB2E8819CCEBE4AD | 3138FB8FD334DCEE8EA2F6DE8745FE217860900E2BB09247565B21D1EBA3A96F | 修改 |
+| `uwld_modem_replay.m` | 7A25B248AB22CC7C82F40E5566CA82DA3CBE2F8860A688CB6AB41E37BBB3591B | 5201A70292AB3DBAE29A2CB0A001F4FDB8B86A80C17EA8B7706E826C4589AC0D | 修改 |
+| `uwld_replay_modem.m` | 02CCF03F189F9235EFC27D3583283A9783C6AFE3F761B3B24C1F9073628CC0AE | 68F1A5CF657DD67DDD9D911355224AA3764177BE05EF1219E6FB56E11F28C7D1 | 修改 |
+| `uwld_run.m` | 5019EDE19332BA6A4F240F4F37C0A46EBF16A3C92A4BADC6348945F998245080 | 4832CD2EAC15F7302326F473F94F293E3F793A2744725872F376CB0D0FE2377A | 修改 |
+| `uwld_app.m` | E074BF3FC42B7A6C812874AF11AD4AB78BE7C07A5F3B8ECD7302CD3BFCAAFA3B | B181E58A2E6501017D6C1D4D3F87E9F6F0184A5B21921477AAF405DBAE54C22D | 修改（含上一节） |
+| `uwld_receiver_replay.m` | F92D4CE0252E84C66B6AF8DDE41444EBD7870844374BB20744C07DDA7985479E | 78A20A71E4C857FAC0902BEC41F31B1F14CC030BBFBDBD94352B46A0647C90A3 | 修改（含上一节） |
+| `uwld_receiver_session.m` | 9F3C8C75BBF3BFCF376DB77C5CEA81EF414E875FBE16BA375A96661C9F2E191A | 2EF7832303DC0667B9BFAE942AA779FB00571B0B4AC4D1DABAA852673FCBD3FC | 修改（上一节） |
+| `uwld_research_panel.m` | AEB03642BD27F29EB98B456AC8129A9FBFCFFAB6634A5C9C2FB1B9D6A62E0367 | DEA01F42F13D7B0BC4108BCEDE5446BA3D6CBB11A4AF68EC91C406BAC3F9E8B7 | 修改 |
+| `uwld_parameter_help.m` | A2D4FEB2FF342DFA2B8E31BFC8DD3FD741C6BD0FCE7E95D57CB69289547DBF51 | B9A66B2B08C86EBB2DD66E991CE6F614D56F9097088E4A23B7389C43CFA19913 | 修改 |
+| `uwld_parameter_equations.m` | 59FB08D93A87EA4B7DAF32CBE1A54E2F739BE7656F88A386626156C4A869C12D | 88A69C5EC0D86B7C94FD2A4D989302E51A48240E28E63BC07ACDA4FC869DEE11 | 修改 |
+| `使用说明.md` | D79569AEA184E5ACFCE75920D53C6C4BD7D38B067E43F7934E29BF1BFE963100 | 7F97D71B0FD37FEEAD2E1DDA637E4BDFD1B74ACE161C6949D32BC82B721C9278 | 修改 |
+
+- **改前 SHA256：** 取 HEAD `4c274f7`。`uwld_app.m`、`uwld_receiver_replay.m`、`uwld_receiver_session.m` 的改后值含上一节 CODEX 的改动；逐位核对用的“改前”是 HEAD 加 CODEX 版本的这三份文件（报告第 1.4 节）。
+- **`bit_rate` 改为净信息速率：** 未编码时与原来的线路比特率相同。原有未编码 OOK 与 LDPC 1/2 回放仍把它当作线路速率，结果不变。
+- **控件名称：** “线路比特率”改名“净信息速率”，“每比特采样数”“每帧导频比特数”加“OOK”前缀，“光电转换与 OOK”卡改名“光电转换”。参数键与控件 Tag 不变。
+- **源码指纹：** `uwld_run.m`、`uwld_defaults.m` 在 `uwld_version_stamp` 清单内，新结果的源码指纹随之改变；波动与散射的缓存键不含新增参数，已有缓存仍可用。

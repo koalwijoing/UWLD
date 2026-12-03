@@ -1,0 +1,97 @@
+# run_one.m 在改后测试树上逐项单独运行（MATLAB 控制台为 GBK，已转为 UTF-8）
+
+## iso_T_protected.log
+RUN_ONE verify_protected_receiver in C:\Users\qq226\AppData\Local\Temp\aud\link\T
+PASS historical legacy receiver exact counts
+PASS R2025a actual GUI, protected default, method switch and 100 percent word error status
+RUN_ONE verify_protected_receiver: OK
+[MATLAB 进程在此处崩溃（Access violation），崩溃报告含本机信息，未收录]
+
+## iso_T_frame_check.log
+RUN_ONE frame_check in C:\Users\qq226\AppData\Local\Temp\aud\link\T
+CASE 5 m grid 96 frames 8 radii [0.003 0.00055] run 4.3 s
+A2 synthetic multi-tap channel: 24/24 identical, taps 2-34, static errors in 0
+A 214/214 combinations identical to uwld_modem_replay
+A errors>0 in 196 combinations (decoded bit errors>0 in 169)
+A max taps 34
+    radius_m      method      frames    observed    expected       z        max_frame_z      ber       legacy_ber
+    ________    __________    ______    ________    ________    ________    ___________    ________    __________
+
+      0.003     "fixed"         6        23700       23688      0.084956      0.77989      0.098908     0.098001
+      0.003     "previous"      6        23700       23688       0.08512      0.77671      0.098908     0.098001
+      0.003     "velocity"      6        23698       23686      0.082871      0.78355        0.0989     0.097993
+    0.00055     "fixed"         6        86501       86223         1.184       1.5298         0.361      0.35863
+    0.00055     "previous"      6        83070       82879       0.81834       1.4634       0.34668      0.34427
+    0.00055     "velocity"      6        82966       82776       0.81579       1.4598       0.34625      0.34378
+
+B PASS: |z| max 1.18, per-frame |z| max 1.53, BER / legacy pilot replay 1.007-1.009
+C PASS: identical columns 1, frame subset 1, single-method call equals its column 1
+C coded errors per frame (fixed): [5 0 1 0 7 5]
+D PASS: [true true true true]
+E aperture 3 mm: 3 scattered arrivals
+E aperture 0.55 mm: 0 scattered arrivals
+E PASS: delay profiles equal static CIR source, parts sum to replay power, no-particle case flat
+E scattered share of 1-level power (3 mm, fixed): [0.0083 0.0083 0.0083 0.0083 0.0083 0.0083]
+          mode            fec      frames    seconds     seconds_per_block    ber_fixed     bler_fixed
+    ________________    _______    ______    ________    _________________    __________    __________
+
+    "OOK"               "None"       6       0.029651        0.0016473        0.00032552     0.33333
+    "OOK"               "RS"         6       0.077011        0.0042784                 0           0
+    "OOK"               "Turbo"      6        0.20006         0.011115                 0           0
+    "OOK"               "LDPC"       6        0.24463         0.013591                 0           0
+    "16-PPM"            "None"       6       0.031254        0.0017363                 0           0
+    "16-PPM"            "RS"         6       0.072299        0.0040166                 0           0
+    "16-PPM"            "Turbo"      6        0.18018          0.01001                 0           0
+    "16-PPM"            "LDPC"       6        0.46502         0.025835                 0           0
+    "DCO-OFDM-16QAM"    "None"       6       0.036855        0.0020475           0.18001           1
+    "DCO-OFDM-16QAM"    "RS"         6        0.06066          0.00337           0.19226           1
+    "DCO-OFDM-16QAM"    "Turbo"      6         0.2248         0.012489           0.30062           1
+    "DCO-OFDM-16QAM"    "LDPC"       6          1.987          0.11039           0.25284           1
+
+FRAME_CHECK PASS (0 failed groups)
+RUN_ONE frame_check: OK
+
+## iso_T_frame_gui.log
+RUN_ONE frame_gui in C:\Users\qq226\AppData\Local\Temp\aud\link\T
+G1 tabs: 未编码 OOK | LDPC 1/2 | 调制与编码
+G1 initial: rate 1 Mb/s, blocks 1, mode OOK, fec None, button on, status "半径 3 mm · 将回放 24 个信息块", rows 0
+G1 table pixel size 540 x 220; tab group 557 x 334
+G1 4-PPM/RS 2.9 s; status "4-PPM · RS(255,223) · 半径 3 mm · 用时 2.4 s"
+    {'固定在光轴'}    {'6'}    {'0'}    {'0'}    {'0 / 24'}
+    {'沿用上一帧'}    {'6'}    {'0'}    {'0'}    {'0 / 24'}
+    {'匀速预测'  }    {'6'}    {'0'}    {'0'}    {'0 / 24'}
+    {'滤波保护'  }    {'6'}    {'0'}    {'0'}    {'0 / 24'}
+
+G1 table equals direct uwld_replay_modem: 1; tooltip lines 5
+G1 after radius switch: rows 0, button on, status "半径 0.55 mm · 将回放 96 个信息块"
+G1 back to 3 mm: rows 4, equal to the stored result 1
+G1 after noise edit: rows 0, button on
+G1 LDPC with 2 blocks per frame: "一帧时长内最多传 1 个码块，当前填了 2 个。"
+G1 OOK/None 0.55 mm: status "OOK · 未编码 · 半径 0.55 mm · 用时 0.1 s"
+    {'固定在光轴'}    {'6'}    {'0.232'}    {'0.232'}    {'6 / 6'}
+    {'沿用上一帧'}    {'6'}    {'0.208'}    {'0.208'}    {'6 / 6'}
+    {'匀速预测'  }    {'6'}    {'0.206'}    {'0.206'}    {'6 / 6'}
+    {'滤波保护'  }    {'6'}    {'0.207'}    {'0.207'}    {'6 / 6'}
+
+G1 uncoded table unchanged after round trip: 1
+G1 LDPC tab button on, status "使用当前案例逐帧孔径功率。"
+G2 app: DCO-OFDM 16-QAM/Turbo status "DCO-OFDM（16-QAM） · Turbo 1/3 · 半径 3 mm · 用时 1.7 s", rows 4
+    {'固定在光轴'}    {'6'}    {'0.296'}    {'0.285'}    {'6 / 6'}
+    {'沿用上一帧'}    {'6'}    {'0.296'}    {'0.285'}    {'6 / 6'}
+    {'匀速预测'  }    {'6'}    {'0.296'}    {'0.285'}    {'6 / 6'}
+    {'滤波保护'  }    {'6'}    {'0.296'}    {'0.285'}    {'6 / 6'}
+
+FRAME_GUI PASS
+RUN_ONE frame_gui: OK
+
+## iso_T_frame_gui6f.log
+RUN_ONE frame_gui6f in C:\Users\qq226\AppData\Local\Temp\aud\link\T
+G3 6F archive 8-PAM/Turbo, 2 blocks: 12.7 s, status "8-PAM · Turbo 1/3 · 半径 0.55 mm · 用时 12.1 s"
+    {'固定在光轴'}    {'98'}    {'0.365'}    {'0.236'}    {'196 / 196'}
+    {'沿用上一帧'}    {'98'}    {'0.351'}    {'0.215'}    {'196 / 196'}
+    {'匀速预测'  }    {'98'}    {'0.351'}    {'0.215'}    {'196 / 196'}
+    {'滤波保护'  }    {'98'}    {'0.35' }    {'0.214'}    {'196 / 196'}
+
+G3 table equals direct call with zero-delay channel: 1; scope zero delay 1
+FRAME_GUI6F PASS
+RUN_ONE frame_gui6f: OK

@@ -1,0 +1,19 @@
+# link_check.m 输出（报告第 2 节 A–D）（MATLAB 控制台为 GBK，已转为 UTF-8）
+A1 PASS: optical run identical apart from 5 new parameter fields 1; uncoded OOK replay identical 1
+A2 PASS: static and per-frame modem replays identical before/after 36/36; explicit default OFDM identical
+    fft    cp    bias_sigma    samples_per_bit    clip_fraction    hard_errors
+    ___    __    __________    _______________    _____________    ___________
+
+     64    16         3            1.2903             0.00275         2988
+    256    32         3            1.1339           0.0033333         2992
+     64    16       1.5            1.2903              0.1435         2921
+     64     4         4            1.0968                   0         3029
+
+B PASS: OFDM parameters reach the waveform, short CP and invalid values rejected
+C PASS: legacy case reads as OOK/None/64/16/3; line 3.012 Mb/s, sample 6.023 MS/s, ratio 6.023 match replay
+D FFT 64 -> 32 with CP 64: CP clamped to 32, limit 32
+D readouts: default "线路速率 1 Mb/s · 采样率 1 MS/s · 噪声带宽为填写值的 1 倍" | OFDM "线路速率 1 Mb/s · 采样率 1.29 MS/s · 噪声带宽为填写值的 1.29 倍" | LDPC 100 Mb/s "线路速率 200 Mb/s · 采样率 258.1 MS/s · 噪声带宽为填写值的 2.58 倍" | FFT 32 "线路速率 200 Mb/s · 采样率 426.7 MS/s · 噪声带宽为填写值的 4.27 倍"
+D collect() equals uwld_defaults() at start-up values: 1
+D initial values: receiver replay 8-PPM/RS, research panel 8-PPM/RS
+D PASS
+LINK_CHECK PASS (0 failed groups)

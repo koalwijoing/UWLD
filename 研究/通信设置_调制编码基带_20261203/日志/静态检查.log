@@ -1,0 +1,42 @@
+# lint.m（改后）与 lint_base.m（改前）输出（MATLAB 控制台为 GBK，已转为 UTF-8）
+
+## lint.log
+LINT uwld_link_settings.m 0
+LINT uwld_modem_format.m 0
+LINT uwld_imdd_waveform.m 0
+LINT uwld_modem_replay.m 0
+LINT uwld_replay_modem.m 0
+LINT uwld_receiver_replay.m 2
+LINT   264 MSNU: 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+LINT   382 MOCUP: 变量 'busy' 为 uplevel 变量，在 onCleanup 调用的函数中无效。
+LINT uwld_research_panel.m 9
+LINT   66 ALIGN: 此关键字可能未与其在第 77 行上的匹配 END 对齐。
+LINT   81 ALIGN: 此关键字可能未与其在第 97 行上的匹配 END 对齐。
+LINT   101 ALIGN: 此关键字可能未与其在第 108 行上的匹配 END 对齐。
+LINT   112 ALIGN: 此关键字可能未与其在第 139 行上的匹配 END 对齐。
+LINT   143 ALIGN: 此关键字可能未与其在第 165 行上的匹配 END 对齐。
+LINT   180 MSNU: 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+LINT   181 ALIGN: 此关键字可能未与其在第 201 行上的匹配 END 对齐。
+LINT   210 MOCUP: 变量 'buttons' 为 uplevel 变量，在 onCleanup 调用的函数中无效。
+LINT   317 MSNU: 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+LINT uwld_app.m 6
+LINT   68 FXUP: 外层循环索引  'k' 设置在嵌套函数内部。
+LINT   640 FXUP: 外层循环索引  'label' 设置在嵌套函数内部。
+LINT   930 ALIGN: 此关键字可能未与其在第 938 行上的匹配 END 对齐。
+LINT   988 ALIGN: 此关键字可能未与其在第 997 行上的匹配 END 对齐。
+LINT   1224 AGROW: 变量的大小似乎在每个循环迭代都会更改。请考虑进行预分配以提升速度。
+LINT   2015 MSNU: 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+LINT uwld_parameter_help.m 0
+LINT uwld_parameter_equations.m 0
+LINT uwld_defaults.m 0
+LINT uwld_run.m 2
+LINT   186 ISCL: 要提高性能，请使用 'isscalar' 而不是长度比较。
+LINT   225 ISCL: 要提高性能，请使用 'isscalar' 而不是长度比较。
+HELP 78 keys, unique 78, with formula 68
+LINT_DONE
+
+## lintb.log
+BASE uwld_research_panel.m 9: ALIGN ALIGN ALIGN ALIGN ALIGN MSNU ALIGN MOCUP MSNU
+BASE uwld_app.m 6: FXUP FXUP ALIGN ALIGN AGROW MSNU
+BASE uwld_run.m 2: ISCL ISCL
+BASE uwld_receiver_replay.m 2: MSNU MOCUP

@@ -1,0 +1,29 @@
+# 研究/界面整理_20261202/脚本/run_legacy.m('after') 输出（MATLAB 控制台为 GBK，已转为 UTF-8）
+LEGACY after 参数分类界面验收_20261128/verify_parameter_organization.m: PASS
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_55a1ea15\研究\参数分类界面验收_20261128' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_55a1ea15' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]
+LEGACY after 接收机与BER专项_20261128/verify_ber_interface.m: PASS
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_6646c0ea\研究\接收机与BER专项_20261128' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_6646c0ea' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]
+LEGACY after 各向异性与Málaga验收_20261128/verify_ui.m: FAIL at line 34 — 断言失败。
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_5445e6fc\研究\各向异性与Málaga验收_20261128' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_5445e6fc' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]
+LEGACY after 项目整改验收_20261128/verify_repair_gui.m: PASS
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_b687c77c\研究\项目整改验收_20261128' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]
+[警告: 已将 'C:\Users\qq226\AppData\Local\Temp\uwld_legacy_b687c77c' 从此 MATLAB 会话的 MATLAB 路径中删除。
+	有关详细信息，请参阅“文档路径”。]
+[> 位置：run_legacy (第 38 行)]

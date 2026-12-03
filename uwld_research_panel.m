@@ -219,6 +219,7 @@ function refresh = modem_page(parent,get_state,C)
 % 用当前案例的静态居中孔径 CIR 重放数字波形，保留独立的仿真与噪声设定。
 refresh = @refresh_case;
 previous_case_rate = NaN;
+previous_case_link = "";
 layout = uigridlayout(parent,[1 2],'ColumnWidth',{300,'1x'}, ...
     'Padding',[12 10 12 10],'BackgroundColor',C.panel);
 form = uigridlayout(layout,[8 2],'ColumnWidth',{88,'1x'}, ...
@@ -230,11 +231,12 @@ uilabel(form,'Text','调制方式');
 mode = uidropdown(form,'Items',{'OOK','4-PAM','8-PAM','2-PPM','4-PPM','8-PPM','16-PPM', ...
     'DCO-OFDM（4-QAM）','DCO-OFDM（16-QAM）'},'ItemsData',{'OOK','4-PAM','8-PAM','2-PPM', ...
     '4-PPM','8-PPM','16-PPM','DCO-OFDM','DCO-OFDM-16QAM'},'Tag','uwld_modem_modulation', ...
-    'Tooltip','各方式平均发射光功率相同。DCO-OFDM 用直流偏置形成可发射的非负光强。');
+    'Tooltip',['初值取自「仿真设置 → 通信与噪声」。各方式平均发射光功率相同。' ...
+    'DCO-OFDM 用直流偏置形成可发射的非负光强，点数、循环前缀和偏置取自案例。']);
 uilabel(form,'Text','纠错编码');
 fec = uidropdown(form,'Items',{'未编码','RS(255,223)','Turbo 1/3','DVB-S2 LDPC 1/2'}, ...
     'ItemsData',{'None','RS','Turbo','LDPC'},'Tag','uwld_modem_fec', ...
-    'Tooltip','RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。');
+    'Tooltip','初值取自「仿真设置 → 通信与噪声」。RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。');
 uilabel(form,'Text','孔径半径');
 radius = uidropdown(form,'Items',{'等待载入案例'},'Tag','uwld_modem_aperture', ...
     'DropDownOpeningFcn',@(~,~)refresh_case(),'Tooltip','从当前案例的实际孔径中选择。');
@@ -275,6 +277,7 @@ title(rx,'接收电流'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µ
             radius.ItemsData = [];
             radius.Items = {'等待载入案例'};
             previous_case_rate = NaN;
+            previous_case_link = "";
             return
         end
         r = state.runs{state.run_index};
@@ -298,6 +301,14 @@ title(rx,'接收电流'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µ
         if c.bit_rate~=previous_case_rate
             rate.Value = c.bit_rate/1e6;
             previous_case_rate = c.bit_rate;
+        end
+        % 调制与编码的初值取自案例；同一案例内在本页的改动保留。
+        link = uwld_link_settings(r.parameters);
+        key = link.modulation+"|"+link.fec;
+        if key~=previous_case_link
+            mode.Value = char(link.modulation);
+            fec.Value = char(link.fec);
+            previous_case_link = key;
         end
     end
 
@@ -331,6 +342,9 @@ title(rx,'接收电流'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µ
                 1e3*x.tx_mean_w,1e3*x.tx_peak_w,1e6*x.rx_mean_w)};
             status.Tooltip = sprintf('%s\n噪声带宽为案例的 %.4g 倍 · 种子 %u', ...
                 char(x.scope),x.noise_bandwidth_ratio,x.seed);
+            if strlength(x.baseband)>0
+                status.Tooltip = sprintf('%s\n%s',status.Tooltip,x.baseband);
+            end
         catch err
             status.Value = {err.message};
         end

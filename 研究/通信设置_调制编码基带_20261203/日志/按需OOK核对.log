@@ -1,0 +1,13 @@
+# codex_ook_check.m 输出：第一段为改后代码，第二段为只含 CODEX 改动的代码（MATLAB 控制台为 GBK，已转为 UTF-8）
+
+## codex.log
+OOK 1 Mb/s: button visible 0, BER column "6.27e-05"
+OOK 100 Mb/s: button visible 1, BER column "—"
+OOK 100 Mb/s after button (1.2 s): button visible off, BER column "5.688e-05" / direct 5.688e-05
+CODEX_OOK true
+
+## codexB.log
+OOK 1 Mb/s: button visible 0, BER column "6.27e-05"
+OOK 100 Mb/s: button visible 1, BER column "—"
+OOK 100 Mb/s after button (1.1 s): button visible off, BER column "5.688e-05" / direct 5.688e-05
+CODEX_OOK true

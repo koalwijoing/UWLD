@@ -22,6 +22,7 @@ p.halo_motion = char(halo_motion);
 p.truth_reference = char(truth_reference);
 check_config(p, levels)
 uwld_receiver_settings(p);
+uwld_link_settings(p);
 source_version = uwld_version_stamp();
 preview = strcmp(p.mode,'preview');
 if preview
