@@ -1597,14 +1597,17 @@ repaint();
     function update_spot(r,idx,sidx,j)
         component_name = component.Value;
         keyed_frame = j;
-        if startsWith(component_name,'散射'), keyed_frame = 0; end
+        [motion,~] = uwld_camera_model(r.parameters);
+        if strcmp(component_name,'散射标准误') || (strcmp(component_name,'散射均值') && motion=="fixed")
+            keyed_frame = 0;
+        end
         next = {idx,sidx,keyed_frame,component_name,scale.Value,spot_view.Value};
         if isequal(spot_key,next), return; end
         switch component_name
             case '动态弹道'
                 [im,x] = plot_grid(r.waves{sidx}.ballistic_map_w(:,:,j),r.x_m,r.parameters.display);
             case '散射均值'
-                [im,x] = plot_grid(r.scattering.map_w,r.x_m,r.parameters.display);
+                [im,x] = plot_grid(uwld_halo_frame(r,sidx,j),r.x_m,r.parameters.display);
             case '散射标准误'
                 x = r.x_m;
                 if strcmp(r.parameters.display,'half')
@@ -1613,12 +1616,15 @@ repaint();
                     im = r.scattering.map_se_w;
                 end
             otherwise
-                map = r.waves{sidx}.ballistic_map_w(:,:,j)+r.scattering.map_w;
+                map = r.waves{sidx}.ballistic_map_w(:,:,j)+uwld_halo_frame(r,sidx,j);
                 [im,x] = plot_grid(map,r.x_m,r.parameters.display);
         end
         dx = abs(x(2)-x(1));
         density = im/dx^2;
         label = component_name+" (W/m²)";
+        if motion=="comoving" && strcmp(component_name,'散射标准误')
+            label = "基底光晕标准误 (W/m²)";
+        end
         if strcmp(spot_view.Value,'3d')
             spot_artist = update_surface(image_ax,spot_artist,x,density,label);
         else
@@ -1651,8 +1657,9 @@ repaint();
         st = r.series{sidx};
         power_summary.Text = join(compose('%s · 平均 %.4g µW · 标准差 %.4g µW · 闪烁指数 %.4g', ...
             names_ap(:),st.mean_w(:)*1e6,st.sd_w(:)*1e6,st.scintillation(:)),newline);
-        center_line = string(sprintf('质心漂移 RMS %.4g µm · 二阶矩半径 x/y %.4g / %.4g mm', ...
+        center_line = string(sprintf('联合光斑质心漂移 RMS %.4g µm · 二阶矩半径 x/y %.4g / %.4g mm', ...
             st.centroid_rms_m*1e6,st.mean_width_m*1e3));
+        [motion,truthReference] = uwld_camera_model(r.parameters);
         if strcmp(r.parameters.display,'half')
             relative = r.scattering.relative_half_l2_se;
         else
@@ -1667,7 +1674,11 @@ repaint();
         else
             precision = "散射图的不确定性无法从本次样本估计";
         end
+        if motion=="comoving" && r.parameters.mie && r.parameters.scattering>0
+            precision = "随动光晕 · " + replace(precision,"当前网格散射均值图","基底散射图");
+        end
         summary_txt = [center_line; precision];
+        if truthReference=="ballistic", summary_txt(end+1) = "定位参考：弹道光斑质心"; end
         if isfield(r,'execution')
             timing = r.execution;
             summary_txt(end+1) = sprintf('用时 %.2f 秒 · 波动场缓存命中 %d/%d · 散射缓存 %s', ...
@@ -1681,10 +1692,18 @@ repaint();
     function update_camera(r,idx,sidx,j)
         next = {idx,sidx,j,dose.Value,camera_noise.Value};
         if isequal(camera_key,next), return; end
-        data = r.waves{sidx}.ballistic_map_w(:,:,j)+r.scattering.map_w;
+        [halo,fieldInfo] = uwld_halo_frame(r,sidx,j);
+        data = r.waves{sidx}.ballistic_map_w(:,:,j)+halo;
         [camera_data,camera_x] = plot_grid(data,r.x_m,r.parameters.display);
-        camera = uwld_localize(camera_data,camera_x,struct('dose',dose.Value,'seed',r.wave_seeds(sidx), ...
-            'level',r.parameters.subharmonic_levels,'noise_enabled',camera_noise.Value),j);
+        cameraConfig = struct('dose',dose.Value,'seed',r.wave_seeds(sidx), ...
+            'level',r.parameters.subharmonic_levels,'noise_enabled',camera_noise.Value);
+        [~,truthReference] = uwld_camera_model(r.parameters);
+        truthLabel = '联合光斑质心';
+        if truthReference=="ballistic"
+            cameraConfig.truth_m = fieldInfo.ballistic_center_m;
+            truthLabel = '弹道光斑质心';
+        end
+        camera = uwld_localize(camera_data,camera_x,cameraConfig,j);
         camera_artist = update_image(camera_ax,camera_artist,camera_x,camera.image_e,'相机观测 (电子数)');
         if isempty(truth_artist)||~isgraphics(truth_artist)
             truth_artist = line(camera_ax,NaN,NaN,'Color','w','Marker','+', ...
@@ -1692,22 +1711,28 @@ repaint();
             estimate_artist = line(camera_ax,NaN,NaN,'Color','c','Marker','x', ...
                 'LineStyle','none','MarkerSize',9,'LineWidth',1.5,'DisplayName','相机估计质心');
         end
-        set(truth_artist,'XData',1000*camera.truth_m(1),'YData',1000*camera.truth_m(2));
+        set(truth_artist,'XData',1000*camera.truth_m(1),'YData',1000*camera.truth_m(2),'DisplayName',truthLabel);
         set(estimate_artist,'XData',1000*camera.estimates_m(:,1),'YData',1000*camera.estimates_m(:,2));
         m = r.waves{sidx}.metrics;
+        trajectory_x = m.center_x_m;
+        trajectory_y = m.center_y_m;
+        if truthReference=="ballistic" && ismember('ballistic_center_x_m',m.Properties.VariableNames)
+            trajectory_x = m.ballistic_center_x_m;
+            trajectory_y = m.ballistic_center_y_m;
+        end
         if isempty(trajectory_artist)||~isgraphics(trajectory_artist)
             trajectory_artist = line(center_ax,NaN,NaN,'Color',C.accent);
             trajectory_marker = line(center_ax,NaN,NaN,'Marker','o','LineStyle','none', ...
                 'Color',C.err,'LineWidth',1.4,'Tag','uwld_center_frame');
             axis(center_ax,'equal'); grid(center_ax,'on');
             xlabel(center_ax,'x (mm)'); ylabel(center_ax,'y (mm)');
-            title(center_ax,'物理质心轨迹');
         end
         if ~isequal(trajectory_key,[idx,sidx])
-            set(trajectory_artist,'XData',1000*m.center_x_m,'YData',1000*m.center_y_m);
+            set(trajectory_artist,'XData',1000*trajectory_x,'YData',1000*trajectory_y);
+            title(center_ax,[truthLabel '轨迹']);
             trajectory_key = [idx,sidx];
         end
-        set(trajectory_marker,'XData',1000*m.center_x_m(j),'YData',1000*m.center_y_m(j));
+        set(trajectory_marker,'XData',1000*trajectory_x(j),'YData',1000*trajectory_y(j));
         location_view.Text = sprintf('＋ 参考 · × 估计   |   全窗误差 %.3g px · 连通域误差 %.3g px',camera.error_px);
         location_view.Tooltip = sprintf('参考质心 x/y = %.5g / %.5g mm。',1000*camera.truth_m);
         camera_key = next;

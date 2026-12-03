@@ -18,7 +18,17 @@ ballistic = run.waves{seedIndex}.ballistic_map_w;
 scatter = run.scattering.map_w;
 if size(ballistic,1)~=n || size(ballistic,2)~=n || ~isequal(size(scatter),[n n]), return; end
 ballistic = reshape(ballistic,n*n,[]);
-joint = double(ballistic(disk.index,:)) + double(scatter(disk.index));
+motion = "fixed";
+if isfield(run,'parameters'), motion = uwld_camera_model(run.parameters); end
+if motion=="comoving"
+    joint = double(ballistic(disk.index,:));
+    for f=1:size(joint,2)
+        halo = uwld_halo_frame(run,seedIndex,f);
+        joint(:,f) = joint(:,f)+double(halo(disk.index));
+    end
+else
+    joint = double(ballistic(disk.index,:)) + double(scatter(disk.index));
+end
 if any(~isfinite(joint) | joint<0,'all'), return; end
 power_on_w = (disk.weight.' * joint).';
 end

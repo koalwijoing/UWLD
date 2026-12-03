@@ -361,6 +361,8 @@ s = struct('map_w',map,'map_half_w',half,'map_se_w',se,'map_half_se_w',halfSe, .
 clear bkgCleanup mapSamples
 
 p = uwld_defaults();
+p.halo_motion = 'fixed';
+p.truth_reference = 'joint';
 p.distance_m = c.distance_m;
 p.wavelength_m = c.wavelength_m;
 p.waist_m = c.waist_radius_m;

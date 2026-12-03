@@ -17,6 +17,9 @@ p.eddy_azimuth_deg = geometry.azimuth_deg;
 p.eddy_transverse_scale = geometry.transverse_scale;
 p.spectrum_normalization = geometry.normalization;
 p.spectral_cell_sampling = geometry.sampling;
+[halo_motion,truth_reference] = uwld_camera_model(p);
+p.halo_motion = char(halo_motion);
+p.truth_reference = char(truth_reference);
 check_config(p, levels)
 uwld_receiver_settings(p);
 source_version = uwld_version_stamp();
@@ -70,6 +73,10 @@ else
     scatter_hit = false;
 end
 scatter_elapsed_s = toc(scatter_start);
+if halo_motion=="comoving"
+    s.halo_origin_m = center_m;
+    centered_disks = arrayfun(@(radius) uwld_disk_cells(centers,edges,dx,radius,[0 0]),radii);
+end
 time_s = (0:p.frames-1)'/p.fps;
 seeds = p.wave_seed+(0:p.wave_count-1);
 if preview
@@ -112,9 +119,28 @@ for k = 1:numel(levels)
             ballot = analytic_w;
         end
         ballistic = align_wave(raw)*factor;
-        joint = ballistic+s.map_w;
+        scatter_w = repmat(s.aperture_w,p.frames,1);
+        if halo_motion=="comoving"
+            joint = ballistic;
+            field = struct('parameters',p,'x_m',centers,'scattering',s, ...
+                'waves',{{struct('ballistic_map_w',ballistic)}});
+            halo_shift = zeros(p.frames,2);
+            halo_retained = ones(p.frames,1);
+            for f = 1:p.frames
+                [halo,info] = uwld_halo_frame(field,1,f);
+                joint(:,:,f) = ballistic(:,:,f)+halo;
+                halo_shift(f,:) = info.shift_m;
+                halo_retained(f) = info.retained_fraction;
+                for a = 1:numel(radii)
+                    disk = centered_disks(a);
+                    scatter_w(f,a) = sum(disk.weight.*halo(disk.index));
+                end
+            end
+        else
+            joint = ballistic+s.map_w;
+        end
         [centroid, width] = spot_moments(joint,centers);
-        joint_w = ballot + s.aperture_w;
+        joint_w = ballot + scatter_w;
         mean_power = mean(joint_w,1);
         sd_power = std(joint_w-joint_w(1,:),1,1);
         si_power = zeros(size(mean_power));
@@ -124,9 +150,19 @@ for k = 1:numel(levels)
         data = table(repmat(seeds(j),p.frames,1), (0:p.frames-1)',time_s, ...
             centroid(:,1),centroid(:,2),width(:,1),width(:,2), ...
             'VariableNames',{'seed','frame','time_s','center_x_m','center_y_m','width_x_m','width_y_m'});
+        if truth_reference=="ballistic"
+            ballistic_center = spot_moments(ballistic,centers);
+            data.ballistic_center_x_m = ballistic_center(:,1);
+            data.ballistic_center_y_m = ballistic_center(:,2);
+        end
+        if halo_motion=="comoving"
+            data.halo_shift_x_m = halo_shift(:,1);
+            data.halo_shift_y_m = halo_shift(:,2);
+            data.halo_kept_fraction = halo_retained;
+        end
         for a = 1:numel(radii)
             data.("aperture"+a+"_ballistic_w") = ballot(:,a);
-            data.("aperture"+a+"_scatter_w") = repmat(s.aperture_w(a),p.frames,1);
+            data.("aperture"+a+"_scatter_w") = scatter_w(:,a);
             data.("aperture"+a+"_joint_w") = joint_w(:,a);
         end
         series{j} = struct('seed',seeds(j),'mean_w',mean_power,'sd_w',sd_power, ...

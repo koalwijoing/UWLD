@@ -26,9 +26,9 @@ for k = 2:n
 end
 power = NaN(n,1,numel(d.radii_m));
 field = r.waves{seedIndex}.ballistic_map_w;
-scatter = r.scattering.map_w;
 for k = 1:n
     frame = field(:,:,k);
+    scatter = uwld_halo_frame(r,seedIndex,k);
     for a = 1:numel(d.radii_m)
         disk = uwld_disk_cells(x,edges,pitch,d.radii_m(a),centers(k,:));
         if isempty(disk.index), continue; end

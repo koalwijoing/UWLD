@@ -28,6 +28,7 @@ nt = numel(t);
 nr = numel(radiusList);
 seed = r.wave_seeds(seedIndex);
 level = r.parameters.subharmonic_levels;
+[motion,truthReference] = uwld_camera_model(r.parameters);
 scatter = r.scattering.map_w;
 native = wave.ballistic_map_w;
 assert(n>=6 && mod(n,2)==0 && numel(r.edges_m)==n+1 && all(diff(axis_m)>0) ...
@@ -65,13 +66,19 @@ end
 
 for f=1:nt
     directMap = native(:,:,f);
+    if motion=="comoving"
+        scatter = uwld_halo_frame(r,seedIndex,f);
+    end
     joint = directMap + scatter;
-    mass = sum(joint,'all');
+    reference = joint;
+    if truthReference=="ballistic", reference = directMap; end
+    mass = sum(reference,'all');
     if mass>0 && isfinite(mass)
-        truth(f,:) = [sum(joint,1)*axis_m.',sum(joint,2).'*axis_m.']/mass;
+        truth(f,:) = [sum(reference,1)*axis_m.',sum(reference,2).'*axis_m.']/mass;
     end
     cameraMap = joint(1:2:end,1:2:end)+joint(2:2:end,1:2:end) ...
         +joint(1:2:end,2:2:end)+joint(2:2:end,2:2:end);
+    if truthReference=="ballistic", cameraConfig.truth_m = truth(f,:); end
     obs = uwld_localize(cameraMap,cameraAxis,cameraConfig,f);
     measured(f,:) = obs.estimates_m(2,:); % thresholded component containing peak
     command(f,:,2) = truth(f,:);

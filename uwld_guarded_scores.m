@@ -33,19 +33,21 @@ x = reshape(r.x_m,1,[]);
 edges = reshape(r.edges_m,1,[]);
 dx = mean(diff(x));
 ball = r.waves{seedIndex}.ballistic_map_w;
-scatter = r.scattering.map_w;
+guardPower = NaN(F,numel(radii));
+for f=1:F
+    halo = uwld_halo_frame(r,seedIndex,f);
+    field = ball(:,:,f);
+    for a=1:numel(radii)
+        disk = uwld_disk_cells(x,edges,dx,radii(a),guardCommands_m(f,:));
+        if isempty(disk.index), continue; end
+        guardPower(f,a) = sum(disk.weight.*field(disk.index))+sum(disk.weight.*halo(disk.index));
+    end
+end
 blocks = cell(M,numel(radii));
 summaries = cell(size(blocks));
 episodes = cell(size(blocks));
 for a=1:numel(radii)
-    P = nan(F,M);
-    P(:,1:3) = d.power_w(:,:,a);
-    for f=1:F
-        disk = uwld_disk_cells(x,edges,dx,radii(a),guardCommands_m(f,:));
-        if isempty(disk.index), continue; end
-        field = ball(:,:,f);
-        P(f,4) = sum(disk.weight.*field(disk.index))+sum(disk.weight.*scatter(disk.index));
-    end
+    P = [d.power_w(:,:,a) guardPower(:,a)];
     assert(all(P(isfinite(P))>=0),'收到非法负功率。');
     finitePower = isfinite(P);
     inBounds = finiteCmd & finitePower;

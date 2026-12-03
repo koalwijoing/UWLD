@@ -1,0 +1,9 @@
+SCAN noise 2 -> 40 uA, 3 mm range 13.5 -> 8.5 m
+BER on=4.1 uW average=2.05 uW: analytic 0.40284112, LDPC 0.40288580
+APERTURE uniform two-frame analytic agreement, uncovered disk rejected
+CALIBRATION date-only and invalid dates rejected, complete leap date accepted
+GUI scan table responds to noise, BER labels and power curve agree
+GUI wide-window result reaches the aperture integration path
+LEGACY replay 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors
+PASS
+PASS Python 6F import retains historical camera and halo policy

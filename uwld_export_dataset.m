@@ -29,6 +29,7 @@ parts = {};
 for run_index = 1:numel(runs)
     r = runs{run_index};
     p = r.parameters;
+    [~,truthReference] = uwld_camera_model(p);
     x_m = r.x_m(:).';
     frames = numel(r.time_s);
     use_half = strcmp(p.display,'half');
@@ -47,12 +48,15 @@ for run_index = 1:numel(runs)
         center = nan(frames,2);
         center_px = center;
         for f = 1:frames
-            map = r.waves{si}.ballistic_map_w(:,:,f)+r.scattering.map_w;
+            [halo,fieldInfo] = uwld_halo_frame(r,si,f);
+            map = r.waves{si}.ballistic_map_w(:,:,f)+halo;
             if use_half
                 map = map(1:2:end,1:2:end)+map(2:2:end,1:2:end) ...
                     +map(1:2:end,2:2:end)+map(2:2:end,2:2:end);
             end
-            detection = uwld_localize(double(map),x_m,sensor,f);
+            camera = sensor;
+            if truthReference=="ballistic", camera.truth_m = fieldInfo.ballistic_center_m; end
+            detection = uwld_localize(double(map),x_m,camera,f);
             center(f,:) = detection.truth_m;
             center_px(f,:) = [(center(f,1)-x_m(1))/pitch,(y_m(1)-center(f,2))/pitch];
             mask = false(n);

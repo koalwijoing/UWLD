@@ -11,6 +11,9 @@ x = reshape(r.x_m,1,[]);
 nt = numel(r.time_s);
 field = r.waves{seedIndex}.ballistic_map_w;
 scatter = r.scattering.map_w;
+motion = "fixed";
+truthReference = "joint";
+if isfield(r,'parameters'), [motion,truthReference] = uwld_camera_model(r.parameters); end
 n = numel(x);
 assert(n>=2 && all(isfinite(x)) && all(diff(x)>0) && ...
     size(field,1)==n && size(field,2)==n && size(field,3)==nt && isequal(size(scatter),[n n]));
@@ -23,10 +26,16 @@ visiblePower = zeros(nt,1);
 fullXY = nan(nt,2);
 visibleXY = nan(nt,2);
 for f=1:nt
+    if motion=="comoving", scatter = uwld_halo_frame(r,seedIndex,f); end
     map = field(:,:,f)+scatter;
     assert(all(isfinite(map) & map>=0,'all'),'光场各像素功率应有限且非负。');
     [fullPower(f),fullXY(f,:)] = power_and_center(map,x,x);
     [visiblePower(f),visibleXY(f,:)] = power_and_center(map(rowIndices,columnIndices),x(columnIndices),x(rowIndices));
+    if truthReference=="ballistic"
+        [~,fullXY(f,:)] = power_and_center(field(:,:,f),x,x);
+        [~,visibleXY(f,:)] = power_and_center(field(rowIndices,columnIndices,f), ...
+            x(columnIndices),x(rowIndices));
+    end
 end
 localVisible = visibleXY-origin;
 delta = hypot(visibleXY(:,1)-fullXY(:,1),visibleXY(:,2)-fullXY(:,2));

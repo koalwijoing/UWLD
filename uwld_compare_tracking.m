@@ -21,7 +21,7 @@ p = mean(diff(x));
 maps = r.waves{seed_index}.ballistic_map_w;
 for frame = 2:n
     if any(~isfinite(center(frame,:))), continue; end
-    joint = maps(:,:,frame)+r.scattering.map_w;
+    joint = maps(:,:,frame)+uwld_halo_frame(r,seed_index,frame);
     for a = 1:numel(radii)
         weights = uwld_disk_cells(x,r.edges_m,p,radii(a),center(frame,:));
         if isempty(weights.index), continue; end

@@ -30,6 +30,7 @@ p = r.parameters;
 require_fields(p,{'subharmonic_levels','distance_m','wavelength_m','display', ...
     'mode','mie','scattering','fps','window_m','input_w'},index);
 uwld_receiver_settings(p);
+uwld_camera_model(p);
 t = r.time_s;
 n = numel(r.x_m);
 nt = numel(t);
