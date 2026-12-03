@@ -320,7 +320,8 @@ seed_result = uidropdown(result_controls,'Items',{'—'},'Enable','off', ...
 uilabel(result_controls,'Text','帧','FontColor',C.mute,'HorizontalAlignment','right');
 frame_result = uispinner(result_controls,'Limits',[1 Inf],'RoundFractionalValues','on', ...
     'Enable','off','Tag','uwld_result_frame','ValueChangedFcn',@select_frame);
-playing = false;
+play_timer = [];
+window.DeleteFcn = @delete_playback;
 play_button = uibutton(result_controls,'Text','▶ 播放','Enable','off', ...
     'Tag','uwld_result_play','ButtonPushedFcn',@play_frames, ...
     'BackgroundColor',C.white,'FontColor',C.text);
@@ -1030,7 +1031,7 @@ repaint();
         p = collect();
         levels = p.subharmonic_levels;
         if is_comparison, levels = [0 3 6]; end
-        playing = false;
+        stop_playback();
         active = true; cancelled = false; progress_tick = [];
         inputs_enabled('off');
         stop_btn.Enable = 'on';
@@ -1074,7 +1075,7 @@ repaint();
 
     function close_app(~,~)
         if active, request_stop(); else
-            playing = false; delete(window);
+            delete(window);
         end
     end
 
@@ -1436,13 +1437,13 @@ repaint();
 
     % ── 仿真结果视图（保留原有逻辑）────────────────────────
     function select_result_view(varargin)
-        if active_page ~= 2, playing = false; return; end
+        if active_page ~= 2, stop_playback(); return; end
         selected = result_views.SelectedTab;
         if selected == overview
             change_frame();
             return
         end
-        playing = false;
+        stop_playback();
         if selected == receiver && isempty(receiver_view)
             if isempty(current)
                 show_receiver_hint('先运行动态仿真，或用底部「载入结果」打开一个动态案例。');
@@ -1452,6 +1453,8 @@ repaint();
                 show_receiver_hint('当前是静态结果。接收波形回放需要至少 3 帧的动态仿真结果。');
                 return
             end
+            show_receiver_hint('正在准备相机帧和接收功率…');
+            drawnow nocallbacks
             if ~isempty(receiver_hint), delete(receiver_hint); receiver_hint = []; end
             receiver_view = uwld_receiver_replay(receiver,struct('runs',{current}, ...
                 'folder',loaded_folder,'run_index',mode_result.Value,'seed_index',seed_result.Value, ...
@@ -1474,7 +1477,7 @@ repaint();
         loaded_folder = string(folder);
         if ~isempty(receiver_view), delete(receiver_view); receiver_view = []; end
         set_link_runs(current);
-        playing = false;
+        stop_playback();
         spot_key = {}; trend_key = []; camera_key = {}; trajectory_key = [];
         mode_result.Items = cellfun(@(r) sprintf('%d 级',r.parameters.subharmonic_levels), ...
             current,'UniformOutput',false);
@@ -1602,7 +1605,7 @@ repaint();
     end
 
     function change_result(varargin)
-        playing = false;
+        stop_playback();
         r = current{mode_result.Value};
         seed_result.Items = cellstr(string(r.wave_seeds));
         seed_result.ItemsData = 1:numel(r.wave_seeds);
@@ -1636,7 +1639,8 @@ repaint();
     end
 
     function select_frame(varargin)
-        playing = false; change_frame();
+        stop_playback();
+        change_frame();
     end
 
     function update_spot(r,idx,sidx,j)
@@ -1792,22 +1796,60 @@ repaint();
     end
 
     function play_frames(varargin)
-        if isempty(current), return; end
-        if playing, playing = false; return; end
-        playing = true; play_button.Text = '‖ 暂停';
-        r = current{mode_result.Value};
-        first = frame_result.Value;
-        if first==numel(r.time_s), first = 1; end
-        for j = first:numel(r.time_s)
-            if ~isvalid(window)||~playing||active_page~=2||result_views.SelectedTab~=overview
-                break
-            end
-            lap = tic;
-            frame_result.Value = j; change_frame();
-            pause(max(.001,max(.04,1/r.parameters.fps)-toc(lap)))
+        if active || isempty(current) || active_page~=2 || result_views.SelectedTab~=overview
+            return
         end
-        playing = false;
-        if isvalid(window), play_button.Text = '▶ 播放'; end
+        if ~isempty(play_timer) && strcmp(play_timer.Running,'on')
+            stop_playback();
+            return
+        end
+        r = current{mode_result.Value};
+        frame_count = numel(r.time_s);
+        if frame_count<=1, return; end
+        if frame_result.Value>=frame_count
+            frame_result.Value = 1;
+            change_frame();
+        end
+        if isempty(play_timer)
+            play_timer = timer('Tag','uwld_spot_playback','ExecutionMode','fixedRate', ...
+                'BusyMode','drop','TimerFcn',@advance_playback);
+        end
+        period = max(.04,1/r.parameters.fps);
+        play_timer.Period = period;
+        play_timer.StartDelay = period;
+        play_button.Text = '‖ 暂停';
+        start(play_timer);
+    end
+
+    function advance_playback(source,~)
+        if ~isvalid(window) || strcmp(source.Running,'off'), return; end
+        if active_page~=2 || result_views.SelectedTab~=overview
+            stop_playback();
+            return
+        end
+        try
+            frame_count = numel(current{mode_result.Value}.time_s);
+            frame_result.Value = min(frame_result.Value+1,frame_count);
+            change_frame();
+            if frame_result.Value>=frame_count, stop_playback(); end
+        catch err
+            stop_playback();
+            if isvalid(window), show_error(err); end
+        end
+    end
+
+    function stop_playback()
+        if ~isempty(play_timer) && strcmp(play_timer.Running,'on')
+            stop(play_timer);
+        end
+        play_button.Text = '▶ 播放';
+    end
+
+    function delete_playback(~,~)
+        if ~isempty(play_timer)
+            stop(play_timer);
+            delete(play_timer);
+        end
     end
 
     function save_result(~,~)

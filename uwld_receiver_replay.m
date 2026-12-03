@@ -13,6 +13,7 @@ styles = {'-','--',':','-'};
 methodNames = {'固定在光轴','沿用上一帧','匀速预测','滤波保护'};
 protectedIndex = numel(methodNames);
 session = [];
+receiver = [];
 caseRuns = {};
 caseFolder = "";
 exampleLevels = [0 3 6];
@@ -168,7 +169,13 @@ stats = uitable(statsGrid,'Tag','uwld_replay_stats','RowName',{}, ...
     'ColumnName',{'方法','本帧 µW','本帧错数','本帧 BER','全段 BER'}, ...
     'ColumnWidth',{'5x','4x','3x','4x','4x'},'Data',cell(0,5), ...
     'BackgroundColor',[C.white; C.panel]);
-counts = uilabel(statsGrid,'Text','','WordWrap','on','FontColor',ink);
+ookFooter = uigridlayout(statsGrid,[1 2],'ColumnWidth',{'1x',0}, ...
+    'ColumnSpacing',4,'Padding',[0 0 0 0],'BackgroundColor',C.white);
+counts = uilabel(ookFooter,'Text','','WordWrap','on','FontColor',ink);
+ookButton = uibutton(ookFooter,'Text','计算 OOK','Tag','uwld_replay_ook_run', ...
+    'Visible','off','Enable','off','ButtonPushedFcn',@run_ook, ...
+    'Tooltip','按案例速率逐比特回放全段有效帧，生成波形和精确误码计数。', ...
+    'BackgroundColor',accent,'FontColor',C.white);
 ldpcGrid = uigridlayout(ldpcTab,[4 1],'RowHeight',{25,26,'1x',26}, ...
     'Padding',[8 4 8 4],'RowSpacing',4,'BackgroundColor',C.white);
 ldpcSelection = uilabel(ldpcGrid,'Text','','FontColor',ink,'FontWeight','bold');
@@ -250,7 +257,7 @@ end
         busy = true;
         enable_controls(false);
         window.Pointer = 'watch';
-        status.Text = '正在读取案例，计算接收功率与 OOK 判决…';
+        status.Text = '正在准备相机帧和孔径功率…';
         release = onCleanup(@finish_load); %#ok<NASGU>
         drawnow limitrate nocallbacks
         try
@@ -280,7 +287,8 @@ end
             if isempty(newRuns)
                 levels = exampleLevels;
                 seeds = exampleSeeds;
-                data = uwld_receiver_session(newLevel,newSeed,newDose,IncludeProtected=true);
+                data = uwld_receiver_session(newLevel,newSeed,newDose,IncludeProtected=true,ComputeOOK=false);
+                newReceiver = uwld_receiver_settings();
                 caption = "6F 仿真归档 · 5 m · 532 nm";
                 path = data.source.folder;
                 newRun = [];
@@ -292,7 +300,8 @@ end
                 if ~ismember(newSeed,seeds), newSeed = seeds(1); end
                 newRun = run;
                 newSeedIndex = find(seeds==newSeed,1);
-                data = uwld_receiver_session(run,newSeedIndex,newDose,IncludeProtected=true);
+                data = uwld_receiver_session(run,newSeedIndex,newDose,IncludeProtected=true,ComputeOOK=false);
+                newReceiver = uwld_receiver_settings(run.parameters);
                 physics = sprintf('%.6g m · %.6g nm',run.parameters.distance_m,run.parameters.wavelength_m*1e9);
                 if strlength(newFolder)==0
                     caption = '本次运行 · '+string(physics);
@@ -308,7 +317,13 @@ end
             if any(data.included), choices = 1:protectedIndex; end
             selectedMethod = method.Value;
             if ~ismember(selectedMethod,choices), selectedMethod = protectedIndex; end
-            % 更新控件前先完成计算，以便载入失败时仍可查看原案例。
+            % 小算例保持自动回放。大算例先显示相机与功率，已有结果可独立切帧。
+            bitsPerFrame = floor(newReceiver.bit_rate/data.fps);
+            groups = size(data.power_w,2)*nnz(data.included) + nnz(data.protected.included);
+            if bitsPerFrame*groups*numel(data.radii_m)<=32e6
+                data = attach_ook(data,newReceiver);
+            end
+            % 更新控件前先完成数据验证，以便载入失败时仍可查看原案例。
             update_choices(level,compose('%g 级',levels),levels,newLevel);
             update_choices(seed,string(seeds),seeds,newSeed);
             dose.Value = newDose;
@@ -316,8 +331,8 @@ end
             update_choices(radius,compose('%g mm',1000*data.radii_m),1:nRadii,min(newRadius,nRadii));
             update_choices(method,methodNames(choices),choices,selectedMethod);
             session = data;
-            active = stream_for(selectedMethod);
-            receiverNoise.Value = active.ook.config.decision_noise_rms_a*1e6;
+            receiver = newReceiver;
+            receiverNoise.Value = receiver.decision_noise_rms_a*1e6;
             update_frame_limits(newFrame);
             ldpcKey = [];
             ldpcResult = [];
@@ -326,7 +341,7 @@ end
             modemChannel = [];
             sessionRun = newRun;
             sessionSeedIndex = newSeedIndex;
-            caseRate = receiver_config().bit_rate;
+            caseRate = receiver.bit_rate;
             if caseRate~=modemCaseRate
                 modemRate.Value = caseRate/1e6;
                 modemCaseRate = caseRate;
@@ -380,27 +395,26 @@ end
         if on && ~isempty(session)
             active = stream_for(method.Value);
             receiverNoise.Enable = matlab.lang.OnOffSwitchState( ...
-                strcmp(active.ook.config.noise_model,'equivalent'));
+                strcmp(receiver.noise_model,'equivalent'));
             radius.Enable = matlab.lang.OnOffSwitchState(numel(session.radii_m)>1);
             slider.Enable = matlab.lang.OnOffSwitchState(nnz(active.included)>1);
             frame.Enable = slider.Enable;
             update_arrows();
         end
+        update_ook_button();
         update_ldpc();
         update_modem();
     end
 
     function change_noise(~,~)
-        if busy || isempty(session), return; end
-        active = stream_for(method.Value);
-        receiver = active.ook.config;
-        if strcmp(receiver.noise_model,'physical'), return; end
-        receiver.decision_noise_rms_a = receiverNoise.Value*1e-6;
+        if busy || isempty(session) || strcmp(receiver.noise_model,'physical'), return; end
+        nextReceiver = receiver;
+        nextReceiver.decision_noise_rms_a = receiverNoise.Value*1e-6;
         try
             updated = session;
-            if any(session.included), updated.ook = calculate_ook(session,receiver); end
-            updated.protected.ook = calculate_ook(session.protected,receiver);
+            if ~isempty(session.protected.ook), updated = attach_ook(session,nextReceiver); end
             session = updated;
+            receiver = nextReceiver;
             ldpcKey = [];
             ldpcResult = [];
             modemKey = [];
@@ -408,14 +422,37 @@ end
             show_receiver_settings();
             show_frame();
         catch err
-            receiverNoise.Value = active.ook.config.decision_noise_rms_a*1e6;
+            receiverNoise.Value = receiver.decision_noise_rms_a*1e6;
             status.Text = err.message;
         end
     end
 
+    function run_ook(~,~)
+        if busy || isempty(session) || ~isempty(session.protected.ook), return; end
+        busy = true;
+        enable_controls(false);
+        counts.Text = '正在逐比特计算 OOK…';
+        window.Pointer = 'watch';
+        release = onCleanup(@finish_load);
+        drawnow nocallbacks
+        try
+            session = attach_ook(session,receiver);
+            show_frame();
+        catch err
+            counts.Text = err.message;
+        end
+        clear release
+    end
+
+    function update_ook_button()
+        pending = ~isempty(session) && isempty(session.protected.ook);
+        ookButton.Visible = matlab.lang.OnOffSwitchState(pending);
+        ookButton.Enable = matlab.lang.OnOffSwitchState(pending && ~busy);
+        ookFooter.ColumnWidth = {'1x',110*pending};
+    end
+
     function show_receiver_settings()
-        active = stream_for(method.Value);
-        c = active.ook.config;
+        c = receiver;
         if strcmp(c.noise_model,'physical')
             noise_text = sprintf('物理噪声 · %.4g MHz · APD M=%.4g', ...
                 c.noise_bandwidth_hz/1e6,c.apd_gain);
@@ -440,7 +477,7 @@ end
             [active,mi] = stream_for(key(1));
             o = uwld_replay_ook_ldpc(active.power_w(:,mi,key(2)), ...
                 session.frame0,session.seed,active.included,session.fps,session.input_w, ...
-                '1/2',active.ook.config);
+                '1/2',receiver);
             ldpcResult = o;
             ldpcKey = key;
             clear release
@@ -461,15 +498,18 @@ end
         maskLabel = frame_scope(key(1));
         if isequal(key,ldpcKey)
             o = ldpcResult;
-            ldpcTable.Data = {
-                '未编码 OOK',sprintf('%.4g',active.ook.total_ber(mi,key(2))), ...
-                    sprintf('%d / %d',active.ook.total_errors(mi,key(2)),active.ook.total_payload_bits);
+            uncoded = {'未编码 OOK','—','待计算 OOK'};
+            if ~isempty(active.ook)
+                uncoded(2:3) = {sprintf('%.4g',active.ook.total_ber(mi,key(2))), ...
+                    sprintf('%d / %d',active.ook.total_errors(mi,key(2)),active.ook.total_payload_bits)};
+            end
+            ldpcTable.Data = [uncoded; {
                 '译码前硬判决',sprintf('%.4g',o.total_ber_uncoded), ...
                     sprintf('%d / %d',o.total_errors_uncoded,o.config.coded_bits);
                 '译码后信息比特',sprintf('%.4g',o.total_ber_ldpc), ...
                     sprintf('%d / %d',o.total_errors_ldpc,o.config.info_bits);
                 '含误码的码字',sprintf('%.3g%%',100*o.codeword_failures/o.config.codewords), ...
-                    sprintf('%d / %d',o.codeword_failures,o.config.codewords)};
+                    sprintf('%d / %d',o.codeword_failures,o.config.codewords)}];
             if o.codeword_failures==o.config.codewords
                 ldpcStatus.Text = sprintf('%d 个%s · 本轮全部码字含误码',nnz(o.included),maskLabel);
             else
@@ -478,7 +518,7 @@ end
             end
         else
             ldpcTable.Data = cell(0,3);
-            if active.ook.total_payload_bits < 64800
+            if (floor(receiver.bit_rate/session.fps)-receiver.pilot_bits)*nnz(active.included) < 64800
                 ldpcStatus.Text = '有效帧的载荷不足一个 64,800 位码字。';
             else
                 ldpcStatus.Text = '使用当前案例逐帧孔径功率。';
@@ -493,14 +533,6 @@ end
             'fec',string(modemFec.Value),'rate_bps',modemRate.Value*1e6,'blocks',modemBlocks.Value);
     end
 
-    function c = receiver_config()
-        % 各组回放共用案例的接收机设置（含本页修改的判决噪声）。
-        if ~isempty(session.ook)
-            c = session.ook.config;
-        else
-            c = session.protected.ook.config;
-        end
-    end
 
     function ch = replay_channel()
         if isempty(sessionRun)
@@ -526,7 +558,7 @@ end
         try
             if isempty(modemChannel), modemChannel = replay_channel(); end
             a = settings.radius;
-            receiver = receiver_config();
+
             seedValue = mod(671281+session.seed,2^32);
             delay = modemChannel.delay{a};
             common = 3*nnz(session.included);
@@ -687,9 +719,16 @@ end
         if methodId==protectedIndex, label = '滤波保护有效帧'; end
     end
 
-    function o = calculate_ook(stream,receiver)
-        o = uwld_replay_ook(stream.power_w,session.frame0,session.seed, ...
-            stream.included,session.fps,session.input_w,receiver);
+    function data = attach_ook(data,settings)
+        if any(data.included)
+            data.ook = calculate_ook(data,data,settings);
+        end
+        data.protected.ook = calculate_ook(data,data.protected,settings);
+    end
+
+    function o = calculate_ook(data,stream,settings)
+        o = uwld_replay_ook(stream.power_w,data.frame0,data.seed, ...
+            stream.included,data.fps,data.input_w,settings);
     end
 
     function set_frame(src,~)
@@ -754,7 +793,37 @@ end
         sceneNote.Tooltip = sprintf('光斑中心（无噪整窗质心）(%.3f, %.3f) mm，指令位置 (%.3f, %.3f) mm。', ...
             ref(1),ref(2),xy(1),xy(2));
         for ai = 1:numel(session.radii_m), markers(ai).Value = session.time_s(f); end
-        sample = active.ook.preview;
+        show_ook_frame(active.ook,f,mi,a,m);
+        frameStats.Text = sprintf('半径 %g mm · %s · 本帧指向误差 %.1f µm', ...
+            r,methodNames{m},1e3*hypot(ref(1)-xy(1),ref(2)-xy(2)));
+        values = cell(numel(methodNames),5);
+        for j = 1:numel(methodNames)
+            [stream,idx] = stream_for(j);
+            values(j,:) = {methodNames{j},'—','—','—','—'};
+            if stream.included(f)
+                values{j,2} = sprintf('%.3f',1e6*stream.power_w(f,idx,a));
+                if ~isempty(stream.ook)
+                    values(j,3:4) = {sprintf('%d',stream.ook.errors(f,idx,a)), ...
+                        sprintf('%.4g',stream.ook.ber(f,idx,a))};
+                end
+            end
+            if ~isempty(stream.ook), values{j,5} = sprintf('%.4g',stream.ook.total_ber(idx,a)); end
+        end
+        stats.Data = values;
+        update_ook_button();
+        update_ldpc();
+        update_modem();
+    end
+
+    function show_ook_frame(o,f,mi,a,m)
+        if isempty(o)
+            set([bitLine,rxLine,decision,bad],'XData',NaN,'YData',NaN);
+            threshold.Visible = 'off';
+            counts.Text = '相机与功率可直接回放。点击「计算 OOK」生成波形和全段 BER。';
+            return
+        end
+        threshold.Visible = 'on';
+        sample = o.preview;
         centers = sample.bit_time_us(:);
         delta = centers(2)-centers(1);
         bitEdges = [centers-delta/2;centers(end)+delta/2];
@@ -765,26 +834,10 @@ end
         wrong = logical(sample.error(:,f,mi,a));
         set(rxLine,'XData',sample.sample_time_us,'YData',1e6*double(sample.rx_a(:,f,mi,a)));
         set(decision,'XData',centers,'YData',amps);
-        threshold.Value = 1e6*active.ook.threshold_a(f,mi,a);
+        threshold.Value = 1e6*o.threshold_a(f,mi,a);
         set(bad,'XData',centers(wrong),'YData',amps(wrong));
-        frameStats.Text = sprintf('半径 %g mm · %s · 本帧指向误差 %.1f µm', ...
-            r,methodNames{m},1e3*hypot(ref(1)-xy(1),ref(2)-xy(2)));
-        values = cell(numel(methodNames),5);
-        for j = 1:numel(methodNames)
-            [stream,idx] = stream_for(j);
-            values(j,:) = {methodNames{j},'—','—','—','—'};
-            if isempty(stream.ook), continue; end
-            if stream.included(f)
-                values(j,2:4) = {sprintf('%.3f',1e6*stream.power_w(f,idx,a)), ...
-                    sprintf('%d',stream.ook.errors(f,idx,a)),sprintf('%.4g',stream.ook.ber(f,idx,a))};
-            end
-            values{j,5} = sprintf('%.4g',stream.ook.total_ber(idx,a));
-        end
-        stats.Data = values;
         counts.Text = sprintf('本帧 %d 个数据比特；图中 %d 个比特判错 %d 个。本方式累计 %d 个%s。', ...
-            active.ook.payload_bits,numel(bits),nnz(wrong),nnz(active.included),frame_scope(m));
-        update_ldpc();
-        update_modem();
+            o.payload_bits,numel(bits),nnz(wrong),nnz(o.included),frame_scope(m));
     end
 end
 

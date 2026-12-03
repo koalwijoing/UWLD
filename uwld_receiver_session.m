@@ -6,6 +6,7 @@ arguments
     seed double = []
     dose (1,1) string {mustBeMember(dose,["high","medium","low"])} = "medium"
     options.IncludeProtected (1,1) logical = false
+    options.ComputeOOK (1,1) logical = true
 end
 if isstruct(source)
     if isempty(seed), seed = 1; end
@@ -25,11 +26,10 @@ end
 assert(any(s.included) || (options.IncludeProtected && any(s.protected.included)), ...
     '当前种子、观测档及孔径下没有有效帧。请检查接收窗是否覆盖移动后的孔径。');
 s.ook = [];
-if any(s.included)
-    s.ook = run_ook(s,s,receiver);
-end
-if options.IncludeProtected
-    s.protected.ook = run_ook(s,s.protected,receiver);
+if options.IncludeProtected, s.protected.ook = []; end
+if options.ComputeOOK
+    if any(s.included), s.ook = run_ook(s,s,receiver); end
+    if options.IncludeProtected, s.protected.ook = run_ook(s,s.protected,receiver); end
 end
 end
 
