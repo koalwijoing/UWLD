@@ -1,0 +1,77 @@
+# regress_check.m 输出：测试树上的随动光晕接入验收、11-27 历史界面回归、10m 滤波保护界面验收（MATLAB 控制台为 GBK，已转为 UTF-8；µ 等符号在控制台显示为 ?，界面中显示正常（见截图））
+REGRESS verify_comoving_legacy: OK | PASS legacy compare: 5m/10m tracking/crop/replay/protected/axis/plugin; historical 10m [96 3827712 1565384 1555405 1569290]
+REGRESS verify_comoving_integration: OK | PASS 60 archived fields: independent bilinear oracle max 3.74e-23 W, min retained 0.9850 | PASS 5 m run, cache, dual aperture, tracking, replay, crop, plugin, export/load/dataset, 10 m policy
+REGRESS verify_comoving_gui: OK | PASS R2025a GUI: frame refresh, halo/joint power density, ballistic marker, receiver replay
+REGRESS verify_gui_20261127: OK | SCAN noise 2 -> 40 uA, 3 mm range 13.5 -> 8.5 m | BER on=4.1 uW average=2.05 uW: analytic 0.40284112, LDPC 0.40288580 | APERTURE uniform two-frame analytic agreement, uncovered disk rejected | CALIBRATION date-only and invalid dates rejected, complete leap date accepted | GUI scan table responds to noise, BER labels and power curve agree | GUI wide-window result reaches the aperture integration path | LEGACY replay 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors | PASS
+REGRESS verify_protected_receiver: OK | PASS historical legacy receiver exact counts | PASS R2025a actual GUI, protected default, method switch and 100 percent word error status
+
+--------------------------------------------------------------------------------
+             Access violation detected at 2026-12-03 10:26:37 +0800
+--------------------------------------------------------------------------------
+
+Configuration:
+  Crash Decoding           : Disabled - No sandbox or build area path
+  Crash Mode               : continue (default)
+  Default Encoding         : UTF-8
+  Deployed                 : false
+  Graphics Driver          : Uninitialized hardware
+  Graphics card 1          : Hainan YouQu Technology Co. Ltd(R) ( 0x0 ) ToDesk(R) Virtual Display Device Version 8.17.3.5 (2026-6-26)
+  Graphics card 2          : NVIDIA ( 0x10de ) NVIDIA GeForce RTX 3070 Laptop GPU Version 32.0.15.9159 (2025-12-11)
+  Java Version             : Java 1.8.0_202-b08 with Oracle Corporation Java HotSpot(TM) 64-Bit Server VM mixed mode
+  MATLAB Architecture      : win64
+  MATLAB Entitlement ID    : 12509936
+  MATLAB Root              : E:\matlab
+  MATLAB Version           : 25.1.0.2943329 (R2025a)
+  OpenGL                   : hardware
+  Operating System         : Microsoft Windows 11 瀹跺涵鐗� 涓�鏂囩増
+  Process ID               : 6728
+  Processor ID             : x86 Family 6 Model 154 Stepping 3, GenuineIntel
+  Session Key              : bkk0sj59zb8zjzg6ioujk0y22
+  Window System            : Version 10.0 (Build 26300)
+
+Fault Count: 1
+
+
+Abnormal termination:
+Access violation
+
+Current Thread: '' id 51632
+
+Register State (from fault):
+  RAX = 00007ffabc6e3d40  RBX = 00000270e86402f8
+  RCX = 00007ffb0af7c4f0  RDX = 00007ffb0af7c400
+  RSP = 000000df28daf880  RBP = 00008dfdc02621ba
+  RSI = 00000270e8640300  RDI = 00000270e86402d0
+
+   R8 = 0000000000000012   R9 = 00008dfdc02621ba
+  R10 = 00007ffb0af50000  R11 = 000000df28daf968
+  R12 = 000000007ffe0385  R13 = 0000000000000001
+  R14 = 000000df28daf988  R15 = 00000270e86402d0
+
+  RIP = 00007ffb0af71300  EFL = 00010246
+
+   CS = 0033   FS = 0053   GS = 002b
+
+Stack Trace (from fault):
+[  0] 0x00007ffb0af71300  E:\matlab\bin\win64\libmwcustom_holes_factory.dll+00135936 custom_holes::util::to_ustring+00012672
+[  1] 0x00007ffc03aa9c85                   C:\WINDOWS\System32\ucrtbase.dll+00302213 bsearch_s+00000597
+[  2] 0x00007ffc03aa98a7                   C:\WINDOWS\System32\ucrtbase.dll+00301223 execute_onexit_table+00000135
+[  3] 0x00007ffc03aa985d                   C:\WINDOWS\System32\ucrtbase.dll+00301149 execute_onexit_table+00000061
+[  4] 0x00007ffb0af6f1bd  E:\matlab\bin\win64\libmwcustom_holes_factory.dll+00127421 custom_holes::util::to_ustring+00004157
+[  5] 0x00007ffb0af6f2e2  E:\matlab\bin\win64\libmwcustom_holes_factory.dll+00127714 custom_holes::util::to_ustring+00004450
+[  6] 0x00007ffc0643147a                      C:\WINDOWS\SYSTEM32\ntdll.dll+01184890 RtlWow64SuspendThread+00050442
+[  7] 0x00007ffc0632b2e3                      C:\WINDOWS\SYSTEM32\ntdll.dll+00111331 RtlRaiseException+00005427
+[  8] 0x00007ffc063db08f                      C:\WINDOWS\SYSTEM32\ntdll.dll+00831631 LdrShutdownProcess+00000383
+[  9] 0x00007ffc063d9d9e                      C:\WINDOWS\SYSTEM32\ntdll.dll+00826782 RtlExitUserProcess+00000158
+[ 10] 0x00007ffc051317ab                   C:\WINDOWS\System32\KERNEL32.DLL+00268203 ExitProcess+00000011
+[ 11] 0x00007ffc03b00813                   C:\WINDOWS\System32\ucrtbase.dll+00657427 logbf+00000707
+[ 12] 0x00007ff75bee16d4                     E:\matlab\bin\win64\MATLAB.exe+00005844
+[ 13] 0x00007ffc0511dda7                   C:\WINDOWS\System32\KERNEL32.DLL+00187815 BaseThreadInitThunk+00000023
+[ 14] 0x00007ffc063d9c5c                      C:\WINDOWS\SYSTEM32\ntdll.dll+00826460 RtlUserThreadStart+00000044
+
+** This crash report has been saved to disk as C:\Users\qq226\AppData\Local\Temp\matlab_crash_dump.6728-1 **
+
+
+
+MATLAB is exiting because of fatal error
+ERROR: MATLAB error Exit Status: 0xc0000005, Access violation

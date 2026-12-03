@@ -1,0 +1,7 @@
+# lint.m 输出：Code Analyzer（uwld_receiver_replay.m 的两条在改前已有）（MATLAB 控制台为 GBK，已转为 UTF-8；µ 等符号在控制台显示为 ?，界面中显示正常（见截图））
+LINT uwld_replay_modem.m 0 messages
+LINT uwld_replay_channel.m 0 messages
+LINT uwld_receiver_replay.m 2 messages
+LINT   line 254 MSNU: 此处之前隐藏了一条代码分析器消息，但该消息不再产生。
+LINT   line 354 MOCUP: 变量 'busy' 为 uplevel 变量，在 onCleanup 调用的函数中无效。
+LINT_DONE

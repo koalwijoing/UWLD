@@ -1,0 +1,9 @@
+% Write the per-combination table of frame_check section A (static vs per-frame engine) as CSV.
+S = load(fullfile(fileparts(mfilename('fullpath')),'frame_check.mat'),'A');
+A = S.A;
+T = table(A.label,A.mode,A.fec,A.net_bps,A.taps,A.static(:,1),A.static(:,2),A.static(:,3), ...
+    A.frame(:,1),A.frame(:,2),A.frame(:,3),A.same,'VariableNames',{'label','mode','fec','net_bps','taps', ...
+    'static_coded_errors','static_bit_errors','static_block_errors', ...
+    'frame_coded_errors','frame_bit_errors','frame_block_errors','identical'});
+writetable(T,fullfile(fileparts(mfilename('fullpath')),'A_逐组对照.csv'),'Encoding','UTF-8');
+fprintf('EXPORT %d rows, identical %d\n',height(T),nnz(T.identical));

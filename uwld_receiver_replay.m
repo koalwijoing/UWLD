@@ -1,5 +1,6 @@
 function view = uwld_receiver_replay(parent,current_case)
 % 将案例的相机光斑、孔径接收功率和 OOK 数据关联到同一时间。
+% 「调制与编码」页签在同一逐帧信道上回放其他调制方式与纠错编码（uwld_replay_modem）。
 % 传入结果子页时内嵌。current_case 可提供主窗口已经载入的结果。
 % 传入 on/off 时返回独立窗口。
 if nargin == 0, parent = 'on'; end
@@ -19,6 +20,12 @@ exampleSeeds = 638000:638004;
 busy = false;
 ldpcKey = [];
 ldpcResult = [];
+modemKey = [];
+modemResult = [];
+modemChannel = [];
+modemCaseRate = NaN;
+sessionRun = [];
+sessionSeedIndex = [];
 
 embedded = isa(parent,'matlab.ui.container.Tab');
 if embedded
@@ -172,6 +179,43 @@ ldpcTable = uitable(ldpcGrid,'Tag','uwld_replay_ldpc_stats','RowName',{}, ...
     'ColumnName',{'统计项目','误码率','错误 / 总数'},'ColumnWidth',{'1x',76,119}, ...
     'Data',cell(0,3),'BackgroundColor',[C.white; C.panel]);
 ldpcStatus = uilabel(ldpcGrid,'Text','','Tag','uwld_replay_ldpc_status','FontColor',ink);
+modemTab = uitab(statsTabs,'Title','调制与编码','Tag','uwld_replay_modem_tab');
+modemGrid = uigridlayout(modemTab,[4 1],'RowHeight',{24,24,'1x',22}, ...
+    'Padding',[8 4 8 4],'RowSpacing',4,'BackgroundColor',C.white);
+modemChoice = uigridlayout(modemGrid,[1 4],'ColumnWidth',{30,'1x',30,'1x'}, ...
+    'ColumnSpacing',4,'Padding',[0 0 0 0],'BackgroundColor',C.white);
+uilabel(modemChoice,'Text','调制','FontColor',ink);
+modemMode = uidropdown(modemChoice,'Items',{'OOK','4-PAM','8-PAM','2-PPM','4-PPM','8-PPM', ...
+    '16-PPM','DCO-OFDM（4-QAM）','DCO-OFDM（16-QAM）'},'ItemsData',{'OOK','4-PAM','8-PAM', ...
+    '2-PPM','4-PPM','8-PPM','16-PPM','DCO-OFDM','DCO-OFDM-16QAM'},'Value','OOK', ...
+    'Tag','uwld_replay_modem_modulation','ValueChangedFcn',@(~,~) update_modem(), ...
+    'Tooltip','各方式平均发射光功率相同，等于“1”电平功率的一半。');
+uilabel(modemChoice,'Text','编码','FontColor',ink);
+modemFec = uidropdown(modemChoice,'Items',{'未编码','RS(255,223)','Turbo 1/3','DVB-S2 LDPC 1/2'}, ...
+    'ItemsData',{'None','RS','Turbo','LDPC'},'Value','None','Tag','uwld_replay_modem_fec', ...
+    'ValueChangedFcn',@(~,~) update_modem(), ...
+    'Tooltip','RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。');
+modemInputs = uigridlayout(modemGrid,[1 5],'ColumnWidth',{76,56,56,44,'1x'}, ...
+    'ColumnSpacing',4,'Padding',[0 0 0 0],'BackgroundColor',C.white);
+uilabel(modemInputs,'Text','净速率 Mb/s','FontColor',ink);
+modemRate = uieditfield(modemInputs,'numeric','Value',1,'Limits',[0 Inf], ...
+    'LowerLimitInclusive','off','Tag','uwld_replay_modem_rate','ValueChangedFcn',@(~,~) update_modem(), ...
+    'Tooltip','每秒传输的信息位数，初值取自案例。接收带宽随采样率折算。');
+uilabel(modemInputs,'Text','每帧块数','FontColor',ink);
+modemBlocks = uieditfield(modemInputs,'numeric','Value',1,'Limits',[1 1000], ...
+    'RoundFractionalValues','on','ValueDisplayFormat','%.0f','Tag','uwld_replay_modem_blocks', ...
+    'ValueChangedFcn',@(~,~) update_modem(), ...
+    'Tooltip',['每个有效帧独立发送的信息块数。每块信息位：未编码与 Turbo 1024、RS 1784、' ...
+    'LDPC 32400。块数越多统计越准、用时越长，不能超过一帧时长内能传的块数。']);
+modemButton = uibutton(modemInputs,'Text','计算四种对准方法','Tag','uwld_replay_modem_run', ...
+    'ButtonPushedFcn',@calculate_modem,'BackgroundColor',accent,'FontColor',C.white, ...
+    'Tooltip',['每帧的信道由所选孔径在该帧收到的弹道光与散射光构成，散射光按静态 MC 的到达时延展开；' ...
+    '接收端已知每帧信道，不计导频开销。四种对准方法共用同一组信息位与噪声。']);
+modemTable = uitable(modemGrid,'Tag','uwld_replay_modem_stats','RowName',{}, ...
+    'ColumnName',{'方法','有效帧','译码前 BER','译码后 BER','含错块'}, ...
+    'ColumnWidth',{'5x','3x','4x','4x','4x'},'Data',cell(0,5), ...
+    'BackgroundColor',[C.white; C.panel]);
+modemStatus = uilabel(modemGrid,'Text','','Tag','uwld_replay_modem_status','FontColor',ink);
 status = uilabel(layout,'Tag','uwld_replay_status','FontColor',ink, ...
     'Text','正在准备回放。');
 set(findall(layout,'-property','FontName'),'FontName',C.font);
@@ -239,12 +283,16 @@ end
                 data = uwld_receiver_session(newLevel,newSeed,newDose,IncludeProtected=true);
                 caption = "6F 仿真归档 · 5 m · 532 nm";
                 path = data.source.folder;
+                newRun = [];
+                newSeedIndex = [];
             else
                 levels = cellfun(@(r)r.parameters.subharmonic_levels,newRuns);
                 run = newRuns{find(levels==newLevel,1)};
                 seeds = run.wave_seeds(:).';
                 if ~ismember(newSeed,seeds), newSeed = seeds(1); end
-                data = uwld_receiver_session(run,find(seeds==newSeed,1),newDose,IncludeProtected=true);
+                newRun = run;
+                newSeedIndex = find(seeds==newSeed,1);
+                data = uwld_receiver_session(run,newSeedIndex,newDose,IncludeProtected=true);
                 physics = sprintf('%.6g m · %.6g nm',run.parameters.distance_m,run.parameters.wavelength_m*1e9);
                 if strlength(newFolder)==0
                     caption = '本次运行 · '+string(physics);
@@ -273,6 +321,16 @@ end
             update_frame_limits(newFrame);
             ldpcKey = [];
             ldpcResult = [];
+            modemKey = [];
+            modemResult = [];
+            modemChannel = [];
+            sessionRun = newRun;
+            sessionSeedIndex = newSeedIndex;
+            caseRate = receiver_config().bit_rate;
+            if caseRate~=modemCaseRate
+                modemRate.Value = caseRate/1e6;
+                modemCaseRate = caseRate;
+            end
             caseRuns = newRuns;
             caseFolder = newFolder;
             set_power_curves();
@@ -313,7 +371,8 @@ end
             item = dataInputs{k};
             item.Enable = matlab.lang.OnOffSwitchState(on);
         end
-        viewInputs = {frame,slider,back,next,method,radius,fullView,receiverNoise};
+        viewInputs = {frame,slider,back,next,method,radius,fullView,receiverNoise, ...
+            modemMode,modemFec,modemRate,modemBlocks};
         for k = 1:numel(viewInputs)
             item = viewInputs{k};
             item.Enable = matlab.lang.OnOffSwitchState(on && ~isempty(session));
@@ -328,6 +387,7 @@ end
             update_arrows();
         end
         update_ldpc();
+        update_modem();
     end
 
     function change_noise(~,~)
@@ -343,6 +403,8 @@ end
             session = updated;
             ldpcKey = [];
             ldpcResult = [];
+            modemKey = [];
+            modemResult = [];
             show_receiver_settings();
             show_frame();
         catch err
@@ -424,6 +486,137 @@ end
             end
         end
         ldpcStatus.Tooltip = ldpcStatus.Text;
+    end
+
+    function settings = modem_settings()
+        settings = struct('radius',radius.Value,'mode',string(modemMode.Value), ...
+            'fec',string(modemFec.Value),'rate_bps',modemRate.Value*1e6,'blocks',modemBlocks.Value);
+    end
+
+    function c = receiver_config()
+        % 各组回放共用案例的接收机设置（含本页修改的判决噪声）。
+        if ~isempty(session.ook)
+            c = session.ook.config;
+        else
+            c = session.protected.ook.config;
+        end
+    end
+
+    function ch = replay_channel()
+        if isempty(sessionRun)
+            % 6F 归档没有散射到达记录：散射光按零时延，弹道光与散射光不必分开。
+            ch = struct('ballistic_w',session.power_w,'scatter_w',zeros(size(session.power_w)), ...
+                'protected_ballistic_w',session.protected.power_w, ...
+                'protected_scatter_w',zeros(size(session.protected.power_w)), ...
+                'delay',{cell(1,numel(session.radii_m))});
+        else
+            ch = uwld_replay_channel(sessionRun,sessionSeedIndex,session);
+        end
+    end
+
+    function calculate_modem(~,~)
+        if busy || isempty(session), return; end
+        settings = modem_settings();
+        busy = true;
+        enable_controls(false);
+        modemStatus.Text = '正在准备逐帧信道…';
+        window.Pointer = 'watch';
+        release = onCleanup(@finish_load);
+        drawnow limitrate nocallbacks
+        try
+            if isempty(modemChannel), modemChannel = replay_channel(); end
+            a = settings.radius;
+            receiver = receiver_config();
+            seedValue = mod(671281+session.seed,2^32);
+            delay = modemChannel.delay{a};
+            common = 3*nnz(session.included);
+            guarded = nnz(session.protected.included);
+            share = [common guarded]/(common+guarded);
+            started = tic;
+            shared = [];
+            if common>0
+                shared = uwld_replay_modem(modemChannel.ballistic_w(:,:,a), ...
+                    modemChannel.scatter_w(:,:,a),session.frame0,seedValue,session.included, ...
+                    session.fps,session.input_w,receiver,settings.mode,settings.fec, ...
+                    settings.rate_bps,settings.blocks,ScatterDelay=delay, ...
+                    Progress=@(x) modem_progress(share(1)*x));
+            end
+            guardedResult = [];
+            if guarded>0
+                guardedResult = uwld_replay_modem(modemChannel.protected_ballistic_w(:,:,a), ...
+                    modemChannel.protected_scatter_w(:,:,a),session.frame0,seedValue, ...
+                    session.protected.included,session.fps,session.input_w,receiver, ...
+                    settings.mode,settings.fec,settings.rate_bps,settings.blocks, ...
+                    ScatterDelay=delay,Progress=@(x) modem_progress(share(1)+share(2)*x));
+            end
+            modemResult = struct('shared',shared,'protected',guardedResult, ...
+                'elapsed_s',toc(started),'seed',seedValue);
+            modemKey = settings;
+            clear release
+        catch err
+            clear release
+            modemStatus.Text = err.message;
+            modemStatus.Tooltip = err.message;
+        end
+    end
+
+    function modem_progress(fraction)
+        modemStatus.Text = sprintf('正在回放 %.0f%% …',100*fraction);
+        drawnow limitrate
+    end
+
+    function update_modem()
+        modemButton.Enable = 'off';
+        if isempty(session)
+            modemTable.Data = cell(0,5);
+            modemStatus.Text = '';
+            modemStatus.Tooltip = '';
+            return
+        end
+        settings = modem_settings();
+        if ~isempty(modemResult) && isequal(settings,modemKey)
+            show_modem_result(settings);
+            return
+        end
+        modemTable.Data = cell(0,5);
+        count = (3*nnz(session.included)+nnz(session.protected.included))*settings.blocks;
+        modemStatus.Text = sprintf('半径 %g mm · 将回放 %d 个信息块', ...
+            session.radii_m(settings.radius)*1e3,count);
+        modemStatus.Tooltip = modemStatus.Text;
+        modemButton.Enable = matlab.lang.OnOffSwitchState(~busy);
+    end
+
+    function show_modem_result(settings)
+        x = modemResult;
+        data = cell(numel(methodNames),5);
+        for j = 1:numel(methodNames)
+            data(j,:) = {methodNames{j},'0','—','—','—'};
+            o = x.shared;
+            idx = j;
+            if j==protectedIndex
+                o = x.protected;
+                idx = 1;
+            end
+            if isempty(o) || o.frame_count(idx)==0, continue; end
+            data(j,2:5) = {sprintf('%d',o.frame_count(idx)),sprintf('%.3g',o.coded_ber(idx)), ...
+                sprintf('%.3g',o.ber(idx)), ...
+                sprintf('%d / %d',o.total_block_errors(idx),o.block_count(idx))};
+        end
+        modemTable.Data = data;
+        o = x.shared;
+        if isempty(o), o = x.protected; end
+        fecLabel = modemFec.Items{strcmp(modemFec.ItemsData,settings.fec)};
+        modemStatus.Text = sprintf('%s · %s · 半径 %g mm · 用时 %.1f s',o.modulation,fecLabel, ...
+            session.radii_m(settings.radius)*1e3,x.elapsed_s);
+        detail = sprintf(['净速率 %.4g Mb/s · 线路 %.4g Mb/s · 采样 %.4g MS/s · 噪声带宽为案例的 %.4g 倍\n' ...
+            '每帧 %d 块（一帧最多 %d 块）· 发射均值 %.4g mW · 峰值 %.4g mW'], ...
+            o.net_rate_bps/1e6,o.line_rate_bps/1e6,o.sample_rate_hz/1e6,o.noise_bandwidth_ratio, ...
+            o.blocks_per_frame,o.block_capacity_per_frame,1e3*o.tx_mean_w,1e3*o.tx_peak_w);
+        if o.scatter_delay.arrivals>0
+            detail = sprintf('%s\n散射到达 %d 个 · RMS 时延 %.3g ns',detail, ...
+                o.scatter_delay.arrivals,1e9*o.scatter_delay.rms_delay_s);
+        end
+        modemStatus.Tooltip = sprintf('%s\n%s\n通信种子 %u（671281 + 波动种子）',detail,o.scope,x.seed);
     end
 
     function set_power_curves()
@@ -591,6 +784,7 @@ end
         counts.Text = sprintf('本帧 %d 个数据比特；图中 %d 个比特判错 %d 个。本方式累计 %d 个%s。', ...
             active.ook.payload_bits,numel(bits),nnz(wrong),nnz(active.included),frame_scope(m));
         update_ldpc();
+        update_modem();
     end
 end
 
