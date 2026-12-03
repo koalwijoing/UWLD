@@ -12,7 +12,7 @@ color = [0.13 0.37 0.56; 0.17 0.54 0.39; 0.79 0.36 0.17];
 names = ["固定孔径","理想居中","延迟一帧"];
 methods = ["fixed","ideal","delayed"];
 lineStyles = {'-','--','-'};
-page = uigridlayout(tab,[5 1],'RowHeight',{49,21,'1x',182,30},'RowSpacing',8, ...
+page = uigridlayout(tab,[4 1],'RowHeight',{49,'1x',182,30},'RowSpacing',8, ...
     'Padding',[12 10 12 8],'BackgroundColor',C.panel);
 controls = uigridlayout(page,[2 9],'RowHeight',{19,25}, ...
     'ColumnWidth',{80,92,99,92,70,104,83,'1x',122}, ...
@@ -34,25 +34,24 @@ radius = dropdown(7,'显示半径');
 radius.Tag = 'uwld_link_radius';
 radius.ValueChangedFcn = @(~,~) draw_curves();
 runButton = uibutton(controls,'Text','计算跟踪与 BER','Tag','uwld_link_run', ...
-    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold','ButtonPushedFcn',@calculate);
+    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold','ButtonPushedFcn',@calculate, ...
+    'Tooltip',['等概率 OOK，“0”电平功率为零。光电流 I₁ = 响应度 × 耦合效率 × 孔径功率，' ...
+    'BER = Q(I₁/2σ)：假定本帧信道增益已知，取中点判决门限，σ 为判决噪声。']);
 place(runButton,2,8);
-dataButton = uibutton(controls,'Text','打开模拟数据集','ButtonPushedFcn',@open_dataset);
+dataButton = uibutton(controls,'Text','打开模拟数据集','ButtonPushedFcn',@open_dataset, ...
+    'BackgroundColor',C.white,'FontColor',C.accent);
 place(dataButton,2,9);
-formula = uilabel(page,'Text','等概 OOK · P₀ = 0 · I₁ = 响应度 × 耦合效率 × 孔径功率 · BER = Q(I₁/2σ)', ...
-    'FontColor',C.mute,'Tooltip', ...
-    '假定本帧信道增益已知，取中点判决阈值。σ 是判决电流噪声标准差。');
-formula.Layout.Row = 2;
 plots = uigridlayout(page,[1 2],'Padding',[9 4 8 4],'ColumnSpacing',14,'BackgroundColor',C.white);
-plots.Layout.Row = 3;
+plots.Layout.Row = 2;
 powerAxes = uiaxes(plots,'Tag','uwld_link_power');
 berAxes = uiaxes(plots,'Tag','uwld_link_ber');
 summary = uitable(page,'ColumnName',{'半径 (mm)','方式','有效帧', ...
     '均值 (µW)','标准差 (µW)','闪烁指数','指向 RMS (µm)','平均 BER'}, ...
     'ColumnWidth',{83,110,74,'auto','auto','auto','auto','auto'},'RowName',{},'Tag','uwld_link_table');
-summary.Layout.Row = 4;
+summary.Layout.Row = 3;
 summary.BackgroundColor = [C.white; C.panel];
 footer = uigridlayout(page,[1 2],'Padding',[0 0 0 0],'ColumnWidth',{'1x',122},'BackgroundColor',C.panel);
-footer.Layout.Row = 5;
+footer.Layout.Row = 4;
 status = uilabel(footer,'Tag','uwld_link_status','FontColor',ink);
 exportButton = uibutton(footer,'Text','导出分析','Enable','off','ButtonPushedFcn',@export_analysis);
 mode.ValueChangedFcn = @(~,~) set_seeds();
@@ -126,7 +125,7 @@ set_runs({});
         elseif numel(runs{mode.Value}.time_s)<2
             set_status('延迟跟踪至少需要两帧。请选择动态结果。');
         else
-            set_status('三种方法从第二帧开始配对。已知两电平中点，采用案例接收机设置。');
+            set_status('三种对准方式从第 2 帧起逐帧比较，接收机设置取自案例。');
             runButton.Enable = 'on';
         end
     end

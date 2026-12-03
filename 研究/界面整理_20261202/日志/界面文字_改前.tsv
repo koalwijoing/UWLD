@@ -1,0 +1,1081 @@
+shot	kind	type	chars	text
+01_setup_发射端	tab	matlab.ui.container.Tab	3	发射端
+01_setup_发射端	visible	matlab.ui.container.Panel	5	激光与光束
+01_setup_发射端	visible	matlab.ui.container.Panel	7	发射位置与指向
+01_setup_发射端	visible	matlab.ui.control.Label	9	真空波长 (nm)
+01_setup_发射端	tooltip	matlab.ui.control.NumericEditField	68	激光的真空波长，参与衍射、湍流相位和 Mie 计算。 / 填写真空波长。水中波长由程序按折射率换算。当前模型的吸收和散射系数仍用你填入的值。
+01_setup_发射端	visible	matlab.ui.control.Label	14	“1”电平发射功率 (mW)
+01_setup_发射端	tooltip	matlab.ui.control.NumericEditField	83	OOK 发“1”时的发射光功率，也是光场的功率标定。 / 等概率 OOK、关电平为零时，比特平均发射功率等于此值的一半。可填至 1000 W（1,000,000 mW）。
+01_setup_发射端	visible	matlab.ui.control.Label	9	束腰半径 (mm)
+01_setup_发射端	tooltip	matlab.ui.control.NumericEditField	70	发射平面高斯光束的束腰半径，决定起始束宽和衍射扩展。 / 采用光强降到轴上值 1/e² 的半径。瑞利距离 z_R = π n w₀² / λ₀。
+01_setup_发射端	visible	matlab.ui.control.Label	26	等概率 OOK：比特平均发射功率是“1”电平的一半。
+01_setup_发射端	visible	matlab.ui.control.Label	23	瑞利距离 z_R = π n w₀² / λ₀
+01_setup_发射端	visible	matlab.ui.control.Label	11	发射位置 x (mm)
+01_setup_发射端	tooltip	matlab.ui.control.NumericEditField	44	光束中心在发射面的横向 x 偏移。 / 单位 mm。与 y 偏移和两个倾角一起定义初始指向。
+01_setup_发射端	visible	matlab.ui.control.Label	11	发射位置 y (mm)
+01_setup_发射端	tooltip	matlab.ui.control.NumericEditField	42	光束中心在发射面的横向 y 偏移。 / 单位 mm。与水体中湍流造成的质心运动分别设置。
+01_setup_发射端	visible	matlab.ui.control.Label	13	发射倾角 x (mrad)
+01_setup_发射端	tooltip	matlab.ui.control.NumericEditField	46	光束沿 x 方向的初始倾角。 / 单位 mrad。近轴下接收面位移约为传播距离乘倾角（rad）。
+01_setup_发射端	visible	matlab.ui.control.Label	13	发射倾角 y (mrad)
+01_setup_发射端	tooltip	matlab.ui.control.NumericEditField	42	光束沿 y 方向的初始倾角。 / 单位 mrad。时变指向表里的倾角为在本值之上的增量。
+01_setup_发射端	visible	matlab.ui.control.Button	8	载入时变平台指向
+01_setup_发射端	tooltip	matlab.ui.control.Button	92	给发射位置和倾角叠加随时间变化的偏移。 / CSV 五列为时间 s、Δx m、Δy m、Δθx rad、Δθy rad。时间递增并覆盖仿真帧。动态指向作用于弹道光，静态散射背景用起始指向。
+01_setup_发射端	visible	matlab.ui.control.Label	21	动态指向改变弹道光，散射背景使用起始指向。
+02_setup_接收光学	tab	matlab.ui.container.Tab	4	接收光学
+02_setup_接收光学	visible	matlab.ui.container.Panel	7	收光孔径与视场
+02_setup_接收光学	visible	matlab.ui.container.Panel	6	光斑结果显示
+02_setup_接收光学	visible	matlab.ui.control.Label	12	主接收孔径半径 (mm)
+02_setup_接收光学	tooltip	matlab.ui.control.NumericEditField	59	主接收圆孔在接收平面上的积分半径。 / 单位 mm。圆孔越大通常能截获更多偏轴光。设置时需保证圆孔和像素边界落在计算窗内。
+02_setup_接收光学	visible	matlab.ui.control.Label	6	启用对照孔径
+02_setup_接收光学	visible	matlab.ui.control.CheckBox	2	启用
+02_setup_接收光学	tooltip	matlab.ui.control.CheckBox	43	对同一份光场同时计算第二个接收圆孔。 / 启用后使用对照孔径半径。两个圆孔按各自面积积分。
+02_setup_接收光学	visible	matlab.ui.control.Label	11	对照孔径半径 (mm)
+02_setup_接收光学	tooltip	matlab.ui.control.NumericEditField	32	第二个接收圆孔的物理半径。 / 启用对照孔径时参与计算，单位 mm。
+02_setup_接收光学	visible	matlab.ui.control.Label	10	接收视场半角 (°)
+02_setup_接收光学	tooltip	matlab.ui.control.NumericEditField	51	按射线到达方向限制散射光的接收。 / 填写视场半角。当前波动分量使用有限圆孔积分，射线散射分量使用此角度。
+02_setup_接收光学	visible	matlab.ui.control.Label	21	视场角用于散射射线，波动光按圆孔面积积分。
+02_setup_接收光学	visible	matlab.ui.control.Label	6	光斑显示网格
+02_setup_接收光学	visible	matlab.ui.control.DropDown	9	半网格，保守重分箱
+02_setup_接收光学	tooltip	matlab.ui.control.DropDown	56	选结果图的绘图网格。 / 半网格对每组 2×2 像素保守合并。此项只影响显示，原生传播网格和孔径积分按各自设置执行。
+02_setup_接收光学	visible	matlab.ui.control.Label	27	显示网格控制绘图。传播窗口和计算像素在「数值与运行」。
+03_setup_通信与噪声	tab	matlab.ui.container.Tab	5	通信与噪声
+03_setup_通信与噪声	visible	matlab.ui.container.Panel	9	光电转换与 OOK
+03_setup_通信与噪声	visible	matlab.ui.container.Panel	7	接收机判决噪声
+03_setup_通信与噪声	visible	matlab.ui.control.Label	11	光电响应度 (A/W)
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	70	把进入探测器的光功率换算为光电流。 / 单位 A/W，最好使用对应波长的标定值。信号电流按响应度 × 耦合 × 孔径功率计算，APD 再计倍增。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	6	光路耦合效率
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	60	表示从接收圆孔到探测器有效利用的光功率比例。 / 填写 0–1，例如 0.8 等于 80%。孔径截获已在光学仿真中单独计算。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	33	光电流 = 孔径功率 × 耦合效率 × 响应度；APD 再计倍增。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	12	线路比特率 (Mb/s)
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	58	OOK 线路上每秒发送的比特数。 / 单位 Mb/s。决定每个光场帧有多少比特；启用编码时净信息速率还要考虑码率和导频。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	6	每比特采样数
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	56	未编码回放生成每个比特的电流采样点数。 / 积分判决后使用配置的判决噪声。LDPC 回放直接在积分判决点计算软信息。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	7	每帧导频比特数
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	56	每个光场帧用来估计接收电平的已知比特。 / 每帧的导频从载荷中扣除，需填写不少于 4 的偶数。帧中还须剩余足够载荷。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	26	这些参数用于 OOK 和 LDPC 回放及相关分析。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	6	判决噪声模型
+03_setup_通信与噪声	visible	matlab.ui.control.DropDown	8	等效高斯 RMS
+03_setup_通信与噪声	tooltip	matlab.ui.control.DropDown	67	决定接收判决噪声来自直接输入还是按硬件参数换算。 / 等效高斯模式使用 RMS。物理模式使用带宽、热噪声、背景光、暗电流和 APD 参数。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	15	等效判决噪声 RMS (µA)
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	64	积分后判 0/1 时的等效电流噪声标准差。 / 只在等效高斯模式生效，单位 µA。它是通信仿真假设。结果页的相机信号档用于成像回放。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	14	单边等效噪声带宽 (MHz)
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	63	接收滤波和积分判决点的单边等效噪声带宽。 / 只在物理噪声模式生效，单位 MHz。同样的热噪声密度下，带宽越宽，积分电流噪声越大。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	14	热噪声密度 (pA/√Hz)
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	53	热噪声电流的幅度谱密度。 / 只在物理噪声模式生效，单位 pA/√Hz。模型采用 APD 增益之后的电流口径。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	13	探测前背景光功率 (µW)
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	54	信号以外、探测前的背景光功率。 / 只在物理噪声模式生效，单位 µW。其散粒噪声会进入 OOK 两个电平的判决。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	10	初级暗电流 (nA)
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	47	无光照时探测器的初级暗电流。 / 只在物理噪声模式生效，单位 nA。程序用它计算暗电流的散粒噪声。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	6	APD 增益
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	37	雪崩光电二极管的电流倍增倍数。 / 只在物理噪声模式生效。M=1 表示无倍增。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	10	APD 过量噪声因子
+03_setup_通信与噪声	tooltip	matlab.ui.control.NumericEditField	49	表示 APD 倍增过程额外引入的散粒噪声。 / 只在物理噪声模式生效。F≥1，无额外倍增噪声时填 1。
+03_setup_通信与噪声	visible	matlab.ui.control.Label	26	仅所选模型的输入可编辑。相机信号档在结果页单独选择。
+04_setup_参数说明	tab	matlab.ui.container.Tab	4	参数说明
+04_setup_参数说明	visible	matlab.ui.control.Table	16	参数 | 当前设置 | 影响什么
+04_setup_参数说明	visible	matlab.ui.control.Label	15	真空波长 (nm) · 532
+04_setup_参数说明	visible	matlab.ui.control.TextArea	41	填写真空波长。水中波长由程序按折射率换算。当前模型的吸收和散射系数仍用你填入的值。
+04_setup_参数说明	visible	matlab.ui.control.DropDown	3	发射端
+04_setup_参数说明	visible	matlab.ui.control.Label	26	点击参数行，在表格下方查看说明、计算公式和符号含义。
+04_setup_参数说明	visible	matlab.ui.control.Label	4	计算公式
+04_setup_参数说明	visible	matlab.ui.control.Label	46	$\lambda_{\mathrm{water}}=\frac{\lambda_0}{n}$
+04_setup_参数说明	visible	matlab.ui.control.Label	39	λ₀ 是真空波长，n 是水体折射率。所得水中波长用于波动传播和 Mie 散射。
+05_setup_信道-水体与散射	tab	matlab.ui.container.Tab	5	水体与散射
+05_setup_信道-水体与散射	visible	matlab.ui.container.Panel	7	传输距离与水体
+05_setup_信道-水体与散射	visible	matlab.ui.container.Panel	13	颗粒和气泡怎样改变散射方向
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	8	传播距离 (m)
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	90	从发射面到接收面的传播距离。 / 距离同时影响衍射、吸收、散射路径和湍流传播。可填 0.01–1000 m。远距离时接收面束半径须不超过窗口宽度的一半，可先用「信道派生量」查看束半径。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	5	水体折射率
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	45	水体的折射率，参与波长换算和颗粒相对折射率。 / 无量纲。手动填写，与吸收和散射系数各自独立。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	10	快速设定 a 和 b
+05_setup_信道-水体与散射	visible	matlab.ui.control.DropDown	6	选择水体预设
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.DropDown	41	把一组水体吸收和散射系数填入输入框。 / 预设只填写 a 和 b，应用后仍可分别调整。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	12	吸收系数 a (m⁻¹)
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	43	单位光程上的吸收损失。 / 弹道光包含 exp(−aL)，蒙特卡洛分量沿实际光程计算吸收。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	12	散射系数 b (m⁻¹)
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	53	描述单位光程中的颗粒散射概率。 / 启用颗粒散射时使用。b 大时直达光衰减更快，散射分布还取决于相函数和孔径。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	4	颗粒散射
+05_setup_信道-水体与散射	visible	matlab.ui.control.CheckBox	2	启用
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.CheckBox	72	决定是否启用颗粒散射和对应的弹道消光。 / 关闭时有效 b 为零。开启后可选 Mie、Petzold 或实测相函数。解析预览只保留启用的弹道消光项。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	30	弹道功率乘 exp[−(a+b)L]，散射按实际光程计吸收。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Button	13	查看束宽、相干尺度与谱参数
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	5	颗粒相函数
+05_setup_信道-水体与散射	visible	matlab.ui.control.DropDown	3	Mie
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.DropDown	62	控制颗粒散射后方向的概率分布。 / 物理仿真中启用颗粒散射且 b 大于零时使用。Petzold 使用内置表，实测模式需要加载表。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	9	颗粒直径 (µm)
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	53	单一球形颗粒的直径，影响 Mie 角分布。 / 选择 Mie 且没有粒径分布表时使用。这里填直径，单位 µm。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	7	颗粒折射率实部
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	42	颗粒折射率实部，参与 Mie 相函数计算。 / 选择 Mie 时作用于颗粒支路，无量纲。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	9	颗粒折射率虚部幅值
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	52	颗粒折射率虚部的幅值，参与 Mie 光学计算。 / 无量纲，填非负幅值。水体沿程吸收仍由吸收系数 a 设置。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	9	气泡的散射系数份额
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	50	总散射系数里气泡贡献的份额。 / 取 0–1，0 关闭气泡贡献。填写的是散射系数份额，体积分数另有定义。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	9	气泡直径 (µm)
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	44	气泡的模型直径，用于计算气泡角分布。 / 仅在气泡散射份额大于零时参与气泡计算，输入 µm。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Label	5	气泡折射率
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.NumericEditField	34	气泡折射率，用于计算气泡角分布。 / 气泡散射份额大于零时生效，无量纲。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Button	8	载入粒径数目分布
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.Button	51	用多种粒径的散射截面和数目权重计算混合角分布。 / Mie 模式下工作。CSV 两列为直径 m、数目权重。
+05_setup_信道-水体与散射	visible	matlab.ui.control.Button	8	载入自定义相函数
+05_setup_信道-水体与散射	tooltip	matlab.ui.control.Button	78	载入自定义颗粒散射角分布。 / 选择实测相函数时使用。CSV 两列为角度 °、密度 sr⁻¹，角度从 0° 递增至 180°。内置 Petzold 使用自带表。
+06_setup_信道-湍流与运动	tab	matlab.ui.container.Tab	5	湍流与运动
+06_setup_信道-湍流与运动	visible	matlab.ui.container.Panel	9	湍流强度与温盐条件
+06_setup_信道-湍流与运动	visible	matlab.ui.container.Panel	8	相位屏的横向移动
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	4	动态湍流
+06_setup_信道-湍流与运动	visible	matlab.ui.control.CheckBox	2	启用
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.CheckBox	47	让动态相位屏改变弹道光斑的位置、宽度和形状。 / 物理仿真中生效。当前主仿真使用静态平均散射背景。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	15	温度耗散率 χₜ (K²/s)
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.NumericEditField	55	温度方差耗散率，用来设置 Nikishov 参考谱的强度。 / 单位 K²/s。其他谱型使用这一参考谱做强度匹配。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	15	动能耗散率 ε (m²/s³)
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.NumericEditField	57	动能耗散率，参与湍流谱和微尺度计算。 / 单位 m²/s³。和黏度 ν 一起决定参考微尺度 (ν³/ε)^(1/4)。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	13	运动黏度 ν (m²/s)
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.NumericEditField	48	水体运动黏度，参与参考谱高频尺度计算。 / 单位 m²/s。用于 Nikishov 参考谱及其匹配。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	6	温盐参数 ω
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.NumericEditField	45	表示温度与盐度贡献相对关系的谱参数。 / 当前模型取负值，代码允许 −5 至 −0.0001。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Button	8	载入沿程湍流剖面
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.Button	78	随传播深度改变温度方差与动能耗散率。 / CSV 三列为归一化光程 0–1、χₜ K²/s、ε m²/s³。光程从 0 递增至 1，开启湍流后按传播层中点插值。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	24	相位屏改变动态弹道光，散射光晕采用静态平均背景。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	5	冻结流速度
+06_setup_信道-湍流与运动	visible	matlab.ui.control.DropDown	4	分层剖面
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.DropDown	48	决定冻结相位屏随时间在横截面上怎样移动。 / 分层剖面用程序内置的分层速度。均匀速度用下方 x、y。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	13	均匀速度 x (mm/s)
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.NumericEditField	43	相位屏在 x 方向的横向速度。 / 仅在选择均匀速度并开启湍流时使用，界面单位 mm/s。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	13	均匀速度 y (mm/s)
+06_setup_信道-湍流与运动	tooltip	matlab.ui.control.NumericEditField	43	相位屏在 y 方向的横向速度。 / 仅在选择均匀速度并开启湍流时使用，界面单位 mm/s。
+06_setup_信道-湍流与运动	visible	matlab.ui.control.Label	16	选择均匀速度后才使用这两个速度。
+07_setup_信道-谱型与方向性	tab	matlab.ui.container.Tab	6	谱型与方向性
+07_setup_信道-谱型与方向性	visible	matlab.ui.container.Panel	8	尺度分布与归一化
+07_setup_信道-谱型与方向性	visible	matlab.ui.container.Panel	7	椭球尺度与方向
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	4	湍流谱型
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.DropDown	13	Nikishov 型海洋谱
+07_setup_信道-谱型与方向性	tooltip	matlab.ui.control.DropDown	77	决定相位起伏在不同空间尺度上的强弱。 / 开启湍流后使用。Kolmogorov 和修正 von Kármán 谱按参考结构函数匹配到 Nikishov 型谱。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	6	相位谱归一化
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.DropDown	4	二维屏谱
+07_setup_信道-谱型与方向性	tooltip	matlab.ui.control.DropDown	49	选择变换后使用的谱归一化定义。 / 二维保持变换后屏谱积分的约定。三维按折射率体谱的变换归一后取切片。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	26	其他谱型以 Nikishov 参考结构函数匹配强度。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	19	相位屏层数和低频补偿在「数值与运行」。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	6	各向异性轴比
+07_setup_信道-谱型与方向性	tooltip	matlab.ui.control.NumericEditField	57	轴向与横向尺度之比，用来改变谱的方向性。 / 轴比 1 且椭球横轴尺度为 1 时为原各向同性基准。小于 1 允许压扁。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	6	椭球横轴尺度
+07_setup_信道-谱型与方向性	tooltip	matlab.ui.control.NumericEditField	36	设置椭球横轴的尺度比。 / 无量纲。与轴比合用，区分长轴和两个横向轴的尺度。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	9	涡旋轴倾角 (°)
+07_setup_信道-谱型与方向性	tooltip	matlab.ui.control.NumericEditField	36	涡旋轴和传播轴 +z 的夹角。 / 0° 平行传播轴，90° 位于横截面内。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	10	横截面方位角 (°)
+07_setup_信道-谱型与方向性	tooltip	matlab.ui.control.NumericEditField	42	涡旋轴投影在横截面上的方向。 / 从 +x 朝 +y 测量，轴方向以 180° 为周期。
+07_setup_信道-谱型与方向性	visible	matlab.ui.control.Label	22	轴比和横轴尺度均为 1 时是原各向同性基准。
+08_setup_数值与运行-波动采样	tab	matlab.ui.container.Tab	4	波动采样
+08_setup_数值与运行-波动采样	visible	matlab.ui.container.Panel	9	空间网格与光场时序
+08_setup_数值与运行-波动采样	visible	matlab.ui.container.Panel	10	相位屏离散与低频补偿
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	11	计算窗口宽度 (mm)
+08_setup_数值与运行-波动采样	tooltip	matlab.ui.control.NumericEditField	93	模拟光场的横向方窗边长。 / 单位 mm，可填 2–2000 mm。窗口要容纳光斑运动和接收圆孔，接收面束半径不得超过窗口宽度的一半。格距等于窗口宽度除以网格边长，加大窗口时要同时加大网格。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	11	波动网格边长 (像素)
+08_setup_数值与运行-波动采样	tooltip	matlab.ui.control.NumericEditField	56	波动光场在 x、y 每轴的网格点数。 / 要求是 48 的整数倍。相同窗口下，点数越大像素越细，计算及存储开销越大。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	6	动态序列帧数
+08_setup_数值与运行-波动采样	tooltip	matlab.ui.control.NumericEditField	40	保存多少个动态光场时刻。 / 序列末帧时间为 (帧数−1)/帧率。解析预览生成单帧。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	10	光场帧率 (帧/s)
+08_setup_数值与运行-波动采样	tooltip	matlab.ui.control.NumericEditField	44	每秒计算或保存的光场帧数。 / 与冻结流速度一起决定相邻光场间隔。线路比特率另在通信页设置。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	31	格距 = 窗口宽 ÷ 网格边长。光场帧率与通信比特率分别设置。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	5	相位屏层数
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.DropDown	2	20
+08_setup_数值与运行-波动采样	tooltip	matlab.ui.control.DropDown	56	将传播距离切成多少层进行分步传播。 / 开启湍流时影响传播方向离散精度与耗时。3 或 6 级子谐波要求 160 层。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	5	低频子谐波
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.DropDown	3	0 级
+08_setup_数值与运行-波动采样	tooltip	matlab.ui.control.DropDown	57	补充 FFT 网格以下未采到的低空间频率。 / 0 级使用原生 FFT，3/6 级增加大尺度相位起伏。开启湍流时使用。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	6	频率单元采样
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.DropDown	3	中心值
+08_setup_数值与运行-波动采样	tooltip	matlab.ui.control.DropDown	43	选择用频域格点的中心值或小区域平均值代表该格。 / 开启湍流时使用。它影响离散谱求积方式。
+08_setup_数值与运行-波动采样	visible	matlab.ui.control.Label	27	开启湍流时使用。3 或 6 级子谐波要求 160 层。
+09_setup_数值与运行-蒙特卡洛	tab	matlab.ui.container.Tab	4	蒙特卡洛
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.container.Panel	8	光子包与随机重复
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.container.Panel	6	散射光晕估计
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.Label	6	散射起始种子
+09_setup_数值与运行-蒙特卡洛	tooltip	matlab.ui.control.NumericEditField	40	用于复现蒙特卡洛散射采样的起始种子。 / 物理仿真开启颗粒散射且 b 大于零时有效。
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.Label	5	散射种子数
+09_setup_数值与运行-蒙特卡洛	tooltip	matlab.ui.control.NumericEditField	42	计算散射均值和统计误差的随机种子数。 / 多种子有助于估计采样不确定性，并增加总计算量。
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.Label	8	每种子父光子包数
+09_setup_数值与运行-蒙特卡洛	tooltip	matlab.ui.control.NumericEditField	50	每个散射种子发射的父光子包数。 / 影响统计精度和耗时。这里是数值抽样数量，实际发射光功率在发射端设置。
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.Label	17	光子包数量影响统计误差和运行时长。
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.Label	8	启用混合 NEE
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.CheckBox	2	启用
+09_setup_数值与运行-蒙特卡洛	tooltip	matlab.ui.control.CheckBox	55	在散射事件处对朝接收区的方向额外采样，用于光晕估计。 / 需启用散射。双孔径的普通 MC 独立接收功率统计仍保留。
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.Label	10	每次碰撞的提议方向数
+09_setup_数值与运行-蒙特卡洛	tooltip	matlab.ui.control.NumericEditField	51	混合 NEE 每次散射碰撞抽取的候选方向数。 / 只在混合 NEE 打开时使用。增大此值通常增加运行时间。
+09_setup_数值与运行-蒙特卡洛	visible	matlab.ui.control.Label	28	提议方向只用于 NEE，普通 MC 独立统计双孔径功率。
+10_setup_数值与运行-运行与复现	tab	matlab.ui.container.Tab	5	运行与复现
+10_setup_数值与运行-运行与复现	visible	matlab.ui.container.Panel	11	运行方式与波动随机种子
+10_setup_数值与运行-运行与复现	visible	matlab.ui.container.Panel	9	同条件对照与参数表
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.Label	4	计算模式
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.DropDown	4	物理仿真
+10_setup_数值与运行-运行与复现	tooltip	matlab.ui.control.DropDown	52	选择完整物理仿真或快速解析预览。 / 物理仿真按开关运行湍流和颗粒散射。预览生成单帧理想高斯光斑与弹道消光。
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.Label	6	波动起始种子
+10_setup_数值与运行-运行与复现	tooltip	matlab.ui.control.NumericEditField	43	用于复现相位屏随机实现的起始种子。 / 相同配置和种子可复算。同一帧序列中的时刻仍然相关。
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.Label	5	波动种子数
+10_setup_数值与运行-运行与复现	tooltip	matlab.ui.control.NumericEditField	41	独立波动种子的数量。 / 使用从起始种子开始的连续编号。关闭湍流或使用预览时只算一个。
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.Label	19	解析预览：单帧理想高斯光束与弹道消光。
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.CheckBox	4	强制重算
+10_setup_数值与运行-运行与复现	tooltip	matlab.ui.control.CheckBox	45	跳过本地缓存，重新计算相匹配的波动场和散射背景。 / 通常在需要重新验证计算或测量耗时时使用。
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.Button	17	对照 0 / 3 / 6 级子谐波
+10_setup_数值与运行-运行与复现	tooltip	matlab.ui.control.Button	56	对照 0、3、6 级低频补偿的三个结果。 / 需要物理仿真、开启湍流并使用 160 层。三个模式使用同一套其他设置。
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.Button	4	保存参数
+10_setup_数值与运行-运行与复现	visible	matlab.ui.control.Button	9	清除已载入的参数表
+11_results_光斑与功率	tab	matlab.ui.container.Tab	5	光斑与功率
+11_results_光斑与功率	visible	matlab.ui.control.Label	18	运行仿真或载入结果后查看光斑和功率。
+11_results_光斑与功率	visible	matlab.ui.control.Label	19	第 1 / 4 帧 · t = 0 s
+11_results_光斑与功率	visible	matlab.ui.control.Label	49	＋ 参考 · × 估计   |   全窗误差 0.211 px · 连通域误差 0.0302 px
+11_results_光斑与功率	tooltip	matlab.ui.control.Label	33	参考质心 x/y = 0.09783 / -0.29767 mm。
+11_results_光斑与功率	visible	matlab.ui.control.Label	19	本次运行 · 5 m · 532 nm
+11_results_光斑与功率	tooltip	matlab.ui.control.Label	19	本次运行 · 5 m · 532 nm
+11_results_光斑与功率	visible	matlab.ui.control.Label	3	子谐波
+11_results_光斑与功率	visible	matlab.ui.control.DropDown	3	0 级
+11_results_光斑与功率	visible	matlab.ui.control.Label	4	波动种子
+11_results_光斑与功率	visible	matlab.ui.control.DropDown	6	638000
+11_results_光斑与功率	visible	matlab.ui.control.Label	3	第几帧
+11_results_光斑与功率	visible	matlab.ui.control.Button	4	▶ 播放
+11_results_光斑与功率	visible	matlab.ui.control.DropDown	4	联合光斑
+11_results_光斑与功率	visible	matlab.ui.control.DropDown	4	二维光斑
+11_results_光斑与功率	visible	matlab.ui.control.DropDown	4	线性色标
+11_results_光斑与功率	visible	matlab.ui.control.Button	5	保存光斑图
+11_results_光斑与功率	visible	matlab.ui.control.Label	4	相机曝光
+11_results_光斑与功率	visible	matlab.ui.control.DropDown	1	中
+11_results_光斑与功率	visible	matlab.ui.control.CheckBox	4	相机噪声
+11_results_光斑与功率	visible	matlab.ui.control.Label	6	孔径接收统计
+11_results_光斑与功率	visible	matlab.ui.control.Label	111	半径 3 mm · 平均 64.42 µW · 标准差 0.007382 µW · 闪烁指数 1.313e-08 / 半径 0.55 mm · 平均 17.99 µW · 标准差 0.2 µW · 闪烁指数 0.0001236
+11_results_光斑与功率	visible	matlab.ui.control.Label	7	光斑与计算精度
+11_results_光斑与功率	visible	matlab.ui.control.Label	133	联合光斑质心漂移 RMS 17.82 µm · 二阶矩半径 x/y 2.891 / 2.863 mm / 随动光晕 · 基底散射图 L2 相对标准误 97.9%（参考线 10%） / 定位参考：弹道光斑质心 / 用时 3.85 秒 · 波动场缓存命中 1/1 · 散射缓存 命中
+11_results_光斑与功率	visible	matlab.ui.control.UIAxes	29	联合光斑 (W/m²) | x (mm) | y (mm)
+11_results_光斑与功率	visible	matlab.ui.control.UIAxes	28	相机观测 (电子数) | x (mm) | y (mm)
+11_results_光斑与功率	visible	matlab.ui.control.UIAxes	27	孔径接收功率 | 时间 (s) | 接收功率 (µW)
+11_results_光斑与功率	visible	matlab.ui.control.UIAxes	26	弹道光斑质心轨迹 | x (mm) | y (mm)
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+11_results_光斑与功率	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+12_results_接收波形回放	tab	matlab.ui.container.Tab	6	接收波形回放
+12_results_接收波形回放	visible	matlab.ui.control.Label	59	相机 25 帧/s · OOK 1 Mb/s · 噪声 2 µA RMS · 响应度 0.3 A/W · 耦合 0.8
+12_results_接收波形回放	tooltip	matlab.ui.control.Label	59	相机 25 帧/s · OOK 1 Mb/s · 噪声 2 µA RMS · 响应度 0.3 A/W · 耦合 0.8
+12_results_接收波形回放	visible	matlab.ui.control.Label	19	本次运行 · 5 m · 532 nm
+12_results_接收波形回放	visible	matlab.ui.control.Label	9	判决噪声 (µA)
+12_results_接收波形回放	tooltip	matlab.ui.control.NumericEditField	23	初值随案例载入。在此修改可用同一光场重新判决。
+12_results_接收波形回放	visible	matlab.ui.control.Label	3	子谐波
+12_results_接收波形回放	visible	matlab.ui.control.DropDown	3	0 级
+12_results_接收波形回放	visible	matlab.ui.control.Label	4	波动种子
+12_results_接收波形回放	visible	matlab.ui.control.DropDown	6	638000
+12_results_接收波形回放	visible	matlab.ui.control.Label	4	相机信号
+12_results_接收波形回放	visible	matlab.ui.control.DropDown	1	中
+12_results_接收波形回放	visible	matlab.ui.control.Label	4	对准方法
+12_results_接收波形回放	visible	matlab.ui.control.DropDown	4	滤波保护
+12_results_接收波形回放	visible	matlab.ui.control.Label	4	接收半径
+12_results_接收波形回放	visible	matlab.ui.control.DropDown	4	3 mm
+12_results_接收波形回放	visible	matlab.ui.control.Label	3	第几帧
+12_results_接收波形回放	tooltip	matlab.ui.control.Spinner	32	从 1 开始计帧。原三种方法用共同有效帧，滤波保护用自身有效帧。
+12_results_接收波形回放	visible	matlab.ui.control.Label	6	沿时间轴选帧
+12_results_接收波形回放	visible	matlab.ui.container.Panel	10	接收平面上的相机观测
+12_results_接收波形回放	visible	matlab.ui.container.Panel	19	双孔径接收功率 · 单击曲线区域可跳帧
+12_results_接收波形回放	visible	matlab.ui.container.Panel	26	OOK 接收与判决 · 导频后的前 24 个数据比特
+12_results_接收波形回放	visible	matlab.ui.control.Button	1	◀
+12_results_接收波形回放	tooltip	matlab.ui.control.Button	3	上一帧
+12_results_接收波形回放	visible	matlab.ui.control.Button	1	▶
+12_results_接收波形回放	tooltip	matlab.ui.control.Button	3	下一帧
+12_results_接收波形回放	tab	matlab.ui.container.Tab	7	未编码 OOK
+12_results_接收波形回放	tab	matlab.ui.container.Tab	8	LDPC 1/2
+12_results_接收波形回放	visible	matlab.ui.control.UIAxes	44	局部 · 第 3 帧 · 0.08 s · 滤波保护 | x (mm) | y (mm)
+12_results_接收波形回放	visible	matlab.ui.control.UIAxes	20	半径 3 mm |  | 功率 (µW)
+12_results_接收波形回放	visible	matlab.ui.control.UIAxes	31	半径 0.55 mm | 信道时间 (s) | 功率 (µW)
+12_results_接收波形回放	visible	matlab.ui.control.UIAxes	8	 |  | 发送
+12_results_接收波形回放	visible	matlab.ui.control.UIAxes	25	 | 所选帧内的时间 (µs) | 电流 (µA)
+12_results_接收波形回放	visible	matlab.ui.control.Label	27	粉 + 无噪光心    白 × 指令    白圈 孔径
+12_results_接收波形回放	tooltip	matlab.ui.control.Label	50	无噪整窗光心 (0.127, -0.285) mm，指令位置 (0.130, -0.291) mm。
+12_results_接收波形回放	visible	matlab.ui.control.CheckBox	4	显示全窗
+12_results_接收波形回放	tooltip	matlab.ui.control.CheckBox	14	局部视图围绕光轴和指令孔径。
+12_results_接收波形回放	visible	matlab.ui.control.Label	38	半径 3 mm   ·   滤波保护   ·   本帧指向误差 6.8 µm
+12_results_接收波形回放	visible	matlab.ui.control.Table	35	方法 | 本帧 µW | 本帧错数 | 本帧 BER | 全段 BER
+12_results_接收波形回放	visible	matlab.ui.control.Label	53	本帧统计 39872 个数据比特，波形片段 24 比特中判错 0 个。当前方法汇总 2 个滤波保护有效帧。
+12_results_接收波形回放	visible	matlab.ui.control.Label	14	半径 3 mm · 滤波保护
+12_results_接收波形回放	visible	matlab.ui.control.Button	12	用当前孔径与对准方法计算
+12_results_接收波形回放	visible	matlab.ui.control.Table	20	统计项目 | 误码率 | 错误 / 总数
+12_results_接收波形回放	visible	matlab.ui.control.Label	13	使用当前案例逐帧孔径功率。
+12_results_接收波形回放	tooltip	matlab.ui.control.Label	13	使用当前案例逐帧孔径功率。
+13_results_跟踪与误码对照	tab	matlab.ui.container.Tab	7	跟踪与误码对照
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	57	等概 OOK · P₀ = 0 · I₁ = 响应度 × 耦合效率 × 孔径功率 · BER = Q(I₁/2σ)
+13_results_跟踪与误码对照	tooltip	matlab.ui.control.Label	32	假定本帧信道增益已知，取中点判决阈值。σ 是判决电流噪声标准差。
+13_results_跟踪与误码对照	visible	matlab.ui.control.Table	69	半径 (mm) | 方式 | 有效帧 | 均值 (µW) | 标准差 (µW) | 闪烁指数 | 指向 RMS (µm) | 平均 BER
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	5	子谐波级数
+13_results_跟踪与误码对照	visible	matlab.ui.control.DropDown	3	0 级
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	4	波动种子
+13_results_跟踪与误码对照	visible	matlab.ui.control.DropDown	6	638000
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	5	相机信号档
+13_results_跟踪与误码对照	visible	matlab.ui.control.DropDown	1	中
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	9	响应度 (A/W)
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	4	耦合效率
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	9	判决噪声 (µA)
+13_results_跟踪与误码对照	tooltip	matlab.ui.control.NumericEditField	35	载入案例时采用案例记录的判决噪声。可在此调整后单独计算跟踪与 BER。
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	4	显示半径
+13_results_跟踪与误码对照	visible	matlab.ui.control.DropDown	4	3 mm
+13_results_跟踪与误码对照	visible	matlab.ui.control.Button	9	计算跟踪与 BER
+13_results_跟踪与误码对照	visible	matlab.ui.control.Button	7	打开模拟数据集
+13_results_跟踪与误码对照	visible	matlab.ui.control.UIAxes	25	孔径功率 | 时间 (s) | 接收功率 (µW)
+13_results_跟踪与误码对照	visible	matlab.ui.control.UIAxes	25	OOK 误码率 | 时间 (s) | 条件 BER
+13_results_跟踪与误码对照	visible	matlab.ui.control.Label	31	三种方法从第二帧开始配对。已知两电平中点，采用案例接收机设置。
+13_results_跟踪与误码对照	tooltip	matlab.ui.control.Label	31	三种方法从第二帧开始配对。已知两电平中点，采用案例接收机设置。
+13_results_跟踪与误码对照	visible	matlab.ui.control.Button	4	导出分析
+14_analysis_BER_方案	tab	matlab.ui.container.Tab	6	BER 方案
+14_analysis_BER_方案	visible	matlab.ui.container.Panel	4	接收参数
+14_analysis_BER_方案	visible	matlab.ui.control.Table	15	方案 | BER | 结果依据
+14_analysis_BER_方案	visible	matlab.ui.control.Label	14	“1”电平接收功率 (µW)
+14_analysis_BER_方案	visible	matlab.ui.control.Label	11	噪声 RMS (µA)
+14_analysis_BER_方案	visible	matlab.ui.control.Label	9	响应度 (A/W)
+14_analysis_BER_方案	visible	matlab.ui.control.Label	4	耦合效率
+14_analysis_BER_方案	visible	matlab.ui.control.Label	11	噪声模型：等效高斯噪声
+14_analysis_BER_方案	visible	matlab.ui.control.Label	54	4.1 µW 取自 10 m 归档的近似“1”电平峰值。等概率 OOK、关断功率为零时，平均光功率为其一半。
+14_analysis_BER_方案	visible	matlab.ui.control.Button	8	▶ 计算所有方案
+14_analysis_BER_方案	visible	matlab.ui.control.Label	33	大孔径采用当前案例所选种子的逐帧光场，只在窗口覆盖完整圆孔时计算。
+14_analysis_BER_方案	visible	matlab.ui.control.Button	11	功率-BER 曲线扫描
+14_analysis_BER_方案	visible	matlab.ui.control.Button	6	载入标定参数
+14_analysis_BER_方案	tooltip	matlab.ui.control.Button	24	参数/uwld_calibration.json
+14_analysis_BER_方案	visible	matlab.ui.control.UIAxes	49	接收“1”电平 4.1 µW · 比特均值 2.05 µW · 等效高斯噪声 | 方案 | BER
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+14_analysis_BER_方案	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+15_analysis_Málaga_拟合	tab	matlab.ui.container.Tab	9	Málaga 拟合
+15_analysis_Málaga_拟合	visible	matlab.ui.control.TextArea	49	Málaga 拟合至少需要 20 个正功率帧。 / 同孔径各向同性平面波闪烁参考 0.01044。
+15_analysis_Málaga_拟合	visible	matlab.ui.control.Label	4	结果工况
+15_analysis_Málaga_拟合	visible	matlab.ui.control.Label	4	波动种子
+15_analysis_Málaga_拟合	visible	matlab.ui.control.Label	6	固定圆孔半径
+15_analysis_Málaga_拟合	visible	matlab.ui.control.DropDown	9	5 m · 0 级
+15_analysis_Málaga_拟合	visible	matlab.ui.control.DropDown	6	638000
+15_analysis_Málaga_拟合	visible	matlab.ui.control.DropDown	4	3 mm
+15_analysis_Málaga_拟合	visible	matlab.ui.control.Button	9	拟合 Málaga
+15_analysis_Málaga_拟合	visible	matlab.ui.control.Button	4	参数区间
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+15_analysis_Málaga_拟合	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+16_analysis_研究工具-案例研究	tab	matlab.ui.container.Tab	4	案例研究
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.DropDown	3	OOK
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.DropDown	5	主接收孔径
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Button	9	静态时延与链路误码
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Button	9	跟踪与重捕基线对照
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Button	9	导出模拟光斑数据集
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Button	9	载入真实视频或记录
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Button	8	对照两个仿真记录
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Button	11	运行或续跑完整仿真批次
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Button	4	停止批次
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Label	12	CIR 采用居中固定圆孔
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Label	13	通信速率来自案例接收端配置
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.TextArea	25	研究工具使用「光斑与功率」页最近选择的工况和种子。
+16_analysis_研究工具-案例研究	visible	matlab.ui.control.Table	8	numbered
+17_analysis_研究工具-调制与编码	tab	matlab.ui.container.Tab	5	调制与编码
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Label	10	光强调制与软判决译码
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Label	4	调制方式
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.DropDown	3	OOK
+17_analysis_研究工具-调制与编码	tooltip	matlab.ui.control.DropDown	38	各方式平均发射光功率相同。DCO-OFDM 用直流偏置形成可发射的非负光强。
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Label	4	纠错编码
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.DropDown	3	未编码
+17_analysis_研究工具-调制与编码	tooltip	matlab.ui.control.DropDown	34	RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Label	4	孔径半径
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.DropDown	4	3 mm
+17_analysis_研究工具-调制与编码	tooltip	matlab.ui.control.DropDown	14	从当前案例的实际孔径中选择。
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Label	10	净速率 (Mb/s)
+17_analysis_研究工具-调制与编码	tooltip	matlab.ui.control.NumericEditField	26	每秒传输的信息位数。可在回放前调整，初始值取自案例。
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Label	4	信息块数
+17_analysis_研究工具-调制与编码	tooltip	matlab.ui.control.NumericEditField	77	每块信息位：未编码与 Turbo 1024、RS 1784、LDPC 32400。零误码时请结合实际统计位数解读。LDPC 每块译码约 30–80 ms。
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Label	4	通信种子
+17_analysis_研究工具-调制与编码	tooltip	matlab.ui.control.NumericEditField	19	控制本次链路回放的信息位和接收机噪声。
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Button	9	运行调制与译码回放
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.UIAxes	18	发射光功率 |  | 功率 (mW)
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.UIAxes	26	接收电流 | 块内时间 (µs) | 电流 (µA)
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.TextArea	21	先运行物理仿真或载入含静态孔径数据的结果。
+17_analysis_研究工具-调制与编码	visible	matlab.ui.control.Table	23	统计对象 | 错误数 | 统计总数 | 错误率
+18_analysis_距离与功率-BER_vs_距离	tab	matlab.ui.container.Tab	9	BER vs 距离
+18_analysis_距离与功率-BER_vs_距离	visible	matlab.ui.control.UIAxes	48	BER vs 距离（孔径 0.55 mm，P_tx=100 mW） | 距离 (m) | BER
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+18_analysis_距离与功率-BER_vs_距离	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+19_analysis_距离与功率-最低发射功率	tab	matlab.ui.container.Tab	6	最低发射功率
+19_analysis_距离与功率-最低发射功率	visible	matlab.ui.control.UIAxes	60	BER 参考功率 · 3.00 mm 半径 · BER 0.0038 | 距离 (m) | “1”电平发射功率 (mW)
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+19_analysis_距离与功率-最低发射功率	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+20_analysis_距离与功率-最大链路距离	tab	matlab.ui.container.Tab	6	最大链路距离
+20_analysis_距离与功率-最大链路距离	visible	matlab.ui.control.Table	33	水体 | 孔径(mm) | 最大距离(m) | 消光系数(m⁻¹)
+21_analysis_湍流统计-衰落概率密度	tab	matlab.ui.container.Tab	6	衰落概率密度
+21_analysis_湍流统计-衰落概率密度	visible	matlab.ui.control.UIAxes	46	弱起伏 衰落分布（lognormal，σ_R²=0.32） | 归一化光强 h | 概率密度
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+21_analysis_湍流统计-衰落概率密度	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+22_analysis_湍流统计-湍流_BER_分析	tab	matlab.ui.container.Tab	9	湍流 BER 分析
+22_analysis_湍流统计-湍流_BER_分析	visible	matlab.ui.control.UIAxes	47	BER vs 湍流强度（χ_t 扫描） | 温度耗散率 χ_t (K²/s) | 平均 BER
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+22_analysis_湍流统计-湍流_BER_分析	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	visible	matlab.ui.control.Label	4	UWLD
+00_chrome	visible	matlab.ui.control.Label	8	水下激光通信仿真
+00_chrome	visible	matlab.ui.control.Button	4	仿真设置
+00_chrome	visible	matlab.ui.control.Button	4	仿真结果
+00_chrome	visible	matlab.ui.control.Button	4	分析工具
+00_chrome	visible	matlab.ui.control.Label	4	分析工具
+00_chrome	visible	matlab.ui.control.Button	6	恢复默认参数
+00_chrome	visible	matlab.ui.control.Button	4	载入结果
+00_chrome	visible	matlab.ui.control.Button	4	导出结果
+00_chrome	visible	matlab.ui.control.Label	41	LDPC 定功率仿真：6/6 个失败码字，78321/194400 个信息比特错误
+00_chrome	tooltip	matlab.ui.control.Label	41	LDPC 定功率仿真：6/6 个失败码字，78321/194400 个信息比特错误
+00_chrome	visible	matlab.ui.control.Button	2	停止
+00_chrome	visible	matlab.ui.control.Button	4	运行仿真
+00_chrome	tab	matlab.ui.container.Tab	3	发射端
+00_chrome	tab	matlab.ui.container.Tab	2	信道
+00_chrome	tab	matlab.ui.container.Tab	4	接收光学
+00_chrome	tab	matlab.ui.container.Tab	5	通信与噪声
+00_chrome	tab	matlab.ui.container.Tab	5	数值与运行
+00_chrome	tab	matlab.ui.container.Tab	4	参数说明
+00_chrome	tab	matlab.ui.container.Tab	5	光斑与功率
+00_chrome	tab	matlab.ui.container.Tab	6	接收波形回放
+00_chrome	tab	matlab.ui.container.Tab	7	跟踪与误码对照
+00_chrome	tab	matlab.ui.container.Tab	5	距离与功率
+00_chrome	tab	matlab.ui.container.Tab	6	BER 方案
+00_chrome	tab	matlab.ui.container.Tab	4	湍流统计
+00_chrome	tab	matlab.ui.container.Tab	9	Málaga 拟合
+00_chrome	tab	matlab.ui.container.Tab	4	研究工具
+00_chrome	visible	matlab.ui.container.Panel	5	激光与光束
+00_chrome	visible	matlab.ui.container.Panel	7	发射位置与指向
+00_chrome	visible	matlab.ui.container.Panel	7	收光孔径与视场
+00_chrome	visible	matlab.ui.container.Panel	6	光斑结果显示
+00_chrome	visible	matlab.ui.container.Panel	9	光电转换与 OOK
+00_chrome	visible	matlab.ui.container.Panel	7	接收机判决噪声
+00_chrome	visible	matlab.ui.control.Table	16	参数 | 当前设置 | 影响什么
+00_chrome	visible	matlab.ui.control.Label	15	真空波长 (nm) · 532
+00_chrome	visible	matlab.ui.control.TextArea	41	填写真空波长。水中波长由程序按折射率换算。当前模型的吸收和散射系数仍用你填入的值。
+00_chrome	visible	matlab.ui.control.Label	18	运行仿真或载入结果后查看光斑和功率。
+00_chrome	visible	matlab.ui.control.Label	59	相机 25 帧/s · OOK 1 Mb/s · 噪声 2 µA RMS · 响应度 0.3 A/W · 耦合 0.8
+00_chrome	tooltip	matlab.ui.control.Label	59	相机 25 帧/s · OOK 1 Mb/s · 噪声 2 µA RMS · 响应度 0.3 A/W · 耦合 0.8
+00_chrome	visible	matlab.ui.control.Label	57	等概 OOK · P₀ = 0 · I₁ = 响应度 × 耦合效率 × 孔径功率 · BER = Q(I₁/2σ)
+00_chrome	tooltip	matlab.ui.control.Label	32	假定本帧信道增益已知，取中点判决阈值。σ 是判决电流噪声标准差。
+00_chrome	visible	matlab.ui.control.Table	69	半径 (mm) | 方式 | 有效帧 | 均值 (µW) | 标准差 (µW) | 闪烁指数 | 指向 RMS (µm) | 平均 BER
+00_chrome	visible	matlab.ui.container.Panel	4	扫描参数
+00_chrome	visible	matlab.ui.container.Panel	4	接收参数
+00_chrome	visible	matlab.ui.container.Panel	7	平面波参考参数
+00_chrome	visible	matlab.ui.control.TextArea	49	Málaga 拟合至少需要 20 个正功率帧。 / 同孔径各向同性平面波闪烁参考 0.01044。
+00_chrome	tab	matlab.ui.container.Tab	5	水体与散射
+00_chrome	tab	matlab.ui.container.Tab	5	湍流与运动
+00_chrome	tab	matlab.ui.container.Tab	6	谱型与方向性
+00_chrome	tab	matlab.ui.container.Tab	4	波动采样
+00_chrome	tab	matlab.ui.container.Tab	4	蒙特卡洛
+00_chrome	tab	matlab.ui.container.Tab	5	运行与复现
+00_chrome	visible	matlab.ui.control.DropDown	3	发射端
+00_chrome	visible	matlab.ui.control.Label	26	点击参数行，在表格下方查看说明、计算公式和符号含义。
+00_chrome	visible	matlab.ui.control.Label	4	计算公式
+00_chrome	visible	matlab.ui.control.Label	46	$\lambda_{\mathrm{water}}=\frac{\lambda_0}{n}$
+00_chrome	visible	matlab.ui.control.Label	39	λ₀ 是真空波长，n 是水体折射率。所得水中波长用于波动传播和 Mie 散射。
+00_chrome	visible	matlab.ui.control.Label	19	第 1 / 4 帧 · t = 0 s
+00_chrome	visible	matlab.ui.control.Label	49	＋ 参考 · × 估计   |   全窗误差 0.211 px · 连通域误差 0.0302 px
+00_chrome	tooltip	matlab.ui.control.Label	33	参考质心 x/y = 0.09783 / -0.29767 mm。
+00_chrome	visible	matlab.ui.control.Label	19	本次运行 · 5 m · 532 nm
+00_chrome	visible	matlab.ui.control.Label	9	判决噪声 (µA)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	23	初值随案例载入。在此修改可用同一光场重新判决。
+00_chrome	visible	matlab.ui.control.Label	3	子谐波
+00_chrome	visible	matlab.ui.control.DropDown	3	0 级
+00_chrome	visible	matlab.ui.control.Label	4	波动种子
+00_chrome	visible	matlab.ui.control.DropDown	6	638000
+00_chrome	visible	matlab.ui.control.Label	4	相机信号
+00_chrome	visible	matlab.ui.control.DropDown	1	中
+00_chrome	visible	matlab.ui.control.Label	4	对准方法
+00_chrome	visible	matlab.ui.control.DropDown	4	滤波保护
+00_chrome	visible	matlab.ui.control.Label	4	接收半径
+00_chrome	visible	matlab.ui.control.DropDown	4	3 mm
+00_chrome	visible	matlab.ui.control.Label	3	第几帧
+00_chrome	tooltip	matlab.ui.control.Spinner	32	从 1 开始计帧。原三种方法用共同有效帧，滤波保护用自身有效帧。
+00_chrome	visible	matlab.ui.control.Label	6	沿时间轴选帧
+00_chrome	visible	matlab.ui.container.Panel	10	接收平面上的相机观测
+00_chrome	visible	matlab.ui.container.Panel	19	双孔径接收功率 · 单击曲线区域可跳帧
+00_chrome	visible	matlab.ui.container.Panel	26	OOK 接收与判决 · 导频后的前 24 个数据比特
+00_chrome	visible	matlab.ui.control.Label	5	子谐波级数
+00_chrome	visible	matlab.ui.control.DropDown	3	0 级
+00_chrome	visible	matlab.ui.control.Label	4	波动种子
+00_chrome	visible	matlab.ui.control.DropDown	6	638000
+00_chrome	visible	matlab.ui.control.Label	5	相机信号档
+00_chrome	visible	matlab.ui.control.DropDown	1	中
+00_chrome	visible	matlab.ui.control.Label	9	响应度 (A/W)
+00_chrome	visible	matlab.ui.control.Label	4	耦合效率
+00_chrome	visible	matlab.ui.control.Label	9	判决噪声 (µA)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	35	载入案例时采用案例记录的判决噪声。可在此调整后单独计算跟踪与 BER。
+00_chrome	visible	matlab.ui.control.Label	4	显示半径
+00_chrome	visible	matlab.ui.control.DropDown	4	3 mm
+00_chrome	visible	matlab.ui.control.Button	9	计算跟踪与 BER
+00_chrome	visible	matlab.ui.control.Button	7	打开模拟数据集
+00_chrome	visible	matlab.ui.control.UIAxes	25	孔径功率 | 时间 (s) | 接收功率 (µW)
+00_chrome	visible	matlab.ui.control.UIAxes	25	OOK 误码率 | 时间 (s) | 条件 BER
+00_chrome	visible	matlab.ui.control.Label	31	三种方法从第二帧开始配对。已知两电平中点，采用案例接收机设置。
+00_chrome	tooltip	matlab.ui.control.Label	31	三种方法从第二帧开始配对。已知两电平中点，采用案例接收机设置。
+00_chrome	visible	matlab.ui.control.Button	4	导出分析
+00_chrome	visible	matlab.ui.control.Label	38	扫描完成 · 6 种水质 × 2 孔径 × 29 个距离点 · 等效高斯噪声
+00_chrome	visible	matlab.ui.control.Label	136	BER 参考距离 · 半径 3.00 mm · 发射“1”电平 100 mW / 清澈大洋水 ≥15 m   /   近海水 ≥15 m   /   项目当前水体 13.5 m   /   港口水 3.5 m   /   深层大洋水 ≥15 m   /   沿岸浑浊水 3 m
+00_chrome	visible	matlab.ui.control.Table	15	方案 | BER | 结果依据
+00_chrome	visible	matlab.ui.control.Label	43	弱起伏 · 等效高斯噪声 · σ_R²=0.32 · 平均 BER=4.029e-01
+00_chrome	visible	matlab.ui.control.TextArea	378	折射率谱：Nikishov 2000（A_T=1.863e-2, A_S=1.9e-4, A_TS=9.41e-3），Kolmogorov 微尺度 η = 1 mm / 平面波 Rytov 闪烁（点接收）σ_R² = 0.32；等效 C_n² = 9.702e-11 m^{-2/3} / 孔径平均闪烁  σ_I²(Rytov) = 0.01044（A = 0.03263）；所选分布 σ_I² = 0.01044 / 菲涅尔尺度  ρ_F = 0.5636 mm / 湍流强度分类：弱起伏 / 衰落分布模型：lognormal / 无湍流 BER = 4.028e-01 / 有湍流平均 BER = 4.029e-01 / 接收“1”电平 4.1 µW · 比特平均 2.05 µW · 等效高斯噪声 / 有／无起伏的 BER 差值 = 5.02e-05
+00_chrome	visible	matlab.ui.control.Label	4	结果工况
+00_chrome	visible	matlab.ui.control.Label	4	波动种子
+00_chrome	visible	matlab.ui.control.Label	6	固定圆孔半径
+00_chrome	visible	matlab.ui.control.DropDown	9	5 m · 0 级
+00_chrome	visible	matlab.ui.control.DropDown	6	638000
+00_chrome	visible	matlab.ui.control.DropDown	4	3 mm
+00_chrome	visible	matlab.ui.control.Button	9	拟合 Málaga
+00_chrome	visible	matlab.ui.control.Button	4	参数区间
+00_chrome	tab	matlab.ui.container.Tab	4	案例研究
+00_chrome	tab	matlab.ui.container.Tab	5	调制与编码
+00_chrome	visible	matlab.ui.control.Label	9	真空波长 (nm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	68	激光的真空波长，参与衍射、湍流相位和 Mie 计算。 / 填写真空波长。水中波长由程序按折射率换算。当前模型的吸收和散射系数仍用你填入的值。
+00_chrome	visible	matlab.ui.control.Label	14	“1”电平发射功率 (mW)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	83	OOK 发“1”时的发射光功率，也是光场的功率标定。 / 等概率 OOK、关电平为零时，比特平均发射功率等于此值的一半。可填至 1000 W（1,000,000 mW）。
+00_chrome	visible	matlab.ui.control.Label	9	束腰半径 (mm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	70	发射平面高斯光束的束腰半径，决定起始束宽和衍射扩展。 / 采用光强降到轴上值 1/e² 的半径。瑞利距离 z_R = π n w₀² / λ₀。
+00_chrome	visible	matlab.ui.control.Label	26	等概率 OOK：比特平均发射功率是“1”电平的一半。
+00_chrome	visible	matlab.ui.control.Label	23	瑞利距离 z_R = π n w₀² / λ₀
+00_chrome	visible	matlab.ui.control.Label	11	发射位置 x (mm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	44	光束中心在发射面的横向 x 偏移。 / 单位 mm。与 y 偏移和两个倾角一起定义初始指向。
+00_chrome	visible	matlab.ui.control.Label	11	发射位置 y (mm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	42	光束中心在发射面的横向 y 偏移。 / 单位 mm。与水体中湍流造成的质心运动分别设置。
+00_chrome	visible	matlab.ui.control.Label	13	发射倾角 x (mrad)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	46	光束沿 x 方向的初始倾角。 / 单位 mrad。近轴下接收面位移约为传播距离乘倾角（rad）。
+00_chrome	visible	matlab.ui.control.Label	13	发射倾角 y (mrad)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	42	光束沿 y 方向的初始倾角。 / 单位 mrad。时变指向表里的倾角为在本值之上的增量。
+00_chrome	visible	matlab.ui.control.Button	8	载入时变平台指向
+00_chrome	tooltip	matlab.ui.control.Button	92	给发射位置和倾角叠加随时间变化的偏移。 / CSV 五列为时间 s、Δx m、Δy m、Δθx rad、Δθy rad。时间递增并覆盖仿真帧。动态指向作用于弹道光，静态散射背景用起始指向。
+00_chrome	visible	matlab.ui.control.Label	21	动态指向改变弹道光，散射背景使用起始指向。
+00_chrome	visible	matlab.ui.control.Label	12	主接收孔径半径 (mm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	59	主接收圆孔在接收平面上的积分半径。 / 单位 mm。圆孔越大通常能截获更多偏轴光。设置时需保证圆孔和像素边界落在计算窗内。
+00_chrome	visible	matlab.ui.control.Label	6	启用对照孔径
+00_chrome	visible	matlab.ui.control.CheckBox	2	启用
+00_chrome	tooltip	matlab.ui.control.CheckBox	43	对同一份光场同时计算第二个接收圆孔。 / 启用后使用对照孔径半径。两个圆孔按各自面积积分。
+00_chrome	visible	matlab.ui.control.Label	11	对照孔径半径 (mm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	32	第二个接收圆孔的物理半径。 / 启用对照孔径时参与计算，单位 mm。
+00_chrome	visible	matlab.ui.control.Label	10	接收视场半角 (°)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	51	按射线到达方向限制散射光的接收。 / 填写视场半角。当前波动分量使用有限圆孔积分，射线散射分量使用此角度。
+00_chrome	visible	matlab.ui.control.Label	21	视场角用于散射射线，波动光按圆孔面积积分。
+00_chrome	visible	matlab.ui.control.Label	6	光斑显示网格
+00_chrome	visible	matlab.ui.control.DropDown	9	半网格，保守重分箱
+00_chrome	tooltip	matlab.ui.control.DropDown	56	选结果图的绘图网格。 / 半网格对每组 2×2 像素保守合并。此项只影响显示，原生传播网格和孔径积分按各自设置执行。
+00_chrome	visible	matlab.ui.control.Label	27	显示网格控制绘图。传播窗口和计算像素在「数值与运行」。
+00_chrome	visible	matlab.ui.control.Label	11	光电响应度 (A/W)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	70	把进入探测器的光功率换算为光电流。 / 单位 A/W，最好使用对应波长的标定值。信号电流按响应度 × 耦合 × 孔径功率计算，APD 再计倍增。
+00_chrome	visible	matlab.ui.control.Label	6	光路耦合效率
+00_chrome	tooltip	matlab.ui.control.NumericEditField	60	表示从接收圆孔到探测器有效利用的光功率比例。 / 填写 0–1，例如 0.8 等于 80%。孔径截获已在光学仿真中单独计算。
+00_chrome	visible	matlab.ui.control.Label	33	光电流 = 孔径功率 × 耦合效率 × 响应度；APD 再计倍增。
+00_chrome	visible	matlab.ui.control.Label	12	线路比特率 (Mb/s)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	58	OOK 线路上每秒发送的比特数。 / 单位 Mb/s。决定每个光场帧有多少比特；启用编码时净信息速率还要考虑码率和导频。
+00_chrome	visible	matlab.ui.control.Label	6	每比特采样数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	56	未编码回放生成每个比特的电流采样点数。 / 积分判决后使用配置的判决噪声。LDPC 回放直接在积分判决点计算软信息。
+00_chrome	visible	matlab.ui.control.Label	7	每帧导频比特数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	56	每个光场帧用来估计接收电平的已知比特。 / 每帧的导频从载荷中扣除，需填写不少于 4 的偶数。帧中还须剩余足够载荷。
+00_chrome	visible	matlab.ui.control.Label	26	这些参数用于 OOK 和 LDPC 回放及相关分析。
+00_chrome	visible	matlab.ui.control.Label	6	判决噪声模型
+00_chrome	visible	matlab.ui.control.DropDown	8	等效高斯 RMS
+00_chrome	tooltip	matlab.ui.control.DropDown	67	决定接收判决噪声来自直接输入还是按硬件参数换算。 / 等效高斯模式使用 RMS。物理模式使用带宽、热噪声、背景光、暗电流和 APD 参数。
+00_chrome	visible	matlab.ui.control.Label	15	等效判决噪声 RMS (µA)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	64	积分后判 0/1 时的等效电流噪声标准差。 / 只在等效高斯模式生效，单位 µA。它是通信仿真假设。结果页的相机信号档用于成像回放。
+00_chrome	visible	matlab.ui.control.Label	14	单边等效噪声带宽 (MHz)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	63	接收滤波和积分判决点的单边等效噪声带宽。 / 只在物理噪声模式生效，单位 MHz。同样的热噪声密度下，带宽越宽，积分电流噪声越大。
+00_chrome	visible	matlab.ui.control.Label	14	热噪声密度 (pA/√Hz)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	53	热噪声电流的幅度谱密度。 / 只在物理噪声模式生效，单位 pA/√Hz。模型采用 APD 增益之后的电流口径。
+00_chrome	visible	matlab.ui.control.Label	13	探测前背景光功率 (µW)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	54	信号以外、探测前的背景光功率。 / 只在物理噪声模式生效，单位 µW。其散粒噪声会进入 OOK 两个电平的判决。
+00_chrome	visible	matlab.ui.control.Label	10	初级暗电流 (nA)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	47	无光照时探测器的初级暗电流。 / 只在物理噪声模式生效，单位 nA。程序用它计算暗电流的散粒噪声。
+00_chrome	visible	matlab.ui.control.Label	6	APD 增益
+00_chrome	tooltip	matlab.ui.control.NumericEditField	37	雪崩光电二极管的电流倍增倍数。 / 只在物理噪声模式生效。M=1 表示无倍增。
+00_chrome	visible	matlab.ui.control.Label	10	APD 过量噪声因子
+00_chrome	tooltip	matlab.ui.control.NumericEditField	49	表示 APD 倍增过程额外引入的散粒噪声。 / 只在物理噪声模式生效。F≥1，无额外倍增噪声时填 1。
+00_chrome	visible	matlab.ui.control.Label	26	仅所选模型的输入可编辑。相机信号档在结果页单独选择。
+00_chrome	visible	matlab.ui.control.Label	19	本次运行 · 5 m · 532 nm
+00_chrome	tooltip	matlab.ui.control.Label	19	本次运行 · 5 m · 532 nm
+00_chrome	visible	matlab.ui.control.Label	3	子谐波
+00_chrome	visible	matlab.ui.control.DropDown	3	0 级
+00_chrome	visible	matlab.ui.control.Label	4	波动种子
+00_chrome	visible	matlab.ui.control.DropDown	6	638000
+00_chrome	visible	matlab.ui.control.Label	3	第几帧
+00_chrome	visible	matlab.ui.control.Button	4	▶ 播放
+00_chrome	visible	matlab.ui.control.DropDown	4	联合光斑
+00_chrome	visible	matlab.ui.control.DropDown	4	二维光斑
+00_chrome	visible	matlab.ui.control.DropDown	4	线性色标
+00_chrome	visible	matlab.ui.control.Button	5	保存光斑图
+00_chrome	visible	matlab.ui.control.Label	4	相机曝光
+00_chrome	visible	matlab.ui.control.DropDown	1	中
+00_chrome	visible	matlab.ui.control.CheckBox	4	相机噪声
+00_chrome	visible	matlab.ui.control.Label	6	孔径接收统计
+00_chrome	visible	matlab.ui.control.Label	111	半径 3 mm · 平均 64.42 µW · 标准差 0.007382 µW · 闪烁指数 1.313e-08 / 半径 0.55 mm · 平均 17.99 µW · 标准差 0.2 µW · 闪烁指数 0.0001236
+00_chrome	visible	matlab.ui.control.Label	7	光斑与计算精度
+00_chrome	visible	matlab.ui.control.Label	133	联合光斑质心漂移 RMS 17.82 µm · 二阶矩半径 x/y 2.891 / 2.863 mm / 随动光晕 · 基底散射图 L2 相对标准误 97.9%（参考线 10%） / 定位参考：弹道光斑质心 / 用时 3.85 秒 · 波动场缓存命中 1/1 · 散射缓存 命中
+00_chrome	visible	matlab.ui.control.Button	1	◀
+00_chrome	tooltip	matlab.ui.control.Button	3	上一帧
+00_chrome	visible	matlab.ui.control.Button	1	▶
+00_chrome	tooltip	matlab.ui.control.Button	3	下一帧
+00_chrome	tab	matlab.ui.container.Tab	7	未编码 OOK
+00_chrome	tab	matlab.ui.container.Tab	8	LDPC 1/2
+00_chrome	visible	matlab.ui.control.Label	10	距离范围：从 (m)
+00_chrome	visible	matlab.ui.control.Label	10	距离范围：到 (m)
+00_chrome	visible	matlab.ui.control.Label	16	“1”电平发射功率 1 (mW)
+00_chrome	visible	matlab.ui.control.Label	16	“1”电平发射功率 2 (mW)
+00_chrome	visible	matlab.ui.control.Label	16	“1”电平发射功率 3 (mW)
+00_chrome	visible	matlab.ui.control.Label	11	孔径半径 1 (mm)
+00_chrome	visible	matlab.ui.control.Label	11	孔径半径 2 (mm)
+00_chrome	visible	matlab.ui.control.Label	9	响应度 (A/W)
+00_chrome	visible	matlab.ui.control.Label	4	耦合效率
+00_chrome	visible	matlab.ui.control.Label	11	噪声 RMS (µA)
+00_chrome	visible	matlab.ui.control.Label	9	束腰半径 (mm)
+00_chrome	visible	matlab.ui.control.Label	11	未编码 BER 参考线
+00_chrome	visible	matlab.ui.control.Button	9	▶ 运行多场景扫描
+00_chrome	visible	matlab.ui.control.Button	5	导出扫描图
+00_chrome	tab	matlab.ui.container.Tab	9	BER vs 距离
+00_chrome	tab	matlab.ui.container.Tab	6	最低发射功率
+00_chrome	tab	matlab.ui.container.Tab	6	最大链路距离
+00_chrome	visible	matlab.ui.control.Label	14	“1”电平接收功率 (µW)
+00_chrome	visible	matlab.ui.control.Label	11	噪声 RMS (µA)
+00_chrome	visible	matlab.ui.control.Label	9	响应度 (A/W)
+00_chrome	visible	matlab.ui.control.Label	4	耦合效率
+00_chrome	visible	matlab.ui.control.Label	11	噪声模型：等效高斯噪声
+00_chrome	visible	matlab.ui.control.Label	54	4.1 µW 取自 10 m 归档的近似“1”电平峰值。等概率 OOK、关断功率为零时，平均光功率为其一半。
+00_chrome	visible	matlab.ui.control.Button	8	▶ 计算所有方案
+00_chrome	visible	matlab.ui.control.Label	33	大孔径采用当前案例所选种子的逐帧光场，只在窗口覆盖完整圆孔时计算。
+00_chrome	visible	matlab.ui.control.Button	11	功率-BER 曲线扫描
+00_chrome	visible	matlab.ui.control.Button	6	载入标定参数
+00_chrome	tooltip	matlab.ui.control.Button	24	参数/uwld_calibration.json
+00_chrome	visible	matlab.ui.control.Label	8	传播距离 (m)
+00_chrome	visible	matlab.ui.control.Label	7	波长 (nm)
+00_chrome	visible	matlab.ui.control.Label	5	水体折射率
+00_chrome	visible	matlab.ui.control.Label	15	温度耗散率 χₜ (K²/s)
+00_chrome	visible	matlab.ui.control.Label	15	动能耗散率 ε (m²/s³)
+00_chrome	visible	matlab.ui.control.Label	6	温盐参数 ω
+00_chrome	tooltip	matlab.ui.control.NumericEditField	47	温盐比 ω：−5 温度主导，趋近 0 盐度主导（Nikishov 谱适用范围 [−5, 0)）
+00_chrome	visible	matlab.ui.control.Label	11	接收孔径半径 (mm)
+00_chrome	visible	matlab.ui.control.Label	14	“1”电平接收功率 (µW)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	37	输入时间平均的“1”电平。比特等概且关断功率为零时，比特平均功率为其一半。
+00_chrome	visible	matlab.ui.control.Label	11	噪声 RMS (µA)
+00_chrome	visible	matlab.ui.control.Label	9	响应度 (A/W)
+00_chrome	visible	matlab.ui.control.Label	4	耦合效率
+00_chrome	visible	matlab.ui.control.Label	6	衰落分布模型
+00_chrome	visible	matlab.ui.control.DropDown	2	自动
+00_chrome	visible	matlab.ui.control.Button	8	▶ 计算湍流统计
+00_chrome	visible	matlab.ui.control.Button	11	读取当前信道与接收参数
+00_chrome	tab	matlab.ui.container.Tab	6	衰落概率密度
+00_chrome	tab	matlab.ui.container.Tab	9	湍流 BER 分析
+00_chrome	visible	matlab.ui.container.Panel	7	传输距离与水体
+00_chrome	visible	matlab.ui.container.Panel	13	颗粒和气泡怎样改变散射方向
+00_chrome	visible	matlab.ui.container.Panel	9	湍流强度与温盐条件
+00_chrome	visible	matlab.ui.container.Panel	8	相位屏的横向移动
+00_chrome	visible	matlab.ui.container.Panel	8	尺度分布与归一化
+00_chrome	visible	matlab.ui.container.Panel	7	椭球尺度与方向
+00_chrome	visible	matlab.ui.container.Panel	9	空间网格与光场时序
+00_chrome	visible	matlab.ui.container.Panel	10	相位屏离散与低频补偿
+00_chrome	visible	matlab.ui.container.Panel	8	光子包与随机重复
+00_chrome	visible	matlab.ui.container.Panel	6	散射光晕估计
+00_chrome	visible	matlab.ui.container.Panel	11	运行方式与波动随机种子
+00_chrome	visible	matlab.ui.container.Panel	9	同条件对照与参数表
+00_chrome	visible	matlab.ui.control.UIAxes	29	联合光斑 (W/m²) | x (mm) | y (mm)
+00_chrome	visible	matlab.ui.control.UIAxes	28	相机观测 (电子数) | x (mm) | y (mm)
+00_chrome	visible	matlab.ui.control.UIAxes	27	孔径接收功率 | 时间 (s) | 接收功率 (µW)
+00_chrome	visible	matlab.ui.control.UIAxes	26	弹道光斑质心轨迹 | x (mm) | y (mm)
+00_chrome	visible	matlab.ui.control.UIAxes	44	局部 · 第 3 帧 · 0.08 s · 滤波保护 | x (mm) | y (mm)
+00_chrome	visible	matlab.ui.control.UIAxes	20	半径 3 mm |  | 功率 (µW)
+00_chrome	visible	matlab.ui.control.UIAxes	31	半径 0.55 mm | 信道时间 (s) | 功率 (µW)
+00_chrome	visible	matlab.ui.control.UIAxes	8	 |  | 发送
+00_chrome	visible	matlab.ui.control.UIAxes	25	 | 所选帧内的时间 (µs) | 电流 (µA)
+00_chrome	visible	matlab.ui.control.UIAxes	49	接收“1”电平 4.1 µW · 比特均值 2.05 µW · 等效高斯噪声 | 方案 | BER
+00_chrome	visible	matlab.ui.control.Label	27	粉 + 无噪光心    白 × 指令    白圈 孔径
+00_chrome	tooltip	matlab.ui.control.Label	50	无噪整窗光心 (0.127, -0.285) mm，指令位置 (0.130, -0.291) mm。
+00_chrome	visible	matlab.ui.control.CheckBox	4	显示全窗
+00_chrome	tooltip	matlab.ui.control.CheckBox	14	局部视图围绕光轴和指令孔径。
+00_chrome	visible	matlab.ui.control.Label	38	半径 3 mm   ·   滤波保护   ·   本帧指向误差 6.8 µm
+00_chrome	visible	matlab.ui.control.Table	35	方法 | 本帧 µW | 本帧错数 | 本帧 BER | 全段 BER
+00_chrome	visible	matlab.ui.control.Label	53	本帧统计 39872 个数据比特，波形片段 24 比特中判错 0 个。当前方法汇总 2 个滤波保护有效帧。
+00_chrome	visible	matlab.ui.control.Label	14	半径 3 mm · 滤波保护
+00_chrome	visible	matlab.ui.control.Button	12	用当前孔径与对准方法计算
+00_chrome	visible	matlab.ui.control.Table	20	统计项目 | 误码率 | 错误 / 总数
+00_chrome	visible	matlab.ui.control.Label	13	使用当前案例逐帧孔径功率。
+00_chrome	tooltip	matlab.ui.control.Label	13	使用当前案例逐帧孔径功率。
+00_chrome	visible	matlab.ui.control.Table	33	水体 | 孔径(mm) | 最大距离(m) | 消光系数(m⁻¹)
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	visible	matlab.ui.control.DropDown	3	OOK
+00_chrome	visible	matlab.ui.control.DropDown	5	主接收孔径
+00_chrome	visible	matlab.ui.control.Button	9	静态时延与链路误码
+00_chrome	visible	matlab.ui.control.Button	9	跟踪与重捕基线对照
+00_chrome	visible	matlab.ui.control.Button	9	导出模拟光斑数据集
+00_chrome	visible	matlab.ui.control.Button	9	载入真实视频或记录
+00_chrome	visible	matlab.ui.control.Button	8	对照两个仿真记录
+00_chrome	visible	matlab.ui.control.Button	11	运行或续跑完整仿真批次
+00_chrome	visible	matlab.ui.control.Button	4	停止批次
+00_chrome	visible	matlab.ui.control.Label	12	CIR 采用居中固定圆孔
+00_chrome	visible	matlab.ui.control.Label	13	通信速率来自案例接收端配置
+00_chrome	visible	matlab.ui.control.TextArea	25	研究工具使用「光斑与功率」页最近选择的工况和种子。
+00_chrome	visible	matlab.ui.control.Table	8	numbered
+00_chrome	visible	matlab.ui.control.Label	10	光强调制与软判决译码
+00_chrome	visible	matlab.ui.control.Label	4	调制方式
+00_chrome	visible	matlab.ui.control.DropDown	3	OOK
+00_chrome	tooltip	matlab.ui.control.DropDown	38	各方式平均发射光功率相同。DCO-OFDM 用直流偏置形成可发射的非负光强。
+00_chrome	visible	matlab.ui.control.Label	4	纠错编码
+00_chrome	visible	matlab.ui.control.DropDown	3	未编码
+00_chrome	tooltip	matlab.ui.control.DropDown	34	RS 为硬判决代数译码；Turbo 与 LDPC 为软判决迭代译码。
+00_chrome	visible	matlab.ui.control.Label	4	孔径半径
+00_chrome	visible	matlab.ui.control.DropDown	4	3 mm
+00_chrome	tooltip	matlab.ui.control.DropDown	14	从当前案例的实际孔径中选择。
+00_chrome	visible	matlab.ui.control.Label	10	净速率 (Mb/s)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	26	每秒传输的信息位数。可在回放前调整，初始值取自案例。
+00_chrome	visible	matlab.ui.control.Label	4	信息块数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	77	每块信息位：未编码与 Turbo 1024、RS 1784、LDPC 32400。零误码时请结合实际统计位数解读。LDPC 每块译码约 30–80 ms。
+00_chrome	visible	matlab.ui.control.Label	4	通信种子
+00_chrome	tooltip	matlab.ui.control.NumericEditField	19	控制本次链路回放的信息位和接收机噪声。
+00_chrome	visible	matlab.ui.control.Button	9	运行调制与译码回放
+00_chrome	visible	matlab.ui.control.UIAxes	18	发射光功率 |  | 功率 (mW)
+00_chrome	visible	matlab.ui.control.UIAxes	26	接收电流 | 块内时间 (µs) | 电流 (µA)
+00_chrome	visible	matlab.ui.control.TextArea	21	先运行物理仿真或载入含静态孔径数据的结果。
+00_chrome	visible	matlab.ui.control.Table	23	统计对象 | 错误数 | 统计总数 | 错误率
+00_chrome	visible	matlab.ui.control.Label	8	传播距离 (m)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	90	从发射面到接收面的传播距离。 / 距离同时影响衍射、吸收、散射路径和湍流传播。可填 0.01–1000 m。远距离时接收面束半径须不超过窗口宽度的一半，可先用「信道派生量」查看束半径。
+00_chrome	visible	matlab.ui.control.Label	5	水体折射率
+00_chrome	tooltip	matlab.ui.control.NumericEditField	45	水体的折射率，参与波长换算和颗粒相对折射率。 / 无量纲。手动填写，与吸收和散射系数各自独立。
+00_chrome	visible	matlab.ui.control.Label	10	快速设定 a 和 b
+00_chrome	visible	matlab.ui.control.DropDown	6	选择水体预设
+00_chrome	tooltip	matlab.ui.control.DropDown	41	把一组水体吸收和散射系数填入输入框。 / 预设只填写 a 和 b，应用后仍可分别调整。
+00_chrome	visible	matlab.ui.control.Label	12	吸收系数 a (m⁻¹)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	43	单位光程上的吸收损失。 / 弹道光包含 exp(−aL)，蒙特卡洛分量沿实际光程计算吸收。
+00_chrome	visible	matlab.ui.control.Label	12	散射系数 b (m⁻¹)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	53	描述单位光程中的颗粒散射概率。 / 启用颗粒散射时使用。b 大时直达光衰减更快，散射分布还取决于相函数和孔径。
+00_chrome	visible	matlab.ui.control.Label	4	颗粒散射
+00_chrome	visible	matlab.ui.control.CheckBox	2	启用
+00_chrome	tooltip	matlab.ui.control.CheckBox	72	决定是否启用颗粒散射和对应的弹道消光。 / 关闭时有效 b 为零。开启后可选 Mie、Petzold 或实测相函数。解析预览只保留启用的弹道消光项。
+00_chrome	visible	matlab.ui.control.Label	30	弹道功率乘 exp[−(a+b)L]，散射按实际光程计吸收。
+00_chrome	visible	matlab.ui.control.Button	13	查看束宽、相干尺度与谱参数
+00_chrome	visible	matlab.ui.control.Label	5	颗粒相函数
+00_chrome	visible	matlab.ui.control.DropDown	3	Mie
+00_chrome	tooltip	matlab.ui.control.DropDown	62	控制颗粒散射后方向的概率分布。 / 物理仿真中启用颗粒散射且 b 大于零时使用。Petzold 使用内置表，实测模式需要加载表。
+00_chrome	visible	matlab.ui.control.Label	9	颗粒直径 (µm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	53	单一球形颗粒的直径，影响 Mie 角分布。 / 选择 Mie 且没有粒径分布表时使用。这里填直径，单位 µm。
+00_chrome	visible	matlab.ui.control.Label	7	颗粒折射率实部
+00_chrome	tooltip	matlab.ui.control.NumericEditField	42	颗粒折射率实部，参与 Mie 相函数计算。 / 选择 Mie 时作用于颗粒支路，无量纲。
+00_chrome	visible	matlab.ui.control.Label	9	颗粒折射率虚部幅值
+00_chrome	tooltip	matlab.ui.control.NumericEditField	52	颗粒折射率虚部的幅值，参与 Mie 光学计算。 / 无量纲，填非负幅值。水体沿程吸收仍由吸收系数 a 设置。
+00_chrome	visible	matlab.ui.control.Label	9	气泡的散射系数份额
+00_chrome	tooltip	matlab.ui.control.NumericEditField	50	总散射系数里气泡贡献的份额。 / 取 0–1，0 关闭气泡贡献。填写的是散射系数份额，体积分数另有定义。
+00_chrome	visible	matlab.ui.control.Label	9	气泡直径 (µm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	44	气泡的模型直径，用于计算气泡角分布。 / 仅在气泡散射份额大于零时参与气泡计算，输入 µm。
+00_chrome	visible	matlab.ui.control.Label	5	气泡折射率
+00_chrome	tooltip	matlab.ui.control.NumericEditField	34	气泡折射率，用于计算气泡角分布。 / 气泡散射份额大于零时生效，无量纲。
+00_chrome	visible	matlab.ui.control.Button	8	载入粒径数目分布
+00_chrome	tooltip	matlab.ui.control.Button	51	用多种粒径的散射截面和数目权重计算混合角分布。 / Mie 模式下工作。CSV 两列为直径 m、数目权重。
+00_chrome	visible	matlab.ui.control.Button	8	载入自定义相函数
+00_chrome	tooltip	matlab.ui.control.Button	78	载入自定义颗粒散射角分布。 / 选择实测相函数时使用。CSV 两列为角度 °、密度 sr⁻¹，角度从 0° 递增至 180°。内置 Petzold 使用自带表。
+00_chrome	visible	matlab.ui.control.Label	4	动态湍流
+00_chrome	visible	matlab.ui.control.CheckBox	2	启用
+00_chrome	tooltip	matlab.ui.control.CheckBox	47	让动态相位屏改变弹道光斑的位置、宽度和形状。 / 物理仿真中生效。当前主仿真使用静态平均散射背景。
+00_chrome	visible	matlab.ui.control.Label	15	温度耗散率 χₜ (K²/s)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	55	温度方差耗散率，用来设置 Nikishov 参考谱的强度。 / 单位 K²/s。其他谱型使用这一参考谱做强度匹配。
+00_chrome	visible	matlab.ui.control.Label	15	动能耗散率 ε (m²/s³)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	57	动能耗散率，参与湍流谱和微尺度计算。 / 单位 m²/s³。和黏度 ν 一起决定参考微尺度 (ν³/ε)^(1/4)。
+00_chrome	visible	matlab.ui.control.Label	13	运动黏度 ν (m²/s)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	48	水体运动黏度，参与参考谱高频尺度计算。 / 单位 m²/s。用于 Nikishov 参考谱及其匹配。
+00_chrome	visible	matlab.ui.control.Label	6	温盐参数 ω
+00_chrome	tooltip	matlab.ui.control.NumericEditField	45	表示温度与盐度贡献相对关系的谱参数。 / 当前模型取负值，代码允许 −5 至 −0.0001。
+00_chrome	visible	matlab.ui.control.Button	8	载入沿程湍流剖面
+00_chrome	tooltip	matlab.ui.control.Button	78	随传播深度改变温度方差与动能耗散率。 / CSV 三列为归一化光程 0–1、χₜ K²/s、ε m²/s³。光程从 0 递增至 1，开启湍流后按传播层中点插值。
+00_chrome	visible	matlab.ui.control.Label	24	相位屏改变动态弹道光，散射光晕采用静态平均背景。
+00_chrome	visible	matlab.ui.control.Label	5	冻结流速度
+00_chrome	visible	matlab.ui.control.DropDown	4	分层剖面
+00_chrome	tooltip	matlab.ui.control.DropDown	48	决定冻结相位屏随时间在横截面上怎样移动。 / 分层剖面用程序内置的分层速度。均匀速度用下方 x、y。
+00_chrome	visible	matlab.ui.control.Label	13	均匀速度 x (mm/s)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	43	相位屏在 x 方向的横向速度。 / 仅在选择均匀速度并开启湍流时使用，界面单位 mm/s。
+00_chrome	visible	matlab.ui.control.Label	13	均匀速度 y (mm/s)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	43	相位屏在 y 方向的横向速度。 / 仅在选择均匀速度并开启湍流时使用，界面单位 mm/s。
+00_chrome	visible	matlab.ui.control.Label	16	选择均匀速度后才使用这两个速度。
+00_chrome	visible	matlab.ui.control.Label	4	湍流谱型
+00_chrome	visible	matlab.ui.control.DropDown	13	Nikishov 型海洋谱
+00_chrome	tooltip	matlab.ui.control.DropDown	77	决定相位起伏在不同空间尺度上的强弱。 / 开启湍流后使用。Kolmogorov 和修正 von Kármán 谱按参考结构函数匹配到 Nikishov 型谱。
+00_chrome	visible	matlab.ui.control.Label	6	相位谱归一化
+00_chrome	visible	matlab.ui.control.DropDown	4	二维屏谱
+00_chrome	tooltip	matlab.ui.control.DropDown	49	选择变换后使用的谱归一化定义。 / 二维保持变换后屏谱积分的约定。三维按折射率体谱的变换归一后取切片。
+00_chrome	visible	matlab.ui.control.Label	26	其他谱型以 Nikishov 参考结构函数匹配强度。
+00_chrome	visible	matlab.ui.control.Label	19	相位屏层数和低频补偿在「数值与运行」。
+00_chrome	visible	matlab.ui.control.Label	6	各向异性轴比
+00_chrome	tooltip	matlab.ui.control.NumericEditField	57	轴向与横向尺度之比，用来改变谱的方向性。 / 轴比 1 且椭球横轴尺度为 1 时为原各向同性基准。小于 1 允许压扁。
+00_chrome	visible	matlab.ui.control.Label	6	椭球横轴尺度
+00_chrome	tooltip	matlab.ui.control.NumericEditField	36	设置椭球横轴的尺度比。 / 无量纲。与轴比合用，区分长轴和两个横向轴的尺度。
+00_chrome	visible	matlab.ui.control.Label	9	涡旋轴倾角 (°)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	36	涡旋轴和传播轴 +z 的夹角。 / 0° 平行传播轴，90° 位于横截面内。
+00_chrome	visible	matlab.ui.control.Label	10	横截面方位角 (°)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	42	涡旋轴投影在横截面上的方向。 / 从 +x 朝 +y 测量，轴方向以 180° 为周期。
+00_chrome	visible	matlab.ui.control.Label	22	轴比和横轴尺度均为 1 时是原各向同性基准。
+00_chrome	visible	matlab.ui.control.Label	11	计算窗口宽度 (mm)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	93	模拟光场的横向方窗边长。 / 单位 mm，可填 2–2000 mm。窗口要容纳光斑运动和接收圆孔，接收面束半径不得超过窗口宽度的一半。格距等于窗口宽度除以网格边长，加大窗口时要同时加大网格。
+00_chrome	visible	matlab.ui.control.Label	11	波动网格边长 (像素)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	56	波动光场在 x、y 每轴的网格点数。 / 要求是 48 的整数倍。相同窗口下，点数越大像素越细，计算及存储开销越大。
+00_chrome	visible	matlab.ui.control.Label	6	动态序列帧数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	40	保存多少个动态光场时刻。 / 序列末帧时间为 (帧数−1)/帧率。解析预览生成单帧。
+00_chrome	visible	matlab.ui.control.Label	10	光场帧率 (帧/s)
+00_chrome	tooltip	matlab.ui.control.NumericEditField	44	每秒计算或保存的光场帧数。 / 与冻结流速度一起决定相邻光场间隔。线路比特率另在通信页设置。
+00_chrome	visible	matlab.ui.control.Label	31	格距 = 窗口宽 ÷ 网格边长。光场帧率与通信比特率分别设置。
+00_chrome	visible	matlab.ui.control.Label	5	相位屏层数
+00_chrome	visible	matlab.ui.control.DropDown	2	20
+00_chrome	tooltip	matlab.ui.control.DropDown	56	将传播距离切成多少层进行分步传播。 / 开启湍流时影响传播方向离散精度与耗时。3 或 6 级子谐波要求 160 层。
+00_chrome	visible	matlab.ui.control.Label	5	低频子谐波
+00_chrome	visible	matlab.ui.control.DropDown	3	0 级
+00_chrome	tooltip	matlab.ui.control.DropDown	57	补充 FFT 网格以下未采到的低空间频率。 / 0 级使用原生 FFT，3/6 级增加大尺度相位起伏。开启湍流时使用。
+00_chrome	visible	matlab.ui.control.Label	6	频率单元采样
+00_chrome	visible	matlab.ui.control.DropDown	3	中心值
+00_chrome	tooltip	matlab.ui.control.DropDown	43	选择用频域格点的中心值或小区域平均值代表该格。 / 开启湍流时使用。它影响离散谱求积方式。
+00_chrome	visible	matlab.ui.control.Label	27	开启湍流时使用。3 或 6 级子谐波要求 160 层。
+00_chrome	visible	matlab.ui.control.Label	6	散射起始种子
+00_chrome	tooltip	matlab.ui.control.NumericEditField	40	用于复现蒙特卡洛散射采样的起始种子。 / 物理仿真开启颗粒散射且 b 大于零时有效。
+00_chrome	visible	matlab.ui.control.Label	5	散射种子数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	42	计算散射均值和统计误差的随机种子数。 / 多种子有助于估计采样不确定性，并增加总计算量。
+00_chrome	visible	matlab.ui.control.Label	8	每种子父光子包数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	50	每个散射种子发射的父光子包数。 / 影响统计精度和耗时。这里是数值抽样数量，实际发射光功率在发射端设置。
+00_chrome	visible	matlab.ui.control.Label	17	光子包数量影响统计误差和运行时长。
+00_chrome	visible	matlab.ui.control.Label	8	启用混合 NEE
+00_chrome	visible	matlab.ui.control.CheckBox	2	启用
+00_chrome	tooltip	matlab.ui.control.CheckBox	55	在散射事件处对朝接收区的方向额外采样，用于光晕估计。 / 需启用散射。双孔径的普通 MC 独立接收功率统计仍保留。
+00_chrome	visible	matlab.ui.control.Label	10	每次碰撞的提议方向数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	51	混合 NEE 每次散射碰撞抽取的候选方向数。 / 只在混合 NEE 打开时使用。增大此值通常增加运行时间。
+00_chrome	visible	matlab.ui.control.Label	28	提议方向只用于 NEE，普通 MC 独立统计双孔径功率。
+00_chrome	visible	matlab.ui.control.Label	4	计算模式
+00_chrome	visible	matlab.ui.control.DropDown	4	物理仿真
+00_chrome	tooltip	matlab.ui.control.DropDown	52	选择完整物理仿真或快速解析预览。 / 物理仿真按开关运行湍流和颗粒散射。预览生成单帧理想高斯光斑与弹道消光。
+00_chrome	visible	matlab.ui.control.Label	6	波动起始种子
+00_chrome	tooltip	matlab.ui.control.NumericEditField	43	用于复现相位屏随机实现的起始种子。 / 相同配置和种子可复算。同一帧序列中的时刻仍然相关。
+00_chrome	visible	matlab.ui.control.Label	5	波动种子数
+00_chrome	tooltip	matlab.ui.control.NumericEditField	41	独立波动种子的数量。 / 使用从起始种子开始的连续编号。关闭湍流或使用预览时只算一个。
+00_chrome	visible	matlab.ui.control.Label	19	解析预览：单帧理想高斯光束与弹道消光。
+00_chrome	visible	matlab.ui.control.CheckBox	4	强制重算
+00_chrome	tooltip	matlab.ui.control.CheckBox	45	跳过本地缓存，重新计算相匹配的波动场和散射背景。 / 通常在需要重新验证计算或测量耗时时使用。
+00_chrome	visible	matlab.ui.control.Button	17	对照 0 / 3 / 6 级子谐波
+00_chrome	tooltip	matlab.ui.control.Button	56	对照 0、3、6 级低频补偿的三个结果。 / 需要物理仿真、开启湍流并使用 160 层。三个模式使用同一套其他设置。
+00_chrome	visible	matlab.ui.control.Button	4	保存参数
+00_chrome	visible	matlab.ui.control.Button	9	清除已载入的参数表
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	visible	matlab.ui.control.UIAxes	48	BER vs 距离（孔径 0.55 mm，P_tx=100 mW） | 距离 (m) | BER
+00_chrome	visible	matlab.ui.control.UIAxes	60	BER 参考功率 · 3.00 mm 半径 · BER 0.0038 | 距离 (m) | “1”电平发射功率 (mW)
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	visible	matlab.ui.control.UIAxes	46	弱起伏 衰落分布（lognormal，σ_R²=0.32） | 归一化光强 h | 概率密度
+00_chrome	visible	matlab.ui.control.UIAxes	47	BER vs 湍流强度（χ_t 扫描） | 温度耗散率 χ_t (K²/s) | 平均 BER
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	显示更多
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	刷亮数据
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	数据提示
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	4	三维旋转
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	平移
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	放大
+00_chrome	tooltip	matlab.ui.controls.ToolbarStateButton	2	缩小
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	4	还原视图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	3	另存为
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	5	复制为图像
+00_chrome	tooltip	matlab.ui.controls.ToolbarPushButton	6	复制为向量图

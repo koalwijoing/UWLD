@@ -1,0 +1,12 @@
+# 历史界面验收脚本：在临时副本中运行（run_legacy.m），改后 = 当前界面，改前 = 界面改动前的代码副本
+LEGACY after 参数分类界面验收_20261128/verify_parameter_organization.m: PASS
+LEGACY after 接收机与BER专项_20261128/verify_ber_interface.m: PASS
+LEGACY after 各向异性与Málaga验收_20261128/verify_ui.m: FAIL at line 34 — 断言失败。
+LEGACY after 项目整改验收_20261128/verify_repair_gui.m: PASS
+LEGACY before 参数分类界面验收_20261128/verify_parameter_organization.m: PASS
+LEGACY before 接收机与BER专项_20261128/verify_ber_interface.m: PASS
+LEGACY before 各向异性与Málaga验收_20261128/verify_ui.m: FAIL at line 34 — 断言失败。
+LEGACY before 项目整改验收_20261128/verify_repair_gui.m: PASS
+# verify_ui.m 第 34 行失败原因（probe_malaga.m 复现第 1–33 行后读取 Málaga 摘要）
+PROBE E:\UWLD: 样本闪烁 0.004471，低于当前 Málaga 搜索范围下限 0.0708。在当前范围下不适用。 / 参考：同孔径、各向同性平面波的闪烁指数 0.1931
+PROBE C:\Users\qq226\AppData\Local\Temp\aud\gui\src_before: 样本闪烁 0.004471，低于当前 Málaga 搜索范围下限 0.0708。在当前范围下不适用。 / 同孔径各向同性平面波闪烁参考 0.1931。

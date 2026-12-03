@@ -1,0 +1,40 @@
+page                                     chars before   after  long texts before  after
+analysis_BER_方案                                   229     142                  2      0
+analysis_Málaga_拟合                                 95      99                  1      1
+analysis_湍流统计-湍流_BER_分析                            47      47                  0      0
+analysis_湍流统计-衰落概率密度                               46      41                  0      0
+analysis_研究工具-案例研究                                125     123                  1      1
+analysis_研究工具-调制与编码                               147     144                  0      0
+analysis_距离与功率-BER_vs_距离                           48      48                  0      0
+analysis_距离与功率-最低发射功率                              60      60                  0      0
+analysis_距离与功率-最大链路距离                              33      33                  0      0
+results_光斑与功率                                     521     390                  3      2
+results_接收波形回放                                    534     492                  4      3
+results_跟踪与误码对照                                   281     221                  2      1
+setup_信道-水体与散射                                    194     160                  1      0
+setup_信道-湍流与运动                                    155     112                  0      0
+setup_信道-谱型与方向性                                   140      63                  1      0
+setup_参数说明                                        190     190                  4      4
+setup_发射端                                         170      97                  1      0
+setup_接收光学                                        117      60                  1      0
+setup_数值与运行-波动采样                                  139     100                  2      0
+setup_数值与运行-蒙特卡洛                                   98      51                  1      0
+setup_数值与运行-运行与复现                                  92      85                  0      0
+setup_通信与噪声                                       239     132                  3      0
+SUM analysis                                      830     737                  4      2   chars -11%
+SUM TOTAL                                        3700    2890                 27     12   chars -22%
+SUM results                                      1336    1103                  9      6   chars -17%
+SUM setup                                        1534    1050                 14      4   chars -32%
+--- longest labels/text areas, after
+99 results_光斑与功率 光斑质心漂移 RMS 17.8 µm · 光斑半径 x/y 2.89 / 2.86 mm / 光晕随光束平移 · 散射图统计误差 97.9%（宜低于 10%） / 定位参考：弹道质心 · 用时 5.56 s
+59 results_接收波形回放 相机 25 帧/s · OOK 1 Mb/s · 噪声 2 µA RMS · 响应度 0.3 A/W · 耦合 0.8
+53 analysis_Málaga_拟合 Málaga 拟合至少需要 20 个正功率帧。 / 参考：同孔径、各向同性平面波的闪烁指数 0.01044
+48 results_接收波形回放 本帧 39872 个数据比特；图中 24 个比特判错 0 个。本方式累计 2 个滤波保护有效帧。
+46 setup_参数说明 $\lambda_{\mathrm{water}}=\frac{\lambda_0}{n}$
+41 setup_参数说明 填写真空波长。水中波长由程序按折射率换算。当前模型的吸收和散射系数仍用你填入的值。
+39 setup_参数说明 λ₀ 是真空波长，n 是水体折射率。所得水中波长用于波动传播和 Mie 散射。
+35 results_光斑与功率 定位误差 0.211 px（全窗质心）· 0.0302 px（连通域）
+30 results_接收波形回放 半径 3 mm · 滤波保护 · 本帧指向误差 6.8 µm
+30 analysis_研究工具-案例研究 这些工具使用「仿真结果 → 光斑与功率」中选定的结果和种子。
+28 results_跟踪与误码对照 三种对准方式从第 2 帧起逐帧比较，接收机设置取自案例。
+26 setup_参数说明 点击参数行，在表格下方查看说明、计算公式和符号含义。

@@ -1,0 +1,15 @@
+# gui_check.m 输出（MATLAB 控制台为 GBK，² 与 µ 显示为 ?；界面中显示正常，见截图）
+A parameter controls with help tooltip: 73/73
+B collect(): defaults identical 1, after 15 edits identical 1
+C greying (vx, comparison radius, directions): default off/on/on | toggled on/off/off | back off/on/on
+D sampling readout after window 48 mm, grid 192: "格距 0.25 mm · 序列时长 0.36 s"
+D CSV buttons: 4 (载入 CSV…)
+D force checkbox text "启用", tooltip has detail 1
+E run: status "仿真已完成"; power table 2x4 first row 3 mm | 64.41 | 0.00793 | 1.52e-08
+E tracking and BER table rows 6
+E receiver replay table 4x5, all cells text 1
+E BER table rows 5; turbulence summary found 1, first line "湍流强度：弱起伏（平面波 Rytov 方差 σ_R? = 0.32）"
+E Málaga summary: 样本闪烁 1.515e-08，低于当前 Málaga 搜索范围下限 0.0708。在当前范围下不适用。 / 参考：同孔径、各向同性平面波的闪烁指数 0.01044
+E research: CIR rows 2, tracking comparison rows 8
+E modem rows 3, status lines 3: OOK · 未编码 · 孔径半径 3 mm / 速率：净 1 Mb/s · 线路 1 Mb/s · 采样 1 MS/s / 功率：发射均值 0.5098 mW · 峰值 1 mW · 接收均值 32.88 ?W
+GUI CHECK all pass 1

@@ -9,28 +9,45 @@ modem = uitab(pages,'Title','调制与编码','Tag','uwld_modem_tab');
 refresh_modem = modem_page(modem,get_state,C);
 pages.SelectionChangedFcn = @select_page;
 layout = uigridlayout(existing,[1 2],'ColumnWidth',{285,'1x'},'Padding',[12 10 12 10]);
-left = uigridlayout(layout,[11 1],'RowHeight',[repmat({32},1,11)], ...
+left = uigridlayout(layout,[12 2],'ColumnWidth',{52,'1x'}, ...
+    'RowHeight',{22,30,30,32,6,22,32,32,32,32,32,32},'RowSpacing',6, ...
     'Scrollable','on','BackgroundColor',C.panel,'Padding',[6 8 6 8]);
 right = uigridlayout(layout,[2 1],'RowHeight',{112,'1x'},'Padding',[0 0 0 0]);
 notes = uitextarea(right,'Editable','off','Value', ...
-    {'研究工具使用「光斑与功率」页最近选择的工况和种子。'});
+    {'这些工具使用「仿真结果 → 光斑与功率」中选定的结果和种子。'});
 view = uitable(right,'Tag','uwld_research_table');
 buttons = gobjects(0);
 cancelled = false;
-modulation = uidropdown(left,'Items',{'OOK','2-PPM'},'Tag','uwld_cir_modulation');
-radius = uidropdown(left,'Items',{'主接收孔径','对照接收孔径'},'ItemsData',[1 2]);
-add_button('静态时延与链路误码',@run_cir,'uwld_cir_run');
-add_button('跟踪与重捕基线对照',@run_tracking,'uwld_guarded_compare');
-add_button('导出模拟光斑数据集',@export_dataset,'uwld_make_dataset');
-add_button('载入真实视频或记录',@read_measurement,'uwld_read_measurement');
-add_button('对照两个仿真记录',@compare_cases,'uwld_compare_cases');
-add_button('运行或续跑完整仿真批次',@run_batch,'uwld_batch_cases');
-stop = uibutton(left,'Text','停止批次','Enable','off','ButtonPushedFcn',@stop_batch);
-uilabel(left,'Text','CIR 采用居中固定圆孔','FontColor',C.mute);
-uilabel(left,'Text','通信速率来自案例接收端配置','FontColor',C.mute);
+heading(1,'静态信道与误码');
+modulation = labeled(2,'调制',uidropdown(left,'Items',{'OOK','2-PPM'},'Tag','uwld_cir_modulation'));
+radius = labeled(3,'孔径',uidropdown(left,'Items',{'主接收孔径','对照接收孔径'},'ItemsData',[1 2]));
+add_button(4,'计算静态时延与误码',@run_cir,'uwld_cir_run');
+buttons(end).Tooltip = '用居中固定圆孔的静态信道计算时延抽头和误码。通信速率取自案例的接收端设置。';
+heading(6,'跟踪、数据集与批次');
+add_button(7,'跟踪与重捕基线对照',@run_tracking,'uwld_guarded_compare');
+add_button(8,'导出模拟光斑数据集',@export_dataset,'uwld_make_dataset');
+add_button(9,'载入真实视频或记录',@read_measurement,'uwld_read_measurement');
+add_button(10,'对照两个仿真记录',@compare_cases,'uwld_compare_cases');
+add_button(11,'运行或续跑仿真批次',@run_batch,'uwld_batch_cases');
+stop = uibutton(left,'Text','停止批次','Enable','off','ButtonPushedFcn',@stop_batch, ...
+    'BackgroundColor',C.white,'FontColor',C.err);
+stop.Layout.Row = 12; stop.Layout.Column = [1 2];
 
-    function add_button(caption,callback,tag)
-        b = uibutton(left,'Text',caption,'ButtonPushedFcn',callback,'Tag',tag);
+    function heading(row,text)
+        h = uilabel(left,'Text',text,'FontWeight','bold','FontColor',C.text);
+        h.Layout.Row = row; h.Layout.Column = [1 2];
+    end
+
+    function w = labeled(row,text,w)
+        caption = uilabel(left,'Text',text,'FontColor',C.mute);
+        caption.Layout.Row = row; caption.Layout.Column = 1;
+        w.Layout.Row = row; w.Layout.Column = 2;
+    end
+
+    function add_button(row,caption,callback,tag)
+        b = uibutton(left,'Text',caption,'ButtonPushedFcn',callback,'Tag',tag, ...
+            'BackgroundColor',C.white,'FontColor',C.accent);
+        b.Layout.Row = row; b.Layout.Column = [1 2];
         buttons(end+1) = b;
     end
 
@@ -207,7 +224,7 @@ layout = uigridlayout(parent,[1 2],'ColumnWidth',{300,'1x'}, ...
 form = uigridlayout(layout,[8 2],'ColumnWidth',{88,'1x'}, ...
     'RowHeight',{30,31,31,31,31,31,31,38},'Scrollable','on', ...
     'Padding',[7 6 7 6],'RowSpacing',7,'BackgroundColor',C.panel);
-heading = uilabel(form,'Text','光强调制与软判决译码','FontWeight','bold','FontColor',C.text);
+heading = uilabel(form,'Text','调制与纠错编码','FontWeight','bold','FontColor',C.text);
 heading.Layout.Column = [1 2];
 uilabel(form,'Text','调制方式');
 mode = uidropdown(form,'Items',{'OOK','4-PAM','8-PAM','2-PPM','4-PPM','8-PPM','16-PPM', ...
@@ -304,11 +321,14 @@ title(rx,'接收电流'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µ
             plot(rx,t_us,1e6*x.rx_preview_a,'Color',C.series(3,:));
             title(tx,'发射光功率 · 首块样值'); ylabel(tx,'功率 (mW)'); grid(tx,'on');
             title(rx,'接收电流 · 同一时段'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µs)'); grid(rx,'on');
-            status.Value = {sprintf('%s · %s · 半径 %.5g mm · 净速率 %.5g Mb/s · 线路 %.5g Mb/s · 采样 %.5g MS/s', ...
-                x.modulation,fec.Items{strcmp(fec.ItemsData,fec.Value)},x.radius_m*1e3, ...
+            status.Value = {sprintf('%s · %s · 孔径半径 %.4g mm', ...
+                x.modulation,fec.Items{strcmp(fec.ItemsData,fec.Value)},x.radius_m*1e3), ...
+                sprintf('速率：净 %.4g Mb/s · 线路 %.4g Mb/s · 采样 %.4g MS/s', ...
                 x.net_rate_bps/1e6,x.line_rate_bps/1e6,x.sample_rate_hz/1e6), ...
-                sprintf('发射均值 %.5g mW · 峰值 %.5g mW · 接收均值 %.5g µW · 噪声带宽为案例的 %.4g 倍 · 种子 %u', ...
-                1e3*x.tx_mean_w,1e3*x.tx_peak_w,1e6*x.rx_mean_w,x.noise_bandwidth_ratio,x.seed),char(x.scope)};
+                sprintf('功率：发射均值 %.4g mW · 峰值 %.4g mW · 接收均值 %.4g µW', ...
+                1e3*x.tx_mean_w,1e3*x.tx_peak_w,1e6*x.rx_mean_w)};
+            status.Tooltip = sprintf('%s\n噪声带宽为案例的 %.4g 倍 · 种子 %u', ...
+                char(x.scope),x.noise_bandwidth_ratio,x.seed);
         catch err
             status.Value = {err.message};
         end

@@ -1,0 +1,1111 @@
+--- a/uwld_app.m
++++ b/uwld_app.m
+@@ -25,6 +25,8 @@
+ parameter_help = uwld_parameter_help();
+ parameter_labels = struct();
+ extra_profiles = struct();
++profile_buttons = struct();
++sampling_readout = [];
+ analysis_geometry = [];
+ analysis_nu = defaults.nu;
+ 
+@@ -91,21 +93,18 @@
+ experiments_tab = uitab(analysis_views,'Title','研究工具');
+ 
+ % ════════════════════════════════════════════════════════════
+-% 发射端
+-g = sheet(src,6);
+-g1 = form(g,'激光与光束',5,C);
++% 发射端（各参数的含义与公式见悬停提示和「参数说明」页）
++g = sheet(src,5);
++g1 = form(g,'激光与光束',3,C);
+ number(g1,1,'真空波长 (nm)','wavelength_m',1e-9,C);
+ number(g1,2,'“1”电平发射功率 (mW)','input_w',1e-3,C);
+ number(g1,3,'束腰半径 (mm)','waist_m',1e-3,C);
+-note(g1,4,'等概率 OOK：比特平均发射功率是“1”电平的一半。',C);
+-note(g1,5,'瑞利距离 z_R = π n w₀² / λ₀',C);
+-g2 = form(g,'发射位置与指向',6,C);
+-number(g2,1,'发射位置 x (mm)','source_x_m',1e-3,C);
+-number(g2,2,'发射位置 y (mm)','source_y_m',1e-3,C);
+-number(g2,3,'发射倾角 x (mrad)','tilt_x_rad',1e-3,C);
+-number(g2,4,'发射倾角 y (mrad)','tilt_y_rad',1e-3,C);
+-profile_button(g2,5,'载入时变平台指向','pointing_series');
+-note(g2,6,'动态指向改变弹道光，散射背景使用起始指向。',C);
++g2 = form(g,'发射位置与指向',5,C);
++number(g2,1,'位置 x (mm)','source_x_m',1e-3,C);
++number(g2,2,'位置 y (mm)','source_y_m',1e-3,C);
++number(g2,3,'倾角 x (mrad)','tilt_x_rad',1e-3,C);
++number(g2,4,'倾角 y (mrad)','tilt_y_rad',1e-3,C);
++profile_button(g2,5,'时变平台指向','pointing_series');
+ 
+ % 信道
+ channel_views = uitabgroup(page_content(chan));
+@@ -113,108 +112,99 @@
+ motion_tab = uitab(channel_views,'Title','湍流与运动');
+ spectrum_tab = uitab(channel_views,'Title','谱型与方向性');
+ g = sheet(water_tab,9);
+-g1 = form(g,'传输距离与水体',9,C);
++g1 = form(g,'距离与水体',7,C);
+ number(g1,1,'传播距离 (m)','distance_m',1,C);
+ number(g1,2,'水体折射率','water_index',1,C);
+-label_at(g1,3,'快速设定 a 和 b');
++label_at(g1,3,'水体预设');
+ presets = uwld_water_presets();
+-water_choice = uidropdown(g1,'Items',[{'选择水体预设'}, {presets.name}], ...
+-    'ItemsData',0:numel(presets),'Value',0,'Tag','uwld_water_preset', ...
++water_choice = uidropdown(g1,'Items',[{'选择后填入 a、b'}, {presets.name}], ...
++    'ItemsData',0:numel(presets),'Value',0,'Tag','uwld_water_preset','FontSize',13, ...
+     'BackgroundColor',C.input,'FontColor',C.text,'ValueChangedFcn',@apply_water_preset);
+ water_choice.Layout.Row = 3; water_choice.Layout.Column = 2;
+ register_help(water_choice,'water_preset','水体预设');
+ number(g1,4,'吸收系数 a (m⁻¹)','absorption',1,C);
+ number(g1,5,'散射系数 b (m⁻¹)','scattering',1,C);
+ check(g1,6,'颗粒散射','mie',C);
+-note(g1,7,'弹道功率乘 exp[−(a+b)L]，散射按实际光程计吸收。',C);
+-derived_btn = uibutton(g1,'Text','查看束宽、相干尺度与谱参数', ...
+-    'ButtonPushedFcn',@show_derived,'Tag','uwld_show_derived');
+-derived_btn.Layout.Row=8; derived_btn.Layout.Column=[1 2];
++label_at(g1,7,'接收面束宽等派生量');
++derived_btn = uibutton(g1,'Text','查看','ButtonPushedFcn',@show_derived, ...
++    'Tag','uwld_show_derived','Tooltip','按当前参数估算接收面束半径、湍流尺度和闪烁参考值。');
++style_secondary(derived_btn);
++derived_btn.Layout.Row=7; derived_btn.Layout.Column=2;
+ 
+-g2 = form(g,'颗粒和气泡怎样改变散射方向',9,C);
++g2 = form(g,'散射角分布',9,C);
+ choice(g2,1,'颗粒相函数','phase_kind',{'Mie','Petzold 平均颗粒','自带实测角分布'}, ...
+     {'mie','petzold','measured'},C);
+ number(g2,2,'颗粒直径 (µm)','diameter_m',1e-6,C);
+-number(g2,3,'颗粒折射率实部','particle_n',1,C);
+-number(g2,4,'颗粒折射率虚部幅值','particle_k',1,C);
+-number(g2,5,'气泡的散射系数份额','bubble_fraction',1,C);
++number(g2,3,'颗粒折射率（实部）','particle_n',1,C);
++number(g2,4,'颗粒折射率（虚部）','particle_k',1,C);
++number(g2,5,'气泡占散射的比例','bubble_fraction',1,C);
+ number(g2,6,'气泡直径 (µm)','bubble_diameter_m',1e-6,C);
+ number(g2,7,'气泡折射率','bubble_n',1,C);
+-profile_button(g2,8,'载入粒径数目分布','particle_distribution');
+-profile_button(g2,9,'载入自定义相函数','petzold_table');
++profile_button(g2,8,'粒径分布表','particle_distribution');
++profile_button(g2,9,'自定义相函数表','petzold_table');
+ 
+-g = sheet(motion_tab,7);
+-g1 = form(g,'湍流强度与温盐条件',7,C);
++g = sheet(motion_tab,6);
++g1 = form(g,'湍流强度',6,C);
+ check(g1,1,'动态湍流','turbulence',C);
+ number(g1,2,'温度耗散率 χₜ (K²/s)','chi_t',1,C);
+ number(g1,3,'动能耗散率 ε (m²/s³)','epsilon',1,C);
+ number(g1,4,'运动黏度 ν (m²/s)','nu',1,C);
+-number(g1,5,'温盐参数 ω','omega',1,C);
+-profile_button(g1,6,'载入沿程湍流剖面','phase_profile');
+-note(g1,7,'相位屏改变动态弹道光，散射光晕采用静态平均背景。',C);
+-g2 = form(g,'相位屏的横向移动',4,C);
+-choice(g2,1,'冻结流速度','velocity_mode',{'分层剖面','均匀速度'},{'profile','uniform'},C);
++number(g1,5,'温盐比 ω','omega',1,C);
++profile_button(g1,6,'沿程湍流剖面','phase_profile');
++g2 = form(g,'湍流的横向漂移',3,C);
++choice(g2,1,'漂移速度','velocity_mode',{'分层剖面','均匀速度'},{'profile','uniform'},C);
+ number(g2,2,'均匀速度 x (mm/s)','vx_m_s',1e-3,C);
+ number(g2,3,'均匀速度 y (mm/s)','vy_m_s',1e-3,C);
+-note(g2,4,'选择均匀速度后才使用这两个速度。',C);
+ 
+-g = sheet(spectrum_tab,5);
+-g1 = form(g,'尺度分布与归一化',4,C);
+-choice(g1,1,'湍流谱型','turbulence_spectrum', ...
++g = sheet(spectrum_tab,4);
++g1 = form(g,'湍流谱',2,C);
++choice(g1,1,'谱型','turbulence_spectrum', ...
+     {'Nikishov 型海洋谱','Kolmogorov 谱','修正 von Kármán 谱'}, ...
+     {'nikishov','kolmogorov','von_karman'},C);
+-choice(g1,2,'相位谱归一化','spectrum_normalization', ...
++choice(g1,2,'谱归一化','spectrum_normalization', ...
+     {'二维屏谱','三维体谱切片'},{'screen','volume'},C);
+-note(g1,3,'其他谱型以 Nikishov 参考结构函数匹配强度。',C);
+-note(g1,4,'相位屏层数和低频补偿在「数值与运行」。',C);
+-g2 = form(g,'椭球尺度与方向',5,C);
++g2 = form(g,'涡旋形状与方向',4,C);
+ ratio_field = number(g2,1,'各向异性轴比','anisotropy_ratio',1,C);
+ ratio_field.Limits = [realmin Inf];
+-number(g2,2,'椭球横轴尺度','eddy_transverse_scale',1,C);
++number(g2,2,'横轴尺度比','eddy_transverse_scale',1,C);
+ tilt_field = number(g2,3,'涡旋轴倾角 (°)','eddy_tilt_deg',1,C);
+ tilt_field.Limits = [0 90];
+-number(g2,4,'横截面方位角 (°)','eddy_azimuth_deg',1,C);
+-note(g2,5,'轴比和横轴尺度均为 1 时是原各向同性基准。',C);
++number(g2,4,'涡旋轴方位角 (°)','eddy_azimuth_deg',1,C);
+ 
+ % 接收光学
+-g = sheet(rx,5);
+-g1 = form(g,'收光孔径与视场',5,C);
+-number(g1,1,'主接收孔径半径 (mm)','main_radius_m',1e-3,C);
+-check(g1,2,'启用对照孔径','dual',C);
++g = sheet(rx,4);
++g1 = form(g,'接收孔径',4,C);
++number(g1,1,'主孔径半径 (mm)','main_radius_m',1e-3,C);
++check(g1,2,'对照孔径','dual',C);
+ number(g1,3,'对照孔径半径 (mm)','comparison_radius_m',1e-3,C);
+-number(g1,4,'接收视场半角 (°)','fov_deg',1,C);
+-note(g1,5,'视场角用于散射射线，波动光按圆孔面积积分。',C);
+-g2 = form(g,'光斑结果显示',2,C);
+-choice(g2,1,'光斑显示网格','display',{'半网格，保守重分箱','原生网格'},{'half','native'},C);
+-note(g2,2,'显示网格控制绘图。传播窗口和计算像素在「数值与运行」。',C);
++number(g1,4,'视场半角 (°)','fov_deg',1,C);
++g2 = form(g,'结果显示',1,C);
++choice(g2,1,'光斑显示网格','display',{'半网格（2×2 合并）','原生网格'},{'half','native'},C);
+ 
+ % 通信与噪声
+-g = sheet(comm,9);
+-g1 = form(g,'光电转换与 OOK',7,C);
+-setup_R = number(g1,1,'光电响应度 (A/W)','responsivity_a_w',1,C);
+-setup_eta = number(g1,2,'光路耦合效率','coupling',1,C);
++g = sheet(comm,8);
++g1 = form(g,'光电转换与 OOK',5,C);
++setup_R = number(g1,1,'响应度 (A/W)','responsivity_a_w',1,C);
++setup_eta = number(g1,2,'耦合效率','coupling',1,C);
+ setup_R.Limits = [0.01 2];
+ setup_eta.Limits = [0.01 1];
+ setup_R.ValueChangedFcn = @update_analysis_receiver;
+ setup_eta.ValueChangedFcn = @update_analysis_receiver;
+-note(g1,3,'光电流 = 孔径功率 × 耦合效率 × 响应度；APD 再计倍增。',C);
+-number(g1,4,'线路比特率 (Mb/s)','bit_rate',1e6,C);
+-number(g1,5,'每比特采样数','samples_per_bit',1,C);
+-number(g1,6,'每帧导频比特数','pilot_bits',1,C);
+-note(g1,7,'这些参数用于 OOK 和 LDPC 回放及相关分析。',C);
+-g2 = form(g,'接收机判决噪声',9,C);
+-choice(g2,1,'判决噪声模型','noise_model',{'等效高斯 RMS','物理噪声'},{'equivalent','physical'},C);
++number(g1,3,'线路比特率 (Mb/s)','bit_rate',1e6,C);
++number(g1,4,'每比特采样数','samples_per_bit',1,C);
++number(g1,5,'每帧导频比特数','pilot_bits',1,C);
++g2 = form(g,'判决噪声',8,C);
++choice(g2,1,'噪声模型','noise_model',{'等效高斯 RMS','物理噪声'},{'equivalent','physical'},C);
+ fields.noise_model.widget.ValueChangedFcn = @update_analysis_receiver;
+-setup_noise = number(g2,2,'等效判决噪声 RMS (µA)','decision_noise_rms_a',1e-6,C);
++setup_noise = number(g2,2,'噪声 RMS (µA)','decision_noise_rms_a',1e-6,C);
+ setup_noise.Limits = [1e-9 1e9];
+ setup_noise.ValueChangedFcn = @update_analysis_receiver;
+-number(g2,3,'单边等效噪声带宽 (MHz)','noise_bandwidth_hz',1e6,C);
++number(g2,3,'噪声带宽 (MHz)','noise_bandwidth_hz',1e6,C);
+ number(g2,4,'热噪声密度 (pA/√Hz)','thermal_density_a_sqrt_hz',1e-12,C);
+-number(g2,5,'探测前背景光功率 (µW)','background_power_w',1e-6,C);
+-number(g2,6,'初级暗电流 (nA)','dark_current_a',1e-9,C);
++number(g2,5,'背景光功率 (µW)','background_power_w',1e-6,C);
++number(g2,6,'暗电流 (nA)','dark_current_a',1e-9,C);
+ number(g2,7,'APD 增益','apd_gain',1,C);
+ number(g2,8,'APD 过量噪声因子','apd_excess_factor',1,C);
+-note(g2,9,'仅所选模型的输入可编辑。相机信号档在结果页单独选择。',C);
+ 
+ % 数值与运行
+ numeric_views = uitabgroup(page_content(advanced));
+@@ -222,48 +212,54 @@
+ scatter_tab = uitab(numeric_views,'Title','蒙特卡洛');
+ run_tab = uitab(numeric_views,'Title','运行与复现');
+ g = sheet(wave_tab,5);
+-g1 = form(g,'空间网格与光场时序',5,C);
+-number(g1,1,'计算窗口宽度 (mm)','window_m',1e-3,C);
+-number(g1,2,'波动网格边长 (像素)','grid',1,C);
+-number(g1,3,'动态序列帧数','frames',1,C);
+-number(g1,4,'光场帧率 (帧/s)','fps',1,C);
+-note(g1,5,'格距 = 窗口宽 ÷ 网格边长。光场帧率与通信比特率分别设置。',C);
+-g2 = form(g,'相位屏离散与低频补偿',4,C);
++g1 = form(g,'网格与帧',5,C);
++number(g1,1,'计算窗口 (mm)','window_m',1e-3,C);
++number(g1,2,'网格点数（每边）','grid',1,C);
++number(g1,3,'帧数','frames',1,C);
++number(g1,4,'帧率 (帧/s)','fps',1,C);
++sampling_readout = uilabel(g1,'FontColor',C.mute,'FontSize',12,'Tag','uwld_sampling_readout');
++sampling_readout.Layout.Row = 5; sampling_readout.Layout.Column = [1 2];
++for sampling_key = ["window_m","grid","frames","fps"]
++    fields.(sampling_key).widget.ValueChangedFcn = @(~,~) update_sampling();
++end
++g2 = form(g,'相位屏',4,C);
+ choice(g2,1,'相位屏层数','layers',{'20','40','80','160'},[20 40 80 160],C);
+ choice(g2,2,'低频子谐波','subharmonic_levels',{'0 级','3 级','6 级'},[0 3 6],C);
+-choice(g2,3,'频率单元采样','spectral_cell_sampling', ...
++choice(g2,3,'谱格采样','spectral_cell_sampling', ...
+     {'中心值','面积平均'},{'center','area'},C);
+-note(g2,4,'开启湍流时使用。3 或 6 级子谐波要求 160 层。',C);
++note(g2,4,'3 级和 6 级子谐波需要 160 层。',C);
+ 
+-g = sheet(scatter_tab,4);
+-g1 = form(g,'光子包与随机重复',4,C);
++g = sheet(scatter_tab,3);
++g1 = form(g,'光子包与种子',3,C);
+ number(g1,1,'散射起始种子','mc_seed',1,C);
+ number(g1,2,'散射种子数','mc_count',1,C);
+-number(g1,3,'每种子父光子包数','packets',1,C);
+-note(g1,4,'光子包数量影响统计误差和运行时长。',C);
+-g2 = form(g,'散射光晕估计',3,C);
+-check(g2,1,'启用混合 NEE','nee',C);
+-number(g2,2,'每次碰撞的提议方向数','directions',1,C);
+-note(g2,3,'提议方向只用于 NEE，普通 MC 独立统计双孔径功率。',C);
++number(g1,3,'每个种子的光子包数','packets',1,C);
++g2 = form(g,'光晕估计（NEE）',2,C);
++check(g2,1,'混合 NEE','nee',C);
++number(g2,2,'每次碰撞的方向数','directions',1,C);
+ 
+-g = sheet(run_tab,5);
+-g1 = form(g,'运行方式与波动随机种子',5,C);
++g = sheet(run_tab,4);
++g1 = form(g,'运行方式',4,C);
+ choice(g1,1,'计算模式','mode',{'物理仿真','解析预览'},{'physics','preview'},C);
+ number(g1,2,'波动起始种子','wave_seed',1,C);
+ number(g1,3,'波动种子数','wave_count',1,C);
+-note(g1,4,'解析预览：单帧理想高斯光束与弹道消光。',C);
+-force = uicheckbox(g1,'Text','强制重算','Tag','uwld_force','FontColor',C.text,'Value',false);
+-force.Layout.Row = 5; force.Layout.Column = [1 2];
+-register_help(force,'force','强制重算');
+-g2 = form(g,'同条件对照与参数表',3,C);
+-compare_btn = uibutton(g2,'Text','对照 0 / 3 / 6 级子谐波','Tag','uwld_compare', ...
++label_at(g1,4,'强制重算（不用缓存）');
++force = uicheckbox(g1,'Text','启用','Tag','uwld_force','FontColor',C.text,'FontSize',13,'Value',false);
++force.Layout.Row = 4; force.Layout.Column = 2;
++register_help(force,'force','强制重算（不用缓存）');
++g2 = form(g,'对照与参数文件',3,C);
++label_at(g2,1,'0 / 3 / 6 级子谐波对照');
++compare_btn = uibutton(g2,'Text','运行对照','Tag','uwld_compare', ...
+     'ButtonPushedFcn',@(~,~) simulate(true));
+-compare_btn.Layout.Row = 1; compare_btn.Layout.Column = [1 2];
+-register_help(compare_btn,'compare','对照 0 / 3 / 6 级子谐波');
+-save_cfg_btn = uibutton(g2,'Text','保存参数','ButtonPushedFcn',@save_config);
+-save_cfg_btn.Layout.Row = 2; save_cfg_btn.Layout.Column = [1 2];
+-clear_profiles = uibutton(g2,'Text','清除已载入的参数表','ButtonPushedFcn',@reset_profiles);
+-clear_profiles.Layout.Row=3; clear_profiles.Layout.Column=[1 2];
++compare_btn.Layout.Row = 1; compare_btn.Layout.Column = 2;
++register_help(compare_btn,'compare','0 / 3 / 6 级子谐波对照');
++label_at(g2,2,'当前参数');
++save_cfg_btn = uibutton(g2,'Text','保存为 JSON','ButtonPushedFcn',@save_config);
++save_cfg_btn.Layout.Row = 2; save_cfg_btn.Layout.Column = 2;
++label_at(g2,3,'已载入的参数表');
++clear_profiles = uibutton(g2,'Text','全部清除','ButtonPushedFcn',@reset_profiles);
++clear_profiles.Layout.Row=3; clear_profiles.Layout.Column=2;
++style_secondary([compare_btn save_cfg_btn clear_profiles]);
+ 
+ % 参数说明
+ guide_layout = uigridlayout(guide,[5 1],'RowHeight',{36,'1x',28,76,104}, ...
+@@ -303,7 +299,7 @@
+     'FontSize',15,'FontColor',C.mute,'HorizontalAlignment','center','WordWrap','on');
+ overview_hint.Layout.Row = 1; overview_hint.Layout.Column = 1;
+ results = uigridlayout(overview_layout,[6 2], ...
+-    'RowHeight',{42,32,'1.3x',22,'1x',87}, ...
++    'RowHeight',{42,32,'1.3x',22,'1x',124}, ...
+     'ColumnWidth',{'1x','1x'},'Padding',[12 10 12 10], ...
+     'RowSpacing',7,'ColumnSpacing',14,'BackgroundColor',C.panel,'Visible','off');
+ results.Layout.Row = 1; results.Layout.Column = 1;
+@@ -321,7 +317,7 @@
+ uilabel(result_controls,'Text','波动种子','FontColor',C.mute);
+ seed_result = uidropdown(result_controls,'Items',{'—'},'Enable','off', ...
+     'Tag','uwld_result_seed','ValueChangedFcn',@change_frame);
+-uilabel(result_controls,'Text','第几帧','FontColor',C.mute);
++uilabel(result_controls,'Text','帧','FontColor',C.mute,'HorizontalAlignment','right');
+ frame_result = uispinner(result_controls,'Limits',[1 Inf],'RoundFractionalValues','on', ...
+     'Enable','off','Tag','uwld_result_frame','ValueChangedFcn',@select_frame);
+ playing = false;
+@@ -356,8 +352,9 @@
+ location_view.Layout.Row = 4; location_view.Layout.Column = 2;
+ power_ax = chart(results,'uwld_power_axes',5,1);
+ center_ax = chart(results,'uwld_center_axes',5,2);
+-power_summary = metric_card(results,1,'孔径接收统计');
+-motion_summary = metric_card(results,2,'光斑与计算精度');
++power_summary = metric_table(results,1,'孔径接收功率', ...
++    {'孔径半径','平均 (µW)','标准差 (µW)','闪烁指数'},'uwld_power_stats');
++motion_summary = metric_card(results,2,'光斑与计算');
+ 
+ % ════════════════════════════════════════════════════════════
+ %  多场景链路预算标签页
+@@ -465,12 +462,14 @@
+ 
+ ber_param_panel = uipanel(ber_root,'Title','接收参数','FontWeight','bold','FontSize',14, ...
+     'BackgroundColor',C.white,'ForegroundColor',C.text);
+-ber_params = uigridlayout(ber_param_panel,[10 2],'ColumnWidth',{'1x',112}, ...
+-    'RowHeight',{28,28,28,28,28,52,28,52,28,28},'Padding',[10 8 10 8],'BackgroundColor',C.white);
++ber_params = uigridlayout(ber_param_panel,[8 2],'ColumnWidth',{'1x',112}, ...
++    'RowHeight',{28,28,28,28,28,34,30,30},'Padding',[10 8 10 8],'BackgroundColor',C.white);
+ 
+ bl = @(r,t) place_label(ber_params,r,t,C);
+ bl(1,'“1”电平接收功率 (µW)');
+-ber_P = uieditfield(ber_params,'numeric','Value',4.1,'Limits',[1e-9 1e9],'Tag','uwld_ber_on_power');
++ber_P = uieditfield(ber_params,'numeric','Value',4.1,'Limits',[1e-9 1e9],'Tag','uwld_ber_on_power', ...
++    'Tooltip',['初值 4.1 µW 约为 10 m 归档中“1”电平的峰值。' ...
++    '等概率 OOK、“0”电平功率为零时，比特平均功率是它的一半。']);
+ ber_P.Layout.Row=1; ber_P.Layout.Column=2;
+ 
+ bl(2,'噪声 RMS (µA)');
+@@ -489,34 +488,27 @@
+ ber_model = uilabel(ber_params,'Text','噪声模型：等效高斯噪声','FontColor',C.mute);
+ ber_model.Layout.Row=5; ber_model.Layout.Column=[1 2];
+ 
+-ber_note = uilabel(ber_params,'Text','4.1 µW 取自 10 m 归档的近似“1”电平峰值。等概率 OOK、关断功率为零时，平均光功率为其一半。', ...
+-    'FontColor',C.mute,'WordWrap','on','FontSize',10);
+-ber_note.Layout.Row=6; ber_note.Layout.Column=[1 2];
+-
+ ber_run_btn = uibutton(ber_params,'Text','▶ 计算所有方案', ...
+-    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold');
+-ber_run_btn.Layout.Row=7; ber_run_btn.Layout.Column=[1 2];
++    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold', ...
++    'Tooltip',['“轴上孔径”一项使用当前案例所选种子的逐帧光场，' ...
++    '只在计算窗口能完整容纳该圆孔时计算。']);
++ber_run_btn.Layout.Row=6; ber_run_btn.Layout.Column=[1 2];
+ ber_run_btn.ButtonPushedFcn = @run_ber_compare;
+ 
+-ber_note2 = uilabel(ber_params,'Text', ...
+-    '大孔径采用当前案例所选种子的逐帧光场，只在窗口覆盖完整圆孔时计算。', ...
+-    'FontColor',C.mute,'WordWrap','on','FontSize',10);
+-ber_note2.Layout.Row=8; ber_note2.Layout.Column=[1 2];
+-
+ ber_power_scan_btn = uibutton(ber_params,'Text','功率-BER 曲线扫描', ...
+-    'BackgroundColor',C.white,'FontColor',C.text);
+-ber_power_scan_btn.Layout.Row=9; ber_power_scan_btn.Layout.Column=[1 2];
++    'BackgroundColor',C.white,'FontColor',C.accent);
++ber_power_scan_btn.Layout.Row=7; ber_power_scan_btn.Layout.Column=[1 2];
+ ber_power_scan_btn.ButtonPushedFcn = @run_ber_power_scan;
+ 
+-ber_cal_btn = uibutton(ber_params,'Text','载入标定参数','Tooltip','参数/uwld_calibration.json', ...
+-    'BackgroundColor',C.white,'FontColor',C.text,'Tag','uwld_ber_calibration');
+-ber_cal_btn.Layout.Row=10; ber_cal_btn.Layout.Column=[1 2];
++ber_cal_btn = uibutton(ber_params,'Text','载入标定参数','Tooltip','读取 参数/uwld_calibration.json', ...
++    'BackgroundColor',C.white,'FontColor',C.accent,'Tag','uwld_ber_calibration');
++ber_cal_btn.Layout.Row=8; ber_cal_btn.Layout.Column=[1 2];
+ ber_cal_btn.ButtonPushedFcn = @load_ber_calibration;
+ 
+ ber_right = uigridlayout(ber_root,[2 1],'RowHeight',{'1x',232},'BackgroundColor',C.panel);
+ ber_ax = chart(ber_right,'',1,1);
+ ber_table = uitable(ber_right,'ColumnName',{'方案','BER','结果依据'}, ...
+-    'RowName',{},'ColumnWidth',{205,110,350},'Tag','uwld_ber_results');
++    'RowName',{},'ColumnWidth',{'12x','5x','16x'},'Tag','uwld_ber_results');
+ ber_table.Layout.Row=2;
+ ber_table.BackgroundColor = [C.bg; C.white];
+ addStyle(ber_table,uistyle('FontColor',C.text));
+@@ -673,6 +665,11 @@
+ for tab_group = [setup_views channel_views numeric_views analysis_views result_views scan_fig_tabs turb_view_tabs]
+     set(tab_group.Children,'BackgroundColor',C.panel);
+ end
++for dependent_key = ["velocity_mode","dual","nee"]
++    fields.(dependent_key).widget.ValueChangedFcn = @(~,~) update_dependent();
++end
++update_sampling();
++update_dependent();
+ set(findall(window,'-property','FontName'),'FontName',C.font);
+ update_analysis_receiver();
+ refresh_guide();
+@@ -709,13 +706,23 @@
+ 
+     function value = metric_card(parent,column,heading)
+         card = uigridlayout(parent,[2 1],'RowHeight',{20,'1x'}, ...
+-            'Padding',[12 7 12 8],'RowSpacing',2,'BackgroundColor',C.white);
++            'Padding',[14 8 14 8],'RowSpacing',4,'BackgroundColor',C.white);
+         card.Layout.Row = 6; card.Layout.Column = column;
+         uilabel(card,'Text',heading,'FontWeight','bold','FontColor',C.text);
+-        value = uilabel(card,'FontSize',11,'FontColor',C.mute, ...
++        value = uilabel(card,'FontSize',12,'FontColor',C.text, ...
+             'WordWrap','on','VerticalAlignment','top','Interpreter','none');
+     end
+ 
++    function value = metric_table(parent,column,heading,columns,tag)
++        card = uigridlayout(parent,[2 1],'RowHeight',{20,'1x'}, ...
++            'Padding',[14 8 14 6],'RowSpacing',4,'BackgroundColor',C.white);
++        card.Layout.Row = 6; card.Layout.Column = column;
++        uilabel(card,'Text',heading,'FontWeight','bold','FontColor',C.text);
++        value = uitable(card,'ColumnName',columns,'RowName',{},'Tag',tag, ...
++            'ColumnWidth',repmat({'1x'},1,numel(columns)),'FontSize',12, ...
++            'BackgroundColor',[C.white; C.panel],'RowStriping','off');
++    end
++
+     function layout = data_page(parent)
+         layout = uigridlayout(parent,[1 1],'Padding',[8 6 8 6],'BackgroundColor',C.panel);
+     end
+@@ -730,35 +737,41 @@
+     end
+ 
+     function layout = sheet(parent,rows)
++        % 两列卡片，行高按两张卡片中较多的行数给出。
+         layout = uigridlayout(parent,[2 2], ...
+-            'RowHeight',{56+36*rows,'1x'},'ColumnWidth',{'1x','1x'}, ...
+-            'Padding',[14 15 14 12],'ColumnSpacing',16,'Scrollable','on', ...
++            'RowHeight',{64+40*rows,'1x'},'ColumnWidth',{'1x','1x'}, ...
++            'Padding',[16 16 16 12],'ColumnSpacing',18,'Scrollable','on', ...
+             'BackgroundColor',C.panel);
+     end
+ 
+     function inner = form(parent,title_str,rows,Ci)
+-        panel = uipanel(parent,'Title',title_str,'FontWeight','bold','FontSize',15, ...
++        % 左侧参数名，右侧固定宽度的输入框。
++        panel = uipanel(parent,'Title',title_str,'FontWeight','bold','FontSize',14, ...
+             'BackgroundColor',Ci.white,'ForegroundColor',Ci.text,'BorderType','none');
+         inner = uigridlayout(panel,[rows+1,2], ...
+-            'ColumnWidth',{'1.15x','1x'},'RowSpacing',6,'ColumnSpacing',15, ...
++            'ColumnWidth',{'1x',180},'RowSpacing',10,'ColumnSpacing',16, ...
+             'RowHeight',[repmat({30},1,rows),{'1x'}], ...
+-            'Padding',[16 12 16 10],'BackgroundColor',Ci.white);
++            'Padding',[18 14 18 10],'BackgroundColor',Ci.white);
+     end
+ 
+     function w = label_at(parent,row,title_str)
+-        w = uilabel(parent,'Text',title_str,'FontColor',C.text,'FontSize',12);
++        w = uilabel(parent,'Text',title_str,'FontColor',C.text,'FontSize',13);
+         w.Layout.Row = row; w.Layout.Column = 1;
+     end
+ 
+     function note(parent,row,title_str,Ci)
+-        w = uilabel(parent,'Text',title_str,'FontColor',Ci.mute,'WordWrap','on');
++        w = uilabel(parent,'Text',title_str,'FontColor',Ci.mute,'FontSize',12,'WordWrap','on');
+         w.Layout.Row = row; w.Layout.Column = [1 2];
+     end
+ 
++    function style_secondary(buttons)
++        set(buttons,'BackgroundColor',C.white,'FontColor',C.accent,'FontSize',13);
++    end
++
+     function w = number(parent,row,title_str,key,sc,Ci)
+         label_at(parent,row,title_str);
+         w = uieditfield(parent,'numeric','Value',defaults.(key)/sc, ...
+-            'ValueDisplayFormat','%.9g', ...
++            'ValueDisplayFormat','%.9g','FontSize',13, ...
+             'BackgroundColor',Ci.input,'FontColor',Ci.text,'Tag',['uwld_param_' key]);
+         w.Layout.Row = row; w.Layout.Column = 2;
+         fields.(key) = struct('widget',w,'scale',sc,'numeric',true);
+@@ -768,7 +781,7 @@
+     function choice(parent,row,title_str,key,items,values,Ci)
+         label_at(parent,row,title_str);
+         w = uidropdown(parent,'Items',items,'ItemsData',values,'Value',defaults.(key), ...
+-            'BackgroundColor',Ci.input,'FontColor',Ci.text,'Tag',['uwld_param_' key]);
++            'BackgroundColor',Ci.input,'FontColor',Ci.text,'FontSize',13,'Tag',['uwld_param_' key]);
+         w.Layout.Row = row; w.Layout.Column = 2;
+         fields.(key) = struct('widget',w,'scale',1,'numeric',false);
+         register_help(w,key,title_str);
+@@ -777,7 +790,7 @@
+     function check(parent,row,title_str,key,Ci)
+         label_at(parent,row,title_str);
+         w = uicheckbox(parent,'Value',defaults.(key),'Text','启用','FontColor',Ci.text, ...
+-            'Tag',['uwld_param_' key]);
++            'FontSize',13,'Tag',['uwld_param_' key]);
+         w.Layout.Row = row; w.Layout.Column = 2;
+         fields.(key) = struct('widget',w,'scale',1,'numeric',false);
+         register_help(w,key,title_str);
+@@ -874,9 +887,12 @@
+     end
+ 
+     function profile_button(parent,row,caption,key)
+-        button = uibutton(parent,'Text',caption,'ButtonPushedFcn',@(~,~) load_profile(key), ...
++        label_at(parent,row,caption);
++        button = uibutton(parent,'Text','载入 CSV…','ButtonPushedFcn',@(~,~) load_profile(key), ...
+             'Tag',['uwld_profile_' key]);
+-        button.Layout.Row=row; button.Layout.Column=[1 2];
++        style_secondary(button);
++        button.Layout.Row=row; button.Layout.Column=2;
++        profile_buttons.(key) = button;
+         register_help(button,key,caption);
+     end
+ 
+@@ -889,21 +905,45 @@
+             columns = struct('pointing_series',5,'phase_profile',3,'particle_distribution',2,'petzold_table',2);
+             assert(size(data,2)==columns.(key),'参数表列数应为 %d。',columns.(key));
+             extra_profiles.(key) = data;
++            profile_buttons.(key).Text = sprintf('已载入 %d 行',size(data,1));
+             set_status("已载入 "+string(name));
+         catch err, show_error(err); end
+     end
+ 
+     function reset_profiles(varargin)
+         extra_profiles = struct();
++        reset_profile_buttons();
+         set_status('已清除载入的参数表');
+     end
+ 
++    function reset_profile_buttons()
++        for profile_key = string(fieldnames(profile_buttons)).'
++            profile_buttons.(profile_key).Text = '载入 CSV…';
++        end
++    end
++
++    function update_sampling()
++        % 格距和序列时长随窗口、网格、帧数与帧率即时更新。
++        window_mm = fields.window_m.widget.Value;
++        points = fields.grid.widget.Value;
++        sequence_s = (fields.frames.widget.Value-1)/fields.fps.widget.Value;
++        sampling_readout.Text = sprintf('格距 %.3g mm · 序列时长 %.3g s',window_mm/points,sequence_s);
++    end
++
++    function update_dependent()
++        % 只在相应开关打开时才用到的输入框随开关变灰。
++        uniform_drift = strcmp(fields.velocity_mode.widget.Value,'uniform');
++        set([fields.vx_m_s.widget fields.vy_m_s.widget],'Enable',matlab.lang.OnOffSwitchState(uniform_drift));
++        fields.comparison_radius_m.widget.Enable = matlab.lang.OnOffSwitchState(fields.dual.widget.Value);
++        fields.directions.widget.Enable = matlab.lang.OnOffSwitchState(fields.nee.widget.Value);
++    end
++
+     function show_derived(varargin)
+         try
+             d = uwld_derived_channel(collect());
+-            message = sprintf(['理想高斯束半径 %.3g mm，主孔径/束半径 %.3g\n' ...
+-                'Kolmogorov 微尺度 %.3g mm，横截面轴比 %.3g，谱乘数 %.3g\n' ...
+-                '各向同性平面波参考 Rytov %.3g，孔径闪烁 %.3g，参考相干半径 %.3g mm'], ...
++            message = sprintf(['接收面高斯束半径 %.3g mm，主孔径半径是它的 %.3g 倍\n' ...
++                'Kolmogorov 微尺度 %.3g mm · 横截面轴比 %.3g · 谱强度倍数 %.3g\n' ...
++                '各向同性平面波参考：Rytov 方差 %.3g · 孔径闪烁指数 %.3g · 相干半径 %.3g mm'], ...
+                 d.beam_radius_m*1e3,d.aperture_to_beam,d.kolmogorov_m*1e3,d.projected_ratio, ...
+                 d.normalized_psd_multiplier,d.reference_rytov,d.reference_scintillation, ...
+                 d.reference_coherence_m*1e3);
+@@ -925,6 +965,8 @@
+             if info.numeric, v = v/info.scale; end
+             info.widget.Value = v;
+         end
++        update_sampling();
++        update_dependent();
+     end
+ 
+     function apply_water_preset(control,~)
+@@ -938,6 +980,7 @@
+ 
+     function reset_config(~,~)
+         extra_profiles = struct();
++        reset_profile_buttons();
+         fill(defaults);
+         analysis_geometry = [];
+         analysis_nu = defaults.nu;
+@@ -1351,7 +1394,7 @@
+         xlabel(turb_pdf_ax,'归一化光强 h','Color',C.mute);
+         ylabel(turb_pdf_ax,'概率密度','Color',C.mute);
+         title(turb_pdf_ax,sprintf('%s 衰落分布（%s，σ_R²=%.3g）', ...
+-            ts.regime, ts.model, ts.sigma_R2),'Color',C.text);
++            ts.regime, fading_model_label(ts.model), ts.sigma_R2),'Color',C.text);
+         grid(turb_pdf_ax,'on');
+ 
+         % BER vs C_n² 参数化
+@@ -1376,20 +1419,19 @@
+         ylabel(turb_ber_ax,'平均 BER','Color',C.mute);
+         title(turb_ber_ax,'BER vs 湍流强度（χ_t 扫描）','Color',C.text);
+ 
+-        % 文字摘要
++        % 文字摘要：先给结论，谱参数等细节放在下方。
+         turb_summary.Value = { ...
+-            sprintf('折射率谱：%s，Kolmogorov 微尺度 η = %.3g mm', ts.spectrum, ts.eta_m*1e3), ...
+-            sprintf('平面波 Rytov 闪烁（点接收）σ_R² = %.4g；等效 C_n² = %.3e m^{-2/3}', ts.sigma_R2, ts.C_n2), ...
+-            sprintf('孔径平均闪烁  σ_I²(Rytov) = %.4g（A = %.4g）；所选分布 σ_I² = %.4g', ...
+-                ts.sigma_I2_rytov, ts.A_factor, ts.sigma_I2), ...
+-            sprintf('菲涅尔尺度  ρ_F = %.4g mm', ts.fresnel_m*1e3), ...
+-            sprintf('湍流强度分类：%s', ts.regime), ...
+-            sprintf('衰落分布模型：%s', ts.model), ...
+-            sprintf('无湍流 BER = %.3e', ts.ber_no_fading), ...
+-            sprintf('有湍流平均 BER = %.3e', ts.avg_ber), ...
+-            sprintf('接收“1”电平 %.4g µW · 比特平均 %.4g µW · %s', ...
++            sprintf('湍流强度：%s（平面波 Rytov 方差 σ_R² = %.3g）', ts.regime, ts.sigma_R2), ...
++            sprintf('平均 BER：有湍流 %.3e · 无湍流 %.3e · 相差 %.3g', ...
++                ts.avg_ber, ts.ber_no_fading, ts.ber_difference), ...
++            sprintf('接收功率：“1”电平 %.4g µW · 比特平均 %.4g µW · %s', ...
+                 ts.power_on_w*1e6,ts.power_bit_average_w*1e6,ts.receiver.noise_label), ...
+-            sprintf('有／无起伏的 BER 差值 = %.3g',ts.ber_difference)};
++            sprintf('孔径平均闪烁指数 σ_I² = %.4g · 衰落模型 %s', ts.sigma_I2, fading_model_label(ts.model)), ...
++            '', ...
++            sprintf('细节 · 折射率谱 %s · Kolmogorov 微尺度 %.3g mm · 菲涅尔尺度 %.3g mm', ...
++                ts.spectrum, ts.eta_m*1e3, ts.fresnel_m*1e3), ...
++            sprintf('细节 · 等效 C_n² = %.3e m^{-2/3} · Rytov 孔径平均 σ_I² = %.4g（孔径平均因子 %.4g）', ...
++                ts.C_n2, ts.sigma_I2_rytov, ts.A_factor)};
+     end
+ 
+     % ── 仿真结果视图（保留原有逻辑）────────────────────────
+@@ -1470,8 +1512,8 @@
+         cla(malaga_pdf); cla(malaga_cdf);
+         malaga_interval.Enable = 'off';
+         r = current{malaga_case.Value};
+-        malaga_summary.Value = {sprintf('读取该孔径固定在光轴时的联合功率，共 %d 帧。', ...
+-            numel(r.time_s)), '拟合需要至少 20 个有变化的正功率帧。'};
++        malaga_summary.Value = {sprintf('孔径固定在光轴上，共 %d 帧接收功率。', numel(r.time_s)), ...
++            '拟合至少需要 20 个有变化的正功率帧。'};
+         malaga_button.Enable = matlab.lang.OnOffSwitchState(numel(r.time_s)>=20);
+     end
+ 
+@@ -1490,7 +1532,7 @@
+             if all(isfield(p,names))
+                 p.main_radius_m = r.aperture_radii_m(malaga_radius.Value);
+                 diagnostic = uwld_derived_channel(p);
+-                reference_label = sprintf('同孔径各向同性平面波闪烁参考 %.4g。', ...
++                reference_label = sprintf('参考：同孔径、各向同性平面波的闪烁指数 %.4g', ...
+                     diagnostic.reference_scintillation);
+             end
+             fit = uwld_fit_malaga(power,16,true);
+@@ -1520,12 +1562,15 @@
+             end
+             ylabel(malaga_pdf,'概率密度'); ylabel(malaga_cdf,'累积概率');
+             ylim(malaga_cdf,[0 1]);
+-            malaga_summary.Value = {sprintf('α = %.4g    β = %d    有效相干功率份额 Ω′ = %.4g', ...
+-                fit.alpha,fit.beta,fit.coherent_fraction), ...
+-                sprintf('KS 距离 · Málaga %.4f    对数正态 %.4f    正功率帧 %d/%d    零功率比例 %.2f%%', ...
+-                fit.ks_malaga,fit.ks_lognormal,fit.positive_count,fit.sample_count,100*fit.zero_fraction), ...
+-                'KS 距离描述本段拟合偏差，帧间存在时间相关。Ω′ 是分布参数，实际相干份额需独立标定。', ...
++            malaga_summary.Value = { ...
++                sprintf('拟合参数 α = %.4g · β = %d · Ω′ = %.4g',fit.alpha,fit.beta,fit.coherent_fraction), ...
++                sprintf('拟合偏差（KS 距离，越小越好）：Málaga %.4f · 对数正态 %.4f', ...
++                fit.ks_malaga,fit.ks_lognormal), ...
++                sprintf('样本：正功率帧 %d/%d · 零功率帧 %.2f%%', ...
++                fit.positive_count,fit.sample_count,100*fit.zero_fraction), ...
+                 reference_label};
++            malaga_summary.Tooltip = ['KS 距离只描述这一段序列的拟合偏差，相邻帧之间相关。' ...
++                'Ω′ 是分布参数，实际相干份额需要另行标定。'];
+             if fit.search_boundary
+                 malaga_summary.Value(end+1) = {'α 或 β 接近本轮搜索边界，参数估计仅供诊断。'};
+             end
+@@ -1655,9 +1700,10 @@
+         title(power_ax,'孔径接收功率'); grid(power_ax,'on');
+         legend(power_ax,'Location','best');
+         st = r.series{sidx};
+-        power_summary.Text = join(compose('%s · 平均 %.4g µW · 标准差 %.4g µW · 闪烁指数 %.4g', ...
+-            names_ap(:),st.mean_w(:)*1e6,st.sd_w(:)*1e6,st.scintillation(:)),newline);
+-        center_line = string(sprintf('联合光斑质心漂移 RMS %.4g µm · 二阶矩半径 x/y %.4g / %.4g mm', ...
++        power_summary.Data = [compose('%.3g mm',r.aperture_radii_m(:)*1e3), ...
++            compose('%.4g',st.mean_w(:)*1e6),compose('%.3g',st.sd_w(:)*1e6), ...
++            compose('%.3g',st.scintillation(:))];
++        center_line = string(sprintf('光斑质心漂移 RMS %.3g µm · 光斑半径 x/y %.3g / %.3g mm', ...
+             st.centroid_rms_m*1e6,st.mean_width_m*1e3));
+         [motion,truthReference] = uwld_camera_model(r.parameters);
+         if strcmp(r.parameters.display,'half')
+@@ -1666,26 +1712,32 @@
+             relative = r.scattering.relative_l2_se;
+         end
+         if strcmp(r.parameters.mode,'preview')
+-            precision = "解析预览 · 理想高斯束和弹道消光";
++            precision = "解析预览：理想高斯光束，只含弹道衰减";
+         elseif ~(r.parameters.mie && r.parameters.scattering>0)
+-            precision = "散射分量关闭";
++            precision = "散射关闭";
+         elseif isfinite(relative)
+-            precision = string(sprintf('当前网格散射均值图 L2 相对标准误 %.3g%%（参考线 10%%）',100*relative));
++            precision = string(sprintf('散射图统计误差 %.3g%%（宜低于 10%%）',100*relative));
+         else
+-            precision = "散射图的不确定性无法从本次样本估计";
++            precision = "散射图统计误差无法从本次样本估计";
+         end
+         if motion=="comoving" && r.parameters.mie && r.parameters.scattering>0
+-            precision = "随动光晕 · " + replace(precision,"当前网格散射均值图","基底散射图");
++            precision = "光晕随光束平移 · " + precision;
+         end
+-        summary_txt = [center_line; precision];
+-        if truthReference=="ballistic", summary_txt(end+1) = "定位参考：弹道光斑质心"; end
++        tail = strings(0);
++        if truthReference=="ballistic", tail(end+1) = "定位参考：弹道质心"; end
++        tips = "质心与半径按弹道光加散射光晕的联合光斑计算，半径为二阶矩半径。" + newline + ...
++            "散射图统计误差是散射均值图的 L2 相对标准误。";
+         if isfield(r,'execution')
+             timing = r.execution;
+-            summary_txt(end+1) = sprintf('用时 %.2f 秒 · 波动场缓存命中 %d/%d · 散射缓存 %s', ...
+-                timing.elapsed_s,nnz(timing.wave_cache_hits),numel(timing.wave_cache_hits), ...
++            tail(end+1) = sprintf('用时 %.2f s',timing.elapsed_s);
++            tips = tips + newline + sprintf('波动场缓存命中 %d/%d · 散射缓存 %s', ...
++                nnz(timing.wave_cache_hits),numel(timing.wave_cache_hits), ...
+                 cache_message(timing.scatter_cache_hit,r.parameters));
+         end
++        summary_txt = [center_line; precision];
++        if ~isempty(tail), summary_txt(end+1) = strjoin(tail,' · '); end
+         motion_summary.Text = join(summary_txt,newline);
++        motion_summary.Tooltip = tips;
+         trend_key = next;
+     end
+ 
+@@ -1733,8 +1785,9 @@
+             trajectory_key = [idx,sidx];
+         end
+         set(trajectory_marker,'XData',1000*trajectory_x(j),'YData',1000*trajectory_y(j));
+-        location_view.Text = sprintf('＋ 参考 · × 估计   |   全窗误差 %.3g px · 连通域误差 %.3g px',camera.error_px);
+-        location_view.Tooltip = sprintf('参考质心 x/y = %.5g / %.5g mm。',1000*camera.truth_m);
++        location_view.Text = sprintf('定位误差 %.3g px（全窗质心）· %.3g px（连通域）',camera.error_px);
++        location_view.Tooltip = sprintf('图中 + 为参考质心，× 为相机估计。参考质心 x/y = %.5g / %.5g mm。', ...
++            1000*camera.truth_m);
+         camera_key = next;
+     end
+ 
+@@ -1880,3 +1933,10 @@
+ w = uilabel(parent,'Text',txt,'FontColor',C.mute);
+ w.Layout.Row = row; w.Layout.Column = 1;
+ end
++
++function label = fading_model_label(model)
++% 衰落模型的界面名称。
++names = struct('lognormal','对数正态','gamma_gamma','Gamma-Gamma');
++label = string(model);
++if isfield(names,char(model)), label = string(names.(char(model))); end
++end
+--- a/uwld_receiver_replay.m
++++ b/uwld_receiver_replay.m
+@@ -65,12 +65,12 @@
+     'dose',@(~,~)load_sequence());
+ method = choice(4,'对准方法',methodNames,1:protectedIndex,protectedIndex,'method',@select_view);
+ radius = choice(5,'接收半径',{'0.55 mm','3 mm'},1:2,1,'radius',@select_view);
+-position(uilabel(controls,'Text','第几帧','FontColor',ink),1,6);
++position(uilabel(controls,'Text','帧','FontColor',ink),1,6);
+ frame = uispinner(controls,'Tag','uwld_replay_frame','Limits',[3 100], ...
+     'Value',50,'RoundFractionalValues','on','Step',1,'ValueChangedFcn',@set_frame, ...
+     'Tooltip','从 1 开始计帧。原三种方法用共同有效帧，滤波保护用自身有效帧。');
+ position(frame,2,6);
+-position(uilabel(controls,'Text','沿时间轴选帧','FontColor',ink),1,7);
++position(uilabel(controls,'Text','时间轴','FontColor',ink),1,7);
+ slider = uislider(controls,'Tag','uwld_replay_slider','Limits',[3 100], ...
+     'MajorTicks',[],'MinorTicks',[],'Value',50,'ValueChangedFcn',@set_frame);
+ position(slider,2,7);
+@@ -81,7 +81,7 @@
+ next = uibutton(frameButtons,'Text','▶','Tooltip','下一帧','ButtonPushedFcn',@(~,~) step(1));
+ top = uigridlayout(layout,[1 2],'ColumnWidth',{'0.9x','1.55x'}, ...
+     'ColumnSpacing',10,'Padding',[0 0 0 0]);
+-scenePanel = uipanel(top,'Title','接收平面上的相机观测', ...
++scenePanel = uipanel(top,'Title','相机观测', ...
+     'FontWeight','bold','FontSize',13,'ForegroundColor',ink,'BackgroundColor',C.white,'BorderType','none');
+ sceneGrid = uigridlayout(scenePanel,[2 1],'RowHeight',{'1x',21}, ...
+     'RowSpacing',1,'Padding',[4 2 4 1],'BackgroundColor',C.white);
+@@ -98,13 +98,13 @@
+ cbar.Label.String = '相机读数 (e⁻)';
+ sceneFooter = uigridlayout(sceneGrid,[1 2],'ColumnWidth',{'1x',77}, ...
+     'Padding',[3 0 3 0],'ColumnSpacing',3,'BackgroundColor',C.white);
+-sceneNote = uilabel(sceneFooter,'Text','粉 + 无噪光心    白 × 指令    白圈 孔径', ...
++sceneNote = uilabel(sceneFooter,'Text','+ 光斑中心　 × 指令位置　 ○ 孔径', ...
+     'HorizontalAlignment','center','FontColor',ink);
+ fullView = uicheckbox(sceneFooter,'Text','显示全窗','Tag','uwld_replay_fullview', ...
+     'Tooltip','局部视图围绕光轴和指令孔径。', ...
+     'ValueChangedFcn',@select_view);
+ 
+-powerPanel = uipanel(top,'Title','双孔径接收功率 · 单击曲线区域可跳帧', ...
++powerPanel = uipanel(top,'Title','孔径接收功率','Tooltip','单击曲线区域可跳到该时刻。', ...
+     'FontWeight','bold','FontSize',13,'ForegroundColor',ink,'BackgroundColor',C.white,'BorderType','none');
+ powerGrid = uigridlayout(powerPanel,[2 1],'RowHeight',{'1x','1x'}, ...
+     'RowSpacing',1,'Padding',[4 3 6 1],'BackgroundColor',C.white);
+@@ -132,7 +132,7 @@
+ 
+ bottom = uigridlayout(layout,[1 2],'ColumnWidth',{'1.55x','1x'}, ...
+     'ColumnSpacing',10,'Padding',[0 0 0 0]);
+-wavePanel = uipanel(bottom,'Title','OOK 接收与判决 · 导频后的前 24 个数据比特', ...
++wavePanel = uipanel(bottom,'Title','OOK 接收波形 · 导频后的前 24 个数据比特', ...
+     'FontWeight','bold','FontSize',13,'ForegroundColor',ink,'BackgroundColor',C.white,'BorderType','none');
+ waveGrid = uigridlayout(wavePanel,[2 1],'RowHeight',{45,'1x'}, ...
+     'RowSpacing',0,'Padding',[3 0 6 1],'BackgroundColor',C.white);
+@@ -159,7 +159,7 @@
+     'FontWeight','bold','WordWrap','on');
+ stats = uitable(statsGrid,'Tag','uwld_replay_stats','RowName',{}, ...
+     'ColumnName',{'方法','本帧 µW','本帧错数','本帧 BER','全段 BER'}, ...
+-    'ColumnWidth',{82,62,64,66,66},'Data',cell(0,5), ...
++    'ColumnWidth',{'5x','4x','3x','4x','4x'},'Data',cell(0,5), ...
+     'BackgroundColor',[C.white; C.panel]);
+ counts = uilabel(statsGrid,'Text','','WordWrap','on','FontColor',ink);
+ ldpcGrid = uigridlayout(ldpcTab,[4 1],'RowHeight',{25,26,'1x',26}, ...
+@@ -435,10 +435,10 @@
+         if nRadii==2
+             powerGrid.RowHeight = {'1x','1x'};
+             xlabel(powerAxes(1),'');
+-            powerPanel.Title = '双孔径接收功率 · 单击曲线区域可跳帧';
++            powerPanel.Title = '两个孔径的接收功率';
+         else
+             powerGrid.RowHeight = {'1x',0};
+-            powerPanel.Title = '孔径接收功率 · 单击曲线区域可跳帧';
++            powerPanel.Title = '孔径接收功率';
+         end
+         xlabel(powerAxes(nRadii),'信道时间 (s)');
+         allTimes = session.time_s(session.included | session.protected.included);
+@@ -558,7 +558,7 @@
+         set(command,'XData',xy(1),'YData',xy(2));
+         set(circle,'XData',xy(1)+r*cos(angle),'YData',xy(2)+r*sin(angle));
+         title(sceneAx,sprintf('%s · 第 %d 帧 · %.4g s · %s',viewName,f,session.time_s(f),methodNames{m}));
+-        sceneNote.Tooltip = sprintf('无噪整窗光心 (%.3f, %.3f) mm，指令位置 (%.3f, %.3f) mm。', ...
++        sceneNote.Tooltip = sprintf('光斑中心（无噪整窗质心）(%.3f, %.3f) mm，指令位置 (%.3f, %.3f) mm。', ...
+             ref(1),ref(2),xy(1),xy(2));
+         for ai = 1:numel(session.radii_m), markers(ai).Value = session.time_s(f); end
+         sample = active.ook.preview;
+@@ -574,7 +574,7 @@
+         set(decision,'XData',centers,'YData',amps);
+         threshold.Value = 1e6*active.ook.threshold_a(f,mi,a);
+         set(bad,'XData',centers(wrong),'YData',amps(wrong));
+-        frameStats.Text = sprintf('半径 %g mm   ·   %s   ·   本帧指向误差 %.1f µm', ...
++        frameStats.Text = sprintf('半径 %g mm · %s · 本帧指向误差 %.1f µm', ...
+             r,methodNames{m},1e3*hypot(ref(1)-xy(1),ref(2)-xy(2)));
+         values = cell(numel(methodNames),5);
+         for j = 1:numel(methodNames)
+@@ -583,13 +583,12 @@
+             if isempty(stream.ook), continue; end
+             if stream.included(f)
+                 values(j,2:4) = {sprintf('%.3f',1e6*stream.power_w(f,idx,a)), ...
+-                    stream.ook.errors(f,idx,a),sprintf('%.4g',stream.ook.ber(f,idx,a))};
++                    sprintf('%d',stream.ook.errors(f,idx,a)),sprintf('%.4g',stream.ook.ber(f,idx,a))};
+             end
+             values{j,5} = sprintf('%.4g',stream.ook.total_ber(idx,a));
+         end
+         stats.Data = values;
+-        counts.Text = sprintf(['本帧统计 %d 个数据比特，波形片段 %d 比特中判错 %d 个。' ...
+-            '当前方法汇总 %d 个%s。'], ...
++        counts.Text = sprintf('本帧 %d 个数据比特；图中 %d 个比特判错 %d 个。本方式累计 %d 个%s。', ...
+             active.ook.payload_bits,numel(bits),nnz(wrong),nnz(active.included),frame_scope(m));
+         update_ldpc();
+     end
+--- a/uwld_link_panel.m
++++ b/uwld_link_panel.m
+@@ -12,7 +12,7 @@
+ names = ["固定孔径","理想居中","延迟一帧"];
+ methods = ["fixed","ideal","delayed"];
+ lineStyles = {'-','--','-'};
+-page = uigridlayout(tab,[5 1],'RowHeight',{49,21,'1x',182,30},'RowSpacing',8, ...
++page = uigridlayout(tab,[4 1],'RowHeight',{49,'1x',182,30},'RowSpacing',8, ...
+     'Padding',[12 10 12 8],'BackgroundColor',C.panel);
+ controls = uigridlayout(page,[2 9],'RowHeight',{19,25}, ...
+     'ColumnWidth',{80,92,99,92,70,104,83,'1x',122}, ...
+@@ -34,25 +34,24 @@
+ radius.Tag = 'uwld_link_radius';
+ radius.ValueChangedFcn = @(~,~) draw_curves();
+ runButton = uibutton(controls,'Text','计算跟踪与 BER','Tag','uwld_link_run', ...
+-    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold','ButtonPushedFcn',@calculate);
++    'BackgroundColor',C.accent,'FontColor',C.white,'FontWeight','bold','ButtonPushedFcn',@calculate, ...
++    'Tooltip',['等概率 OOK，“0”电平功率为零。光电流 I₁ = 响应度 × 耦合效率 × 孔径功率，' ...
++    'BER = Q(I₁/2σ)：假定本帧信道增益已知，取中点判决门限，σ 为判决噪声。']);
+ place(runButton,2,8);
+-dataButton = uibutton(controls,'Text','打开模拟数据集','ButtonPushedFcn',@open_dataset);
++dataButton = uibutton(controls,'Text','打开模拟数据集','ButtonPushedFcn',@open_dataset, ...
++    'BackgroundColor',C.white,'FontColor',C.accent);
+ place(dataButton,2,9);
+-formula = uilabel(page,'Text','等概 OOK · P₀ = 0 · I₁ = 响应度 × 耦合效率 × 孔径功率 · BER = Q(I₁/2σ)', ...
+-    'FontColor',C.mute,'Tooltip', ...
+-    '假定本帧信道增益已知，取中点判决阈值。σ 是判决电流噪声标准差。');
+-formula.Layout.Row = 2;
+ plots = uigridlayout(page,[1 2],'Padding',[9 4 8 4],'ColumnSpacing',14,'BackgroundColor',C.white);
+-plots.Layout.Row = 3;
++plots.Layout.Row = 2;
+ powerAxes = uiaxes(plots,'Tag','uwld_link_power');
+ berAxes = uiaxes(plots,'Tag','uwld_link_ber');
+ summary = uitable(page,'ColumnName',{'半径 (mm)','方式','有效帧', ...
+     '均值 (µW)','标准差 (µW)','闪烁指数','指向 RMS (µm)','平均 BER'}, ...
+     'ColumnWidth',{83,110,74,'auto','auto','auto','auto','auto'},'RowName',{},'Tag','uwld_link_table');
+-summary.Layout.Row = 4;
++summary.Layout.Row = 3;
+ summary.BackgroundColor = [C.white; C.panel];
+ footer = uigridlayout(page,[1 2],'Padding',[0 0 0 0],'ColumnWidth',{'1x',122},'BackgroundColor',C.panel);
+-footer.Layout.Row = 5;
++footer.Layout.Row = 4;
+ status = uilabel(footer,'Tag','uwld_link_status','FontColor',ink);
+ exportButton = uibutton(footer,'Text','导出分析','Enable','off','ButtonPushedFcn',@export_analysis);
+ mode.ValueChangedFcn = @(~,~) set_seeds();
+@@ -126,7 +125,7 @@
+         elseif numel(runs{mode.Value}.time_s)<2
+             set_status('延迟跟踪至少需要两帧。请选择动态结果。');
+         else
+-            set_status('三种方法从第二帧开始配对。已知两电平中点，采用案例接收机设置。');
++            set_status('三种对准方式从第 2 帧起逐帧比较，接收机设置取自案例。');
+             runButton.Enable = 'on';
+         end
+     end
+--- a/uwld_research_panel.m
++++ b/uwld_research_panel.m
+@@ -9,28 +9,45 @@
+ refresh_modem = modem_page(modem,get_state,C);
+ pages.SelectionChangedFcn = @select_page;
+ layout = uigridlayout(existing,[1 2],'ColumnWidth',{285,'1x'},'Padding',[12 10 12 10]);
+-left = uigridlayout(layout,[11 1],'RowHeight',[repmat({32},1,11)], ...
++left = uigridlayout(layout,[12 2],'ColumnWidth',{52,'1x'}, ...
++    'RowHeight',{22,30,30,32,6,22,32,32,32,32,32,32},'RowSpacing',6, ...
+     'Scrollable','on','BackgroundColor',C.panel,'Padding',[6 8 6 8]);
+ right = uigridlayout(layout,[2 1],'RowHeight',{112,'1x'},'Padding',[0 0 0 0]);
+ notes = uitextarea(right,'Editable','off','Value', ...
+-    {'研究工具使用「光斑与功率」页最近选择的工况和种子。'});
++    {'这些工具使用「仿真结果 → 光斑与功率」中选定的结果和种子。'});
+ view = uitable(right,'Tag','uwld_research_table');
+ buttons = gobjects(0);
+ cancelled = false;
+-modulation = uidropdown(left,'Items',{'OOK','2-PPM'},'Tag','uwld_cir_modulation');
+-radius = uidropdown(left,'Items',{'主接收孔径','对照接收孔径'},'ItemsData',[1 2]);
+-add_button('静态时延与链路误码',@run_cir,'uwld_cir_run');
+-add_button('跟踪与重捕基线对照',@run_tracking,'uwld_guarded_compare');
+-add_button('导出模拟光斑数据集',@export_dataset,'uwld_make_dataset');
+-add_button('载入真实视频或记录',@read_measurement,'uwld_read_measurement');
+-add_button('对照两个仿真记录',@compare_cases,'uwld_compare_cases');
+-add_button('运行或续跑完整仿真批次',@run_batch,'uwld_batch_cases');
+-stop = uibutton(left,'Text','停止批次','Enable','off','ButtonPushedFcn',@stop_batch);
+-uilabel(left,'Text','CIR 采用居中固定圆孔','FontColor',C.mute);
+-uilabel(left,'Text','通信速率来自案例接收端配置','FontColor',C.mute);
+-
+-    function add_button(caption,callback,tag)
+-        b = uibutton(left,'Text',caption,'ButtonPushedFcn',callback,'Tag',tag);
++heading(1,'静态信道与误码');
++modulation = labeled(2,'调制',uidropdown(left,'Items',{'OOK','2-PPM'},'Tag','uwld_cir_modulation'));
++radius = labeled(3,'孔径',uidropdown(left,'Items',{'主接收孔径','对照接收孔径'},'ItemsData',[1 2]));
++add_button(4,'计算静态时延与误码',@run_cir,'uwld_cir_run');
++buttons(end).Tooltip = '用居中固定圆孔的静态信道计算时延抽头和误码。通信速率取自案例的接收端设置。';
++heading(6,'跟踪、数据集与批次');
++add_button(7,'跟踪与重捕基线对照',@run_tracking,'uwld_guarded_compare');
++add_button(8,'导出模拟光斑数据集',@export_dataset,'uwld_make_dataset');
++add_button(9,'载入真实视频或记录',@read_measurement,'uwld_read_measurement');
++add_button(10,'对照两个仿真记录',@compare_cases,'uwld_compare_cases');
++add_button(11,'运行或续跑仿真批次',@run_batch,'uwld_batch_cases');
++stop = uibutton(left,'Text','停止批次','Enable','off','ButtonPushedFcn',@stop_batch, ...
++    'BackgroundColor',C.white,'FontColor',C.err);
++stop.Layout.Row = 12; stop.Layout.Column = [1 2];
++
++    function heading(row,text)
++        h = uilabel(left,'Text',text,'FontWeight','bold','FontColor',C.text);
++        h.Layout.Row = row; h.Layout.Column = [1 2];
++    end
++
++    function w = labeled(row,text,w)
++        caption = uilabel(left,'Text',text,'FontColor',C.mute);
++        caption.Layout.Row = row; caption.Layout.Column = 1;
++        w.Layout.Row = row; w.Layout.Column = 2;
++    end
++
++    function add_button(row,caption,callback,tag)
++        b = uibutton(left,'Text',caption,'ButtonPushedFcn',callback,'Tag',tag, ...
++            'BackgroundColor',C.white,'FontColor',C.accent);
++        b.Layout.Row = row; b.Layout.Column = [1 2];
+         buttons(end+1) = b;
+     end
+ 
+@@ -207,7 +224,7 @@
+ form = uigridlayout(layout,[8 2],'ColumnWidth',{88,'1x'}, ...
+     'RowHeight',{30,31,31,31,31,31,31,38},'Scrollable','on', ...
+     'Padding',[7 6 7 6],'RowSpacing',7,'BackgroundColor',C.panel);
+-heading = uilabel(form,'Text','光强调制与软判决译码','FontWeight','bold','FontColor',C.text);
++heading = uilabel(form,'Text','调制与纠错编码','FontWeight','bold','FontColor',C.text);
+ heading.Layout.Column = [1 2];
+ uilabel(form,'Text','调制方式');
+ mode = uidropdown(form,'Items',{'OOK','4-PAM','8-PAM','2-PPM','4-PPM','8-PPM','16-PPM', ...
+@@ -304,11 +321,14 @@
+             plot(rx,t_us,1e6*x.rx_preview_a,'Color',C.series(3,:));
+             title(tx,'发射光功率 · 首块样值'); ylabel(tx,'功率 (mW)'); grid(tx,'on');
+             title(rx,'接收电流 · 同一时段'); ylabel(rx,'电流 (µA)'); xlabel(rx,'块内时间 (µs)'); grid(rx,'on');
+-            status.Value = {sprintf('%s · %s · 半径 %.5g mm · 净速率 %.5g Mb/s · 线路 %.5g Mb/s · 采样 %.5g MS/s', ...
+-                x.modulation,fec.Items{strcmp(fec.ItemsData,fec.Value)},x.radius_m*1e3, ...
++            status.Value = {sprintf('%s · %s · 孔径半径 %.4g mm', ...
++                x.modulation,fec.Items{strcmp(fec.ItemsData,fec.Value)},x.radius_m*1e3), ...
++                sprintf('速率：净 %.4g Mb/s · 线路 %.4g Mb/s · 采样 %.4g MS/s', ...
+                 x.net_rate_bps/1e6,x.line_rate_bps/1e6,x.sample_rate_hz/1e6), ...
+-                sprintf('发射均值 %.5g mW · 峰值 %.5g mW · 接收均值 %.5g µW · 噪声带宽为案例的 %.4g 倍 · 种子 %u', ...
+-                1e3*x.tx_mean_w,1e3*x.tx_peak_w,1e6*x.rx_mean_w,x.noise_bandwidth_ratio,x.seed),char(x.scope)};
++                sprintf('功率：发射均值 %.4g mW · 峰值 %.4g mW · 接收均值 %.4g µW', ...
++                1e3*x.tx_mean_w,1e3*x.tx_peak_w,1e6*x.rx_mean_w)};
++            status.Tooltip = sprintf('%s\n噪声带宽为案例的 %.4g 倍 · 种子 %u', ...
++                char(x.scope),x.noise_bandwidth_ratio,x.seed);
+         catch err
+             status.Value = {err.message};
+         end
+--- a/uwld_parameter_help.m
++++ b/uwld_parameter_help.m
+@@ -10,41 +10,41 @@
+ 'tilt_x_rad',1,'光束沿 x 方向的初始倾角。','单位 mrad。近轴下接收面位移约为传播距离乘倾角（rad）。'
+ 'tilt_y_rad',1,'光束沿 y 方向的初始倾角。','单位 mrad。时变指向表里的倾角为在本值之上的增量。'
+ 'pointing_series',1,'给发射位置和倾角叠加随时间变化的偏移。','CSV 五列为时间 s、Δx m、Δy m、Δθx rad、Δθy rad。时间递增并覆盖仿真帧。动态指向作用于弹道光，静态散射背景用起始指向。'
+-'distance_m',2,'从发射面到接收面的传播距离。','距离同时影响衍射、吸收、散射路径和湍流传播。可填 0.01–1000 m。远距离时接收面束半径须不超过窗口宽度的一半，可先用「信道派生量」查看束半径。'
++'distance_m',2,'从发射面到接收面的传播距离。','距离同时影响衍射、吸收、散射路径和湍流传播。可填 0.01–1000 m。远距离时接收面束半径须不超过窗口宽度的一半，可点「接收面束宽等派生量」旁的“查看”确认。'
+ 'water_index',2,'水体的折射率，参与波长换算和颗粒相对折射率。','无量纲。手动填写，与吸收和散射系数各自独立。'
+ 'water_preset',2,'把一组水体吸收和散射系数填入输入框。','预设只填写 a 和 b，应用后仍可分别调整。'
+ 'absorption',2,'单位光程上的吸收损失。','弹道光包含 exp(−aL)，蒙特卡洛分量沿实际光程计算吸收。'
+ 'scattering',2,'描述单位光程中的颗粒散射概率。','启用颗粒散射时使用。b 大时直达光衰减更快，散射分布还取决于相函数和孔径。'
+-'mie',2,'决定是否启用颗粒散射和对应的弹道消光。','关闭时有效 b 为零。开启后可选 Mie、Petzold 或实测相函数。解析预览只保留启用的弹道消光项。'
+-'phase_kind',2,'控制颗粒散射后方向的概率分布。','物理仿真中启用颗粒散射且 b 大于零时使用。Petzold 使用内置表，实测模式需要加载表。'
++'mie',2,'是否计算颗粒散射（散射光晕和直达光的散射损失）。','关闭时散射系数 b 按 0 处理。开启后可选 Mie、Petzold 或实测相函数。解析预览只保留启用的弹道消光项。'
++'phase_kind',2,'颗粒把光散射到各个方向的概率分布。','Mie 按颗粒直径和折射率计算；Petzold 用内置的海水实测平均表；实测角分布需要载入表。启用颗粒散射且 b 大于零时使用。'
+ 'diameter_m',2,'单一球形颗粒的直径，影响 Mie 角分布。','选择 Mie 且没有粒径分布表时使用。这里填直径，单位 µm。'
+ 'particle_n',2,'颗粒折射率实部，参与 Mie 相函数计算。','选择 Mie 时作用于颗粒支路，无量纲。'
+-'particle_k',2,'颗粒折射率虚部的幅值，参与 Mie 光学计算。','无量纲，填非负幅值。水体沿程吸收仍由吸收系数 a 设置。'
++'particle_k',2,'颗粒折射率的虚部，表示颗粒自身的吸收。','无量纲，填非负值。水体本身的吸收仍由吸收系数 a 设置。'
+ 'particle_distribution',2,'用多种粒径的散射截面和数目权重计算混合角分布。','Mie 模式下工作。CSV 两列为直径 m、数目权重。'
+ 'petzold_table',2,'载入自定义颗粒散射角分布。','选择实测相函数时使用。CSV 两列为角度 °、密度 sr⁻¹，角度从 0° 递增至 180°。内置 Petzold 使用自带表。'
+-'bubble_fraction',2,'总散射系数里气泡贡献的份额。','取 0–1，0 关闭气泡贡献。填写的是散射系数份额，体积分数另有定义。'
++'bubble_fraction',2,'总散射中由气泡贡献的比例。','取 0–1，0 表示没有气泡。这是散射系数的比例，不是气泡的体积分数。'
+ 'bubble_diameter_m',2,'气泡的模型直径，用于计算气泡角分布。','仅在气泡散射份额大于零时参与气泡计算，输入 µm。'
+ 'bubble_n',2,'气泡折射率，用于计算气泡角分布。','气泡散射份额大于零时生效，无量纲。'
+-'turbulence',2,'让动态相位屏改变弹道光斑的位置、宽度和形状。','物理仿真中生效。当前主仿真使用静态平均散射背景。'
++'turbulence',2,'让湍流随时间改变直达光斑的位置、宽度和形状。','物理仿真中生效。散射光晕使用静态平均图，不随湍流逐帧重算。'
+ 'turbulence_spectrum',2,'决定相位起伏在不同空间尺度上的强弱。','开启湍流后使用。Kolmogorov 和修正 von Kármán 谱按参考结构函数匹配到 Nikishov 型谱。'
+ 'chi_t',2,'温度方差耗散率，用来设置 Nikishov 参考谱的强度。','单位 K²/s。其他谱型使用这一参考谱做强度匹配。'
+ 'epsilon',2,'动能耗散率，参与湍流谱和微尺度计算。','单位 m²/s³。和黏度 ν 一起决定参考微尺度 (ν³/ε)^(1/4)。'
+ 'nu',2,'水体运动黏度，参与参考谱高频尺度计算。','单位 m²/s。用于 Nikishov 参考谱及其匹配。'
+-'omega',2,'表示温度与盐度贡献相对关系的谱参数。','当前模型取负值，代码允许 −5 至 −0.0001。'
+-'velocity_mode',2,'决定冻结相位屏随时间在横截面上怎样移动。','分层剖面用程序内置的分层速度。均匀速度用下方 x、y。'
++'omega',2,'温度和盐度对湍流贡献的比例。','取 −5 至 −0.0001：越接近 −5 越以温度起伏为主，越接近 0 越以盐度起伏为主。'
++'velocity_mode',2,'湍流相位屏随时间横向漂移的速度来源。','分层剖面：各层按程序内置的速度剖面漂移。均匀速度：所有层按下方 x、y 速度漂移。'
+ 'vx_m_s',2,'相位屏在 x 方向的横向速度。','仅在选择均匀速度并开启湍流时使用，界面单位 mm/s。'
+ 'vy_m_s',2,'相位屏在 y 方向的横向速度。','仅在选择均匀速度并开启湍流时使用，界面单位 mm/s。'
+-'anisotropy_ratio',2,'轴向与横向尺度之比，用来改变谱的方向性。','轴比 1 且椭球横轴尺度为 1 时为原各向同性基准。小于 1 允许压扁。'
++'anisotropy_ratio',2,'涡旋沿长轴与横向的尺度之比，描述湍流的方向性。','与横轴尺度比都为 1 时是各向同性湍流。小于 1 表示沿长轴压扁。'
+ 'eddy_tilt_deg',2,'涡旋轴和传播轴 +z 的夹角。','0° 平行传播轴，90° 位于横截面内。'
+ 'eddy_azimuth_deg',2,'涡旋轴投影在横截面上的方向。','从 +x 朝 +y 测量，轴方向以 180° 为周期。'
+-'eddy_transverse_scale',2,'设置椭球横轴的尺度比。','无量纲。与轴比合用，区分长轴和两个横向轴的尺度。'
+-'spectrum_normalization',2,'选择变换后使用的谱归一化定义。','二维保持变换后屏谱积分的约定。三维按折射率体谱的变换归一后取切片。'
++'eddy_transverse_scale',2,'椭球形涡旋两条横轴之间的尺度比。','无量纲。与各向异性轴比一起描述涡旋形状，两者都为 1 时是各向同性湍流。'
++'spectrum_normalization',2,'相位屏功率谱按哪种约定换算强度。','二维屏谱沿用相位屏谱的积分约定；三维体谱切片先按三维折射率谱归一再取切片。没有特别需要时保留默认。'
+ 'phase_profile',2,'随传播深度改变温度方差与动能耗散率。','CSV 三列为归一化光程 0–1、χₜ K²/s、ε m²/s³。光程从 0 递增至 1，开启湍流后按传播层中点插值。'
+ 'main_radius_m',3,'主接收圆孔在接收平面上的积分半径。','单位 mm。圆孔越大通常能截获更多偏轴光。设置时需保证圆孔和像素边界落在计算窗内。'
+ 'dual',3,'对同一份光场同时计算第二个接收圆孔。','启用后使用对照孔径半径。两个圆孔按各自面积积分。'
+ 'comparison_radius_m',3,'第二个接收圆孔的物理半径。','启用对照孔径时参与计算，单位 mm。'
+-'fov_deg',3,'按射线到达方向限制散射光的接收。','填写视场半角。当前波动分量使用有限圆孔积分，射线散射分量使用此角度。'
+-'display',3,'选结果图的绘图网格。','半网格对每组 2×2 像素保守合并。此项只影响显示，原生传播网格和孔径积分按各自设置执行。'
++'fov_deg',3,'接收端能接收的散射光入射角范围（半角）。','只作用于散射光：入射角超过此值的散射光不计入。直达光按圆孔面积积分，不受此项影响。'
++'display',3,'结果页光斑图的显示分辨率。','半网格把每 2×2 个像素合并显示。只影响显示，不影响计算和孔径功率。'
+ 'responsivity_a_w',4,'把进入探测器的光功率换算为光电流。','单位 A/W，最好使用对应波长的标定值。信号电流按响应度 × 耦合 × 孔径功率计算，APD 再计倍增。'
+ 'coupling',4,'表示从接收圆孔到探测器有效利用的光功率比例。','填写 0–1，例如 0.8 等于 80%。孔径截获已在光学仿真中单独计算。'
+ 'bit_rate',4,'OOK 线路上每秒发送的比特数。','单位 Mb/s。决定每个光场帧有多少比特；启用编码时净信息速率还要考虑码率和导频。'
+@@ -62,17 +62,17 @@
+ 'grid',5,'波动光场在 x、y 每轴的网格点数。','要求是 48 的整数倍。相同窗口下，点数越大像素越细，计算及存储开销越大。'
+ 'frames',5,'保存多少个动态光场时刻。','序列末帧时间为 (帧数−1)/帧率。解析预览生成单帧。'
+ 'fps',5,'每秒计算或保存的光场帧数。','与冻结流速度一起决定相邻光场间隔。线路比特率另在通信页设置。'
+-'layers',5,'将传播距离切成多少层进行分步传播。','开启湍流时影响传播方向离散精度与耗时。3 或 6 级子谐波要求 160 层。'
+-'subharmonic_levels',5,'补充 FFT 网格以下未采到的低空间频率。','0 级使用原生 FFT，3/6 级增加大尺度相位起伏。开启湍流时使用。'
+-'spectral_cell_sampling',5,'选择用频域格点的中心值或小区域平均值代表该格。','开启湍流时使用。它影响离散谱求积方式。'
++'layers',5,'把传播距离分成多少段逐段计算湍流。','开启湍流时使用。层数越多越精细、越慢。3 或 6 级子谐波要求 160 层。'
++'subharmonic_levels',5,'补充计算窗口装不下的大尺度湍流起伏。','开启湍流时使用。0 级只用网格本身的频率；3、6 级额外加入更大尺度的起伏，需要 160 层。'
++'spectral_cell_sampling',5,'离散湍流谱时，每个频率格取中心点的值还是格内平均值。','开启湍流时使用。只改变离散谱的取值方式，不改变物理参数。'
+ 'wave_seed',5,'用于复现相位屏随机实现的起始种子。','相同配置和种子可复算。同一帧序列中的时刻仍然相关。'
+ 'wave_count',5,'独立波动种子的数量。','使用从起始种子开始的连续编号。关闭湍流或使用预览时只算一个。'
+ 'mc_seed',5,'用于复现蒙特卡洛散射采样的起始种子。','物理仿真开启颗粒散射且 b 大于零时有效。'
+ 'mc_count',5,'计算散射均值和统计误差的随机种子数。','多种子有助于估计采样不确定性，并增加总计算量。'
+-'packets',5,'每个散射种子发射的父光子包数。','影响统计精度和耗时。这里是数值抽样数量，实际发射光功率在发射端设置。'
+-'nee',5,'在散射事件处对朝接收区的方向额外采样，用于光晕估计。','需启用散射。双孔径的普通 MC 独立接收功率统计仍保留。'
+-'directions',5,'混合 NEE 每次散射碰撞抽取的候选方向数。','只在混合 NEE 打开时使用。增大此值通常增加运行时间。'
+-'mode',5,'选择完整物理仿真或快速解析预览。','物理仿真按开关运行湍流和颗粒散射。预览生成单帧理想高斯光斑与弹道消光。'
++'packets',5,'每个散射种子追踪的光子包数。','越多统计误差越小、运行越久。这里是数值抽样数量，实际发射光功率在发射端设置。'
++'nee',5,'加快散射光晕的估计（下一事件估计）。','需启用散射。每次散射碰撞时额外朝接收面抽样，降低光晕图的统计噪声；两个孔径的接收功率仍由普通蒙特卡洛单独统计。'
++'directions',5,'每次散射碰撞朝接收面额外抽取的方向数。','只在混合 NEE 打开时使用。方向越多光晕越平滑，运行时间也越长。'
++'mode',5,'选择完整物理仿真或快速解析预览。','物理仿真按开关计算湍流和颗粒散射。解析预览只生成单帧理想高斯光斑与弹道消光，几乎立即完成。'
+ 'force',5,'跳过本地缓存，重新计算相匹配的波动场和散射背景。','通常在需要重新验证计算或测量耗时时使用。'
+ 'compare',5,'对照 0、3、6 级低频补偿的三个结果。','需要物理仿真、开启湍流并使用 160 层。三个模式使用同一套其他设置。'
+ };
+--- a/使用说明.md
++++ b/使用说明.md
+@@ -4,6 +4,8 @@
+ 
+ 在资源管理器打开 `E:\UWLD`，双击 **UWLD.lnk**。如果 MATLAB 已打开，也可在编辑器打开 `run_uwld.m`，点击绿色 **运行**。在 **仿真设置** 里按模块设置参数。需要确认量的单位和用途时，打开 **参数说明** 或将鼠标悬停在输入框上。点击底部 **运行仿真**，完成后会跳到 **仿真结果**。
+ 
++界面上只放参数名和单位。每个参数的含义、适用条件和公式在鼠标悬停提示和 **参数说明** 页中；只在某个开关打开时才用到的输入框（均匀漂移速度、对照孔径半径、NEE 方向数、物理噪声各项）在开关关闭时变灰。结果页的统计卡片也只显示主要数值，计算口径写在悬停提示里。
++
+ 初始配置使用 532 nm、5 m、1 mW、3 mm 主孔径半径和 0.55 mm 对照半径。初始计算预算是 144×144、10 帧、每个散射种子 8192 包，用来快速检查参数和操作。采用较小计算预算时，应按输出的散射标准误判断估计精度。已有结果可以用窗口底部的 **载入结果** 打开。
+ 
+ 新运行的 **5 m 物理仿真**默认让平均散射光晕随弹道光斑质心逐帧平移，并以弹道质心评价光斑定位和对准误差。联合光斑质心和二阶矩半径仍记录在逐帧数据中。散射标准误显示的是用于平移的基底散射图的蒙特卡洛精度。随动散射的孔径功率由当帧接收网格上的圆孔面积积分给出，概要中的原始散射输运仍以初始指向为基准。
+@@ -33,9 +35,9 @@
+ 
+ ### 整改后增加的设置
+ 
+-- **信道**可选择二维屏谱归一化或三维体谱切片归一化。「数值与运行 → 波动采样」可选择频率格点中心或格点面积平均。可填写小于 1 的轴比来表示压扁型椭球。信道派生量可查看横截面轴比、束半径、孔径比、各向同性平面波 Rytov 参考及相干半径。独立的「湍流统计」用「读取当前信道与接收参数」同步几何和水体，圆孔平面波参考采用椭圆 Nikishov 谱的周向平均。
++- **信道**可选择二维屏谱归一化或三维体谱切片归一化。「数值与运行 → 波动采样」可选择频率格点中心或格点面积平均。可填写小于 1 的轴比来表示压扁型椭球。「水体与散射」中「接收面束宽等派生量」的 **查看** 会列出横截面轴比、束半径、孔径比、各向同性平面波 Rytov 参考及相干半径。独立的「湍流统计」用「读取当前信道与接收参数」同步几何和水体，圆孔平面波参考采用椭圆 Nikishov 谱的周向平均。
+ - **通信与噪声**可设线路速率、每比特采样数、每帧导频数和噪声模型。「物理噪声」的带宽为判决点单边等效噪声带宽，热噪声密度为 APD 增益之后的输出等效值，暗电流为参与倍增的初级电流。OOK 和 LDPC 使用信号相关的噪声。等效噪声仍用于旧档复算及解析 BER 参考。
+-- **发射端**可直接填写发射位置和发射倾角。「发射端 → 载入时变平台指向」使用 CSV，每行为 `时间 s, Δx m, Δy m, Δθx rad, Δθy rad`，覆盖全部帧并相对初始发射设置插值。散射均值按初始指向计算。
++- **发射端**可直接填写发射位置和发射倾角。「发射端 → 时变平台指向」点击 **载入 CSV…**，每行为 `时间 s, Δx m, Δy m, Δθx rad, Δθy rad`，覆盖全部帧并相对初始发射设置插值。散射均值按初始指向计算。
+ - 信道中的**沿程湍流表**为 `归一化光程 0–1, χT, ε`，用每层中点插值。**粒径表**为 `直径 m, 数目权重`。**实测相函数表**为 `角度 °, 密度 sr⁻¹`，从 0° 覆盖至 180°，程序转换到余弦坐标并归一化。可直接选择「Petzold 平均颗粒」，也可载入自己的角分布。球形气泡按其占总散射系数的比例与颗粒混合。[Petzold 数据来源](https://www.oceanopticsbook.info/view/scattering/petzolds-measurements)
+ - Málaga 界面会拒绝低于当前搜索范围下限的工况。拟合成功后可计算移动块重采样区间。时序有效块太少时界面会显示样本不足。
+ 
+@@ -43,7 +45,7 @@
+ 
+ | 项目 | 输入与输出 |
+ | --- | --- |
+-| 静态时延与链路误码 | 使用新案例普通 MC 圆孔命中的散射到达时延。选择固定圆孔与 OOK 或 2-PPM，查看时延抽头、RMS 时延与模拟 BER。 |
++| 计算静态时延与误码 | 使用新案例普通 MC 圆孔命中的散射到达时延。选择固定圆孔与 OOK 或 2-PPM，查看时延抽头、RMS 时延与模拟 BER。 |
+ | 跟踪与重捕基线 | 用共同相机帧比较固定光轴、上一帧、匀速预测和带门控跟踪。外部 MATLAB 算法可由 `uwld_compare_tracking` 的第四个参数传入。 |
+ | 导出模拟数据集 | 从任意载入或本次结果生成模拟相机帧、无噪光场、固定孔径功率、质心、能量掩码和参数。按独立波动种子划分，少于三个种子时只标为开发集。 |
+ | 载入实测记录 | 每批一个目录。支持 `camera*.mp4/avi/mj2`，`power.csv` 含 `time_s,power_w`，`bits.csv` 含同步的 `tx_bit,rx_bit`，可附 `metadata.json`。视频时间和仪器时间按各自原始记录保留。 |
+@@ -65,7 +67,7 @@
+ 
+ ### 距离、功率与窗口的范围
+ 
+-传播距离可填 0.01–1000 m，“1”电平发射功率可填至 1000 W，计算窗口可填 2–2000 mm，网格仍为 48–576。物理仿真要求接收面的高斯束半径不超过窗口宽度的一半，否则光斑会在 FFT 窗口内回绕，程序会报错。远距离时先用「信道派生量」查看束半径，再加大束腰或窗口；加大窗口时要同时加大网格。湍流较强时光斑会展得更宽，100 m 处的层数与网格核对见 `研究/100Mbps回放与100m层数核对_20261202/`。
++传播距离可填 0.01–1000 m，“1”电平发射功率可填至 1000 W，计算窗口可填 2–2000 mm，网格仍为 48–576。物理仿真要求接收面的高斯束半径不超过窗口宽度的一半，否则光斑会在 FFT 窗口内回绕，程序会报错。远距离时先在「信道 → 水体与散射」点击「接收面束宽等派生量」旁的 **查看**，再加大束腰或窗口；加大窗口时要同时加大网格（「波动采样」页会即时显示格距）。湍流较强时光斑会展得更宽，100 m 处的层数与网格核对见 `研究/100Mbps回放与100m层数核对_20261202/`。
+ 
+ 进入「仿真结果」后，从顶部切换子页，在标签下方查看本页数据来源、选择结果并操作图表。「本次运行」和「已载入」对应实际显示的结果，距离与波长取自该结果。将鼠标悬停在来源提示上，可查看载入目录的完整路径。
+ 
+@@ -104,7 +106,7 @@
+ 
+ 首次运行一组新的参数时，MATLAB 会实际计算动态波动和散射。以后点击 **运行仿真**，软件会分别复用完全匹配的本地波动场和散射结果。比如只换波动种子时，散射结果仍可沿用。界面显示用时和缓存命中情况。
+ 
+-需要重新核算时，在 **仿真设置 → 数值与运行 → 运行与复现** 勾选 **强制重算**，再运行。缓存位于 `E:\UWLD\缓存`，与导出的结果分开保存。求解源码或 MATLAB 版本变化后，会重新计算对应分支。
++需要重新核算时，在 **仿真设置 → 数值与运行 → 运行与复现** 勾选 **强制重算（不用缓存）**，再运行。缓存位于 `E:\UWLD\缓存`，与导出的结果分开保存。求解源码或 MATLAB 版本变化后，会重新计算对应分支。
+ 
+ 仅查看固定圆孔的接收功率和闪烁时，可在 **仿真设置 → 数值与运行 → 蒙特卡洛** 取消 **启用混合 NEE**，并保留原父光子包数和种子。程序仍用普通 MC 计算圆孔功率。关掉 NEE 后的普通 MC 散射光晕适合快速预览，按空间图重新积分的移动孔径研究应继续使用经过精度检查的光晕。
+ 

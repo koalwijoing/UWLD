@@ -1,0 +1,26 @@
+# gui_tour.m：改前（2026-12-02 20:01，界面代码改动之前）与改后（2026-12-03，最终代码）各页截图
+改前 TOUR 22 screenshots in C:\Users\qq226\AppData\Local\Temp\aud\gui\before
+改后 TOUR 22 screenshots in C:\Users\qq226\AppData\Local\Temp\aud\gui\after
+页面清单：
+01_setup_发射端.png
+02_setup_接收光学.png
+03_setup_通信与噪声.png
+04_setup_参数说明.png
+05_setup_信道-水体与散射.png
+06_setup_信道-湍流与运动.png
+07_setup_信道-谱型与方向性.png
+08_setup_数值与运行-波动采样.png
+09_setup_数值与运行-蒙特卡洛.png
+10_setup_数值与运行-运行与复现.png
+11_results_光斑与功率.png
+12_results_接收波形回放.png
+13_results_跟踪与误码对照.png
+14_analysis_BER_方案.png
+15_analysis_Málaga_拟合.png
+16_analysis_研究工具-案例研究.png
+17_analysis_研究工具-调制与编码.png
+18_analysis_距离与功率-BER_vs_距离.png
+19_analysis_距离与功率-最低发射功率.png
+20_analysis_距离与功率-最大链路距离.png
+21_analysis_湍流统计-衰落概率密度.png
+22_analysis_湍流统计-湍流_BER_分析.png

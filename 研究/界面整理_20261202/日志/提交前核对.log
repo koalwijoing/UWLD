@@ -1,0 +1,15 @@
+# 提交前核对（2026-12-03）：随动光晕接入验收与 11-27 历史界面回归，T1 = 只含随动光晕接入的代码，T2 = 再加界面整理（即本次提交的代码）
+TREE T1 verify_comoving_legacy: OK | PASS legacy compare: 5m/10m tracking/crop/replay/protected/axis/plugin; historical 10m [96 3827712 1565384 1555405 1569290]
+TREE T1 verify_comoving_integration: OK | PASS 60 archived fields: independent bilinear oracle max 3.74e-23 W, min retained 0.9850 | PASS 5 m run, cache, dual aperture, tracking, replay, crop, plugin, export/load/dataset, 10 m policy
+TREE T1 verify_comoving_gui: OK | PASS R2025a GUI: frame refresh, halo/joint power density, ballistic marker, receiver replay
+TREE T1 verify_gui_20261127: OK | SCAN noise 2 -> 40 uA, 3 mm range 13.5 -> 8.5 m | BER on=4.1 uW average=2.05 uW: analytic 0.40284112, LDPC 0.40288580 | APERTURE uniform two-frame analytic agreement, uncovered disk rejected | CALIBRATION date-only and invalid dates rejected, complete leap date accepted | GUI scan table responds to noise, BER labels and power curve agree | GUI wide-window result reaches the aperture integration path | LEGACY replay 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors | PASS
+TREE T2 verify_comoving_legacy: OK | PASS legacy compare: 5m/10m tracking/crop/replay/protected/axis/plugin; historical 10m [96 3827712 1565384 1555405 1569290]
+TREE T2 verify_comoving_integration: OK | PASS 60 archived fields: independent bilinear oracle max 3.74e-23 W, min retained 0.9850 | PASS 5 m run, cache, dual aperture, tracking, replay, crop, plugin, export/load/dataset, 10 m policy
+TREE T2 verify_comoving_gui: OK | PASS R2025a GUI: frame refresh, halo/joint power density, ballistic marker, receiver replay
+TREE T2 verify_gui_20261127: OK | SCAN noise 2 -> 40 uA, 3 mm range 13.5 -> 8.5 m | BER on=4.1 uW average=2.05 uW: analytic 0.40284112, LDPC 0.40288580 | APERTURE uniform two-frame analytic agreement, uncovered disk rejected | CALIBRATION date-only and invalid dates rejected, complete leap date accepted | GUI scan table responds to noise, BER labels and power curve agree | GUI wide-window result reaches the aperture integration path | LEGACY replay 96 frames, 3827712 bits, 1565384 / 1555405 / 1569290 errors | PASS
+# 随动光晕只改变新运行的 5 m 物理仿真：T0 = 54827b9，T1 如上
+POLICY 10 m，湍流，96²，4 帧，散射: T1 policy fixed/joint, outputs identical to HEAD apart from the two new fields 1
+POLICY 100 m 深海静态，288²，散射: T1 policy fixed/joint, outputs identical to HEAD apart from the two new fields 1
+POLICY 5 m 解析预览: T1 policy fixed/joint, outputs identical to HEAD apart from the two new fields 1
+POLICY all pass 1
+# 进程结束时 MATLAB 在 libmwcustom_holes_factory.dll 中报告访问冲突，发生在全部输出之后，不影响结果
