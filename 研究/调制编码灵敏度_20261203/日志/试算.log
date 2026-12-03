@@ -1,0 +1,12 @@
+# trial.m 输出：5 条曲线试算（MATLAB 控制台为 GBK，已转为 UTF-8）
+SENS physical OOK             None  post rate 100 Mb/s: -20.908 dBm (8.114 uW) bracket [-20.917 -20.855] BER [0.00306 0.0027] bits 1024000, 9 points, 5.2 s
+SENS_DONE physical 1 curves
+SENS physical 16-PPM          LDPC  post rate 100 Mb/s: -28.861 dBm (1.3 uW) bracket [-28.907 -28.845] BER [0.00774 0.00214] bits 1944000, 14 points, 39.5 s
+SENS_DONE physical 1 curves
+SENS physical DCO-OFDM-16QAM  Turbo post rate 100 Mb/s: -17.376 dBm (18.3 uW) bracket [-17.432 -17.369] BER [0.0069 0.00271] bits 409600, 11 points, 32.1 s
+SENS_DONE physical 1 curves
+SENS physical 8-PAM           RS    post rate 100 Mb/s: -15.457 dBm (28.46 uW) bracket [-15.491 -15.428] BER [0.00382 0.00242] bits 1070400, 12 points, 9.6 s
+SENS_DONE physical 1 curves
+SENS physical 4-PPM           Turbo pre  rate 301.2 Mb/s: -21.234 dBm (7.527 uW) bracket [-21.268 -21.206] BER [0.00322 0.00283] bits 1024000, 11 points, 8.7 s
+SENS_DONE physical 1 curves
+TRIAL_DONE
