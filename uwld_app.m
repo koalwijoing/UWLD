@@ -39,13 +39,13 @@ window = uifigure('Name','UWLD · 水下激光通信仿真', ...
     'Color',C.bg,'Visible','off');
 window.CloseRequestFcn = @close_app;
 
-root = uigridlayout(window,[3 2],'RowHeight',{68,'1x',62}, ...
+root = uigridlayout(window,[2 2],'RowHeight',{68,'1x'}, ...
     'ColumnWidth',{174,'1x'},'Padding',[0 0 0 0], ...
     'RowSpacing',0,'ColumnSpacing',0,'BackgroundColor',C.bg);
 
 sidebar = uigridlayout(root,[7 1],'RowHeight',{38,27,17,42,42,42,'1x'}, ...
     'Padding',[12 24 12 18],'RowSpacing',6,'BackgroundColor',C.navy);
-sidebar.Layout.Row = [1 3]; sidebar.Layout.Column = 1;
+sidebar.Layout.Row = [1 2]; sidebar.Layout.Column = 1;
 uilabel(sidebar,'Text','UWLD','FontName',C.font,'FontSize',27, ...
     'FontWeight','bold','FontColor',C.white);
 uilabel(sidebar,'Text','水下激光通信仿真','FontName',C.font,'FontSize',12, ...
@@ -78,7 +78,10 @@ active_page = 1;
 setup = pages(1);
 out = pages(2);
 analysis_tools = pages(3);
-setup_views = uitabgroup(page_content(setup));
+setup_layout = uigridlayout(setup,[2 1],'RowHeight',{'1x',62}, ...
+    'Padding',[0 0 0 0],'RowSpacing',0,'BackgroundColor',C.bg);
+setup_views = uitabgroup(setup_layout);
+setup_views.Layout.Row = 1;
 src = uitab(setup_views,'Title','发射端','Tag','uwld_setup_tx');
 chan = uitab(setup_views,'Title','信道','Tag','uwld_setup_channel');
 rx = uitab(setup_views,'Title','接收光学','Tag','uwld_setup_rx');
@@ -665,12 +668,12 @@ malaga_summary.Layout.Row=3; malaga_summary.Layout.Column=[1 2];
 uwld_research_panel(experiments_tab,@research_state,@collect);
 
 % ════════════════════════════════════════════════════════════
-%  底部工具栏
+%  仿真设置底部工具栏
 % ════════════════════════════════════════════════════════════
-action_bar = uigridlayout(root,[1 5], ...
+action_bar = uigridlayout(setup_layout,[1 5], ...
     'ColumnWidth',{100,100,'1x',66,120}, ...
-    'Padding',[20 12 20 12],'ColumnSpacing',9,'BackgroundColor',C.bg);
-action_bar.Layout.Row = 3; action_bar.Layout.Column = 2;
+    'Padding',[2 12 2 12],'ColumnSpacing',9,'BackgroundColor',C.bg);
+action_bar.Layout.Row = 2;
 
 import_btn = uibutton(action_bar,'Text','载入结果', ...
     'BackgroundColor',C.white,'FontColor',C.text,'ButtonPushedFcn',@load_result);
